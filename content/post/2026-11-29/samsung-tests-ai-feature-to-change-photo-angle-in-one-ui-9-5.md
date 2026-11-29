@@ -2,7 +2,7 @@
 title: "Samsung tests AI feature to change photo angle in One UI 9.5"
 slug: "samsung-tests-ai-feature-to-change-photo-angle-in-one-ui-9-5"
 description: "Android Authority discovered code in the beta for One UI 9.5 referencing a feature called Recompose, which may allow users to change the angle of a photo after it has been taken. The feature is part..."
-date: 2026-11-29T06:09:26+05:30
+date: 2026-11-29T12:08:28+05:30
 tags: [Samsung, OneUI, GenerativeAI, PhotoEditing, 3DReconstruction]
 categories: ["AI", "Image Processing", "Mobile Software", "Generative AI", "Consumer Electronics"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/samsung-galaxy-s26-plus-7.jpg?quality=90&strip=all&crop=0%2C10.741906587151%2C100%2C78.516186825698&w=1200"

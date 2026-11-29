@@ -2,7 +2,7 @@
 title: "Anarlog Launches Open-Source Local-First AI Meeting Notetaker"
 slug: "anarlog-launches-open-source-local-first-ai-meeting-notetaker"
 description: "Anarlog is a new open-source, local-first AI notepad designed for private meetings. It offers a bot-free experience with local SQLite storage, serving as a native Rust/GUI alternative to Granola, and..."
-date: 2026-11-29T06:09:26+05:30
+date: 2026-11-29T12:08:28+05:30
 tags: [AI, OpenSource, Privacy, MeetingNotes, LocalFirst]
 categories: ["AI", "Artificial Intelligence", "Open Source Software", "Productivity Tools", "Privacy and Security"]
 image: "https://avatars.githubusercontent.com/u/142983232?v=4"

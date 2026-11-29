@@ -2,7 +2,7 @@
 title: "OpenDocKit: MIT-Licensed Multi-Format Document Converter Without GPU"
 slug: "opendockit-mit-licensed-multi-format-document-converter-without-gpu"
 description: "OpenDocKit is a new, MIT-licensed Python library that converts a wide range of document formats into structured Markdown. Designed to run without a GPU and without requiring ML models, it targets the..."
-date: 2026-11-29T06:09:26+05:30
+date: 2026-11-29T12:08:28+05:30
 tags: [OpenDocKit, DocumentParsing, Python, DataEngineering, MITLicense]
 categories: ["AI", "Data Processing", "Developer Tools", "Natural Language Processing", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/67507183?v=4"
