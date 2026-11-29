@@ -2,7 +2,7 @@
 title: "LynnReal-Hand: Hand-Controlled Video World Model Enables Interactive Video Generation"
 slug: "lynnreal-hand-hand-controlled-video-world-model-enables-interactive-video-generation"
 description: "LynnReal-Hand is a hand-controlled video world model that generates videos of interactions across everyday and imagined environments. Given an initial image, a text prompt, hand motion, and camera..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [GenerativeAI, ComputerVision, VideoGeneration, HandTracking]
 categories: ["AI", "Machine Learning", "Computer Vision", "Generative AI", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/291828032?v=4"

@@ -2,7 +2,7 @@
 title: "Browser-based Minecraft 1.2.5 demo powered by CheerpJ"
 slug: "browser-based-minecraft-1-2-5-demo-powered-by-cheerpj"
 description: "CheerpJ has released a project that runs Minecraft version 1.2.5 directly in the web browser, eliminating the need for a local Java Virtual Machine (JVM) installation."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [Minecraft, WebAssembly, CheerpJ, Browser, JVM]
 categories: ["AI", "Web Development", "Game Development", "WebAssembly"]
 image: "https://avatars.githubusercontent.com/u/5805413?v=4"

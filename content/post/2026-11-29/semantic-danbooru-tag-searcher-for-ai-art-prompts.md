@@ -2,7 +2,7 @@
 title: "Semantic Danbooru Tag Searcher for AI Art Prompts"
 slug: "semantic-danbooru-tag-searcher-for-ai-art-prompts"
 description: "A new tool has been released that enables users to find standard Danbooru tags by inputting everyday language or vague descriptions. The solution is designed to assist in constructing prompts for AI..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [Danbooru, StableDiffusion, PromptEngineering, AIArt, SemanticSearch]
 categories: ["AI", "Generative AI", "Natural Language Processing", "Developer Tools", "Image Generation"]
 image: "https://avatars.githubusercontent.com/u/81616766?v=4"

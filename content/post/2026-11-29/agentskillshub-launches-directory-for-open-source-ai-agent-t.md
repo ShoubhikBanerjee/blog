@@ -2,7 +2,7 @@
 title: "AgentSkillsHub launches directory for open-source AI agent tools"
 slug: "agentskillshub-launches-directory-for-open-source-ai-agent-tools"
 description: "AgentSkillsHub (also referred to as Agent Skills Hub, the Claude Skills Hub, or the Claude Skills Marketplace / Library) is a new open-source directory that collects meaningful open-source AI agent..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [AIagents, OpenSource, ClaudeSkills, MCP, DeveloperTools]
 categories: ["AI", "AI Agents", "Developer Tools", "Open Source", "Large Language Models"]
 image: "https://avatars.githubusercontent.com/u/24306647?v=4"

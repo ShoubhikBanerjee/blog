@@ -2,7 +2,7 @@
 title: "Local AI Reference Studio Adds Infinite Canvas and Multi-Model Support"
 slug: "local-ai-reference-studio-adds-infinite-canvas-and-multi-model-support"
 description: "An update to a local AI development tool introduces a spatial canvas interface designed for visual reference and multi-image creation, integrating with various large language and image generation..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [LocalAI, ImageGeneration, ComfyUI, ReferenceLibrary, CreativeTools]
 categories: ["AI", "Generative AI", "Creative Software", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/126986640?v=4"

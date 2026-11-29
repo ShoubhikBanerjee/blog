@@ -2,7 +2,7 @@
 title: "Personal AI Assistant for Telegram Merges Voice, Text, and Search with SQLite FTS5 and LLMs"
 slug: "personal-ai-assistant-for-telegram-merges-voice-text-and-search-with-sqlite-fts5-and-llms"
 description: "A new personal AI assistant for Telegram combines a userbot and control bot with voice understanding and free text capabilities. The system uses Telethon (Userbot) to mirror all messages into a local..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [AIassistant, Telegram, SQLite, LLM, Qdrant, Whisper]
 categories: ["AI", "AI Agents", "Natural Language Processing", "Database Systems", "Messaging Platforms"]
 image: "https://avatars.githubusercontent.com/u/192038783?v=4"

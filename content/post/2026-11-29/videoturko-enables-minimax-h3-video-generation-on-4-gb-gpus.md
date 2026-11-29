@@ -2,7 +2,7 @@
 title: "VideoTurko Enables MiniMax H3 Video Generation on 4 GB GPUs"
 slug: "videoturko-enables-minimax-h3-video-generation-on-4-gb-gpus"
 description: "The VideoTurko project has been released as an MIT-licensed repository containing patches and scripts that allow the MiniMax H3 text-to-video model to run on a 4 GB graphics card. This configuration..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [MiniMax, VideoGeneration, StableDiffusion, LowVRAM, OpenSource]
 categories: ["AI", "Generative AI", "Computer Vision", "Model Optimization", "Open Source Software"]
 image: "https://avatars.githubusercontent.com/u/128489693?v=4"

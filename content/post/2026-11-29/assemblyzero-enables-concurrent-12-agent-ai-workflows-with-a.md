@@ -2,7 +2,7 @@
 title: "AssemblyZero Enables Concurrent 12-Agent AI Workflows with Adversarial Governance"
 slug: "assemblyzero-enables-concurrent-12-agent-ai-workflows-with-adversarial-governance"
 description: "AssemblyZero has been under continuous development for 70 days, with contributions recorded on 64 of them. The platform supports running 12+ AI agents concurrently under a single user identity,..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [AssemblyZero, AIAgents, Automation, DevOps]
 categories: ["AI", "AI Agents", "Software Development", "Automation", "Security"]
 image: "https://avatars.githubusercontent.com/u/1158095?v=4"

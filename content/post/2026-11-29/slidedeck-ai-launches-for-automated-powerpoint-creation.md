@@ -2,7 +2,7 @@
 title: "SlideDeck AI Launches for Automated PowerPoint Creation"
 slug: "slidedeck-ai-launches-for-automated-powerpoint-creation"
 description: "SlideDeck AI is a new AI assistant designed to automate the creation of professional slide decks, streamlining a process that traditionally involves countless hours of manual work."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [AI, Presentation, PowerPoint, LargeLanguageModels, Automation]
 categories: ["AI", "Artificial Intelligence", "Productivity", "Software", "Business Tools"]
 image: "https://avatars.githubusercontent.com/u/3896258?v=4"

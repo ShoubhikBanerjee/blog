@@ -2,7 +2,7 @@
 title: "Dyad: Local, Open-Source AI App Builder for Mac and Windows"
 slug: "dyad-local-open-source-ai-app-builder-for-mac-and-windows"
 description: "Dyad has launched as a local, open-source AI application builder that runs entirely on the user's machine. The tool is designed to be fast, private, and free from vendor lock-in, similar to other AI..."
-date: 2026-11-29T12:08:28+05:30
+date: 2026-11-29T18:07:56+05:30
 tags: [Dyad, OpenSource, LocalAI, AIAppBuilder, CrossPlatform]
 categories: ["AI", "AI Development", "Open Source Software", "Developer Tools", "Local AI"]
 image: "https://avatars.githubusercontent.com/u/183970190?v=4"
