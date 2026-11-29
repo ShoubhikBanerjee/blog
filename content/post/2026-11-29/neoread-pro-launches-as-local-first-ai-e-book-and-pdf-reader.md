@@ -2,7 +2,7 @@
 title: "NeoRead Pro Launches as Local-First AI E-Book and PDF Reader"
 slug: "neoread-pro-launches-as-local-first-ai-e-book-and-pdf-reader"
 description: "NeoRead Pro has launched its official GitHub mirror, offering a local-first EPUB and PDF AI reader designed for reading e-books and research papers, comparing translations, and asking AI questions..."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [NeoRead, EBookReader, PDFTools, LocalAI, Productivity]
 categories: ["AI", "Developer Tools", "AI Applications", "Productivity", "Document Processing"]
 image: "https://avatars.githubusercontent.com/u/62256044?v=4"

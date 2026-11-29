@@ -2,7 +2,7 @@
 title: "AGNOS Builder Repository Released for Ubuntu-Based Comma Operating System"
 slug: "agnos-builder-repository-released-for-ubuntu-based-comma-operating-system"
 description: "The AGNOS builder repository has been made available, providing the tools to build the Ubuntu-based operating system used by Comma devices. This repository builds the system and kernel components..."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [AGNOS, Comma, openpilot, Ubuntu, OperatingSystem]
 categories: ["AI", "Operating Systems", "Open Source Software", "Robotics", "Development Tools"]
 image: "https://avatars.githubusercontent.com/u/16128714?v=4"

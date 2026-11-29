@@ -2,7 +2,7 @@
 title: "LLMs generate editable visual designs by writing code"
 slug: "llms-generate-editable-visual-designs-by-writing-code"
 description: "Frontier LLMs released in the second half of 2026 show a distinct trend: they are significantly better at visual reasoning and creative 'design' than their predecessors. These text-output models can..."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [LLM, GenerativeAI, SVG, DesignTools, CodingAgents]
 categories: ["AI", "Natural Language Processing", "Computer Graphics", "Software Development", "Generative AI"]
 image: "https://static.simonwillison.net/static/2026/kakapo-design-card.webp"

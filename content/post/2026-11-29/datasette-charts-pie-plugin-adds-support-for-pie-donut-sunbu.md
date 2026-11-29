@@ -2,7 +2,7 @@
 title: "Datasette Charts Pie Plugin Adds Support for Pie, Donut, Sunburst, and Rose Charts"
 slug: "datasette-charts-pie-plugin-adds-support-for-pie-donut-sunburst-and-rose-charts"
 description: "A new plugin, `datasette-charts-pie`, has been developed to exercise the ability to add new chart types to Datasette."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [Datasette, DataVisualization, Charting, OpenSource, Python]
 categories: ["AI", "Data Visualization", "Software Development", "Web Applications", "Open Source"]
 image: "https://raw.githubusercontent.com/datasette/datasette-charts-pie/refs/heads/main/screenshots/sunburst.png"

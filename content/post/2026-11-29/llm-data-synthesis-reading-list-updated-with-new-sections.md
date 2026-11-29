@@ -2,7 +2,7 @@
 title: "LLM data synthesis reading list updated with new sections"
 slug: "llm-data-synthesis-reading-list-updated-with-new-sections"
 description: "A live reading list focused on LLM data synthesis has been updated as of July 2025, collecting live-updated and finely categorized work including papers, tools, datasets, and blogs."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [LLM, SyntheticData, DataGeneration, ReadingList, AIResearch]
 categories: ["AI", "Natural Language Processing", "Data Engineering", "Machine Learning", "AI Research"]
 image: "https://avatars.githubusercontent.com/u/31172620?v=4"

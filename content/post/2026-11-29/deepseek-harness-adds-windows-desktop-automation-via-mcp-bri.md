@@ -2,7 +2,7 @@
 title: "DeepSeek Harness Adds Windows Desktop Automation via MCP Bridge"
 slug: "deepseek-harness-adds-windows-desktop-automation-via-mcp-bridge"
 description: "DeepSeek Harness now includes Windows desktop automation, enabling agents to observe and control a PC."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [DeepSeek, MCP, DesktopAutomation, Windows]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Productivity Tools", "Windows"]
 image: "https://avatars.githubusercontent.com/u/289882298?v=4"

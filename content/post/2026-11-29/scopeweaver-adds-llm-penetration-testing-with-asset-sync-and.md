@@ -2,7 +2,7 @@
 title: "ScopeWeaver Adds LLM Penetration Testing with Asset Sync and Scope Controls"
 slug: "scopeweaver-adds-llm-penetration-testing-with-asset-sync-and-scope-controls"
 description: "ScopeWeaver, an LLM multi-agent autonomous penetration-testing system built with a Go backend and Next.js frontend, supports multi-language interfaces and integrates with external asset tracking..."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [ScopeWeaver, PenetrationTesting, LLM, Cybersecurity, AssetManagement]
 categories: ["AI", "AI Agents", "Cybersecurity", "Software Development", "Network Security"]
 image: "https://avatars.githubusercontent.com/u/76669236?v=4"

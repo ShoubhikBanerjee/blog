@@ -2,7 +2,7 @@
 title: "PlanExe v2: Open-source local planning tool for complex projects"
 slug: "planexe-v2-open-source-local-planning-tool-for-complex-projects"
 description: "PlanExe v2 has been released, building upon the v1 repository as an improvement for planning complex projects. This new version is an open-source software tool designed for people and AI agents that..."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [PlanExe, OpenSource, ProjectManagement, Claude, AIPlanning, Productivity]
 categories: ["AI", "AI Tools", "Software Development", "Project Management", "Productivity"]
 image: "https://avatars.githubusercontent.com/u/257401596?v=4"

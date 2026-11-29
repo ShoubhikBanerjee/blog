@@ -2,7 +2,7 @@
 title: "College Board Confirms AI-Powered Data Breach Exposing Financial Aid Data"
 slug: "college-board-confirms-ai-powered-data-breach-exposing-financial-aid-data"
 description: "College Board has confirmed that it suffered a data breach after students reported unexpected password changes on Thanksgiving. The organization stated that threat actors gained access to its account..."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [CollegeBoard, DataBreach, Cybersecurity, AI, FinancialAid]
 categories: ["AI", "Cybersecurity", "Data Privacy", "AI Tools", "Education"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/28/0_college-board-attack.jpg"

@@ -2,7 +2,7 @@
 title: "AI LocalBase: Open‑Source Local Knowledge Base with Retrieval Augmented QA"
 slug: "ai-localbase-opensource-local-knowledge-base-with-retrieval-augmented-qa"
 description: "AI LocalBase, an open‑source project, has released a new version that brings a full‑feature local knowledge‑base Q&A system with vector search and retrieval‑augmented dialogue."
-date: 2026-11-29T18:07:56+05:30
+date: 2026-11-29T22:08:58+05:30
 tags: [AI, KnowledgeBase, OpenSource, Docker, VectorSearch]
 categories: ["AI", "Machine Learning", "AI Tools", "Software Development", "Knowledge Management"]
 image: "https://avatars.githubusercontent.com/u/105643199?v=4"
