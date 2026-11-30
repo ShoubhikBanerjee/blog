@@ -2,7 +2,7 @@
 title: "Minimal modular-monolith starter for Go REST APIs released"
 slug: "minimal-modular-monolith-starter-for-go-rest-apis-released"
 description: "A new minimal modular-monolith starting point for REST APIs in Go on `net/http` has been released. The project enforces Clean Architecture layers through architecture tests, implements RFC 9457..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [Go, CleanArchitecture, ModularMonolith, OpenTelemetry, PostgreSQL, DevTools]
 categories: ["AI", "Software Engineering", "Web Development", "Databases", "Observability"]
 image: "https://avatars.githubusercontent.com/u/71829822?v=4"

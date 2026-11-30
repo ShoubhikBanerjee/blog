@@ -2,7 +2,7 @@
 title: "Deploy a persistent Claude Code agent on a $5 VPS via browser-harness"
 slug: "deploy-a-persistent-claude-code-agent-on-a-5-vps-via-browser-harness"
 description: "A new deployment setup allows users to run a persistent Claude Code agent on a low-cost Virtual Private Server (VPS). The system uses a browser-harness to maintain a real Chromium session, keeping..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [AIAgents, ClaudeCode, Automation, VPS, BrowserAutomation]
 categories: ["AI", "AI Agents", "Automation", "Cloud Computing", "Productivity"]
 image: "https://avatars.githubusercontent.com/u/192012301?v=4"

@@ -2,7 +2,7 @@
 title: "Databricks Labs introduces dbldatagen for Spark-based synthetic data generation"
 slug: "databricks-labs-introduces-dbldatagen-for-spark-based-synthetic-data-generation"
 description: "Databricks Labs has introduced `dbldatagen`, a Python library designed to generate large synthetic data sets within Databricks environments using Spark."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [Databricks, SyntheticData, Spark, Python, DataEngineering]
 categories: ["AI", "Data Engineering", "Machine Learning", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/49501376?v=4"

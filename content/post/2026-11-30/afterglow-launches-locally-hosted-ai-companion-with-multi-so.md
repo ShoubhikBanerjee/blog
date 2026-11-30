@@ -2,7 +2,7 @@
 title: "Afterglow Launches Locally Hosted AI Companion with Multi‑Source Chat Memory"
 slug: "afterglow-launches-locally-hosted-ai-companion-with-multisource-chat-memory"
 description: "Afterglow is a locally hosted AI companion that builds on real chat histories to provide personalized continuations while keeping data under user control."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [Afterglow, AICompanion, LocalAI, Privacy]
 categories: ["AI", "Artificial Intelligence", "Conversational Agents", "Privacy", "Software"]
 image: "https://avatars.githubusercontent.com/u/123392781?v=4"

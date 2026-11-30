@@ -2,7 +2,7 @@
 title: "On-Device Text-to-Speech Models Deliver Real-Time Voice Synthesis on Arm CPUs"
 slug: "on-device-text-to-speech-models-deliver-real-time-voice-synthesis-on-arm-cpus"
 description: "Recent advances in edge AI have brought real-time text-to-speech (TTS) capabilities directly to mobile devices and single-board computers, enabling offline voice synthesis without relying on cloud..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [EdgeAI, TextToSpeech, ArmCPU, OnDeviceAI, RealTimeAI]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Edge Computing", "Mobile Technology"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/65a519cac0e637bd9cfb98e2/Vc6p03K7pfy_Lymy4tDGc.jpeg"

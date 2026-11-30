@@ -2,7 +2,7 @@
 title: "AI Interpretability Challenges Highlighted by Been Kim and Mario Krenn"
 slug: "ai-interpretability-challenges-highlighted-by-been-kim-and-mario-krenn"
 description: "A new book titled *The Prediction Revolution: AI and the Future of Science* is slated for release on December 3 in the US, and researchers are debating how to understand deep neural networks."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [AIInterpretability, NeuralNetwork, PhysicsAI]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Physics", "Science Communication"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/11/green-2.jpg?resize=1200,600"

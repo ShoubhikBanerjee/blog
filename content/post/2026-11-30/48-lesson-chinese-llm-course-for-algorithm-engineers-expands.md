@@ -2,7 +2,7 @@
 title: "48-Lesson Chinese LLM Course for Algorithm Engineers Expands"
 slug: "48-lesson-chinese-llm-course-for-algorithm-engineers-expands"
 description: "A 48-lesson Chinese large language model (LLM) course for traditional algorithm engineers has expanded its scope to cover 48 lessons and 288 cards. The curriculum progresses from Transformer..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [LLMCourse, MachineLearning, AIEngineering, TechnicalEducation, LargeLanguageModels]
 categories: ["AI", "Machine Learning", "Technical Education", "Natural Language Processing", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/307082789?v=4"

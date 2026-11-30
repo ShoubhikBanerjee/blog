@@ -2,7 +2,7 @@
 title: "5ire Launches Cross-Platform Desktop AI Assistant with MCP Support"
 slug: "5ire-launches-cross-platform-desktop-ai-assistant-with-mcp-support"
 description: "5ire has introduced a cross-platform desktop AI assistant and MCP client that is compatible with major service providers. The tool supports local knowledge bases and tools via Model Context Protocol..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [5ire, MCP, DesktopAI, RAG, bgem3]
 categories: ["AI", "AI Agents", "Developer Tools", "Large Language Models", "RAG Systems"]
 image: "https://avatars.githubusercontent.com/u/11755645?v=4"

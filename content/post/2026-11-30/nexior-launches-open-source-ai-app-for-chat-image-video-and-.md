@@ -2,7 +2,7 @@
 title: "Nexior Launches Open-Source AI App for Chat, Image, Video, and Music Generation"
 slug: "nexior-launches-open-source-ai-app-for-chat-image-video-and-music-generation"
 description: "Nexior, an open-source consumer AI application, has been launched, offering a unified interface for chat, image generation, video generation, and music creation through Ace Data Cloud APIs."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [OpenSource, AIapp, MultimodalAI, SelfHosted, AceDataCloud]
 categories: ["AI", "Artificial Intelligence", "Open Source Software", "Consumer Technology", "Cloud Computing"]
 image: "https://avatars.githubusercontent.com/u/156096448?v=4"

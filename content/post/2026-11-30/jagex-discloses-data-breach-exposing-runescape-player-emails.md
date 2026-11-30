@@ -2,7 +2,7 @@
 title: "Jagex Discloses Data Breach Exposing RuneScape Player Emails"
 slug: "jagex-discloses-data-breach-exposing-runescape-player-emails"
 description: "Jagex, the British video game developer and publisher behind RuneScape and Old School RuneScape, announced that attackers stole player data after breaching its systems. The company detected..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [Jagex, RuneScape, DataBreach, Cybersecurity, Phishing, MMORPG]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Gaming"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/30/RuneScape.jpg"

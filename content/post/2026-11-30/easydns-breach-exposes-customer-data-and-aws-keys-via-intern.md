@@ -2,7 +2,7 @@
 title: "easyDNS Breach Exposes Customer Data and AWS Keys via Internal System Access"
 slug: "easydns-breach-exposes-customer-data-and-aws-keys-via-internal-system-access"
 description: "Canadian domain name registrar easyDNS confirmed a security breach in which attackers accessed customer personal information and AWS keys after compromising its AWS account. The breach was detected..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [cybersecurity, databreach, AWS, easyDNS, informationsecurity]
 categories: ["AI", "Cybersecurity", "Data Security", "Cloud Computing", "Information Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/30/easyDNS-headpic.jpg"

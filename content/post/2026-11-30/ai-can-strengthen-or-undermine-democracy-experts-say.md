@@ -2,7 +2,7 @@
 title: "AI Can Strengthen or Undermine Democracy, Experts Say"
 slug: "ai-can-strengthen-or-undermine-democracy-experts-say"
 description: "AI technologies present a pivotal choice for society: they can strengthen human agency and democracy or diminish them. Historian Melvin Kranzberg famously observed that 'Technology is neither good..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [AI, Democracy, Technology, Governance, Policy]
 categories: ["AI", "Artificial Intelligence", "Political Science", "Technology Ethics", "Public Policy"]
 author: "Shoubhik Banerjee"

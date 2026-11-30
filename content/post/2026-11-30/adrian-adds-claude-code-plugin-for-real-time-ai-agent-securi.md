@@ -2,7 +2,7 @@
 title: "Adrian adds Claude Code plugin for real-time AI agent security"
 slug: "adrian-adds-claude-code-plugin-for-real-time-ai-agent-security"
 description: "A new Claude Code plugin is now live for Adrian, an open-source, AARM-aligned runtime security monitoring and control engine for AI agents. This update allows developers to drop Adrian into Claude..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [AIsecurity, AIAgents, OpenSource, PromptInjection, ClaudeCode]
 categories: ["AI", "AI Agents", "Cybersecurity", "Developer Tools", "Large Language Models"]
 image: "https://avatars.githubusercontent.com/u/243947527?v=4"

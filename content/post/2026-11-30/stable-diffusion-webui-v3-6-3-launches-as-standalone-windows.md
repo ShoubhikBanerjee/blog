@@ -2,7 +2,7 @@
 title: "Stable Diffusion WebUI v3.6.3 Launches as Standalone Windows Runner"
 slug: "stable-diffusion-webui-v3-6-3-launches-as-standalone-windows-runner"
 description: "Stable Diffusion WebUI has released version 3.6.3 as a standalone, pre-configured distribution for Windows 10 and 11. This release functions as a self-contained local inference runner that bundles..."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [StableDiffusion, Windows, CUDA, Quantization, LocalLLM]
 categories: ["AI", "Generative AI", "Machine Learning", "Software Tools"]
 image: "https://avatars.githubusercontent.com/u/357692361?v=4"

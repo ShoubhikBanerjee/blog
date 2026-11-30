@@ -2,7 +2,7 @@
 title: "Milvus releases official C# SDK with V1 legacy and V2 request/response API"
 slug: "milvus-releases-official-c-sdk-with-v1-legacy-and-v2-request-response-api"
 description: "Milvus has published an official C# SDK, offering a legacy V1 client and a new V2 client that aligns with the Java, C++, and Rust V2 SDKs."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [Milvus, CSharp, SDK]
 categories: ["AI", "Vector Databases", "Artificial Intelligence", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/51735404?v=4"

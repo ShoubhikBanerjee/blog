@@ -2,7 +2,7 @@
 title: "Wire Releases Proteus: Axolotl Implementation for Asynchronous Secure Messaging"
 slug: "wire-releases-proteus-axolotl-implementation-for-asynchronous-secure-messaging"
 description: "The Wire team has released Proteus, an open-source implementation of the axolotl protocol (later renamed to Double Ratchet Algorithm) designed for use in asynchronous environments through prekeys...."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [cryptography, encryption, opensource, security, protocols]
 categories: ["AI", "Cryptography", "Security Protocols", "Open Source Software", "Secure Communication"]
 image: "https://avatars.githubusercontent.com/u/16047324?v=4"

@@ -2,7 +2,7 @@
 title: "SoulX-FlashHead Launches Unified Framework for Real-Time Streaming Portrait Video Generation"
 slug: "soulx-flashhead-launches-unified-framework-for-real-time-streaming-portrait-video-generation"
 description: "SoulX-FlashHead, a unified 1.3B-parameter framework, has been released for high-fidelity, infinite-length, and real-time streaming portrait video generation."
-date: 2026-11-30T18:09:48+05:30
+date: 2026-11-30T22:10:31+05:30
 tags: [AIvideo, portraitgeneration, realtime, streaming]
 categories: ["AI", "Machine Learning", "Computer Vision", "AI Frameworks", "Video Generation"]
 image: "https://avatars.githubusercontent.com/u/232559637?v=4"
