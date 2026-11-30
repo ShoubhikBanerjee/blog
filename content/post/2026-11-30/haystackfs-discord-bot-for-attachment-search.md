@@ -2,7 +2,7 @@
 title: "Haystackfs: Discord Bot for Attachment Search"
 slug: "haystackfs-discord-bot-for-attachment-search"
 description: "Haystackfs is a Discord bot that helps users quickly locate and manage attachment files within their Discord servers."
-date: 2026-11-30T12:08:52+05:30
+date: 2026-11-30T18:09:48+05:30
 tags: [Discord, FileSearch, Bot]
 categories: ["AI", "Discord Bots", "File Management", "Search Tools"]
 image: "https://avatars.githubusercontent.com/u/13244508?v=4"

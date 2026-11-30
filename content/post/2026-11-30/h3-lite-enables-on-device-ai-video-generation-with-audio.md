@@ -2,7 +2,7 @@
 title: "H3 Lite Enables On-Device AI Video Generation with Audio"
 slug: "h3-lite-enables-on-device-ai-video-generation-with-audio"
 description: "H3 Lite is a new tool that enables users to create AI videos with native audio directly on their own computers, using MiniMax H3 for generation."
-date: 2026-11-30T12:08:52+05:30
+date: 2026-11-30T18:09:48+05:30
 tags: [AIvideo, LocalAI, NVIDIA, ComfyUI, MiniMax]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Computer Vision", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/57791834?v=4"

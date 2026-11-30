@@ -2,7 +2,7 @@
 title: "Podcast discussion on the evolving role of engineers in the AI era"
 slug: "podcast-discussion-on-the-evolving-role-of-engineers-in-the-ai-era"
 description: "A follow-up conversation was recorded for Lenny Rachitsky's podcast, marking the speaker's second appearance on the show. The discussion, recorded on November 16, examined changes in software..."
-date: 2026-11-30T12:08:52+05:30
+date: 2026-11-30T18:09:48+05:30
 tags: [SoftwareEngineering, AICodingAgents, Podcast, TechTrends]
 categories: ["AI", "Software Development", "AI Agents", "Industry Trends"]
 image: "https://img.youtube.com/vi/izuAcwXLDso/maxresdefault.jpg"

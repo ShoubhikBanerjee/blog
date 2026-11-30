@@ -2,7 +2,7 @@
 title: "Browser-Use Desktop App Enables Local Agent Orchestration Across Platforms"
 slug: "browser-use-desktop-app-enables-local-agent-orchestration-across-platforms"
 description: "Browser-Use has released a desktop application that enables users to run a team of browser agents locally, separating the agent functionality from their existing web browser infrastructure."
-date: 2026-11-30T12:08:52+05:30
+date: 2026-11-30T18:09:48+05:30
 tags: [AIagents, BrowserUse, Automation, DesktopApps]
 categories: ["AI", "AI Agents", "Automation", "Web Browsers", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/192012301?v=4"

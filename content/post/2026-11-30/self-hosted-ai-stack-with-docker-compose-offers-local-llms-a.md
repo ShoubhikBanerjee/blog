@@ -2,7 +2,7 @@
 title: "Self‑Hosted AI Stack with Docker Compose Offers Local LLMs and AI Services"
 slug: "selfhosted-ai-stack-with-docker-compose-offers-local-llms-and-ai-services"
 description: "A new self‑hosted AI stack that runs via Docker Compose was released, enabling users to run local large language models and a suite of AI services on a Linux server."
-date: 2026-11-30T12:08:52+05:30
+date: 2026-11-30T18:09:48+05:30
 tags: [SelfHostedAI, DockerCompose, LLM, AIStack]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "DevOps", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/5104323?v=4"

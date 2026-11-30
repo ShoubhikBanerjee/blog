@@ -2,7 +2,7 @@
 title: "Bright Data launches Model Context Protocol server for AI web access"
 slug: "bright-data-launches-model-context-protocol-server-for-ai-web-access"
 description: "Bright Data has introduced a Model Context Protocol (MCP) server that gives AI agents real‑time access to public web data."
-date: 2026-11-30T12:08:52+05:30
+date: 2026-11-30T18:09:48+05:30
 tags: [BrightData, MCP, AIagents, WebData]
 categories: ["AI", "Artificial Intelligence", "AI Agents", "Web Scraping", "Cloud Services"]
 image: "https://avatars.githubusercontent.com/u/213028976?v=4"
