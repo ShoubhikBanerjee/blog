@@ -2,7 +2,7 @@
 title: "FreeCAD MCP allows controlling FreeCAD from Claude Desktop and other clients"
 slug: "freecad-mcp-allows-controlling-freecad-from-claude-desktop-and-other-clients"
 description: "A new integration, FreeCAD MCP, allows users to control FreeCAD directly from Claude Desktop and other MCP clients. This setup enables the creation and editing of models, execution of Python scripts,..."
-date: 2026-11-30T06:12:14+05:30
+date: 2026-11-30T12:08:52+05:30
 tags: [FreeCAD, MCP, ClaudeDesktop, AI, CAD]
 categories: ["AI", "AI Agents", "Computer-Aided Design", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/991515?v=4"

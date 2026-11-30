@@ -2,7 +2,7 @@
 title: "sqliter-utils releases sizable bugfix update with community contributions"
 slug: "sqliter-utils-releases-sizable-bugfix-update-with-community-contributions"
 description: "sqlite-utils has released a pretty sizable bugfix release, featuring contributions from a wide range of community developers."
-date: 2026-11-30T06:12:14+05:30
+date: 2026-11-30T12:08:52+05:30
 tags: [sqliteutils, Bugfix, OpenSource, Database, Python]
 categories: ["AI", "Databases", "Open Source", "Software Development", "Tooling"]
 author: "Shoubhik Banerjee"

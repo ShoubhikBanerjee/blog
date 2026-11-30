@@ -2,7 +2,7 @@
 title: "Co-do: Browser-based AI file manager with local execution"
 slug: "co-do-browser-based-ai-file-manager-with-local-execution"
 description: "Co-do is a new AI file manager that runs entirely within the browser, allowing agents to read, search, edit, and transform local files while keeping data private and under user control. The tool is..."
-date: 2026-11-30T06:12:14+05:30
+date: 2026-11-30T12:08:52+05:30
 tags: [AIagents, WebAssembly, LocalFiles, BrowserTools, Privacy]
 categories: ["AI", "AI Agents", "Web Development", "Data Privacy", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/45510?v=4"

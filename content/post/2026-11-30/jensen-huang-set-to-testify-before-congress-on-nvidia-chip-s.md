@@ -2,7 +2,7 @@
 title: "Jensen Huang Set to Testify Before Congress on Nvidia Chip Sales"
 slug: "jensen-huang-set-to-testify-before-congress-on-nvidia-chip-sales"
 description: "Nvidia CEO Jensen Huang is scheduled to testify before both houses of Congress this week, marking a new development in the ongoing scrutiny of the company. The hearings follow a period described as..."
-date: 2026-11-30T06:12:14+05:30
+date: 2026-11-30T12:08:52+05:30
 tags: [Nvidia, JensenHuang, Congress, AIChips, Semiconductors]
 categories: ["AI", "AI Hardware", "Geopolitics", "Corporate Governance", "Regulation"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Nvidia_Jensen_huang_04.jpg?quality=90&strip=all&crop=0%2C11.076427579259%2C100%2C77.847144841482&w=1200"

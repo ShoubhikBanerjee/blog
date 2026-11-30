@@ -2,7 +2,7 @@
 title: "txtai Introduces All‑in‑One AI Framework for Semantic Search and LLM Workflows"
 slug: "txtai-introduces-allinone-ai-framework-for-semantic-search-and-llm-workflows"
 description: "NeuML has released txtai, an all‑in‑one AI framework that combines semantic search, LLM orchestration and language model workflows."
-date: 2026-11-30T06:12:14+05:30
+date: 2026-11-30T12:08:52+05:30
 tags: [AI, SemanticSearch, LLM, OpenSource]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Open Source Software", "Search Engines"]
 image: "https://avatars.githubusercontent.com/u/59890304?v=4"
