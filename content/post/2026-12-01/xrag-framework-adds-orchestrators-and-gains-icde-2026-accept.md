@@ -2,7 +2,7 @@
 title: "XRAG Framework Adds Orchestrators and Gains ICDE 2026 Acceptance"
 slug: "xrag-framework-adds-orchestrators-and-gains-icde-2026-acceptance"
 description: "XRAG, a benchmarking framework designed to evaluate the foundational components of advanced Retrieval-Augmented Generation (RAG) systems, has received a new update. The framework's paper was accepted..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [RAG, Benchmarking, ICDE, LLM, Orchestrators]
 categories: ["AI", "Retrieval-Augmented Generation", "AI Evaluation", "Machine Learning", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/142860808?v=4"

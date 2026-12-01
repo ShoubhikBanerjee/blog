@@ -2,7 +2,7 @@
 title: "Situational Awareness LP Growth and Anthropic IPO Performance Update"
 slug: "situational-awareness-lp-growth-and-anthropic-ipo-performance-update"
 description: "Leopold Aschenbrenner’s Situational Awareness LP (“SALP”) launched on Nov. 1, 2024 with just over $100M, following his June 2024 essay Situational Awareness: The Decade Ahead. By November 2026, it..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [ArtificialIntelligence, Anthropic, Investments, GPUs, AIResearch]
 categories: ["AI", "Machine Learning", "AI Economics", "Financial Markets"]
 image: "https://latent.space/og/card/post/ainews-situational-awareness-2-years-in-to-the-decade-ahead/9f335fbbd6c0aad7349eaf447aeda50d9e914ac4e0c4787c4352ae66c6565a89.png"

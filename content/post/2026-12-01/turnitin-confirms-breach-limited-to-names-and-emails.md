@@ -2,7 +2,7 @@
 title: "Turnitin Confirms Breach Limited to Names and Emails"
 slug: "turnitin-confirms-breach-limited-to-names-and-emails"
 description: "Education technology company Turnitin has issued an update on last week’s cyberattack, confirming that threat actors gained unauthorized access to certain systems between October 1 and November 23."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [Turnitin, cybersecurity, databreach, edtech, incidentresponse]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Education Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/30/turnitin.jpg"

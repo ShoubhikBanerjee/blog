@@ -2,7 +2,7 @@
 title: "Surya 689M released as open-source document OCR model"
 slug: "surya-689m-released-as-open-source-document-ocr-model"
 description: "Surya, a 689M parameter document OCR and layout Vision-Language Model (VLM), has been released under the Apache 2.0 license. The model focuses on high accuracy and speed for document parsing tasks..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [Surya, OCR, VisionLanguageModel, Apache2, DocumentAI]
 categories: ["AI", "Computer Vision", "Open Source", "Document Processing", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/176631703?v=4"

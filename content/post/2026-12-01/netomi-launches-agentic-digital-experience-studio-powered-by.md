@@ -2,7 +2,7 @@
 title: "Netomi Launches Agentic Digital Experience Studio Powered by OpenAI"
 slug: "netomi-launches-agentic-digital-experience-studio-powered-by-openai"
 description: "Netomi has released its Agentic Digital Experience (ADX) Studio, a system that uses OpenAI’s frontier intelligence to shape a brand's digital world in real time as customers explore it. This update..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [Netomi, OpenAI, AgenticAI, DigitalExperience, EnterpriseAI]
 categories: ["AI", "AI Agents", "Generative AI", "Digital Experience", "Enterprise Software"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/1cciROJdXYO19P5WOvGQYF/4eec6a1c63d6a8dd0b38b93ab7a583c7/netomi-texture-b-seo.png?w=1600&h=900&fit=fill"

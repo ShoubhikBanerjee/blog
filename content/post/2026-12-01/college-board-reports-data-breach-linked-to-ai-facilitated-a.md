@@ -2,7 +2,7 @@
 title: "College Board Reports Data Breach Linked to AI-Facilitated Attack"
 slug: "college-board-reports-data-breach-linked-to-ai-facilitated-attack"
 description: "The College Board disclosed that it suffered a data breach exposing the names and email addresses of students and professionals connected to its SAT and Advanced Placement tests. The organization..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [CollegeBoard, DataBreach, Cybersecurity, AIAgents, Artex]
 categories: ["AI", "Cybersecurity", "Data Privacy", "AI Safety", "Education Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/STK483_EDUCATION_D.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

@@ -2,7 +2,7 @@
 title: "Open Source Project Launches 300-Item Digital Security and Privacy Checklist"
 slug: "open-source-project-launches-300-item-digital-security-and-privacy-checklist"
 description: "A new open-source project has released a compiled checklist containing more than 300 tips for protecting digital security and privacy in 2026. The resource is hosted at digital-defense.io, where..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [DigitalSecurity, OpenSource, Privacy, Cybersecurity, WebDev]
 categories: ["AI", "Digital Security", "Open Source", "Web Development", "Privacy"]
 image: "https://avatars.githubusercontent.com/u/1862727?v=4"

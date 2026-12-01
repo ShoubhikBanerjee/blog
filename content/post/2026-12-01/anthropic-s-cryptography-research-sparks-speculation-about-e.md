@@ -2,7 +2,7 @@
 title: "Anthropic's cryptography research sparks speculation about encryption vulnerabilities"
 slug: "anthropic-s-cryptography-research-sparks-speculation-about-encryption-vulnerabilities"
 description: "Early Sunday morning, Anthropic software engineer Steve Weis posted a cryptic message on X titled “Cryptography Incident Review Group,” linking to a bare-bones website. This post triggered explosive..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [Anthropic, Cryptography, PostQuantum, AIResearch, Security]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Cryptography", "Machine Learning"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25299208/STK453_PRIVACY_E_CVirginia.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

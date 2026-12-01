@@ -2,7 +2,7 @@
 title: "Fine‑Tuning LLMs Under EU AI Act: FLOPs Tracking on SageMaker"
 slug: "finetuning-llms-under-eu-ai-act-flops-tracking-on-sagemaker"
 description: "Under the EU AI Act, fine‑tuning large language models (LLMs) can change an organization’s legal status, and Amazon’s Fine‑Tuning FLOPs Meter now makes it easier to measure the required compute on..."
-date: 2026-12-01T12:07:23+05:30
+date: 2026-12-01T18:07:19+05:30
 tags: [EUAIACT, LLM, FineTuning, SageMaker, FLOPs, Compliance]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Regulation", "Cloud Computing"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/05/12/ml-20303.png"
