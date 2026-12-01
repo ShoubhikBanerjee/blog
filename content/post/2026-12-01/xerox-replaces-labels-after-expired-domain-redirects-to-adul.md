@@ -2,7 +2,7 @@
 title: "Xerox replaces labels after expired domain redirects to adult site"
 slug: "xerox-replaces-labels-after-expired-domain-redirects-to-adult-site"
 description: "Xerox is replacing service labels on specific printers in the UK after a legacy web domain, which was referenced by QR codes on the devices, expired and became unaffiliated with the company."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Xerox, QRCode, Cybersecurity, DomainName, UK]
 categories: ["AI", "Cybersecurity", "Web Infrastructure", "Enterprise Hardware", "Data Privacy"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/30/Xerox_Red_Wave_Printer_Showcase.jpg"

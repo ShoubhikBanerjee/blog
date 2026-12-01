@@ -2,7 +2,7 @@
 title: "OpenJiuwen Updates agent-security Repository for AI Agent Protection"
 slug: "openjiuwen-updates-agent-security-repository-for-ai-agent-protection"
 description: "An update to openJiuwen's defense-in-depth capability repository, agent-shield, provides endogenous, full-lifecycle security protection for agents through the coordination of multi-layered..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [agentsecurity, openjiuwen, aiagents, opensource, cybersecurity]
 categories: ["AI", "AI Agents", "Security", "Open Source", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/264091041?v=4"

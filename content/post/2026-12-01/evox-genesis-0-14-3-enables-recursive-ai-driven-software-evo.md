@@ -2,7 +2,7 @@
 title: "EvoX Genesis 0.14.3 Enables Recursive AI-Driven Software Evolution"
 slug: "evox-genesis-0-14-3-enables-recursive-ai-driven-software-evolution"
 description: "EvoX has released version 0.14.3 of its autonomous system, EvoX Genesis, adding recursive agent coordination and new interface features."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [AIAgents, Rust, WebGL, OpenSource, SoftwareEvolution]
 categories: ["AI", "Machine Learning", "AI Agents", "Software Engineering", "Programming Languages"]
 image: "https://avatars.githubusercontent.com/u/67092931?v=4"

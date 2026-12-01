@@ -2,7 +2,7 @@
 title: "Valve Cancels February 2027 Steam Next Fest Over Submission Surge"
 slug: "valve-cancels-february-2027-steam-next-fest-over-submission-surge"
 description: "Valve has canceled the Steam Next Fest event scheduled for February 2027 as it struggles to accommodate a “substantial increase in games and related content.”"
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Steam, NextFest, IndieGames, AIContent, GameDevelopment]
 categories: ["AI", "Gaming", "Game Development", "Platform", "Developer Tools"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/24062777/STK138_Stream_Kradtke_02.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

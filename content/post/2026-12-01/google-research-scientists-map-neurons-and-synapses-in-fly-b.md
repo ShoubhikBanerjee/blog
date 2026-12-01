@@ -2,7 +2,7 @@
 title: "Google Research Scientists Map Neurons and Synapses in Fly Brains"
 slug: "google-research-scientists-map-neurons-and-synapses-in-fly-brains"
 description: "RJ Honicky and Brandon Anderson of Latent Space AI interviewed Viren Jain, a Google Research scientist, to explain how his team maps neurons and synapses and applies these maps to various scientific..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Connectomics, Neuroscience, MachineLearning, BrainMapping, GoogleResearch]
 categories: ["AI", "Neuroscience", "Computer Vision", "Machine Learning", "Scientific Research"]
 image: "https://latent.space/og/card/post/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/396179fec6a20209b7386f67e3dbd753f4c255e5510a4350493a4a3e3c943d74.png"

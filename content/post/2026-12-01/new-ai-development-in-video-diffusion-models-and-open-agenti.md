@@ -2,7 +2,7 @@
 title: "New AI Development in Video Diffusion Models and Open Agentic Tools"
 slug: "new-ai-development-in-video-diffusion-models-and-open-agentic-tools"
 description: "Recent advancements in AI include a curated list of recent diffusion models for video generation, editing, restoration, understanding, nerf, and other applications. Additionally, an open agentic..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [VideoGeneration, DiffusionModels, OpenAI, PyTorch, AIFrameworks]
 categories: ["AI", "Machine Learning", "Computer Vision", "AI Frameworks", "CreativeAI"]
 image: "https://avatars.githubusercontent.com/u/101181824?v=4"

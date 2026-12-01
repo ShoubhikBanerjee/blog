@@ -2,7 +2,7 @@
 title: "GitHub Copilot Code Review Adds Max Tier Using Multiple Independent LLM Reviewers"
 slug: "github-copilot-code-review-adds-max-tier-using-multiple-independent-llm-reviewers"
 description: "GitHub’s Copilot code review now offers a new Max tier that combines multiple independent LLM reviewers to catch more bugs."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Copilot, CodeReview, LLM, AI, SoftwareEngineering]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Machine Learning", "Developer Tools"]
 image: "https://github.blog/wp-content/uploads/2026/11/85f849f54f3addc4e52244098b988f47a71aa707256a113882161675f9f1f1fe-1920x1080-1.png?fit=1920%2C1080"

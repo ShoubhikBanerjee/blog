@@ -2,7 +2,7 @@
 title: "Microsoft adds risk-based CAPTCHA to Entra ID SMS and voice MFA to block automated fraud"
 slug: "microsoft-adds-risk-based-captcha-to-entra-id-sms-and-voice-mfa-to-block-automated-fraud"
 description: "Microsoft is rolling out new Entra ID defenses to block automated fraud targeting accounts that use telephony-based multifactor authentication (MFA). Starting mid-November 2026, Microsoft Entra ID..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Microsoft, EntraID, MFA, CAPTCHA, authentication, cybersecurity]
 categories: ["AI", "Identity Management", "Security", "Authentication", "Cloud Services"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/25/Microsoft-headpic.jpg"

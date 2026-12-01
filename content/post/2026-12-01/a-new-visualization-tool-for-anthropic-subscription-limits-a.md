@@ -2,7 +2,7 @@
 title: "A New Visualization Tool for Anthropic Subscription Limits and Claude Code Quotas"
 slug: "a-new-visualization-tool-for-anthropic-subscription-limits-and-claude-code-quotas"
 description: "A developer has built a specialized visualization tool to track time-based progress against Anthropic subscription limits, addressing the mismatch between weekly time resets and Claude Code..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Anthropic, ClaudeCode, AItools, DeveloperTools]
 categories: ["AI", "AI Tools", "Developer Tools", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

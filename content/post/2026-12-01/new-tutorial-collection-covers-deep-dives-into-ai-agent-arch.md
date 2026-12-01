@@ -2,7 +2,7 @@
 title: "New Tutorial Collection Covers Deep Dives into AI Agent Architectures"
 slug: "new-tutorial-collection-covers-deep-dives-into-ai-agent-architectures"
 description: "A collection of 203 deep-dive tutorials has been released, focusing on open-source AI agents, vibe coding tools, LLM frameworks, MCP, and production systems. These resources aim to explain how..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [AI, OpenSource, LLMs, Tutorials, Coding]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Machine Learning", "Documentation"]
 image: "https://avatars.githubusercontent.com/u/792088?v=4"

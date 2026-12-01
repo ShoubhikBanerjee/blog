@@ -2,7 +2,7 @@
 title: "World Monitor Launches Open-Source Real-Time Global Intelligence Dashboard"
 slug: "world-monitor-launches-open-source-real-time-global-intelligence-dashboard"
 description: "- Open‑source real‑time global intelligence dashboard."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [AI, GlobalIntelligence, OpenSource, Dashboard]
 categories: ["AI", "Artificial Intelligence", "Open Source Software", "Geopolitics"]
 image: "https://avatars.githubusercontent.com/u/996596?v=4"

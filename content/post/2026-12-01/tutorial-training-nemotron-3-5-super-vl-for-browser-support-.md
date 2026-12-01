@@ -2,7 +2,7 @@
 title: "Tutorial: Training Nemotron 3.5 Super VL for Browser Support Workflows"
 slug: "tutorial-training-nemotron-3-5-super-vl-for-browser-support-workflows"
 description: "NVIDIA has released a tutorial demonstrating how to customize the Nemotron 3.5 Super VL model for computer-use agents. The process involves using NeMo Gym and NeMo RL to adapt a model to specific..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [NVIDIA, NeMo, Nemotron, ReinforcementLearning, AIAgents]
 categories: ["AI", "Large Language Models", "AI Agents", "Reinforcement Learning", "Computer Vision"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/agentic-ai-tech-blog-post-training-vlm-csi-nemotron-600x338-5983241.gif"

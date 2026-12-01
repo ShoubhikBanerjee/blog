@@ -2,7 +2,7 @@
 title: "Anthropic announces lattice cryptography breakthrough affecting post-quantum standards"
 slug: "anthropic-announces-lattice-cryptography-breakthrough-affecting-post-quantum-standards"
 description: "Anthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms designed to secure data against attacks run on quantum computers. The news comes..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Anthropic, Cryptography, PostQuantumSecurity, LatticeCryptography, AISecurity]
 categories: ["AI", "Cryptography", "Artificial Intelligence", "Information Security", "Quantum Computing"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2279230718.jpg?resize=1200,600"

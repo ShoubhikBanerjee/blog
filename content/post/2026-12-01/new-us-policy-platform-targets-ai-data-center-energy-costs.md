@@ -2,7 +2,7 @@
 title: "New US policy platform targets AI data center energy costs"
 slug: "new-us-policy-platform-targets-ai-data-center-energy-costs"
 description: "A new policy platform has been proposed to address the energy and economic impacts of AI data centers in the United States. The plan aims to curb big tech power, ensure AI benefits everyone, and..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [AI, DataCenters, EnergyPolicy, Regulation, Politics]
 categories: ["AI", "AI Governance", "Energy Infrastructure", "Political Policy", "Technology"]
 author: "Shoubhik Banerjee"

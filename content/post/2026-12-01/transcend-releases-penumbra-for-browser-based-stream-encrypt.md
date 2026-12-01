@@ -2,7 +2,7 @@
 title: "Transcend Releases Penumbra for Browser-Based Stream Encryption and Decryption"
 slug: "transcend-releases-penumbra-for-browser-based-stream-encryption-and-decryption"
 description: "Transcend has released Penumbra, a library designed to encrypt and decrypt data within the browser using streams on background threads. The tool allows for the efficient decryption of remote..."
-date: 2026-12-01T18:07:19+05:30
+date: 2026-12-01T22:12:08+05:30
 tags: [Cybersecurity, Encryption, WebDev, JavaScript, Privacy]
 categories: ["AI", "Web Development", "Cybersecurity", "Software Tools"]
 image: "https://avatars.githubusercontent.com/u/29957415?v=4"
