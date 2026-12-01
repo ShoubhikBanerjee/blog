@@ -2,7 +2,7 @@
 title: "Microsoft Study Evaluates Adversarial Gaps in Large Language Model Unlearning Methods"
 slug: "microsoft-study-evaluates-adversarial-gaps-in-large-language-model-unlearning-methods"
 description: "In a collaborative paper titled 'Can LLMs Truly Forget? Revealing Unlearning Gaps Through Adversarial Evaluation,' researchers from Microsoft and the University of Massachusetts Amherst evaluated six..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [MachineLearning, LargeLanguageModels, AdversarialEvaluation, MachineUnlearning]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "AI Safety"]
 image: "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/11/ForgottenHidden-TWLIFB-1200x627-1.png"

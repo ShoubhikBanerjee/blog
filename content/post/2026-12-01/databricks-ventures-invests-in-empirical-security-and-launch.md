@@ -2,7 +2,7 @@
 title: "Databricks Ventures Invests in Empirical Security and Launches Marketplace Integrations"
 slug: "databricks-ventures-invests-in-empirical-security-and-launches-marketplace-integrations"
 description: "Databricks Ventures has joined the Series A round led by Brightmind Partners in Empirical Security, alongside the launch of two new Empirical integrations on Databricks Marketplace."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [Databricks, Cybersecurity, AIAgents, VulnerabilityManagement]
 categories: ["AI", "Security", "Artificial Intelligence", "Cloud Computing"]
 image: "https://www.databricks.com/sites/default/files/blog_images/databricks-ventures-invests-in-empirical-security-to-blog-img-og.png"

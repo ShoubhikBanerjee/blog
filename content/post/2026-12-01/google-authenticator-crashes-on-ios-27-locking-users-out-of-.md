@@ -2,7 +2,7 @@
 title: "Google Authenticator crashes on iOS 27, locking users out of 2FA"
 slug: "google-authenticator-crashes-on-ios-27-locking-users-out-of-2fa"
 description: "A new Google Authenticator update released today is causing the app to crash immediately upon launch on iPhones running iOS 27, preventing users from accessing their two-factor authentication (2FA)..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [GoogleAuthenticator, iOS27, TwoFactorAuthentication, AppCrash, Security, BleepingComputer]
 categories: ["AI", "Cybersecurity", "Mobile Software", "Cloud Services", "User Accounts"]
 image: "https://www.bleepstatic.com/content/hl-images/2024/07/31/google-authenticator.jpg"

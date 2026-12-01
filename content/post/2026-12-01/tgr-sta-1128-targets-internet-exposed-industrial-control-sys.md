@@ -2,7 +2,7 @@
 title: "TGR-STA-1128 targets internet-exposed industrial control systems with logic manipulation"
 slug: "tgr-sta-1128-targets-internet-exposed-industrial-control-systems-with-logic-manipulation"
 description: "A group identified as TGR-STA-1128 (aka CyberAv3ngers, Storm-0784) has been identified as the actor behind a sustained campaign targeting internet-exposed industrial control systems (ICS). The group..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [Cybersecurity, OTSecurity, ICS, ThreatIntel, CriticalInfrastructure]
 categories: ["AI", "Cybersecurity", "Industrial Control Systems", "Threat Intelligence", "Critical Infrastructure"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/08_Cybercrime_Category_1920x900-1.jpg"

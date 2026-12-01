@@ -2,7 +2,7 @@
 title: "Axolotl AI v2.9.9 releases standalone Windows CUDA studio"
 slug: "axolotl-ai-v2-9-9-releases-standalone-windows-cuda-studio"
 description: "Axolotl AI v2.9.9 has been released as a standalone, pre-configured Windows 10/11 distribution. This update provides a self-contained environment for AI development that eliminates the need for..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [AxolotlAI, WindowsAI, CUDA, LLM, LocalAI]
 categories: ["AI", "Large Language Models", "Software Distribution", "Windows Development", "AI Tooling"]
 image: "https://avatars.githubusercontent.com/u/357231594?v=4"

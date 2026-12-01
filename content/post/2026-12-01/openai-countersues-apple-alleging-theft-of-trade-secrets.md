@@ -2,7 +2,7 @@
 title: "OpenAI countersues Apple alleging theft of trade secrets"
 slug: "openai-countersues-apple-alleging-theft-of-trade-secrets"
 description: "In a legal development responding to Apple's earlier lawsuit alleging the theft of trade secrets, OpenAI has filed a countersuit against the Cupertino-based tech giant. OpenAI claims that Apple stole..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [OpenAI, Apple, TradeSecrets, Litigation, AIHardware]
 categories: ["AI", "Legal", "Corporate Strategy", "Artificial Intelligence", "Technology News"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/08/STKS531_APPLE_V_OPEN_AI2_C.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

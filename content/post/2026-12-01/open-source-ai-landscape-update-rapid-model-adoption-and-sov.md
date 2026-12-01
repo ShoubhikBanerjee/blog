@@ -2,7 +2,7 @@
 title: "Open Source AI Landscape Update: Rapid Model Adoption and Sovereign Shifts"
 slug: "open-source-ai-landscape-update-rapid-model-adoption-and-sovereign-shifts"
 description: "The open source AI landscape has undergone significant changes since Summer 2026, with open models being embraced at record speed and the ecosystem expanding rapidly across communities and platforms."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [OpenSourceAI, HuggingFace, Qwen, DeepSeek, Mistral, RoboticsDatasets]
 categories: ["AI", "Open Source AI", "Model Benchmarks", "Data Infrastructure", "Sovereign AI"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/62543749b777cd32720675c2/SnilgYSOf23n9dCGV1AqM.png"

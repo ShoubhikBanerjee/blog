@@ -2,7 +2,7 @@
 title: "LingBot-Map 2.0 Releases Feed-Forward 3D Streaming Foundation Model"
 slug: "lingbot-map-2-0-releases-feed-forward-3d-streaming-foundation-model"
 description: "LingBot-Map 2.0, a geometric streaming base model, is now available. This feed-forward 3D foundation model is designed for streaming 3D reconstruction, offering a unified approach to coordinate..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [LingBotMap, 3DReconstruction, StreamingInference, FlashInfer, ComputerVision]
 categories: ["AI", "Computer Vision", "3D Reconstruction", "Machine Learning", "Deep Learning"]
 image: "https://avatars.githubusercontent.com/u/212647524?v=4"

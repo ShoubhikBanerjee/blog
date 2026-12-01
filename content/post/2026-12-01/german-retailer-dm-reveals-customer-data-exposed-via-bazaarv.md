@@ -2,7 +2,7 @@
 title: "German retailer dm reveals customer data exposed via Bazaarvoice breach"
 slug: "german-retailer-dm-reveals-customer-data-exposed-via-bazaarvoice-breach"
 description: "German drugstore retailer dm informed customers that their personal information was exposed in a data breach at Bazaarvoice, a third-party service it uses to collect and manage product reviews...."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [DataBreach, dm, Bazaarvoice, Cybersecurity, RetailSecurity]
 categories: ["AI", "Data Breach", "Retail Security", "Third-Party Risk", "Corporate Communications"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/30/dm.jpg"

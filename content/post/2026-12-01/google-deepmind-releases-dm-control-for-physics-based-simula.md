@@ -2,7 +2,7 @@
 title: "Google DeepMind Releases dm_control for Physics-Based Simulation and Reinforcement Learning"
 slug: "google-deepmind-releases-dm-control-for-physics-based-simulation-and-reinforcement-learning"
 description: "Google DeepMind has introduced a software stack for physics-based simulation and Reinforcement Learning environments using MuJoCo, named `dm_control`. An introductory tutorial for the package is..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [GoogleDeepMind, MuJoCo, ReinforcementLearning, Python]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/8596759?v=4"

@@ -2,7 +2,7 @@
 title: "Haystack Releases Modular Search for Django"
 slug: "haystack-releases-modular-search-for-django"
 description: "Haystack, a modular search library for Django, has been updated with new features and documentation."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [Django, Search, Python, OpenSource, Software]
 categories: ["AI", "Python", "Web Development", "Software Libraries"]
 image: "https://avatars.githubusercontent.com/u/10821528?v=4"

@@ -2,7 +2,7 @@
 title: "Claude AI Helps Solve Riemann Hypothesis, While Drug Development AI Advances"
 slug: "claude-ai-helps-solve-riemann-hypothesis-while-drug-development-ai-advances"
 description: "Last week at a conference in the UK’s Houses of Parliament, mathematician Timothy Gowers reflected on how Levent Alpöge, a mathematician at Anthropic, used the chatbot Claude to help crack the..."
-date: 2026-12-01T06:13:27+05:30
+date: 2026-12-01T12:07:23+05:30
 tags: [AI, Mathematics, DrugDiscovery, Encryption, Anthropic, OpenAI]
 categories: ["AI", "Artificial Intelligence", "Mathematics", "Biotechnology", "Cybersecurity"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/11/math-wn2.jpg?resize=1200,600"
