@@ -2,7 +2,7 @@
 title: "OpenAI and AWS Expand Partnership for Cyber Models and Enterprise AI"
 slug: "openai-and-aws-expand-partnership-for-cyber-models-and-enterprise-ai"
 description: "Today, OpenAI is expanding its work with AWS to help enterprises strengthen their cyber defenses and put AI into production with Cyber models on Amazon Bedrock, credits for eligible customers, and..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [OpenAI, AWS, AmazonBedrock, CyberSecurity, ArtificialIntelligence]
 categories: ["AI", "Artificial Intelligence", "Cloud Computing", "Cybersecurity", "Enterprise Technology"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/3LqS85T7rW62goNRkfPevN/f46756085ee4c5f743e775af131f55de/openai-and-aws-expand-partnership-at-re-invent-social.png?w=1600&h=900&fit=fill"

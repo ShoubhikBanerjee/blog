@@ -2,7 +2,7 @@
 title: "Unit 42 Reports Surge in AI-Driven Cyber Incidents Amid 'Black October'"
 slug: "unit-42-reports-surge-in-ai-driven-cyber-incidents-amid-black-october"
 description: "In 2026, the security landscape has seen an accelerated tempo, characterized by a series of high-profile events dubbed “Black October.” Global telemetry indicates this increased pace is now the new..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Unit42, Cybersecurity, AIthreats, IncidentResponse, ProjectGlasswing]
 categories: ["AI", "Cybersecurity", "Incident Response", "AI Security", "Threat Intelligence"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/03_Interview_Category_1505x922-1.jpg"

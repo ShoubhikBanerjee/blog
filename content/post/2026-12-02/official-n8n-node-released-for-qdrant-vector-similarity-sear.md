@@ -2,7 +2,7 @@
 title: "Official n8n Node Released for Qdrant Vector Similarity Search Engine"
 slug: "official-n8n-node-released-for-qdrant-vector-similarity-search-engine"
 description: "An official n8n node has been released to interface with Qdrant. Qdrant is a vector similarity search engine that provides a production-ready service with a convenient API to store, search, and..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [n8n, Qdrant, VectorSearch, Database, Automation]
 categories: ["AI", "Workflow Automation", "AI Infrastructure", "Databases"]
 image: "https://avatars.githubusercontent.com/u/73504361?v=4"

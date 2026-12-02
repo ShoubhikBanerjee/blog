@@ -2,7 +2,7 @@
 title: "Company Hosts AMA on 3,000 AI Builds Lessons Learned"
 slug: "company-hosts-ama-on-3-000-ai-builds-lessons-learned"
 description: "The organization behind 3,000 AI builds is hosting an ask-me-anything session on December 15th to share lessons from its AI transformation journey."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [AI, AITransformation, AskMeAnything, EnterpriseAI, Leadership, AIBuilds]
 categories: ["AI", "Artificial Intelligence", "AI Operations", "Enterprise Technology", "Leadership"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/02/Hewlett_Packard_Enterprise_HPE.jpg"

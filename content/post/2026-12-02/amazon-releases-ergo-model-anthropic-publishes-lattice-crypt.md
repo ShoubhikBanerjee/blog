@@ -2,7 +2,7 @@
 title: "Amazon Releases Ergo Model; Anthropic Publishes Lattice Cryptography Research"
 slug: "amazon-releases-ergo-model-anthropic-publishes-lattice-cryptography-research"
 description: "Amazon released its first open-weights model, Ergo, while Anthropic published four theoretical papers on lattice cryptography. The model competes with the current Open Weights leader, and the..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Amazon, Anthropic, OpenWeights, Cryptography, QuantumComputing]
 categories: ["AI", "Large Language Models", "Cryptography", "Quantum Computing", "Model Architecture"]
 image: "https://latent.space/og/card/post/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/6518cdd9e86822d3836695b898e1352e0feadb4f3a51039868270a0c2a1bd684.png"

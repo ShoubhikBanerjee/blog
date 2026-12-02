@@ -2,7 +2,7 @@
 title: "Canada takes NEXCOL portal offline after AI-enabled cyberattack"
 slug: "canada-takes-nexcol-portal-offline-after-ai-enabled-cyberattack"
 description: "Canada’s federal government took its New Export Controls Online (NEXCOL) system offline after hackers breached it using AI-powered tools. Global Affairs Canada (GAC) discovered the attack on November..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [NEXCOL, Cybersecurity, Canada, AICyberattacks, GlobalAffairsCanada]
 categories: ["AI", "Cybersecurity", "AI Agents", "Government Systems", "Network Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/01/canada.jpg"

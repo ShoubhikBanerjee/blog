@@ -2,7 +2,7 @@
 title: "Free Prompt Injection CTF Launches With 46 Missions Covering OWASP LLM and Agentic Top 10"
 slug: "free-prompt-injection-ctf-launches-with-46-missions-covering-owasp-llm-and-agentic-top-10"
 description: "A free prompt injection CTF has launched with 16 LLM security missions and a 30-mission Agentic Security Lab aligned to the OWASP Agentic Top 10, offering both attacker and defender modes with..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [LLMsecurity, promptinjection, CTF, OWASP, AIagents, securitytesting]
 categories: ["AI", "AI Security", "LLM Applications", "Security Testing", "OWASP Standards"]
 image: "https://avatars.githubusercontent.com/u/65541269?v=4"

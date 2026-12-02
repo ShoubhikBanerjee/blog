@@ -2,7 +2,7 @@
 title: "Google adds new setting to block AI training without deleting search history"
 slug: "google-adds-new-setting-to-block-ai-training-without-deleting-search-history"
 description: "Google is rolling out a new setting that allows users to block its AI models from training on their activity without turning off their search history, as reported earlier by TechCrunch."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Google, Privacy, AI, DataControl]
 categories: ["AI", "Data Privacy", "Artificial Intelligence", "Search Engines"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK093_GOOGLE_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

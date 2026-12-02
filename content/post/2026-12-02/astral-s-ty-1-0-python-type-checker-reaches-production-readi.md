@@ -2,7 +2,7 @@
 title: "Astral's ty 1.0 Python Type Checker Reaches Production Readiness"
 slug: "astral-s-ty-1-0-python-type-checker-reaches-production-readiness"
 description: "Astral has released ty 1.0, its fast type checker for Python, and now recommends it for production use."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Python, TypeChecker, Astral, OpenAI, Programming]
 categories: ["AI", "Software Development", "Programming Languages", "Developer Tools"]
 author: "Shoubhik Banerjee"

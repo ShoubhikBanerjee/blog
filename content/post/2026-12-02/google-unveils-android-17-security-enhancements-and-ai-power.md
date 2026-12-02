@@ -2,7 +2,7 @@
 title: "Google Unveils Android 17 Security Enhancements and AI‑Powered Scam Defenses"
 slug: "google-unveils-android-17-security-enhancements-and-aipowered-scam-defenses"
 description: "Google announced new Android security and privacy improvements to protect users against online scams, suspicious calls, and social engineering attacks."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [AndroidSecurity, AI, CallScams, Privacy]
 categories: ["AI", "Mobile Security", "Artificial Intelligence", "Privacy", "Operating Systems"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/02/Android_headpic.jpg"

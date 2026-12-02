@@ -2,7 +2,7 @@
 title: "AT Protocol Spaces Public Beta Launches for Private Data Sharing"
 slug: "at-protocol-spaces-public-beta-launches-for-private-data-sharing"
 description: "The Spaces Public Beta for AT Protocol is now live, introducing a model for private and selectively shared data to the open protocol standard used by Bluesky."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [ATProtocol, Bluesky, Web5, SocialMedia, DecentralizedSocial]
 categories: ["AI", "Social Media", "Web Protocols", "Data Privacy", "Open Source"]
 author: "Shoubhik Banerjee"

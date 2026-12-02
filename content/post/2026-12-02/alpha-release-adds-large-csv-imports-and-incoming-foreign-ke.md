@@ -2,7 +2,7 @@
 title: "Alpha Release Adds Large CSV Imports and Incoming Foreign Key Listings"
 slug: "alpha-release-adds-large-csv-imports-and-incoming-foreign-key-listings"
 description: "An alpha release introduces two notable features: support for large CSV imports and row pages that list incoming many-to-one foreign key rows."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [CSVImport, ForeignKey, AlphaRelease, DatabaseFeatures]
 categories: ["AI", "Software Development", "Database Management", "Product Releases"]
 author: "Shoubhik Banerjee"

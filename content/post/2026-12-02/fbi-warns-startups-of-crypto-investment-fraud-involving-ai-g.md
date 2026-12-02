@@ -2,7 +2,7 @@
 title: "FBI Warns Startups of Crypto Investment Fraud Involving AI-Generated Content"
 slug: "fbi-warns-startups-of-crypto-investment-fraud-involving-ai-generated-content"
 description: "The FBI warned technology startups across the United States that criminals are targeting them by posing as European venture capitalists to steal cryptocurrency."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [FBI, CyberSecurity, Cryptocurrency, InvestmentScams, ArtificialIntelligence]
 categories: ["AI", "Cybersecurity", "Crime", "Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/15/FBI-headpic.jpg"

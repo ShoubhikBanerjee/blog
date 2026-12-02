@@ -2,7 +2,7 @@
 title: "Document Buddy App: Open‑Source PDF Chatbot with Local LLaMA 3.2"
 slug: "document-buddy-app-opensource-pdf-chatbot-with-local-llama-3-2"
 description: "The Document Buddy App is a Streamlit‑based tool that lets users upload PDFs, generate embeddings, and chat with the content using a locally hosted LLaMA 3.2 model."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [DocumentAI, OpenSource, LangChain]
 categories: ["AI", "Artificial Intelligence", "Open Source Software", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/30049737?v=4"

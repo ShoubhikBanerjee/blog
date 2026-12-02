@@ -2,7 +2,7 @@
 title: "Updates to the Python Client Library for Qdrant"
 slug: "updates-to-the-python-client-library-for-qdrant"
 description: "The Python client library for the Qdrant vector search engine has received updates detailing its features, local mode execution, and inference capabilities."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Qdrant, Python, VectorSearch, Embeddings, Database]
 categories: ["AI", "Vector Databases", "Python", "Artificial Intelligence", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/73504361?v=4"

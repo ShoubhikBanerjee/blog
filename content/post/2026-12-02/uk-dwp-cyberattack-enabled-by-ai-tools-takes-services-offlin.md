@@ -2,7 +2,7 @@
 title: "UK DWP cyberattack enabled by AI tools takes services offline"
 slug: "uk-dwp-cyberattack-enabled-by-ai-tools-takes-services-offline"
 description: "The UK Department for Work and Pensions (DWP) was compromised in a cyberattack that likely relied on artificial intelligence tools. The incident, described as a 'deliberate and malicious attack,' was..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Cybersecurity, DWP, UKGovernment, AIAttacks, DataBreach]
 categories: ["AI", "Cybersecurity", "Government IT", "AI in Cybersecurity", "Public Sector"]
 image: "https://www.bleepstatic.com/content/hl-images/2025/03/20/UK.jpg"

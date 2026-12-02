@@ -2,7 +2,7 @@
 title: "DeepGym enables sandboxed training of AI policies locally"
 slug: "deepgym-enables-sandboxed-training-of-ai-policies-locally"
 description: "DeepGym, a Python library for teams that build gyms and trace datasets and for researchers who train models on them, runs locally without requiring an account or API key."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [DeepGym, AITraining, Sandboxing]
 categories: ["AI", "Machine Learning", "AI Safety", "Software Tools", "Reinforcement Learning"]
 image: "https://avatars.githubusercontent.com/u/268364248?v=4"

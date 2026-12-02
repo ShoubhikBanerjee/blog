@@ -2,7 +2,7 @@
 title: "Nvidia ramps up compliance amid China chip sales and CEO testimony"
 slug: "nvidia-ramps-up-compliance-amid-china-chip-sales-and-ceo-testimony"
 description: "Nvidia CEO Jensen Huang has returned to the helm as the company faces heightened scrutiny over chip exports to China, internal compliance reforms, and an upcoming Senate hearing."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Nvidia, AI, ExportControls, China, Compliance]
 categories: ["AI", "Artificial Intelligence", "Semiconductors", "Corporate Governance", "International Trade"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307195070.jpg?quality=90&strip=all&crop=0%2C10.749469186438%2C100%2C78.501061627125&w=1200"

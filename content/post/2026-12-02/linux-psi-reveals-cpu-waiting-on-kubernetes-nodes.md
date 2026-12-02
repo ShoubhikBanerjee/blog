@@ -2,7 +2,7 @@
 title: "Linux PSI Reveals CPU Waiting on Kubernetes Nodes"
 slug: "linux-psi-reveals-cpu-waiting-on-kubernetes-nodes"
 description: "I work on latency‑sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check, but it doesn't tell me whether workloads are..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Kubernetes, LinuxPSI, CPUPerformance, AIInference]
 categories: ["AI", "Cloud Computing", "DevOps", "Artificial Intelligence", "Performance Engineering"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "AI Anytime Launches Open Source RAG Demo Using BioMistral 7B"
 slug: "ai-anytime-launches-open-source-rag-demo-using-biomistral-7b"
 description: "An open-source Retrieval-Augmented Generation (RAG) implementation has been developed by AI Anytime to explore new Large Language Model (LLM) use cases at the edge. The demo application is intended..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [BioMistral, RAG, OpenSource, Qdrant, LangChain, LlamaCPP]
 categories: ["AI", "Generative AI", "Large Language Models", "Open Source AI"]
 image: "https://avatars.githubusercontent.com/u/30049737?v=4"

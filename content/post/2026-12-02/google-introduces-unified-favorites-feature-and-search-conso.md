@@ -2,7 +2,7 @@
 title: "Google Introduces Unified Favorites Feature and Search Console Insights for Publishers"
 slug: "google-introduces-unified-favorites-feature-and-search-console-insights-for-publishers"
 description: "Google is rolling out Search updates that aim to surface more of your preferred websites and help publishers see how often they're appearing in AI Search features."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [GoogleSearch, AIOverviews, SearchConsole, Publishers]
 categories: ["AI", "Search Engines", "Artificial Intelligence", "Web Publishing"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Google-Search-Favorites.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

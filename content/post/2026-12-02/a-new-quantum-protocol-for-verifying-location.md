@@ -2,7 +2,7 @@
 title: "A New Quantum Protocol for Verifying Location"
 slug: "a-new-quantum-protocol-for-verifying-location"
 description: "A new protocol has been introduced that uses quantum information and the speed of light to verify someone's location and prevent phishing scams."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [Quantum, Security, QuantumProtocol, Technology]
 categories: ["AI", "Quantum Computing", "Security", "Technology"]
 author: "Shoubhik Banerjee"

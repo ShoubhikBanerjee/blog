@@ -2,7 +2,7 @@
 title: "AWS launches Assurance, an AI-powered continuous compliance service"
 slug: "aws-launches-assurance-an-ai-powered-continuous-compliance-service"
 description: "Today AWS announced the general availability of **AWS Assurance**, an AI‑powered compliance service that is designed to replace the manual toil of periodic audit preparation with always‑on audit..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [AWS, Compliance, AI]
 categories: ["AI", "Cloud Computing", "Security", "Artificial Intelligence"]
 image: "https://d2908q01vomqb2.cloudfront.net/827bfc458708f0b442009c9c9836f7e4b65557fb/2020/06/03/Blog-Post_thumbnail.png"

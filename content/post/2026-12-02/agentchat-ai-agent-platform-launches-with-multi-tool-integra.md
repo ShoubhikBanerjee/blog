@@ -2,7 +2,7 @@
 title: "AgentChat AI Agent Platform Launches with Multi-Tool Integration"
 slug: "agentchat-ai-agent-platform-launches-with-multi-tool-integration"
 description: "AgentChat is a new AI development: a LLM-based intelligent agent communication platform with built-in default agents and user-customizable agents. The platform enables agents to understand and assist..."
-date: 2026-12-02T18:13:21+05:30
+date: 2026-12-02T22:12:35+05:30
 tags: [AIagents, LLM, FastAPI, LangChain, MCP, RAG]
 categories: ["AI", "AI Agents", "Software Development", "Machine Learning", "Data Management"]
 image: "https://avatars.githubusercontent.com/u/105286202?v=4"
