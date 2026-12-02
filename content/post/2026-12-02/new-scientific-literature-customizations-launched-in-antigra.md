@@ -2,7 +2,7 @@
 title: "New scientific literature customizations launched in Antigravity"
 slug: "new-scientific-literature-customizations-launched-in-antigravity"
 description: "Researchers face a bottleneck in scientific discovery due to the time-consuming task of working with millions of papers published each year. To help them spend less time combing through documents,..."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [Antigravity, ScientificLiterature, AIAgents, DataCuration, Gemini4]
 categories: ["AI", "AI Agents", "Scientific Computing", "Data Extraction", "Machine Learning"]
 image: "https://lh3.googleusercontent.com/ekkQ6Btl85pQ3igeIjWSa4QxXw_zZDmP_UCzT1wPNQvevAb7eyrgl2BEeUK31HvN0ElX1H8kiDADcz26CslS_kvoa3t30JLB9fGhxL3eOk5wQ7pV3g=w1200-h630-n-nu-rw"

@@ -2,7 +2,7 @@
 title: "Gemini 4 Neon Launch Shows AI Agents Performing Real Engineering Tasks"
 slug: "gemini-4-neon-launch-shows-ai-agents-performing-real-engineering-tasks"
 description: "Google DeepMind demonstrated that Gemini 4 can learn to perform real engineering work, and the Gemini 4 Neon model was launched shortly after the discussion."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [Gemini4, AIEngineering, DeepMind]
 categories: ["AI", "Artificial Intelligence", "AI Agents", "Software Engineering"]
 image: "https://latent.space/og/card/post/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/feaf1129008c3ec1dad9e92e1d3ad5b1f749970e1f135d50d847cc81bdf48ef2.png"

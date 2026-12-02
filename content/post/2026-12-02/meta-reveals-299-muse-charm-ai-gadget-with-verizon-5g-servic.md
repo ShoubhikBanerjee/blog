@@ -2,7 +2,7 @@
 title: "Meta Reveals $299 Muse Charm AI Gadget with Verizon 5G Service"
 slug: "meta-reveals-299-muse-charm-ai-gadget-with-verizon-5g-service"
 description: "Meta has revealed that its Muse Charm AI gadget costs $299 and that you can order one right now by asking your Muse AI agent."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [Meta, MuseCharm, AIGadgets, Hardware]
 categories: ["AI", "Artificial Intelligence", "Hardware", "Gadgets"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/lcimg-3879511d-dd3d-430c-8072-616e2dfb3484.jpeg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

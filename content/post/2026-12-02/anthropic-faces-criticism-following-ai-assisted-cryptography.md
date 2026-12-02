@@ -2,7 +2,7 @@
 title: "Anthropic Faces Criticism Following AI-Assisted Cryptography Research Disclosure"
 slug: "anthropic-faces-criticism-following-ai-assisted-cryptography-research-disclosure"
 description: "Anthropic is facing criticism over its handling of AI-assisted cryptography research after widespread social media speculation falsely suggested a frontier AI model had cracked RSA-2048 encryption."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [Anthropic, Cryptography, Cybersecurity, ArtificialIntelligence]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Research"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/01/anthropic.jpg"

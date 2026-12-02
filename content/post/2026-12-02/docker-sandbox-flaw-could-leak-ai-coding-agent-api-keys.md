@@ -2,7 +2,7 @@
 title: "Docker Sandbox Flaw Could Leak AI Coding Agent API Keys"
 slug: "docker-sandbox-flaw-could-leak-ai-coding-agent-api-keys"
 description: "A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers' API keys to an attacker distributing malicious updates to third-party agent..."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [Docker, APIKeys, CVE2026136998, AIAgents, Security]
 categories: ["AI", "Security", "DevTools", "AI Agents", "Cloud Infrastructure"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/01/Docker.jpg"

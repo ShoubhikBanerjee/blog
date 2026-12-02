@@ -2,7 +2,7 @@
 title: "NVIDIA Introduces Aerial Sense Platform for Integrated Sensing and Communication"
 slug: "nvidia-introduces-aerial-sense-platform-for-integrated-sensing-and-communication"
 description: "Cellular networks continuously exchange radio signals with devices, which also reflect off vehicles, buildings, and moving objects. Integrated sensing and communication (ISAC) is a wireless..."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [NVIDIA, AI, 5G, Wireless, ISAC]
 categories: ["AI", "Artificial Intelligence", "Networking", "Hardware", "Telecommunications"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/ISAC.gif"

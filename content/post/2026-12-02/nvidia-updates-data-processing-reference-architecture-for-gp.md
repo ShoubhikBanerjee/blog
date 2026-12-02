@@ -2,7 +2,7 @@
 title: "NVIDIA Updates Data Processing Reference Architecture for GPU Bandwidth"
 slug: "nvidia-updates-data-processing-reference-architecture-for-gpu-bandwidth"
 description: "NVIDIA has updated its reference architecture for data processing, combining Vera RTX PRO Servers with BlueField‑4 DPUs and Spectrum‑X Ethernet to eliminate storage‑to‑GPU bandwidth bottlenecks and..."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [NVIDIA, DataProcessing, GPU, HighPerformanceStorage, SpectrumX]
 categories: ["AI", "Machine Learning", "Data Engineering", "High Performance Computing", "AI Infrastructure"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/data-processing-660x370.png"

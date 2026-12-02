@@ -2,7 +2,7 @@
 title: "Neo4j Launches Experimental Project to Transform Unstructured Data into Knowledge Graphs Using LLMs"
 slug: "neo4j-launches-experimental-project-to-transform-unstructured-data-into-knowledge-graphs-using-llms"
 description: "Neo4j Labs has introduced an experimental project that leverages Large Language Models (LLMs) and the LangChain framework to transform unstructured data — including PDFs, DOCs, TXTs, YouTube videos,..."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [KnowledgeGraph, Neo4j, LLM, LangChain, DataTransformation]
 categories: ["AI", "Artificial Intelligence", "Database Technology", "Data Engineering", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/42673396?v=4"

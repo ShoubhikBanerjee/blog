@@ -2,7 +2,7 @@
 title: "Datasette 1.0a46 adds large CSV imports via browser"
 slug: "datasette-1-0a46-adds-large-csv-imports-via-browser"
 description: "Datasette 1.0a46 introduces the capability to import large CSV files directly through the browser, a feature designed to handle data of any size without traditional backend bottlenecks."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [Datasette, DataImport, CSV, OpenSource, BrowserTools]
 categories: ["AI", "Data Management", "Open Source", "Web Development"]
 author: "Shoubhik Banerjee"

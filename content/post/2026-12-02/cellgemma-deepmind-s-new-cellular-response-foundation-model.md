@@ -2,7 +2,7 @@
 title: "CellGemma: DeepMind’s New Cellular Response Foundation Model"
 slug: "cellgemma-deepminds-new-cellular-response-foundation-model"
 description: "Today, we are introducing CellGemma, Google DeepMind's next-generation open foundation model for predicting cellular responses to candidate treatments."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [DeepMind, CellGemma, AI, CancerResearch]
 categories: ["AI", "Artificial Intelligence", "Biological Sciences", "Health Care"]
 image: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/CellGemma-V2.width-1300.png"

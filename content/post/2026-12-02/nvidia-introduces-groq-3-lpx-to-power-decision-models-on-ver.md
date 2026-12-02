@@ -2,7 +2,7 @@
 title: "NVIDIA Introduces Groq 3 LPX to Power Decision Models on Vera Rubin"
 slug: "nvidia-introduces-groq-3-lpx-to-power-decision-models-on-vera-rubin"
 description: "Agentic AI is now doing real work across business functions, from coding agents that transform software engineering to agents that conduct deep research, build spreadsheets, and draft documents. To..."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [NVIDIA, AgenticAI, Groq3LPX, Cybersecurity]
 categories: ["AI", "Artificial Intelligence", "Hardware", "Cybersecurity"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/featured_image_1600x900-660x370.jpg"

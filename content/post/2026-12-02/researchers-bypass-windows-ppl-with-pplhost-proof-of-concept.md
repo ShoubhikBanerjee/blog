@@ -2,7 +2,7 @@
 title: "Researchers Bypass Windows PPL with PPLhost Proof of Concept"
 slug: "researchers-bypass-windows-ppl-with-pplhost-proof-of-concept"
 description: "Researchers discovered a method to bypass Windows Protected Process Light (PPL) using a proof‑of‑concept called PPLhost."
-date: 2026-12-02T06:14:58+05:30
+date: 2026-12-02T12:12:24+05:30
 tags: [PPL, EndpointDetection, SecurityResearch, MalwareAnalysis]
 categories: ["AI", "Windows Security", "Threat Intelligence", "Endpoint Security", "Malware Analysis"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/04_Malware_Category_1920x900-8.jpg"
