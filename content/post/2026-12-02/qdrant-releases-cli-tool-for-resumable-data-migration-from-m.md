@@ -2,7 +2,7 @@
 title: "Qdrant releases CLI tool for resumable data migration from multiple vector stores"
 slug: "qdrant-releases-cli-tool-for-resumable-data-migration-from-multiple-vector-stores"
 description: "Qdrant has introduced a command‑line interface (CLI) tool that enables resumable migration of vector data from a wide range of source databases into Qdrant collections."
-date: 2026-12-02T12:12:24+05:30
+date: 2026-12-02T18:13:21+05:30
 tags: [Qdrant, DataMigration, VectorSearch]
 categories: ["AI", "Databases", "Data Engineering", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/73504361?v=4"

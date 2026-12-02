@@ -2,7 +2,7 @@
 title: "NVIDIA Unveils Kyber Galaxy and GeoNeMo for Space-Based AI Computing"
 slug: "nvidia-unveils-kyber-galaxy-and-geonemo-for-space-based-ai-computing"
 description: "NVIDIA has announced NVIDIA Kyber Galaxy and NVIDIA GeoNeMo as part of its Space Computing platform, a full-stack accelerated computing solution designed to meet the growing demand for offloaded..."
-date: 2026-12-02T12:12:24+05:30
+date: 2026-12-02T18:13:21+05:30
 tags: [SpaceComputing, AIInfrastructure, GeospatialAI, NVIDIA]
 categories: ["AI", "Computer Hardware", "Artificial Intelligence", "Space Technology"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/earth-with-satellite-660x370.jpg"

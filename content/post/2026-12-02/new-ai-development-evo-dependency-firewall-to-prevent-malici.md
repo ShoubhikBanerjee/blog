@@ -2,7 +2,7 @@
 title: "New AI Development: Evo Dependency Firewall to Prevent Malicious npm Package Attacks"
 slug: "new-ai-development-evo-dependency-firewall-to-prevent-malicious-npm-package-attacks"
 description: "In August 2026, attackers compromised keyv and numerous related npm packages, distributing malicious code through legitimate-looking releases that rapidly evolved into a self-propagating worm..."
-date: 2026-12-02T12:12:24+05:30
+date: 2026-12-02T18:13:21+05:30
 tags: []
 categories: ["AI"]
 image: "https://res.cloudinary.com/snyk/image/upload/v1671633728/wordpress-sync/feature-5FoCS4.jpg"

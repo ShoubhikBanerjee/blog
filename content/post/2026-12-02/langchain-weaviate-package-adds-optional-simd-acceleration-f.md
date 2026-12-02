@@ -2,7 +2,7 @@
 title: "LangChain-Weaviate Package Adds Optional SIMD Acceleration for Vector Stores"
 slug: "langchain-weaviate-package-adds-optional-simd-acceleration-for-vector-stores"
 description: "The langchain-weaviate package now offers optional SIMD acceleration for faster vector math computations. When the `simsimd` library is installed, cosine distance calculations use an accelerated..."
-date: 2026-12-02T12:12:24+05:30
+date: 2026-12-02T18:13:21+05:30
 tags: [LangChain, Weaviate, VectorDB, AIIntegration, SIMD]
 categories: ["AI", "Machine Learning", "AI Libraries", "Vector Databases", "Performance Optimization"]
 image: "https://avatars.githubusercontent.com/u/126733545?v=4"

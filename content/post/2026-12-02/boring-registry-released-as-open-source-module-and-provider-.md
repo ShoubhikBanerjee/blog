@@ -2,7 +2,7 @@
 title: "Boring-registry Released as Open Source Module and Provider Registry"
 slug: "boring-registry-released-as-open-source-module-and-provider-registry"
 description: "Boring-registry is a new simple open source module and provider registry compatible with Terraform and OpenTofu."
-date: 2026-12-02T12:12:24+05:30
+date: 2026-12-02T18:13:21+05:30
 tags: [Terraform, OpenTofu, DevOps, OpenSource]
 categories: ["AI", "Infrastructure", "Software Development", "DevOps"]
 image: "https://avatars.githubusercontent.com/u/153557531?v=4"

@@ -2,7 +2,7 @@
 title: "Unit 42 Finds Trojanized Apps on Microsoft Store"
 slug: "unit-42-finds-trojanized-apps-on-microsoft-store"
 description: "Researchers at Palo Alto Networks Unit 42 discovered four trojanized applications disguised as two-factor authentication (2FA) tools and an AI image upscaler on the Microsoft Store. The malicious..."
-date: 2026-12-02T12:12:24+05:30
+date: 2026-12-02T18:13:21+05:30
 tags: [MicrosoftStore, Malware, Unit42, Cybersecurity, Trojan]
 categories: ["AI", "Cybersecurity", "Malware Analysis", "Windows Security", "App Distribution"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/01/windows.jpg"

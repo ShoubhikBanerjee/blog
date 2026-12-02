@@ -2,7 +2,7 @@
 title: "Google Plans to Turn Search Into a Personal Knowledge Agent"
 slug: "google-plans-to-turn-search-into-a-personal-knowledge-agent"
 description: "Google is developing a plan to transform its Search service into a 'personal knowledge agent' that knows users' interests and can take action on their behalf, according to an internal roadmap and..."
-date: 2026-12-02T12:12:24+05:30
+date: 2026-12-02T18:13:21+05:30
 tags: []
 categories: ["AI"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK093_Google_05.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
