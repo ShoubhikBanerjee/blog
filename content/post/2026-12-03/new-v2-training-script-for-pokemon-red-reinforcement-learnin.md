@@ -2,7 +2,7 @@
 title: "New V2 Training Script for Pokemon Red Reinforcement Learning"
 slug: "new-v2-training-script-for-pokemon-red-reinforcement-learning"
 description: "A new version of the training script for the 'Pokemon Red via Reinforcement Learning' project has been released. The update includes a simplified V2 training script and a multiplayer live training..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [ReinforcementLearning, PokemonRed, AI, Python, OpenSource]
 categories: ["AI", "Machine Learning", "Reinforcement Learning", "Game AI", "Programming"]
 image: "https://avatars.githubusercontent.com/u/15711120?v=4"

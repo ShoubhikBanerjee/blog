@@ -2,7 +2,7 @@
 title: "Port of Rotterdam Authority reports cyberattack exposing employee data"
 slug: "port-of-rotterdam-authority-reports-cyberattack-exposing-employee-data"
 description: "The Port of Rotterdam Authority confirmed that threat actors gained access to employees' personal information following a recent cyberattack. As the entity managing Europe's largest seaport, the..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [PortOfRotterdam, CyberAttack, DataBreach, NoName05716, SupplyChainSecurity]
 categories: ["AI", "Cybersecurity", "Port Operations", "Data Privacy", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/03/Port_of_Rotterdam.jpg"

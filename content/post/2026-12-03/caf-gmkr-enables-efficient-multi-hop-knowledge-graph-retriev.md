@@ -2,7 +2,7 @@
 title: "CAF-GMKR enables efficient multi-hop knowledge graph retrieval for local small language models"
 slug: "caf-gmkr-enables-efficient-multi-hop-knowledge-graph-retrieval-for-local-small-language-models"
 description: "Growing data-privacy and governance demands increasingly compel institutions to self-host language models rather than transmitting sensitive queries and proprietary knowledge graphs (KGs) to external..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [KnowledgeGraphs, SmallLanguageModels, PrivateAI, OnPremise, RAG]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Knowledge Representation", "Local Infrastructure"]
 author: "Shoubhik Banerjee"

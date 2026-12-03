@@ -2,7 +2,7 @@
 title: "Microsoft Flags Autodesk Desktop Connector Sync Errors in Windows 11 Update"
 slug: "microsoft-flags-autodesk-desktop-connector-sync-errors-in-windows-11-update"
 description: "Microsoft has identified a known issue affecting Autodesk users on Windows 11 version 24H2 or later. The problem arises after installing the November 2026 security update (KB5132061) or hotpatch..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [Windows11, Autodesk, DesktopConnector, TechSupport, SecurityUpdate]
 categories: ["AI", "Software Development", "Operating Systems", "Enterprise IT", "Bug Fixes"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/17/Windows-11_headpic.jpg"

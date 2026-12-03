@@ -2,7 +2,7 @@
 title: "ToolSmith and OpenVLHarness Release Update for Multimodal Search Agents"
 slug: "toolsmith-and-openvlharness-release-update-for-multimodal-search-agents"
 description: "On November 24, 2026, ToolSmith, an automatic tool-generation framework for multimodal search agents built upon OpenVLHarness, was released. This follows previous milestones, including the release of..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [OpenVLHarness, ToolSmith, MultimodalAI, AIAgents]
 categories: ["AI", "Machine Learning", "AI Agents", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/278042933?v=4"

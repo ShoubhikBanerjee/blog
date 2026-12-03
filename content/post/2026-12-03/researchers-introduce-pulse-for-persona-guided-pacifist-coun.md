@@ -2,7 +2,7 @@
 title: "Researchers Introduce PULSE for Persona-Guided Pacifist Counterspeech Generation"
 slug: "researchers-introduce-pulse-for-persona-guided-pacifist-counterspeech-generation"
 description: "On December 2, 2026, researchers introduced PeaceCONAN and PULSE, a new corpus and framework designed to generate online counterspeech guided by the pacifist philosophies of Mahatma Gandhi and Nelson..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [NLP, Counterspeech, DiffusionModels, AISafety]
 categories: ["AI", "Natural Language Processing", "Artificial Intelligence", "AI Safety"]
 author: "Shoubhik Banerjee"

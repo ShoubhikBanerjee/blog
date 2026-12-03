@@ -2,7 +2,7 @@
 title: "Open Source Chinese AI Art Prompt Library with 6,343 Prompts"
 slug: "open-source-chinese-ai-art-prompt-library-with-6-343-prompts"
 description: "An open-source library containing 6,343 Chinese AI art prompts has been released. The project consolidates scattered prompts, provides visual examples, and supports a wide range of generative models."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [A, I]
 categories: ["AI"]
 image: "https://avatars.githubusercontent.com/u/119287898?v=4"

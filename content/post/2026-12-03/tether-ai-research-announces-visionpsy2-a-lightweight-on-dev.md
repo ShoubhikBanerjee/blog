@@ -2,7 +2,7 @@
 title: "Tether AI Research Announces VisionPsy2, a Lightweight On-Device Multimodal Model Family"
 slug: "tether-ai-research-announces-visionpsy2-a-lightweight-on-device-multimodal-model-family"
 description: "Today, Tether AI Research announced VisionPsy2, the next generation of its lightweight, on-device multimodal model family. The release includes two models engineered specifically for edge execution:..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [VisionPsy2, multimodal, ondeviceAI, edgecomputing, openweights, VLM]
 categories: ["AI", "Machine Learning", "Computer Vision", "Edge AI", "Open Source Models"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/651ed3351719ac0cec1e8991/SVoG1rAQtaQMihUK_P5RG.gif"

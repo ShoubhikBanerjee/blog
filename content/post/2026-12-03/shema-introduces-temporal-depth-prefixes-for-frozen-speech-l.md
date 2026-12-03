@@ -2,7 +2,7 @@
 title: "SHEMA introduces temporal-depth prefixes for frozen speech LLMs"
 slug: "shema-introduces-temporal-depth-prefixes-for-frozen-speech-llms"
 description: "Researchers introduced SHEMA, a framework for improving how speech large language models (SpeechLLMs) process incoming audio. While existing methods focus on enhancing the reasoning capabilities of..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [SpeechLLM, SHEMA, FrozenLLM, AudioAI]
 categories: ["AI", "Speech Processing", "Machine Learning", "AI Architecture", "Language Models"]
 author: "Shoubhik Banerjee"

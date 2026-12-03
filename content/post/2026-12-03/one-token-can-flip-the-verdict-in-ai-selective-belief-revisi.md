@@ -2,7 +2,7 @@
 title: "One Token Can Flip the Verdict in AI Selective Belief Revision"
 slug: "one-token-can-flip-the-verdict-in-ai-selective-belief-revision"
 description: "Researchers have investigated selective belief revision in 8B language models, identifying a critical propagation-readout dissociation where a single generated token can alter the model's judgment...."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [LanguageModels, BeliefRevision, MachineLearning, ArtificialIntelligence]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Evaluation"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "New MCP Server Bridges Browser-Use and Natural Language Tasks"
 slug: "new-mcp-server-bridges-browser-use-and-natural-language-tasks"
 description: "A new Model Context Protocol (MCP) server has been introduced to expose browser automation capabilities through the maintained public API of the browser-use library. This development allows..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [BrowserUse, MCP, BrowserAutomation, Python, AITools]
 categories: ["AI", "AI Agents", "Developer Tools", "Web Automation", "Model Context Protocol"]
 image: "https://avatars.githubusercontent.com/u/1959182?v=4"

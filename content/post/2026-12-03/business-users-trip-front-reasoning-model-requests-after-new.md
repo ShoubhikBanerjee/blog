@@ -2,7 +2,7 @@
 title: "Business Users Trip Front-Reasoning Model Requests After New OpenAI Model Releases"
 slug: "business-users-trip-front-reasoning-model-requests-after-new-openai-model-releases"
 description: "OpenAI Economic Research published a new report analyzing how businesses use frontier reasoning models following the releases of GPT-5.5 in April, GPT-5.6 in July, and GPT-6 in early September. The..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [OpenAI, reasoningmodels, businessAI, GPT, frontiermodels]
 categories: ["AI", "Machine Learning", "Enterprise AI", "Large Language Models", "AI Adoption"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/6OmckQSE6VeSswlbPSOkbg/755013556a6364910570cbdf1f3ea5fd/the-demand-for-frontier-intelligence-cover.png?w=1600&h=900&fit=fill"

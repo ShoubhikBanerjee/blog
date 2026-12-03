@@ -2,7 +2,7 @@
 title: "New AI models expand RNA analysis capabilities"
 slug: "new-ai-models-expand-rna-analysis-capabilities"
 description: "The CodonFM family of open RNA foundation models is expanding with two new 5-billion-parameter models to help researchers tackle this challenge and analyze genetic variants."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [RNAAnalysis, AIModels, Genomics, ProteinExpression, TherapeuticRNA]
 categories: ["AI", "Artificial Intelligence", "Biotechnology", "Genomics", "Machine Learning"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/codonfm-5b-featured-660x370.jpg"

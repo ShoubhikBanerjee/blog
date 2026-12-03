@@ -2,7 +2,7 @@
 title: "TMLR 2026 Survey Examines Security of Autonomous LLM-Agents"
 slug: "tmlr-2026-survey-examines-security-of-autonomous-llm-agents"
 description: "The survey paper 'A Survey on Agentic Security: Applications, Threats and Defenses,' authored by researchers from BRAC University and the Qatar Computing Research Institute (QCRI), has been accepted..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [AIAgents, Cybersecurity, MachineLearning, TMLR, LLM]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/175539574?v=4"

@@ -2,7 +2,7 @@
 title: "Updates on PreLat Cross-Family Interface and Decomposed Latent Attention"
 slug: "updates-on-prelat-cross-family-interface-and-decomposed-latent-attention"
 description: "Recent developments introduce PreLat, a cross-family interface for building messages directly from a sender's single question-conditioned prefill pass, alongside Decomposed Latent Attention (DLA)..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [ArtificialIntelligence, MachineLearning, LanguageModels, AIResearch]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

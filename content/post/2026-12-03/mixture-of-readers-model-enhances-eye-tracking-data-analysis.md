@@ -2,7 +2,7 @@
 title: "Mixture-of-Readers Model Enhances Eye-Tracking Data Analysis"
 slug: "mixture-of-readers-model-enhances-eye-tracking-data-analysis"
 description: "Eye movements during reading are a rich signal of cognitive processing, leveraged for enhancing language models. However, eye-tracking data is scarce, motivating deep learning models. Previous models..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [EyeTracking, LanguageModels, MixtureOfExperts, CognitiveProcessing]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Psycholinguistics"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "New UI-Redline-bench tests VLMs on visual code modification"
 slug: "new-ui-redline-bench-tests-vlms-on-visual-code-modification"
 description: "Researchers have introduced UI-Redline-bench, a new benchmark designed to evaluate Vision-Language Models (VLMs) in the specific task of modifying web UI code based on visual redline instructions..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [AI, ComputerVision, Benchmarks, WebDevelopment, VLModels]
 categories: ["AI", "Computer Vision", "AI Benchmarks", "Web Development", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

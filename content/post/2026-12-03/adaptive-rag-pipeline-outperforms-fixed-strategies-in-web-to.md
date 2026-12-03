@@ -2,7 +2,7 @@
 title: "Adaptive RAG Pipeline Outperforms Fixed Strategies in Web-to-Table Filling"
 slug: "adaptive-rag-pipeline-outperforms-fixed-strategies-in-web-to-table-filling"
 description: "Researchers released Web-to-Table, an evaluation framework and benchmark for filling data tables using retrieval-augmented generation (RAG) from live web pages. The study compares three RAG pipelines..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [RAG, WebSearch, Benchmarks, DataTables, LLM]
 categories: ["AI", "Information Retrieval", "Generative AI", "Benchmarking", "Data Engineering"]
 author: "Shoubhik Banerjee"

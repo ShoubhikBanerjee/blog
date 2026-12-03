@@ -2,7 +2,7 @@
 title: "FlashDreams library enables real-time inference for interactive video and world models"
 slug: "flashdreams-library-enables-real-time-inference-for-interactive-video-and-world-models"
 description: "FlashDreams is a high‑performance inference and serving library for interactive autoregressive video and world models, now available as an open‑source platform for real‑time applications."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [FlashDreams, WorldModels, Inference, Robotics, Gaming]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Robotics", "Gaming"]
 image: "https://avatars.githubusercontent.com/u/1728152?v=4"

@@ -2,7 +2,7 @@
 title: "UK Bans Ransomware Payments for Public Sector and Critical Infrastructure"
 slug: "uk-bans-ransomware-payments-for-public-sector-and-critical-infrastructure"
 description: "The United Kingdom has announced a ban on ransom payments by public‑sector bodies and critical national infrastructure providers, alongside new mandatory reporting rules for medium‑ and large‑size..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [UKCybersecurity, Ransomware, NationalSecurity]
 categories: ["AI", "Cybersecurity", "Public Policy", "National Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/03/UK-flag-headpic.jpg"

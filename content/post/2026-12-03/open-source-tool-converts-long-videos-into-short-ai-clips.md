@@ -2,7 +2,7 @@
 title: "Open-source tool converts long videos into short AI clips"
 slug: "open-source-tool-converts-long-videos-into-short-ai-clips"
 description: "An open-source project offers an AI auto-clipper and teaser generator that transforms long-form videos into cinematic short clips, featuring AI-powered highlights, karaoke subtitles, and..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [AI, VideoProcessing, AutomatedContent, OpenSource, Whisper, Gemini]
 categories: ["AI", "Machine Learning", "Video Processing", "Computer Vision", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/37763569?v=4"

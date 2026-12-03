@@ -2,7 +2,7 @@
 title: "UK Court Orders Government to Acknowledge Issuance of Technical Capability Notice to Apple"
 slug: "uk-court-orders-government-to-acknowledge-issuance-of-technical-capability-notice-to-apple"
 description: "The Investigatory Powers Tribunal has ruled that the UK government must acknowledge that it issued Apple with a Technical Capability Notice (TCN)."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [Privacy, Cybersecurity, UKLaw, Apple, DataProtection]
 categories: ["AI", "Cybersecurity", "Privacy", "Legal Affairs", "Technology Policy"]
 author: "Shoubhik Banerjee"

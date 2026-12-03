@@ -2,7 +2,7 @@
 title: "Native LUT and Film Simulation Plugin for Sony ZV-E10 Firmware 2.02 and 2.03"
 slug: "native-lut-and-film-simulation-plugin-for-sony-zv-e10-firmware-2-02-and-2-03"
 description: "A free, open-source project has introduced a native-menu in-camera Custom LUT and Film Simulation solution for the first-generation Sony ZV-E10, compatible with firmware versions 2.02 and 2.03. The..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [SonyZVE10, LUTs, OpenSource, CameraModding, FirmwareUpdate]
 categories: ["AI", "Computer Vision", "Hardware", "Open Source", "Photography"]
 image: "https://avatars.githubusercontent.com/u/48872268?v=4"

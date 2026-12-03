@@ -2,7 +2,7 @@
 title: "Microsoft Confirms Windows 11 Updates Cause Boot Issues on Outdated Drivers"
 slug: "microsoft-confirms-windows-11-updates-cause-boot-issues-on-outdated-drivers"
 description: "Microsoft has confirmed that Windows 11 updates released since October 2026 are causing system startup and boot issues on devices running outdated versions of the PxHlpa64.sys driver. This driver is..."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [Windows11, Microsoft, TechSupport, WindowsUpdate, Cybersecurity]
 categories: ["AI", "Operating Systems", "Software Updates", "Tech News"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/12/Windows-11-headpic.jpg"

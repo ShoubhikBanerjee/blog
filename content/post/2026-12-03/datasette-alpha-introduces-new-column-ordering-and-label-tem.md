@@ -2,7 +2,7 @@
 title: "Datasette Alpha Introduces New Column Ordering and Label Template Features"
 slug: "datasette-alpha-introduces-new-column-ordering-and-label-template-features"
 description: "A new Datasette alpha release brings several new features for customizing how table data and relationships are displayed."
-date: 2026-12-03T18:10:09+05:30
+date: 2026-12-03T22:10:54+05:30
 tags: [Datasette, Data, OpenSource, WebApp]
 categories: ["AI", "Data Tools", "Open Source Software", "Web Applications"]
 image: "https://static.simonwillison.net/static/2026/column-drag-drop.webp"
