@@ -2,7 +2,7 @@
 title: "Hackers Use CyberStrikeAI Framework in Linux ISP Breach"
 slug: "hackers-use-cyberstrikeai-framework-in-linux-isp-breach"
 description: "Hackers utilizing the penetration-testing framework CyberStrikeAI breached the Linux systems of an internet service provider (ISP) to query subscriber records and plant PHP shells, exposing customer..."
-date: 2026-12-03T06:10:54+05:30
+date: 2026-12-03T12:14:01+05:30
 tags: [CyberSecurity, ArtificialIntelligence, Linux, ThreatIntelligence, Microsoft]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/16/robot.jpg"

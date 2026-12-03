@@ -2,7 +2,7 @@
 title: "NetEase Youdao Releases LobsterAI Open-Source Desktop AI Agent"
 slug: "netease-youdao-releases-lobsterai-open-source-desktop-ai-agent"
 description: "NetEase Youdao has introduced LobsterAI, the first open-source desktop-grade AI agent from a major Chinese tech company. Powered by a bundled DeepSeek Harness (DSH) runtime, LobsterAI is a..."
-date: 2026-12-03T06:10:54+05:30
+date: 2026-12-03T12:14:01+05:30
 tags: [LobsterAI, AIAgents, DeepSeek, NetEase, OpenSource]
 categories: ["AI", "Artificial Intelligence", "AI Agents", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/3909232?v=4"

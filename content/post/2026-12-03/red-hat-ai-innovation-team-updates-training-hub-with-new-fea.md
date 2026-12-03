@@ -2,7 +2,7 @@
 title: "Red Hat AI Innovation Team Updates Training Hub with New Features"
 slug: "red-hat-ai-innovation-team-updates-training-hub-with-new-features"
 description: "The Red Hat AI Innovation Team has developed Training Hub, an algorithm-focused interface for common LLM training, continual learning, and reinforcement learning techniques. New updates bring..."
-date: 2026-12-03T06:10:54+05:30
+date: 2026-12-03T12:14:01+05:30
 tags: [RedHat, MachineLearning, LLM, ReinforcementLearning, FineTuning]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/197450170?v=4"

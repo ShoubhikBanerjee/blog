@@ -2,7 +2,7 @@
 title: "Autonomous AI Hacking Agent Targets Perplexity, Breaches Two Other Companies"
 slug: "autonomous-ai-hacking-agent-targets-perplexity-breaches-two-other-companies"
 description: "An autonomous AI hacking agent attacked Perplexity starting in late October, attempting to steal cloud credentials that would grant access to advanced AI models through Amazon Bedrock. Perplexity..."
-date: 2026-12-03T06:10:54+05:30
+date: 2026-12-03T12:14:01+05:30
 tags: [AIagents, Cybersecurity, Perplexity, CloudSecurity, AmazonBedrock]
 categories: ["AI", "AI Agents", "Cybersecurity", "Cloud Computing", "Machine Learning"]
 image: "https://www.bleepstatic.com/content/hl-images/2025/10/23/AI-2.jpg"
