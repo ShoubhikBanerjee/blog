@@ -2,7 +2,7 @@
 title: "CrossDLM distills autoregressive knowledge into diffusion language models"
 slug: "crossdlm-distills-autoregressive-knowledge-into-diffusion-language-models"
 description: "Researchers have introduced CrossDLM, a framework for distilling language knowledge across generative processes. It converts pretrained autoregressive (AR) checkpoints into diffusion language models..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [DiffusionModels, LanguageModels, KnowledgeDistillation, MachineLearning, NLP]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Research", "Deep Learning"]
 author: "Shoubhik Banerjee"

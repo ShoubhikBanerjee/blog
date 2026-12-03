@@ -2,7 +2,7 @@
 title: "RLEF uses conversion data to train LLM generators for recommendation systems"
 slug: "rlef-uses-conversion-data-to-train-llm-generators-for-recommendation-systems"
 description: "Industrial recommendation systems increasingly use large language model (LLM)-generated content as input. However, these generators are traditionally trained using language-level objectives that..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [RecommendationSystems, LLM, ReinforcementLearning, MobileAds, GenerativeAI]
 categories: ["AI", "Machine Learning", "Generative AI", "Advertising"]
 author: "Shoubhik Banerjee"

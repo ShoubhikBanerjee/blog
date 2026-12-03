@@ -2,7 +2,7 @@
 title: "Leave a Nest Adopts AI Agents for Internal Operations and Support"
 slug: "leave-a-nest-adopts-ai-agents-for-internal-operations-and-support"
 description: "Leave a Nest, founded in Japan in 2002 by science and engineering graduate students, describes its work as “knowledge manufacturing.” In 2026, George Yoshida, CIO of Leave a Nest, began using AI..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [OpenAI, AIagents, Slack, ArtificialIntelligence]
 categories: ["AI", "AI Agents", "Enterprise AI", "Productivity"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/CAjwnGJWxQUNX7WtcAUCF/9910cec342fd6396fd1b19cdd28371c6/leave-a-nest-knowledge-seo.png?w=1600&h=900&fit=fill"

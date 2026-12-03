@@ -2,7 +2,7 @@
 title: "Schema-Mem: Structured Memory Framework for Long-Term Conversational Agents"
 slug: "schema-mem-structured-memory-framework-for-long-term-conversational-agents"
 description: "On December 2, 2026, a new development in conversational AI memory was announced: Schema‑Mem, a structured, evolving memory framework that aims to improve long‑term interaction reliability."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [AI, MemorySystems, LLM, ConversationalAI]
 categories: ["AI", "Machine Learning", "AI Agents", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

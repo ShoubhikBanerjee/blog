@@ -2,7 +2,7 @@
 title: "AI Agents and Automated Traffic Reshape Web Access and Security"
 slug: "ai-agents-and-automated-traffic-reshape-web-access-and-security"
 description: "Reddit recently told investors it would move to a 'primarily logged-in' experience, citing scraping as one of the reasons, while automated traffic has overtaken human traffic on Cloudflare's network..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [AIAgents, Cloudflare, WebSecurity, Scraping, DigitalIdentity]
 categories: ["AI", "AI Agents", "Cybersecurity", "Artificial Intelligence"]
 image: "https://www.bleepstatic.com/content/posts/2026/12/02/token-security-ai-agents.jpg"

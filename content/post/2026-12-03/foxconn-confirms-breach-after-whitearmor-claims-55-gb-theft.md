@@ -2,7 +2,7 @@
 title: "Foxconn Confirms Breach After WhiteArmor Claims 55 GB Theft"
 slug: "foxconn-confirms-breach-after-whitearmor-claims-55-gb-theft"
 description: "Electronics manufacturing giant Foxconn has confirmed a security breach after a threat actor known as WhiteArmor claimed it stole 55 GB of data from the company and demanded a $15 million ransom."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [Foxconn, WhiteArmor, DataBreach, Cybersecurity, Ransomware]
 categories: ["AI", "Cybersecurity", "Manufacturing", "Data Breach"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/05/13/Foxconn-headpic.jpg"

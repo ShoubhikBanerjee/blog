@@ -2,7 +2,7 @@
 title: "Octant CEO discusses AI‑driven experiment selection for drug discovery"
 slug: "octant-ceo-discusses-aidriven-experiment-selection-for-drug-discovery"
 description: "Octant’s co‑founder and CEO Sri Kosuri appeared on a Latent Space conversation with Brandon Anderson and RJ Honicky to discuss whether an AI could reliably choose the next experiment in a virtual..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [AI, DrugDiscovery, LLM, Biology]
 categories: ["AI", "Artificial Intelligence", "Drug Discovery", "Machine Learning", "Biotechnology"]
 image: "https://latent.space/og/card/post/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/b12342cf489869b5d74aef99e3e211072c8f890d99f32a0c88a274a1da6845a4.png"

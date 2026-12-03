@@ -2,7 +2,7 @@
 title: "UnCommit framework reduces hallucinations by training models to abstain"
 slug: "uncommit-framework-reduces-hallucinations-by-training-models-to-abstain"
 description: "Researchers have introduced UnCommit, a post-training framework designed to address overcommitment—a behavioral tendency in language models that leads to hallucinated answers. The method treats..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [LLM, Hallucination, PostTraining, LoRA, AIResearch]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Model Evaluation"]
 author: "Shoubhik Banerjee"

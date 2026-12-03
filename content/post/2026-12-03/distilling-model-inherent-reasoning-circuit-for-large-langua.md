@@ -2,7 +2,7 @@
 title: "Distilling Model-Inherent Reasoning Circuit for Large Language Models"
 slug: "distilling-model-inherent-reasoning-circuit-for-large-language-models"
 description: "Recent developments in Large Language Model (LLM) compression introduce Reasoning Circuit Distillation (RCD), an approach designed to address limitations in traditional Knowledge Distillation (KD)."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [MachineLearning, LargeLanguageModels, KnowledgeDistillation, ArtificialIntelligence]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

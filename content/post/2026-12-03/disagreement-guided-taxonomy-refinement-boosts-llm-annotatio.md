@@ -2,7 +2,7 @@
 title: "Disagreement‑Guided Taxonomy Refinement Boosts LLM Annotation Agreement"
 slug: "disagreementguided-taxonomy-refinement-boosts-llm-annotation-agreement"
 description: "A new expert‑led approach called Disagreement‑Guided Taxonomy Refinement (DGTR) uses recurring disagreements among multiple large language models as evidence to iteratively improve a linguistic error..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [LLM, Taxonomy, AIResearch, NLP]
 categories: ["AI", "Natural Language Processing", "Machine Learning", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Open-Source AI Job Search Agent Helps Candidates Navigate Job Boards"
 slug: "open-source-ai-job-search-agent-helps-candidates-navigate-job-boards"
 description: "An open‑source AI job search agent was created that scans job boards, scores each listing against a CV, tailors ATS‑friendly resumes and cover letters, and tracks applications."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [OpenSource, AIAgents, JobSearch, CareerOps]
 categories: ["AI", "Artificial Intelligence", "Human Resources", "Career Development", "Open Source Software"]
 image: "https://avatars.githubusercontent.com/u/323287742?v=4"

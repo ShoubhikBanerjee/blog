@@ -2,7 +2,7 @@
 title: "Browser Use AI Release v3.8.8 Delivers Portable Windows Studio with CUDA 12.8"
 slug: "browser-use-ai-release-v3-8-8-delivers-portable-windows-studio-with-cuda-12-8"
 description: "Browser Use AI has released version v3.8.8 (Stable x64 Build 53bc22ca), a pre-configured, self-contained Windows 10/11 distribution for portable AI execution. The update packages CUDA 12.8, Triton,..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [BrowserUseAI, AIAgents, CUDA, WindowsPortable]
 categories: ["AI", "AI Agents", "Developer Tools", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/357014356?v=4"

@@ -2,7 +2,7 @@
 title: "Osaic Wealth Notifies Customers of Security Breach Affecting Over 3.3 Million Individuals"
 slug: "osaic-wealth-notifies-customers-of-security-breach-affecting-over-3-3-million-individuals"
 description: "Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information. According to the data breach portal of the..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [OsaicWealth, DataBreach, Cybersecurity, Finance]
 categories: ["AI", "Cybersecurity", "Data Breaches", "Finance"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/02/osaic.jpg"

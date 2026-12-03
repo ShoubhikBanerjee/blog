@@ -2,7 +2,7 @@
 title: "Study Reveals Vision-Language Models Separate Text and Image Code-Switching Pathways"
 slug: "study-reveals-vision-language-models-separate-text-and-image-code-switching-pathways"
 description: "Researchers conducted a new analysis into how vision-language models (VLMs) process code-switched content, specifically investigating whether models use the same attention heads for reading text as..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [VisionLanguageModels, CodeSwitching, AttentionHeads, MultilingualAI]
 categories: ["AI", "Computer Vision", "Natural Language Processing", "Machine Learning"]
 author: "Shoubhik Banerjee"

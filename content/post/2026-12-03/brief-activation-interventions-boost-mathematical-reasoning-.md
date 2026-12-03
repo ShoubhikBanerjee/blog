@@ -2,7 +2,7 @@
 title: "Brief activation interventions boost mathematical reasoning in Qwen3 models"
 slug: "brief-activation-interventions-boost-mathematical-reasoning-in-qwen3-models"
 description: "Researchers demonstrated that brief activation interventions at specific transformer layers can induce sustained reasoning behavior in Qwen3 models, even when configured for non-thinking generation...."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [Qwen3, MathReasoning, ActivationIntervention, LLM, JacobianSteering]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Mathematical Reasoning", "AI Safety"]
 author: "Shoubhik Banerjee"

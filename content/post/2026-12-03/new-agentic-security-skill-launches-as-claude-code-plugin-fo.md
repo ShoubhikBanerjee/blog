@@ -2,7 +2,7 @@
 title: "New Agentic Security Skill Launches as Claude Code Plugin for Solana Programs"
 slug: "new-agentic-security-skill-launches-as-claude-code-plugin-for-solana-programs"
 description: "A new AI development has introduced `auditor-skill`, a security plugin for Claude Code and a collection of skill files that any LLM agent can follow. This agentic security tool provides a full..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [Solana, AIagents, ClaudeCode, Cybersecurity, Blockchain]
 categories: ["AI", "AI Agents", "Blockchain Technology", "Software Security"]
 image: "https://avatars.githubusercontent.com/u/231034025?v=4"

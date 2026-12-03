@@ -2,7 +2,7 @@
 title: "Google Launches Gemini 4 Live Voice Model with Proactive Video"
 slug: "google-launches-gemini-4-live-voice-model-with-proactive-video"
 description: "Google is launching Gemini 4 Live, the latest version of its voice AI model that the company says can respond three times faster than the previous generation. The new model is faster and can speak..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [Google, Gemini, ArtificialIntelligence, VoiceAI]
 categories: ["AI", "Artificial Intelligence", "Voice Technology", "Software Development"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/STK255_Google_Gemini_B.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

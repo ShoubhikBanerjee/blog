@@ -2,7 +2,7 @@
 title: "FreeLong improves speculative decoding acceptance on long inputs"
 slug: "freelong-improves-speculative-decoding-acceptance-on-long-inputs"
 description: "Researchers have identified a significant limitation in widely used speculative decoding drafters: their acceptance rates drop sharply on long inputs. To address this, they proposed FreeLong, a..."
-date: 2026-12-03T12:14:01+05:30
+date: 2026-12-03T18:10:09+05:30
 tags: [SpeculativeDecoding, LLM, Inference, Efficiency]
 categories: ["AI", "Large Language Models", "Inference Optimization", "Machine Learning"]
 author: "Shoubhik Banerjee"
