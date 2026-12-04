@@ -2,7 +2,7 @@
 title: "Pillsbury Leverages ChatGPT Enterprise for Legal Knowledge Access"
 slug: "pillsbury-leverages-chatgpt-enterprise-for-legal-knowledge-access"
 description: "Pillsbury Winthrop Shaw Pittman LLP, which advises clients on business and regulatory matters across industries including energy, financial services, real estate, and technology, is utilizing ChatGPT..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [Pillsbury, ChatGPT, LegalAI, LawFirm, EnterpriseAI]
 categories: ["AI", "Legal Tech", "Enterprise AI", "Productivity Tools"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/4X6eOKOY9LAkPWQjZz0PaA/e24a32e0928ab017396904c0f0568c7a/og.png?w=1600&h=900&fit=fill"

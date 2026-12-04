@@ -2,7 +2,7 @@
 title: "Nvidia CEO Jensen Huang Faces Congressional Scrutiny Over Testimony Discrepancies"
 slug: "nvidia-ceo-jensen-huang-faces-congressional-scrutiny-over-testimony-discrepancies"
 description: "Jensen Huang, CEO of Nvidia, testified before the Senate Banking Committee, where lawmakers questioned the accuracy of his previous statements regarding business dealings and personal disclosures."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [Nvidia, Congress, JensenHuang, AIInvestigation, Senate]
 categories: ["AI", "AI Hardware", "Government Oversight", "Corporate Governance", "Tech Ethics"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307194812.jpg?quality=90&strip=all&crop=0%2C10.708427060106%2C100%2C78.583145879787&w=1200"

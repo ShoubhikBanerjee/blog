@@ -2,7 +2,7 @@
 title: "NVIDIA Mokka and DSX Air Simulate AI Factory Stacks Without GPUs"
 slug: "nvidia-mokka-and-dsx-air-simulate-ai-factory-stacks-without-gpus"
 description: "NVIDIA has released Mokka, an open-source project that simulates GPU infrastructure on CPU nodes, and the DSX Air simulation platform, allowing teams to test and validate AI factory stacks before..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [NVIDIA, Kubernetes, DataCenter, DevOps, Infrastructure, Simulation]
 categories: ["AI", "Data Center", "Cloud Infrastructure", "DevOps", "Hardware"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-mokka-dsx-air-660x370.png"

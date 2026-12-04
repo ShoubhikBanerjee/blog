@@ -2,7 +2,7 @@
 title: "Meta’s Muse AI Agent Faces Checkout Hurdles on Walmart During BFCM"
 slug: "metas-muse-ai-agent-faces-checkout-hurdles-on-walmart-during-bfcm"
 description: "Meta’s Muse AI shopping agent attempted to automate purchases on Walmart’s site over the Thanksgiving‑Cyber Monday weekend, encountering several checkout failures before a test order succeeded after..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [AIshopping, MetaMuse, Walmart, BFCM]
 categories: ["AI", "Artificial Intelligence", "E‑commerce", "AI Agents", "Retail Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS539_AI_AGENTS_SHOPPING_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

@@ -2,7 +2,7 @@
 title: "browserslist-useragent-regexp compiles Browserslist queries to regex for client‑side UA detection"
 slug: "browserslist-useragent-regexp-compiles-browserslist-queries-to-regex-for-clientside-ua-detection"
 description: "A new utility, browserslist-useragent-regexp, compiles a Browserslist query into a regular expression that can be used to test browser user‑agent strings on the client."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [browserslist, regex, clientside, webperformance]
 categories: ["AI", "Web Development", "Front-End Tools", "JavaScript", "Build Tools"]
 image: "https://avatars.githubusercontent.com/u/37521022?v=4"

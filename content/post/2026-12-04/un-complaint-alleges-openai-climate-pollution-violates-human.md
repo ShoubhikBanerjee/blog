@@ -2,7 +2,7 @@
 title: "UN complaint alleges OpenAI climate pollution violates human rights"
 slug: "un-complaint-alleges-openai-climate-pollution-violates-human-rights"
 description: "A new complaint filed with the United Nations Human Rights Council alleges that OpenAI is failing to prevent 'human rights harms' caused by the climate impact of its energy-intensive data centers...."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [OpenAI, HumanRights, ClimateChange, UN, Sustainability]
 categories: ["AI", "AI Ethics", "Climate Change", "Corporate Responsibility", "Legal & Policy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/STK155_OPEN_AI_CVirginia__A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

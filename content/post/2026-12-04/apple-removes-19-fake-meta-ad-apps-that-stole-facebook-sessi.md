@@ -2,7 +2,7 @@
 title: "Apple Removes 19 Fake Meta Ad Apps That Stole Facebook Sessions"
 slug: "apple-removes-19-fake-meta-ad-apps-that-stole-facebook-sessions"
 description: "Apple has removed 19 fake ad management apps from the App Store that impersonated Meta's Ad Manager to steal access to Facebook accounts. The apps were designed to look like legitimate business tools..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [Apple, Meta, Cybersecurity, AppStore, Malware]
 categories: ["AI", "Cybersecurity", "Mobile Security", "Threat Intelligence", "Social Engineering"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/03/apple.jpg"

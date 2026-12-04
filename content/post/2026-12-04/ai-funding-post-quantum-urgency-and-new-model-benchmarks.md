@@ -2,7 +2,7 @@
 title: "AI Funding, Post-Quantum Urgency, and New Model Benchmarks"
 slug: "ai-funding-post-quantum-urgency-and-new-model-benchmarks"
 description: "This update covers major funding rounds for Cognition and Baseten, the joint industry endorsement of US government post-quantum cryptography guidance, and benchmark results for new open and frontier..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [AIFunding, PostQuantum, LargeLanguageModels, Benchmarks, Cognition, Baseten]
 categories: ["AI", "AI Funding", "Cryptographic Security", "AI Agents", "Model Benchmarks"]
 image: "https://latent.space/og/card/post/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/b32c0d961e849d045efb2fec6b17b58e76899c85964531a9b4169d5bfe3ab71d.png"

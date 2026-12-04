@@ -2,7 +2,7 @@
 title: "DSPy Optimizer Raises Accuracy by Up to 49 Points"
 slug: "dspy-optimizer-raises-accuracy-by-up-to-49-points"
 description: "DSPy introduces `SideQuestions`, an optimizer for programs using system one models like Jev. It raises accuracy by up to 49 points, at about twice the cost per call and 1.0 to 1.2 times the latency."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [DSPy, SideQuestions, SystemOneModels, AI, Optimizer]
 categories: ["AI", "Machine Learning", "AI Agents", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/233113908?v=4"

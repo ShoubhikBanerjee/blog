@@ -2,7 +2,7 @@
 title: "Alibaba Qwen Team Releases Qwen4-35B-A3B Multimodal MoE Model"
 slug: "alibaba-qwen-team-releases-qwen4-35b-a3b-multimodal-moe-model"
 description: "The Alibaba Qwen Team has released Qwen4-35B-A3B on Hugging Face, a natively multimodal Mixture-of-Experts model featuring a 1M token context window and Apache-2.0 licensing."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [Qwen, MachineLearning, Multimodal, HuggingFace, MoE]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Computer Vision"]
 image: "https://huggingface.co/blog/assets/qwen4/thumbnail.png"

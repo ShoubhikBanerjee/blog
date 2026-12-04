@@ -2,7 +2,7 @@
 title: "Open Multilingual Construction Cost Database Released for AI Agents"
 slug: "open-multilingual-construction-cost-database-released-for-ai-agents"
 description: "An open multilingual construction cost database has been released, providing over 55,000 work items and 27,000 resources across 30 regions. The dataset is designed to support AI agents and automation..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [AIagents, ConstructionTech, OpenData, Qdrant, n8n, CostEstimation]
 categories: ["AI", "AI Agents", "Construction Tech", "Open Data", "Automation"]
 image: "https://avatars.githubusercontent.com/u/94158709?v=4"

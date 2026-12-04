@@ -2,7 +2,7 @@
 title: "HEX releases 2.4B model and cross-embodiment humanoid training data"
 slug: "hex-releases-2-4b-model-and-cross-embodiment-humanoid-training-data"
 description: "HEX, a whole-body vision-language-action framework for full-sized humanoid robots, has released an improved model checkpoint and made all pretraining and fine-tuning datasets available. The 2.4B..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [HumanoidRobotics, VisionLanguageAction, HEX, CrossEmbodiment, QwenVL]
 categories: ["AI", "Robotics", "Machine Learning", "Computer Vision", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/217879969?v=4"

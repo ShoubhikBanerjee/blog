@@ -2,7 +2,7 @@
 title: "Grok Bot 1.0 automates workflow handoffs between chat and coding agents"
 slug: "grok-bot-1-0-automates-workflow-handoffs-between-chat-and-coding-agents"
 description: "Grok Bot 1.0, developed by Matt Palmer and Lauren Tan at Cursor, is an AI agent that integrates with team knowledge bases and communication tools to automate workflow handoffs. The system is designed..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [GrokBot, AIagents, Cursor, Automation, Workflow]
 categories: ["AI", "AI Agents", "Developer Tools", "Automation", "Generative AI"]
 image: "https://latent.space/og/card/post/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/169a23e5c5df9fdf55c2e0afbf3aa21c8ac1e6ac93a6a278d2d7392881db37a3.png"

@@ -2,7 +2,7 @@
 title: "Google Announces Pillowfort, an Experimental AI-Powered Game Creation Tool"
 slug: "google-announces-pillowfort-an-experimental-ai-powered-game-creation-tool"
 description: "Google has announced a new experimental AI game-making tool called Pillowfort, which is designed for 'co-creation with AI.' The tool enables users to build, iterate on, and publish both 2D and 3D..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [Google, Pillowfort, Gemini, GameDev, GenerativeAI]
 categories: ["AI", "Artificial Intelligence", "Generative AI", "Game Development"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/videoframe_28221.png?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"

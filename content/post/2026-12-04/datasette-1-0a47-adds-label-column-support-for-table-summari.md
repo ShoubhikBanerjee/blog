@@ -2,7 +2,7 @@
 title: "Datasette 1.0a47 adds label column support for table summaries"
 slug: "datasette-1-0a47-adds-label-column-support-for-table-summaries"
 description: "The Datasette project released version 1.0a47, introducing a new feature that allows users to set a 'label column' for a database table. This addition enables Datasette to determine which columns to..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [Datasette, DatabaseTools, SQLite, Python, WebTools]
 categories: ["AI", "Database Tools", "Developer Tools", "Open Source", "Data Management"]
 image: "https://img.youtube.com/vi/i3dfR7xm3iI/maxresdefault.jpg"

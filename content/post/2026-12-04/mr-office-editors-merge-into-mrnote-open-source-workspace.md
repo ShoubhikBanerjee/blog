@@ -2,7 +2,7 @@
 title: "MR Office editors merge into MRNote open-source workspace"
 slug: "mr-office-editors-merge-into-mrnote-open-source-workspace"
 description: "The open-source editors previously known as MR Office are now part of MRNote, with development continuing in the MRNote AI workspace. The new repository at github.com/mrnote-ai/MRNote carries these..."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [OpenSource, AIProductivity, OfficeSuite, MCP, WebDev]
 categories: ["AI", "Productivity", "Open Source", "AI Assistants", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/225383926?v=4"

@@ -2,7 +2,7 @@
 title: "Selfhost AI offers one-command installer for self-hosted AI stack"
 slug: "selfhost-ai-offers-one-command-installer-for-self-hosted-ai-stack"
 description: "Selfhost AI is a Docker Compose installer that deploys a private AI homelab consisting of 30+ open-source AI and automation tools on your own server using a single command."
-date: 2026-12-04T12:07:14+05:30
+date: 2026-12-04T22:07:22+05:30
 tags: [SelfHosting, OpenSourceAI, Docker, LocalLLM, Automation]
 categories: ["AI", "AI Infrastructure", "Self-Hosting", "Workflow Automation", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/11432603?v=4"
