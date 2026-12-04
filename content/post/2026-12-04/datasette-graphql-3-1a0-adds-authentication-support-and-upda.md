@@ -2,7 +2,7 @@
 title: "Datasette GraphQL 3.1a0 adds authentication support and updated GraphiQL"
 slug: "datasette-graphql-3-1a0-adds-authentication-support-and-updated-graphiql"
 description: "datasette-graphql 3.1a0 has been released. This Datasette plugin provides an automatic GraphQL API for SQLite databases. The new version introduces improvements to authentication handling and..."
-date: 2026-12-04T06:10:02+05:30
+date: 2026-12-04T12:07:14+05:30
 tags: [Datasette, GraphQL, SQLite, GraphiQL, Authentication]
 categories: ["AI", "Databases", "API Development", "Developer Tools"]
 author: "Shoubhik Banerjee"

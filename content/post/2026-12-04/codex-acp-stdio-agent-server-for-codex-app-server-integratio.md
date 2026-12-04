@@ -2,7 +2,7 @@
 title: "codex-acp: stdio Agent Server for Codex App Server Integration"
 slug: "codex-acp-stdio-agent-server-for-codex-app-server-integration"
 description: "codex-acp is a stdio ACP agent server that starts the Codex App Server, translates ACP requests into Codex operations, and maps Codex events back to the client. It supports multiple authentication..."
-date: 2026-12-04T06:10:02+05:30
+date: 2026-12-04T12:07:14+05:30
 tags: [codexacp, ACP, AIAgents, stdio, MCP]
 categories: ["AI", "AI Agents", "Developer Tools", "Large Language Models", "Software Architecture"]
 image: "https://avatars.githubusercontent.com/u/235308037?v=4"

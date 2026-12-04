@@ -2,7 +2,7 @@
 title: "Critical vBulletin RCE Flaw Patched Before Public Disclosure"
 slug: "critical-vbulletin-rce-flaw-patched-before-public-disclosure"
 description: "A critical remote code execution vulnerability in vBulletin forum software has been identified and patched. The flaw, dubbed vBulletin2Shell, allows unauthenticated attackers to execute PHP functions..."
-date: 2026-12-04T06:10:02+05:30
+date: 2026-12-04T12:07:14+05:30
 tags: [vBulletin, Cybersecurity, RCE, Vulnerability, PHP]
 categories: ["AI", "Cybersecurity", "Vulnerability Management", "Web Security", "Software Development"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/07/28/vbulletin.jpg"

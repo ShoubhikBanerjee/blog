@@ -2,7 +2,7 @@
 title: "LinkedIn AI-generated post detection rises to 42 percent in July"
 slug: "linkedin-ai-generated-post-detection-rises-to-42-percent-in-july"
 description: "GPTZero data indicates that the percentage of LinkedIn posts detected as entirely written with AI increased from about 30 percent in March to 42 percent in July, according to Bloomberg reports."
-date: 2026-12-04T06:10:02+05:30
+date: 2026-12-04T12:07:14+05:30
 tags: [LinkedIn, AIDetection, ContentModeration, GPTZero, AISlop]
 categories: ["AI", "AI Safety", "Social Media", "Content Moderation", "Generative AI"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS533_AI_AGENTS_HACKING_D_54a015.png?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

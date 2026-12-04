@@ -2,7 +2,7 @@
 title: "American Bar Association Website Offline Due to AI-Powered Malicious Activity"
 slug: "american-bar-association-website-offline-due-to-ai-powered-malicious-activity"
 description: "The American Bar Association (ABA) has taken its website offline in response to what it describes as AI-powered malicious activity, a disruption that has now lasted more than a week. The organization..."
-date: 2026-12-04T06:10:02+05:30
+date: 2026-12-04T12:07:14+05:30
 tags: [ABA, Cybersecurity, AIPoweredAttacks, DataBreach, LegalTech]
 categories: ["AI", "Cybersecurity", "Legal", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/03/aba-attack.jpg"

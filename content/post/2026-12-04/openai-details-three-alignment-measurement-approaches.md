@@ -2,7 +2,7 @@
 title: "OpenAI details three alignment measurement approaches"
 slug: "openai-details-three-alignment-measurement-approaches"
 description: "OpenAI has outlined three primary approaches to alignment measurement: measuring known risks through static evaluations, understanding behavior in production environments, and using AI agents to..."
-date: 2026-12-04T06:10:02+05:30
+date: 2026-12-04T12:07:14+05:30
 tags: [OpenAI, AIAlignment, SafetyResearch, ModelEvals, AgenticAI]
 categories: ["AI", "AI Safety", "Machine Learning", "AI Agents", "Model Evaluation"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill"
