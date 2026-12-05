@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Clawker on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/clawker/</link><description>Recent content in Clawker on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 18:06:40 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/clawker/index.xml" rel="self" type="application/rss+xml"/><item><title>Clawker releases open-source sandbox for isolated AI coding agents</title><link>https://shoubhikbanerjee.github.io/blog/p/clawker-releases-open-source-sandbox-for-isolated-ai-coding-agents/</link><pubDate>Sat, 05 Dec 2026 18:06:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/clawker-releases-open-source-sandbox-for-isolated-ai-coding-agents/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/8697299?v=4" alt="Featured image of post Clawker releases open-source sandbox for isolated AI coding agents" /&gt;&lt;h1 id="clawker-releases-open-source-sandbox-for-isolated-ai-coding-agents"&gt;Clawker releases open-source sandbox for isolated AI coding agents
+&lt;/h1&gt;&lt;p&gt;Clawker is a free, open-source, self-hosted AI coding agent sandbox that runs agent harnesses like Claude Code and Codex in isolated Docker containers on macOS or Linux hosts.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Clawker provides a CLI for running coding agents in an isolated environment. It ships with embedded harness bundles for Claude Code and OpenAI Codex, and allows users to add other coding-agent CLIs by authoring a bundle. The tool uses the moby SDK rather than passing commands directly to the Docker CLI.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system operates on a per-host control plane and per-container supervision model:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Control Plane:&lt;/strong&gt; A &lt;code&gt;clawker-controlplane&lt;/code&gt; container runs as a long-lived supervisor, managing firewall lifecycle, eBPF program lifetime, agent identity registry, and the command channel to every agent&amp;rsquo;s &lt;code&gt;clawkerd&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Per-Container Supervision:&lt;/strong&gt; Each container runs a &lt;code&gt;clawkerd&lt;/code&gt; daemon as PID 1, which handles signal forwarding, drops privileges to the unprivileged &lt;code&gt;clawker&lt;/code&gt; user, and supervises the harness for the container&amp;rsquo;s lifetime.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Image Building:&lt;/strong&gt; No Dockerfile is required. Images build on a pinned Debian substrate with common tools (git, curl, vim, zsh, ripgrep) preinstalled. A shared per-project base image carries build packages, language stacks (go, node, python, rust, java, ruby, cpp, dotnet), and custom instructions, with a thin per-harness image layered on top.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Security and isolation are enforced through a dedicated Docker network and an L4-L7 firewall stack:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Network Isolation:&lt;/strong&gt; All containers run in the &lt;code&gt;clawker-net&lt;/code&gt; network. Inside this network, an agent can only reach the firewall and the control plane, never another agent. The container never connects to the host proxy directly; &lt;code&gt;clawkerd&lt;/code&gt; sends requests to the control plane, which authorizes them and relays them via an mTLS stream to the host proxy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Firewall Rules:&lt;/strong&gt; eBPF cgroup programs allow only TCP stream and UDP datagram sockets. Raw, ICMP, SCTP, UDP-Lite, MPTCP, and SEQPACKET sockets are denied at creation. Unlisted domains never resolve via a custom CoreDNS (NXDOMAIN). Allowed traffic goes through Envoy, which terminates TLS with per-domain MITM certificates for HTTPS, WebSocket, and HTTP/3 rules. Native IPv6 is denied, while IPv4 and IPv4-mapped IPv6 are routed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Credential Handling:&lt;/strong&gt; Credentials are not copied into the container. Users authenticate once inside the container using browser flows proxied to the host, with logins persisting in the harness&amp;rsquo;s config volume. SSH and GPG agent forwarding from the host is supported via muxrpc for zero-config access to private repositories and commit signing.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Clawker is available as a free, open-source tool. It supports bind or snapshot workspace modes, allowing users to mount repositories for live editing or copy them for pure isolation. It also offers fresh or copy agent modes to stage host settings, plugins, and skills into the container.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Workspace Modes&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Bind or snapshot repository mounting&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Agent Modes&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Fresh start or staging host settings/plugins&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Environment Variables&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Set or copy env vars and files from host at runtime&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Post-Init Scripts&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Injectable bash script for MCP setup before harness launch&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Command Aliases&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;One-word shortcuts expanded to full clawker invocations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Git Worktrees&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Automatic management via worktree flags in run/create commands&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#Clawker #AIAgents #DevSecOps #Docker #OpenSource&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/schmitthub/clawker" target="_blank" rel="noopener"
+&gt;schmitthub/clawker&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/amurgola/LumaBrowser" target="_blank" rel="noopener"
+&gt;amurgola/LumaBrowser&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

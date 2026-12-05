@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MLInfrastructure on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/mlinfrastructure/</link><description>Recent content in MLInfrastructure on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 04 Dec 2026 22:07:22 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/mlinfrastructure/index.xml" rel="self" type="application/rss+xml"/><item><title>NVIDIA Introduces Tensor Flop Utilization for Production AI Training</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidia-introduces-tensor-flop-utilization-for-production-ai-training/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidia-introduces-tensor-flop-utilization-for-production-ai-training/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/hpc-for-dev-efficiency-tech-blog-sc26-social-1920x1080-5948212-660x370.jpeg" alt="Featured image of post NVIDIA Introduces Tensor Flop Utilization for Production AI Training" /&gt;&lt;h1 id="nvidia-introduces-tensor-flop-utilization-for-production-ai-training"&gt;NVIDIA Introduces Tensor Flop Utilization for Production AI Training
+&lt;/h1&gt;&lt;p&gt;NVIDIA has introduced Tensor Flop Utilization (TFU), a new metric designed to measure AI training efficiency. Unlike previous methods that rely on complex FLOPs formulas, TFU uses GPU telemetry data, allowing it to be collected across large fleets of NVIDIA GPUs without significant performance overhead.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Model FLOPs Utilization (MFU) was originally introduced by Google in the PaLM paper. It is defined as the ratio of observed throughput (tokens per second) to the theoretical maximum throughput of a system running at peak FLOP/s. MFU was proposed as an alternative to Hardware FLOps Utilization (HFU), which measures the device’s achieved FLOPs against its theoretical peak.&lt;/p&gt;
+&lt;p&gt;While MFU is calculated analytically, it faces several challenges in production environments:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It does not account for rematerialization (recomputing activations to save memory), which can make HFU rise without increasing training speed.&lt;/li&gt;
+&lt;li&gt;Peak throughput depends on precision; for example, a GB300 can perform roughly twice as many FP8 FLOPs as FP16 FLOPs.&lt;/li&gt;
+&lt;li&gt;Spec sheets often quote peaks with structured sparsity, which is double the dense figure typically used by workloads.&lt;/li&gt;
+&lt;li&gt;It requires model-specific derivations, which are difficult to maintain as models change frequently during experiments.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In a study of 608 production H100 training jobs, 82 had FLOPs miscalculations, highlighting the difficulty of using formula-based metrics at scale.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;TFU measures the share of a GPU’s peak Tensor Core throughput that a job achieves. Since the vast majority of a GPU’s peak FLOP/s comes from Tensor Cores (dedicated units introduced in the Volta architecture), this provides a direct proxy for performance.&lt;/p&gt;
+&lt;p&gt;The calculation involves two main components:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Tensor Pipe Activity (TPA):&lt;/strong&gt; The fraction of cycles the Tensor Core pipe is busy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Clock Ratio:&lt;/strong&gt; The ratio of the current SM clock to the max reference clock.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Multiplying TPA by the clock ratio estimates the achieved FLOP/s divided by peak FLOP/s. The max reference clock is the specific clock speed used for the GPU’s published peak Tensor Core FLOP/s (1,830 MHz on H100).&lt;/p&gt;
+&lt;h3 id="impact-of-power-and-thermal-limits"&gt;Impact of Power and Thermal Limits
+&lt;/h3&gt;&lt;p&gt;When a GPU hits a power or thermal limit, it lowers its clock. For example, an H100 running at 1,500 MHz with a TPA of 100% reaches only about 82% of its peak (calculated as 1,500 ÷ 1,830).&lt;/p&gt;
+&lt;p&gt;At the job level, TFU is averaged across all GPUs assigned to the job and every sample collected while it runs, excluding missing readings.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;TFU (Tensor Flop Utilization)&lt;/th&gt;
+&lt;th style="text-align: left"&gt;MFU (Model FLOps Utilization)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Source&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;GPU telemetry&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Analytical formula (tokens/s, model config, peak FLOPs)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Precision Dependence&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;None&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Depends on precision (FP8 vs FP16) and sparsity assumptions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Recomputation&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Counts all Tensor Core work, including recomputed/padded matmuls&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Excludes rematerialization (only counts forward/backward passes)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Scalability&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Can be collected across large fleets&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Profiling for detailed FLOP counts adds overhead, limiting production use&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Because TFU counts all Tensor Core work, including recomputed and padded matrix multiplies, it can read higher than MFU. This difference is most noticeable for jobs that use activation checkpointing.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Traditional profiling tools, such as Nsight Compute, can count the FLOPs each kernel executes but add significant overhead, making them suitable for optimizing individual runs rather than monitoring production. TFU removes this dependency on precision and complex model-specific derivations, providing a consistent, low-overhead method to monitor the efficiency of large-scale AI training clusters.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/image3.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/image1-1.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #AICTraining #GPUEfficiency #MLInfrastructure&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/" target="_blank" rel="noopener"
+&gt;Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Retrieval-Augmented Generation on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/retrieval-augmented-generation/</link><description>Recent content in Retrieval-Augmented Generation on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 18:06:40 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/retrieval-augmented-generation/index.xml" rel="self" type="application/rss+xml"/><item><title>DeepRAG implements production-grade Agentic RAG with CRAG and hybrid retrieval</title><link>https://shoubhikbanerjee.github.io/blog/p/deeprag-implements-production-grade-agentic-rag-with-crag-and-hybrid-retrieval/</link><pubDate>Sat, 05 Dec 2026 18:06:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/deeprag-implements-production-grade-agentic-rag-with-crag-and-hybrid-retrieval/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/178989639?v=4" alt="Featured image of post DeepRAG implements production-grade Agentic RAG with CRAG and hybrid retrieval" /&gt;&lt;h1 id="deeprag-implements-production-grade-agentic-rag-with-crag-and-hybrid-retrieval"&gt;DeepRAG implements production-grade Agentic RAG with CRAG and hybrid retrieval
+&lt;/h1&gt;&lt;p&gt;DeepRAG is a production-style Agentic RAG system that implements Corrective Retrieval-Augmented Generation (CRAG) as a LangGraph 1.x state machine. The system operates through a defined flow: retrieve, grade evidence, generate, and verify, with mechanisms for query-rewrite re-retrieval on evidence gaps and feedback-driven regeneration on answer defects.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;State Machine Logic&lt;/strong&gt;: Built on LangGraph 1.x StateGraph, the system uses declarative routing to create a self-correcting state machine with the path: entry → pre_rewrite → retrieve → grade → generate → verify.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Corrective Mechanisms&lt;/strong&gt;: When evidence gaps occur, the system performs corrective query rewriting that carries failure reasons, tried evidence, and history. For answer defects, it triggers regeneration carrying verifier feedback.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Refusal Calibration&lt;/strong&gt;: A rerank score threshold (calibrated at 0.30 based on a bimodal distribution) short-circuits low-score evidence, blocking hallucination paths associated with &amp;ldquo;low-score evidence hard answers.&amp;rdquo;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hybrid Retrieval Architecture&lt;/strong&gt;: Combines BGE-M3 dense vectors with Qdrant native BM25 sparse vectors, fused via weighted Reciprocal Rank Fusion (RRF). This is followed by Cross-Encoder reranking using BGE-Reranker-v2-M3.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Evaluation Rigor&lt;/strong&gt;: Uses an honest evaluation harness featuring a golden ablation baseline, an independent cross-family LLM judge, and an unanswerable negative set to measure honest-refusal rates.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security and Isolation&lt;/strong&gt;: Enforces mandatory JWT authentication (failing fast if JWT_SECRET is missing) and implements multi-user KB isolation via owner_id. Unresolved kb_ids resolve server-side to &amp;ldquo;public + own private&amp;rdquo; to prevent cross-user retrieval.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;BGE-M3 + Qdrant BM25&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Hybrid sparse/dense retrieval fused with weighted RRF&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;BGE-Reranker-v2-M3&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Cross-Encoder reranking with endpoint degradation self-healing&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;PyMuPDF&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Parent-child chunking (small-to-big) preserving page/paragraph blocks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;FastAPI + SSE&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Streaming agent node progress and token output&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Deployment&lt;/strong&gt;: Supports local development with &lt;code&gt;STORAGE_BACKEND=local&lt;/code&gt; and &lt;code&gt;SEED_DEMO=true&lt;/code&gt;, which automatically ingests 48 demo documents on first start.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ingestion&lt;/strong&gt;: Features in-process async ingestion pipelines using OSS presigned direct uploads.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Modes&lt;/strong&gt;: Offers three operational modes: quick (ReAct tools), kb (CRAG retrieval loop), and agent (Planner multi-hop orchestration).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#DeepRAG #AgenticRAG #CRAG #LangGraph #HybridRetrieval&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/wzxsdf/DeepRAG" target="_blank" rel="noopener"
+&gt;wzxsdf/DeepRAG&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>XRAG Framework Adds Orchestrators and Gains ICDE 2026 Acceptance</title><link>https://shoubhikbanerjee.github.io/blog/p/xrag-framework-adds-orchestrators-and-gains-icde-2026-acceptance/</link><pubDate>Tue, 01 Dec 2026 22:12:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/xrag-framework-adds-orchestrators-and-gains-icde-2026-acceptance/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/142860808?v=4" alt="Featured image of post XRAG Framework Adds Orchestrators and Gains ICDE 2026 Acceptance" /&gt;&lt;h1 id="xrag-framework-adds-orchestrators-and-gains-icde-2026-acceptance"&gt;XRAG Framework Adds Orchestrators and Gains ICDE 2026 Acceptance
+&lt;/h1&gt;&lt;p&gt;XRAG, a benchmarking framework designed to evaluate the foundational components of advanced Retrieval-Augmented Generation (RAG) systems, has received a new update. The framework&amp;rsquo;s paper was accepted by ICDE 2026, and recent developments include the addition of orchestrators to support agentic RAG methods.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;XRAG provides insights into how different configurations and components impact the overall performance of RAG systems by dissecting and analyzing each core module. It supports multiple evaluation dimensions, including LLM-based evaluation, deep evaluation, and traditional metrics. The framework allows for the evaluation of retrieval quality, response faithfulness, and answer correctness.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The framework features a modular design with pluggable components for retrievers, embeddings, and LLMs. It supports various retrieval methods, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Vector-based semantic search&lt;/li&gt;
+&lt;li&gt;BM25-based retrieval&lt;/li&gt;
+&lt;li&gt;Tree-structured retrieval&lt;/li&gt;
+&lt;li&gt;Keyword-based retrieval&lt;/li&gt;
+&lt;li&gt;Document summary retrieval&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Orchestrators are used to organize and manage the execution logic and workflow of RAG components, enabling agentic RAG methods. The framework includes five types of orchestrators: sequential, conditional, iterative, parallel, and hybrid.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;XRAG integrates with various models and provides diverse evaluation metrics:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Traditional Metrics:&lt;/strong&gt; F1, EM, MRR, Hit@K, MAP, NDCG&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LLM-based Metrics:&lt;/strong&gt; Faithfulness, Relevancy, Correctness&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Deep Evaluation Metrics:&lt;/strong&gt; Contextual Precision/Recall, Hallucination, Bias&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The framework supports seamless integration with OpenAI models and local models such as Qwen and LLaMA. It also includes built-in evaluation models like LlamaIndex and DeepEval, along with custom metrics. Users can utilize a command-line interface with rich options or a web UI for interactive evaluation.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Recent updates to the XRAG ecosystem include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;2026-02-24: Paper accepted by ICDE 2026.&lt;/li&gt;
+&lt;li&gt;2025-11-18: Addition of the SIM-rag orchestrator.&lt;/li&gt;
+&lt;li&gt;2025-11-05: Addition of self-rag and adaptive-rag orchestrators.&lt;/li&gt;
+&lt;li&gt;2025-07-18: Addition of Text Splitters, including SemanticSplitterNodeParser, SentenceSplitterNodeParser, and SentenceWindowNodeParser.&lt;/li&gt;
+&lt;li&gt;2025-01-09: API support added, allowing XRAG to be used as a backend service.&lt;/li&gt;
+&lt;li&gt;2025-01-06: Ollama LLM support added.&lt;/li&gt;
+&lt;li&gt;2025-01-05: Generate command added to create QA pairs from document folders.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#RAG #Benchmarking #ICDE #LLM #Orchestrators&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/DocAILab/XRAG" target="_blank" rel="noopener"
+&gt;DocAILab/XRAG&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

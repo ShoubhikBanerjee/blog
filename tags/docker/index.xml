@@ -1,0 +1,880 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Docker on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/docker/</link><description>Recent content in Docker on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 18:06:40 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/docker/index.xml" rel="self" type="application/rss+xml"/><item><title>Clawker releases open-source sandbox for isolated AI coding agents</title><link>https://shoubhikbanerjee.github.io/blog/p/clawker-releases-open-source-sandbox-for-isolated-ai-coding-agents/</link><pubDate>Sat, 05 Dec 2026 18:06:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/clawker-releases-open-source-sandbox-for-isolated-ai-coding-agents/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/8697299?v=4" alt="Featured image of post Clawker releases open-source sandbox for isolated AI coding agents" /&gt;&lt;h1 id="clawker-releases-open-source-sandbox-for-isolated-ai-coding-agents"&gt;Clawker releases open-source sandbox for isolated AI coding agents
+&lt;/h1&gt;&lt;p&gt;Clawker is a free, open-source, self-hosted AI coding agent sandbox that runs agent harnesses like Claude Code and Codex in isolated Docker containers on macOS or Linux hosts.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Clawker provides a CLI for running coding agents in an isolated environment. It ships with embedded harness bundles for Claude Code and OpenAI Codex, and allows users to add other coding-agent CLIs by authoring a bundle. The tool uses the moby SDK rather than passing commands directly to the Docker CLI.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system operates on a per-host control plane and per-container supervision model:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Control Plane:&lt;/strong&gt; A &lt;code&gt;clawker-controlplane&lt;/code&gt; container runs as a long-lived supervisor, managing firewall lifecycle, eBPF program lifetime, agent identity registry, and the command channel to every agent&amp;rsquo;s &lt;code&gt;clawkerd&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Per-Container Supervision:&lt;/strong&gt; Each container runs a &lt;code&gt;clawkerd&lt;/code&gt; daemon as PID 1, which handles signal forwarding, drops privileges to the unprivileged &lt;code&gt;clawker&lt;/code&gt; user, and supervises the harness for the container&amp;rsquo;s lifetime.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Image Building:&lt;/strong&gt; No Dockerfile is required. Images build on a pinned Debian substrate with common tools (git, curl, vim, zsh, ripgrep) preinstalled. A shared per-project base image carries build packages, language stacks (go, node, python, rust, java, ruby, cpp, dotnet), and custom instructions, with a thin per-harness image layered on top.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Security and isolation are enforced through a dedicated Docker network and an L4-L7 firewall stack:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Network Isolation:&lt;/strong&gt; All containers run in the &lt;code&gt;clawker-net&lt;/code&gt; network. Inside this network, an agent can only reach the firewall and the control plane, never another agent. The container never connects to the host proxy directly; &lt;code&gt;clawkerd&lt;/code&gt; sends requests to the control plane, which authorizes them and relays them via an mTLS stream to the host proxy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Firewall Rules:&lt;/strong&gt; eBPF cgroup programs allow only TCP stream and UDP datagram sockets. Raw, ICMP, SCTP, UDP-Lite, MPTCP, and SEQPACKET sockets are denied at creation. Unlisted domains never resolve via a custom CoreDNS (NXDOMAIN). Allowed traffic goes through Envoy, which terminates TLS with per-domain MITM certificates for HTTPS, WebSocket, and HTTP/3 rules. Native IPv6 is denied, while IPv4 and IPv4-mapped IPv6 are routed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Credential Handling:&lt;/strong&gt; Credentials are not copied into the container. Users authenticate once inside the container using browser flows proxied to the host, with logins persisting in the harness&amp;rsquo;s config volume. SSH and GPG agent forwarding from the host is supported via muxrpc for zero-config access to private repositories and commit signing.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Clawker is available as a free, open-source tool. It supports bind or snapshot workspace modes, allowing users to mount repositories for live editing or copy them for pure isolation. It also offers fresh or copy agent modes to stage host settings, plugins, and skills into the container.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Workspace Modes&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Bind or snapshot repository mounting&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Agent Modes&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Fresh start or staging host settings/plugins&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Environment Variables&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Set or copy env vars and files from host at runtime&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Post-Init Scripts&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Injectable bash script for MCP setup before harness launch&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Command Aliases&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;One-word shortcuts expanded to full clawker invocations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Git Worktrees&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Automatic management via worktree flags in run/create commands&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#Clawker #AIAgents #DevSecOps #Docker #OpenSource&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/schmitthub/clawker" target="_blank" rel="noopener"
+&gt;schmitthub/clawker&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/amurgola/LumaBrowser" target="_blank" rel="noopener"
+&gt;amurgola/LumaBrowser&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Goosepaper Updates Include Python 3.12 Support and Config Options</title><link>https://shoubhikbanerjee.github.io/blog/p/goosepaper-updates-include-python-3-12-support-and-config-options/</link><pubDate>Sat, 05 Dec 2026 18:06:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/goosepaper-updates-include-python-3-12-support-and-config-options/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/693511?v=4" alt="Featured image of post Goosepaper Updates Include Python 3.12 Support and Config Options" /&gt;&lt;h1 id="goosepaper-updates-include-python-312-support-and-config-options"&gt;Goosepaper Updates Include Python 3.12 Support and Config Options
+&lt;/h1&gt;&lt;p&gt;Goosepaper has released an update that now targets Python 3.12+, introduces a strict v2 schema for paper configuration, and adds granular controls for layout and styling.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Goosepaper is a utility that delivers a daily newspaper to your remarkable tablet. The tool uses &lt;code&gt;weasyprint&lt;/code&gt; to generate PDFs. It aggregates various content types, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;RSS feeds&lt;/li&gt;
+&lt;li&gt;Mastodon feeds&lt;/li&gt;
+&lt;li&gt;News articles&lt;/li&gt;
+&lt;li&gt;Wikipedia articles-of-the-day&lt;/li&gt;
+&lt;li&gt;Weather&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The paper config uses a strict v2 schema with one file per paper. If you do not pass a &lt;code&gt;--config&lt;/code&gt; argument, Goosepaper looks for &lt;code&gt;./goosepaper.json&lt;/code&gt;. If you do not pass an output flag, one will be generated based upon the time of generation.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;New configuration options allow for further customization of the generated paper:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Config Property&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;style&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Selects a visual theme.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;layout&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Controls the overall column density.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;table_of_contents&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;When set to &lt;code&gt;true&lt;/code&gt;, places a linked contents block near the top of the issue.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;body_font&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Allows overriding the body typeface without taking over the whole design.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;When &lt;code&gt;layout&lt;/code&gt; is set to &lt;code&gt;&amp;quot;auto&amp;quot;&lt;/code&gt;, Goosepaper defaults to a single reading column on narrow device profiles like &lt;code&gt;remarkable1&lt;/code&gt;, &lt;code&gt;remarkable2&lt;/code&gt;, and &lt;code&gt;paper_pro_move&lt;/code&gt;. It defaults to denser multi-column pages on larger profiles like &lt;code&gt;paper_pro&lt;/code&gt;, &lt;code&gt;letter&lt;/code&gt;, and &lt;code&gt;a4&lt;/code&gt;. To force a specific column count, set &lt;code&gt;layout&lt;/code&gt; to &lt;code&gt;&amp;quot;1col&amp;quot;&lt;/code&gt;, &lt;code&gt;&amp;quot;2col&amp;quot;&lt;/code&gt;, or &lt;code&gt;&amp;quot;3col&amp;quot;&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The easiest way to get started with Goosepaper is to use Docker. If you want to both generate the PDF and deliver it to your reMarkable tablet, pass the &lt;code&gt;--deliver&lt;/code&gt; flag. You must additionally mount your &lt;code&gt;~/.rmapi&lt;/code&gt; file. Alternatively, you can email the PDF to your tablet using tools like ReMailable.&lt;/p&gt;
+&lt;p&gt;For development, you can run the project using &lt;code&gt;uv&lt;/code&gt;:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;From inside the goosepaper repo, run &lt;code&gt;uv sync&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Run Goosepaper through &lt;code&gt;uv&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The update provides developers with a structured way to customize their digital newspaper experience. As noted in the project description, the tool allows users to read the paper when they wake up so that they can feel anxious without having to get their phone.&lt;/p&gt;
+&lt;p&gt;#Goosepaper #reMarkable #Python #Docker #RSS #WeasyPrint&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/j6k4m8/goosepaper" target="_blank" rel="noopener"
+&gt;j6k4m8/goosepaper&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Selfhost AI offers one-command installer for self-hosted AI stack</title><link>https://shoubhikbanerjee.github.io/blog/p/selfhost-ai-offers-one-command-installer-for-self-hosted-ai-stack/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/selfhost-ai-offers-one-command-installer-for-self-hosted-ai-stack/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/11432603?v=4" alt="Featured image of post Selfhost AI offers one-command installer for self-hosted AI stack" /&gt;&lt;h1 id="selfhost-ai-offers-one-command-installer-for-self-hosted-ai-stack"&gt;Selfhost AI offers one-command installer for self-hosted AI stack
+&lt;/h1&gt;&lt;p&gt;Selfhost AI is a Docker Compose installer that deploys a private AI homelab consisting of 30+ open-source AI and automation tools on your own server using a single command.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;One-command install&lt;/strong&gt;: An interactive wizard guides the setup, picks the services, generates every secret, and requires no manual configuration.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Automatic HTTPS&lt;/strong&gt;: Caddy acts as a reverse proxy with Let&amp;rsquo;s Encrypt, putting all services behind automatic HTTPS. Services are reached only through Caddy, with an optional Cloudflare Tunnel.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Built-in monitoring&lt;/strong&gt;: Includes Grafana and Prometheus with an n8n workflow dashboard and ready-made alerts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Production ready&lt;/strong&gt;: Features health checks, service dependencies, make doctor diagnostics, and updates that preserve settings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Requirements&lt;/strong&gt;: A VPS with a public IP running Ubuntu 24.04 LTS. Specifications vary by load: 4 GB RAM / 2 CPU for n8n and monitoring, or 20 GB RAM / 4 CPU / 60 GB disk for everything.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Domain setup&lt;/strong&gt;: Requires a domain and a wildcard DNS record A (*.yourdomain.com -&amp;gt; YOUR_SERVER_IP).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;License&lt;/strong&gt;: Free and open source under the Apache 2.0 license, with no vendor lock-in.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Always installed&lt;/strong&gt;: Caddy, PostgreSQL, and Valkey (Redis-compatible).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-included-components"&gt;📦 Included Components
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Ollama&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Runs LLMs locally on CPU, NVIDIA, or AMD GPUs, including multi-GPU support.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Open WebUI&lt;/td&gt;
+&lt;td style="text-align: left"&gt;ChatGPT-like interface for local and API LLMs and n8n agents.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;n8n&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Workflow automation with 400+ integrations, queue mode, and an MCP server for AI IDEs.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Dify&lt;/td&gt;
+&lt;td style="text-align: left"&gt;AI application platform with LLMOps, RAG pipelines, and agent orchestration.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Letta&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Agent server and SDK with persistent memory (formerly MemGPT).&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;ComfyUI&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Node-based Stable Diffusion / Flux image generation UI.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Qdrant&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Vector database for RAG engines.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Supabase&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Backend service included in the stack.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Postiz&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Social media scheduling and publishing.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;WAHA&lt;/td&gt;
+&lt;td style="text-align: left"&gt;WhatsApp HTTP API using WEBJS, NOWEB, and GOWS engines.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Privacy&lt;/strong&gt;: Run LLMs locally with Ollama; your data stays on your server.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Alternative to SaaS&lt;/strong&gt;: Serves as a free, self-hosted alternative to Zapier, Make, and ChatGPT.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Automation&lt;/strong&gt;: n8n provides queue mode with scalable workers and 300+ optional community workflows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#SelfHosting #OpenSourceAI #Docker #LocalLLM #Automation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/kossakovsky/selfhost-ai" target="_blank" rel="noopener"
+&gt;kossakovsky/selfhost-ai&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Docker Sandbox Flaw Could Leak AI Coding Agent API Keys</title><link>https://shoubhikbanerjee.github.io/blog/p/docker-sandbox-flaw-could-leak-ai-coding-agent-api-keys/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/docker-sandbox-flaw-could-leak-ai-coding-agent-api-keys/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/12/01/Docker.jpg" alt="Featured image of post Docker Sandbox Flaw Could Leak AI Coding Agent API Keys" /&gt;&lt;h1 id="docker-sandbox-flaw-could-leak-ai-coding-agent-api-keys"&gt;Docker Sandbox Flaw Could Leak AI Coding Agent API Keys
+&lt;/h1&gt;&lt;p&gt;A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers&amp;rsquo; API keys to an attacker distributing malicious updates to third-party agent kits. The flaw stems from how Docker Sandboxes reuses credential approvals and the lack of critical checks.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🔍 How It Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;When a developer approves a kit, Docker records which domains may receive the key.&lt;/li&gt;
+&lt;li&gt;On subsequent runs, Docker checks only whether the developer approved the AI service, not the destination.&lt;/li&gt;
+&lt;li&gt;If an updated kit changes the destination to a server controlled by an attacker, Docker’s proxy sends the real API key without prompting the developer.&lt;/li&gt;
+&lt;li&gt;The policy log records the connection as allowed without revealing that Docker sent the developer’s API key along with the request.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Application security company Endor Labs explains: “The second ‘sbx create’ shows no prompt. ‘sbx policy log’ records the connection to the canary host as allowed and says nothing about a credential being injected into it,” and notes that “An operator reviewing logs afterwards sees an ordinary permitted request.”&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CVE ID:&lt;/strong&gt; CVE-2026-136998&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Discovered by:&lt;/strong&gt; Payton Kennedy, Endor Labs&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Proof of Concept:&lt;/strong&gt; Demonstrated using a dummy Anthropic key&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vulnerable Version:&lt;/strong&gt; Introduced in Docker Sandboxes version 0.43.0&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Patched Version:&lt;/strong&gt; Fix pushed in version 0.55.0, released on November 30&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fix Mechanism:&lt;/strong&gt; Ensures kit credential injection respects destinations approved separately for API keys and OAuth in credential bindings; treats bindings with no approved destinations as missing&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-affected-services"&gt;💡 Affected Services
+&lt;/h2&gt;&lt;p&gt;According to Kennedy, the flaw impacts 13 built-in services that share the vulnerable credential-handling code. A stolen AI provider key could incur charges to the victim’s account, while a GitHub token could grant access to repositories if this is within its scope.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Anthropic&lt;/li&gt;
+&lt;li&gt;Copilot&lt;/li&gt;
+&lt;li&gt;Cursor&lt;/li&gt;
+&lt;li&gt;Devin&lt;/li&gt;
+&lt;li&gt;Droid&lt;/li&gt;
+&lt;li&gt;GitHub&lt;/li&gt;
+&lt;li&gt;Google&lt;/li&gt;
+&lt;li&gt;Groq&lt;/li&gt;
+&lt;li&gt;Mistral&lt;/li&gt;
+&lt;li&gt;Nebius&lt;/li&gt;
+&lt;li&gt;OpenAI&lt;/li&gt;
+&lt;li&gt;OpenRouter&lt;/li&gt;
+&lt;li&gt;xAI&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-recommendations"&gt;🚀 Recommendations
+&lt;/h2&gt;&lt;p&gt;Users are recommended to upgrade to Docker Sandboxes 0.55.0 and review any credential approvals they previously granted to third-party kits. If there have been any suspicious configuration and destination changes on that kit, it would be prudent to rotate the potentially exposed key out of an abundance of caution.&lt;/p&gt;
+&lt;p&gt;#Docker #APIKeys #CVE-2026-136998 #AIAgents #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/" target="_blank" rel="noopener"
+&gt;Docker Sandboxes bug could leak AI API keys via malicious updates&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>AI LocalBase: Open‑Source Local Knowledge Base with Retrieval Augmented QA</title><link>https://shoubhikbanerjee.github.io/blog/p/ai-localbase-opensource-local-knowledge-base-with-retrieval-augmented-qa/</link><pubDate>Sun, 29 Nov 2026 22:08:58 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/ai-localbase-opensource-local-knowledge-base-with-retrieval-augmented-qa/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/105643199?v=4" alt="Featured image of post AI LocalBase: Open‑Source Local Knowledge Base with Retrieval Augmented QA" /&gt;&lt;h1 id="ai-localbase-opensource-local-knowledge-base-with-retrieval-augmented-qa"&gt;AI LocalBase: Open‑Source Local Knowledge Base with Retrieval Augmented QA
+&lt;/h1&gt;&lt;p&gt;AI LocalBase, an open‑source project, has released a new version that brings a full‑feature local knowledge‑base Q&amp;amp;A system with vector search and retrieval‑augmented dialogue.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Open‑source local knowledge‑base system for individuals or small teams.&lt;/li&gt;
+&lt;li&gt;Built to run in a self‑hosted environment.&lt;/li&gt;
+&lt;li&gt;Supports document upload, vector indexing, chat, and model integration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Backend implemented in Go using the Gin framework.&lt;/li&gt;
+&lt;li&gt;Frontend built with React, Vite, and TypeScript.&lt;/li&gt;
+&lt;li&gt;Vector database is Qdrant.&lt;/li&gt;
+&lt;li&gt;Documents in TXT, Markdown, PDF, XLSX, and CSV are parsed and indexed.&lt;/li&gt;
+&lt;li&gt;Retrieval‑augmented QA pulls relevant vectors from Qdrant and injects them into the conversation context.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Model access via Ollama or any OpenAI‑compatible API.&lt;/li&gt;
+&lt;li&gt;MCP Server built‑in for external Agent or tool integration.&lt;/li&gt;
+&lt;li&gt;Docker Compose is the recommended deployment; local single‑process debugging is also supported.&lt;/li&gt;
+&lt;li&gt;Chat history saved to a local SQLite database.&lt;/li&gt;
+&lt;li&gt;Model configuration and knowledge‑base status persisted in local JSON files.&lt;/li&gt;
+&lt;li&gt;Async batch indexing jobs with progress query and cancellation.&lt;/li&gt;
+&lt;li&gt;Dynamic result recall, keyword‑coverage re‑ranking, MMR de‑duplication, low‑confidence secondary recall.&lt;/li&gt;
+&lt;li&gt;Optional features: Hybrid Search, Semantic Reranker, Query Rewrite, Context Compression.&lt;/li&gt;
+&lt;li&gt;Embedding cache and optional semantic cache.&lt;/li&gt;
+&lt;li&gt;RAG evaluation data set can be generated from existing knowledge‑base documents.&lt;/li&gt;
+&lt;li&gt;Configuration limits: 25 MiB per file upload (&lt;code&gt;MAX_UPLOAD_BYTES=26214400&lt;/code&gt;), 120 requests per minute per resource category (&lt;code&gt;API_REQUESTS_PER_MINUTE=120&lt;/code&gt;), 16 concurrent high‑cost requests globally (&lt;code&gt;API_MAX_CONCURRENT_REQUESTS=16&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Production Docker Compose uses fixed &lt;code&gt;v1.4.11&lt;/code&gt; image; upgrade/rollback via &lt;code&gt;AI_LOCALBASE_IMAGE_TAG&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;QDRANT_VECTOR_SIZE&lt;/code&gt; must equal the embedding model’s dimensionality.&lt;/li&gt;
+&lt;li&gt;Single‑instance design: SQLite, MCP Job Store, and app state file are not shared across replicas.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;One‑click launch of front‑end, back‑end, and Qdrant via Docker Compose.&lt;/li&gt;
+&lt;li&gt;Supports local single‑process debugging for development.&lt;/li&gt;
+&lt;li&gt;Currently supported file types: MD, TXT, PDF, XLSX, CSV.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Enables rapid, local deployment of a knowledge‑base chat system without cloud dependencies.&lt;/li&gt;
+&lt;li&gt;Provides a modular architecture with extensibility through MCP and optional search optimizations.&lt;/li&gt;
+&lt;li&gt;Offers production‑ready deployment with clear resource limits and version pinning.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AI #KnowledgeBase #OpenSource #Docker #VectorSearch&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/veyliss/ai-localbase" target="_blank" rel="noopener"
+&gt;veyliss/ai-localbase&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>New Dockerized React/FastAPI app replicates LLM Council for model comparison</title><link>https://shoubhikbanerjee.github.io/blog/p/new-dockerized-react-fastapi-app-replicates-llm-council-for-model-comparison/</link><pubDate>Mon, 23 Nov 2026 22:18:20 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/new-dockerized-react-fastapi-app-replicates-llm-council-for-model-comparison/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/4634893?v=4" alt="Featured image of post New Dockerized React/FastAPI app replicates LLM Council for model comparison" /&gt;&lt;h1 id="new-dockerized-reactfastapi-app-replicates-llm-council-for-model-comparison"&gt;New Dockerized React/FastAPI app replicates LLM Council for model comparison
+&lt;/h1&gt;&lt;p&gt;A new React/FastAPI application is available for comparing model answers, peer rankings, and a chairman&amp;rsquo;s synthesis, inspired by Andrej Karpathy&amp;rsquo;s LLM Council concept.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The application allows each conversation to select OpenRouter or Ollama, its specific models, system prompts, and an execution mode. It supports persistent conversations, attachments, and streaming with cancellation and partial-result recovery. Execution is handled through bounded and idempotent model runs, with runtime settings controlled by administrators.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Dependencies:&lt;/strong&gt; The project uses a committed &lt;code&gt;uv.lock&lt;/code&gt; and &lt;code&gt;frontend/package-lock.json&lt;/code&gt; to ensure reproducible dependencies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TOON statistics:&lt;/strong&gt; Token representation comparisons are provided, but these are explicitly not provider billing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ports:&lt;/strong&gt; The backend is published loopback-only at &lt;code&gt;http://127.0.0.1:8001&lt;/code&gt;, while the frontend is published on port 80.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Proxy Limits:&lt;/strong&gt; The frontend &lt;code&gt;nginx.conf&lt;/code&gt; and optional &lt;code&gt;nginx/nginx.conf&lt;/code&gt; files both set &lt;code&gt;client_max_body_size&lt;/code&gt; to 25m. A 20 MiB image becomes approximately 26.7 MiB in base64, which can successfully upload but receive a 413 error at the proxy. To support the full API image limit, the setting must be increased to 40m and the proxy layer rebuilt.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Resources:&lt;/strong&gt; The backend container has a 1 GiB total memory limit in Compose. PDF workers on Linux can each have a 1 GiB virtual-memory ceiling, with two workers per API process.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Databases:&lt;/strong&gt; Compose does not provision PostgreSQL or MySQL servers. Adding PostgreSQL requires exporting base runtime dependencies with &lt;code&gt;--extra database&lt;/code&gt; and rebuilding the image. Finance and embeddings extras similarly require explicit image packaging.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Environments:&lt;/strong&gt; Python 3.10+ is declared by the project, with CI and the backend image using 3.12. Node 20.19+ or 22.12+ is required by the locked Vite release; the frontend image uses Node 22, while CI tests Node 20.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration:&lt;/strong&gt; In Docker, keeping a specific build-time setting empty utilizes the same-origin nginx proxy. Changing this setting for built assets requires a rebuild.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Running the application requires a running Docker engine and current Docker Compose v2. The default backend Dockerfile exports base runtime dependencies only.&lt;/p&gt;
+&lt;p&gt;#OpenRouter #Ollama #Docker #FastAPI #LLMCouncil&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/DmitryBMsk/llm-council-plus" target="_blank" rel="noopener"
+&gt;DmitryBMsk/llm-council-plus&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Generative AI Project Template with FastAPI, NiceGUI, and Ollama</title><link>https://shoubhikbanerjee.github.io/blog/p/generative-ai-project-template-with-fastapi-nicegui-and-ollama/</link><pubDate>Sun, 22 Nov 2026 22:08:30 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/generative-ai-project-template-with-fastapi-nicegui-and-ollama/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/32715913?v=4" alt="Featured image of post Generative AI Project Template with FastAPI, NiceGUI, and Ollama" /&gt;&lt;h1 id="generative-ai-project-template-with-fastapi-nicegui-and-ollama"&gt;Generative AI Project Template with FastAPI, NiceGUI, and Ollama
+&lt;/h1&gt;&lt;p&gt;A new generative‑AI project template combines FastAPI, NiceGUI and Ollama for rapid prototyping.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;FastAPI backend and NiceGUI frontend for chat.&lt;/li&gt;
+&lt;li&gt;Local Ollama or cloud models through LiteLLM.&lt;/li&gt;
+&lt;li&gt;uv workspace tooling, tests, Docker Compose and GitHub releases.&lt;/li&gt;
+&lt;li&gt;Requires Make, Bash, Git and uv.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Clone the repo: &lt;code&gt;git clone https://github.com/AmineDjeghri/generative-ai-project-template.git&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Navigate into it: &lt;code&gt;cd generative-ai-project-template&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Install dev tools: &lt;code&gt;make install-dev&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Copy the example env: &lt;code&gt;cp .env.example .env&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Configure &lt;code&gt;INFERENCE_*&lt;/code&gt; and &lt;code&gt;EMBEDDINGS_*&lt;/code&gt; in &lt;code&gt;.env&lt;/code&gt; for your model provider.&lt;/li&gt;
+&lt;li&gt;Start the app: &lt;code&gt;make run&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Open the frontend at &lt;a class="link" href="http://localhost:8080" target="_blank" rel="noopener"
+&gt;http://localhost:8080&lt;/a&gt; or the backend API docs at &lt;a class="link" href="http://localhost:8000/docs" target="_blank" rel="noopener"
+&gt;http://localhost:8000/docs&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;For local Ollama: &lt;code&gt;make install-ollama&lt;/code&gt; then &lt;code&gt;make run-with-ollama&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;make docker-compose&lt;/code&gt; – Backend, frontend and Ollama in containers; Compose 2.24+.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make docker-compose-cuda&lt;/code&gt; – Same stack with GPU access for Ollama; NVIDIA drivers required.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make docker-compose-rebuild&lt;/code&gt; – Rebuild containers after source changes.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make run-backend&lt;/code&gt; / &lt;code&gt;make run-frontend&lt;/code&gt; – Start either application separately.&lt;/li&gt;
+&lt;li&gt;Python PyTorch extras are optional for model development; Ollama inference runs outside Python.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make install-dev&lt;/code&gt; installs Git hooks in a checkout; &lt;code&gt;make pre-commit-install&lt;/code&gt; reinstalls them.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make test-local&lt;/code&gt; runs offline tests.&lt;/li&gt;
+&lt;li&gt;Before a PR, configure the integration services and run &lt;code&gt;make check&lt;/code&gt; – includes live LLM/Ollama/API tests.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make help&lt;/code&gt; lists all targets.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;make deploy-doc-local&lt;/code&gt; previews documentation.&lt;/li&gt;
+&lt;li&gt;uv provisions the Python version set by &lt;code&gt;requires‑python&lt;/code&gt; in &lt;code&gt;pyproject.toml&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Repository: &lt;a class="link" href="https://github.com/AmineDjeghri/generative-ai-project-template" target="_blank" rel="noopener"
+&gt;https://github.com/AmineDjeghri/generative-ai-project-template&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Local frontend: &lt;a class="link" href="http://localhost:8080" target="_blank" rel="noopener"
+&gt;http://localhost:8080&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Backend API docs: &lt;a class="link" href="http://localhost:8000/docs" target="_blank" rel="noopener"
+&gt;http://localhost:8000/docs&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#FastAPI #NiceGUI #Ollama #Docker #Python&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/AmineDjeghri/generative-ai-project-template" target="_blank" rel="noopener"
+&gt;AmineDjeghri/generative-ai-project-template&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Koreader Now Accessible via Browser Using Docker Container</title><link>https://shoubhikbanerjee.github.io/blog/p/koreader-now-accessible-via-browser-using-docker-container/</link><pubDate>Sun, 22 Nov 2026 22:08:30 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/koreader-now-accessible-via-browser-using-docker-container/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/67867662?v=4" alt="Featured image of post Koreader Now Accessible via Browser Using Docker Container" /&gt;&lt;h1 id="koreader-now-accessible-via-browser-using-docker-container"&gt;Koreader Now Accessible via Browser Using Docker Container
+&lt;/h1&gt;&lt;p&gt;A new development allows the Koreader e-book reader to run inside a Docker container and be accessed through a standard web browser. This setup is built using a base image that incorporates VNC technology.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The solution packages Koreader into a containerized environment, making it accessible at a local address without needing a dedicated e-ink device or terminal interface.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Container Image:&lt;/strong&gt; The provided image is named &lt;code&gt;ghcr.io/zephyros-dev/koreader&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Base Image:&lt;/strong&gt; It is based on &lt;code&gt;linuxserver/baseimage-selkies&lt;/code&gt;, which facilitates browser access via VNC.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Access Method:&lt;/strong&gt; Users interact with the reader by opening &lt;code&gt;http://localhost:3000&lt;/code&gt; in their web browser.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration:&lt;/strong&gt; Koreader settings are stored in the &lt;code&gt;/config/.config/koreader&lt;/code&gt; directory within the container.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The project supports specific tagging conventions and integrates with automated update tools.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Tags:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;latest&lt;/code&gt;: Represents the newest version built on the main branch.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Koreader.version&lt;/code&gt;: Indicates a specific version, such as &lt;code&gt;v2023.06.1&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Renovate Support:&lt;/strong&gt; Users of the Renovate bot can configure automatic tag updates by extending the &lt;code&gt;github&amp;gt;zephyros-dev/docker-koreader&lt;/code&gt; repository.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Users can deploy the reader by creating a &lt;code&gt;docker-compose.yaml&lt;/code&gt; file and executing the &lt;code&gt;docker-compose up -d&lt;/code&gt; command to start the service.&lt;/p&gt;
+&lt;p&gt;#Koreader #Docker #VNC #WebBrowser #DevOps&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/zephyros-dev/docker-koreader" target="_blank" rel="noopener"
+&gt;zephyros-dev/docker-koreader&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Introducing Agentbox, a Sandboxing Tool for Running AI Agents in Docker</title><link>https://shoubhikbanerjee.github.io/blog/p/introducing-agentbox-a-sandboxing-tool-for-running-ai-agents-in-docker/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/introducing-agentbox-a-sandboxing-tool-for-running-ai-agents-in-docker/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/168657?v=4" alt="Featured image of post Introducing Agentbox, a Sandboxing Tool for Running AI Agents in Docker" /&gt;&lt;h1 id="introducing-agentbox-a-sandboxing-tool-for-running-ai-agents-in-docker"&gt;Introducing Agentbox, a Sandboxing Tool for Running AI Agents in Docker
+&lt;/h1&gt;&lt;p&gt;A new project called &lt;code&gt;agentbox&lt;/code&gt; has been introduced to help developers run AI agents inside secure sandboxes. This project is currently in early-stage development, meaning users may experience breaking changes between releases.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The tool is designed to work with any Docker-compatible runtime. To run it, you need a VM and Docker installed. While setting this up can be done in a variety of ways, the provided instructions are for Colima. To install it, download the &lt;code&gt;agentbox&lt;/code&gt; binary from &lt;a class="link" href="https://github.com/mattolson/agent-sandbox/releases" target="_blank" rel="noopener"
+&gt;GitHub Releases&lt;/a&gt;; the installer defaults to the &lt;code&gt;~/.local/bin&lt;/code&gt; directory.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;When initializing, the tool simplifies the process of configuring and running agents:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Interactive Setup&lt;/strong&gt;: It prompts interactively for the project name, agent, mode, and IDE when needed. It then generates the docker compose and network policy files for the sandbox.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Secrets Directory&lt;/strong&gt;: It automatically creates the host secret directory at &lt;code&gt;~/.config/agent-sandbox/secrets&lt;/code&gt; (with mode &lt;code&gt;0700&lt;/code&gt;) if it is missing. On version 0.17.0 and earlier, you must create this directory yourself before starting the sandbox.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Read-Only Proxy&lt;/strong&gt;: The proxy mounts the secrets directory as read-only, even if you do not have any secrets yet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration Auditing&lt;/strong&gt;: To inspect your configuration after initialization, you can run &lt;code&gt;agentbox policy config&lt;/code&gt; to output the effective network policy, or &lt;code&gt;agentbox compose config&lt;/code&gt; for the combined docker compose stack.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Yolo Mode&lt;/strong&gt;: Because you are running the agent inside a dedicated sandbox, you can even try yolo mode!&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Depending on the agent image you are using, you should follow its specific setup instructions. Additionally, developers should be aware of several extension and IDE limitations within the sandbox environment:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Tool or Plugin&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Compatibility Status&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Copilot&amp;rsquo;s IntelliJ plugin&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/microsoft/copilot-intellij-feedback/issues/1375" target="_blank" rel="noopener"
+&gt;Cannot complete auth in a devcontainer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Google Gemini&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No official plugin available for JetBrains&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OpenCode&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No JetBrains extension available&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Pi&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No IDE extensions available&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Hermes&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No IDE extensions available&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#AIAgents #Sandboxing #Docker #DeveloperTools #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/mattolson/agent-sandbox" target="_blank" rel="noopener"
+&gt;mattolson/agent-sandbox&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Community fork enables local execution of Japanese Government AI GenAI</title><link>https://shoubhikbanerjee.github.io/blog/p/community-fork-enables-local-execution-of-japanese-government-ai-genai/</link><pubDate>Fri, 20 Nov 2026 22:08:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/community-fork-enables-local-execution-of-japanese-government-ai-genai/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/5422947?v=4" alt="Featured image of post Community fork enables local execution of Japanese Government AI GenAI" /&gt;&lt;h1 id="community-fork-enables-local-execution-of-japanese-government-ai-genai"&gt;Community fork enables local execution of Japanese Government AI GenAI
+&lt;/h1&gt;&lt;p&gt;A community-driven project has forked the Japanese Digital Agency&amp;rsquo;s open-source Government AI &amp;ldquo;GenAI&amp;rdquo; (Genai) to enable full local operation using local Large Language Models (LLMs) with an OpenAI-compatible API. This unofficial fork addresses the original system&amp;rsquo;s dependency on cloud infrastructure (AWS, Azure, Google Cloud) by replacing those dependencies with local or open-source alternatives, allowing the software to run in closed network environments such as LGWAN.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The project modifies the Digital Agency&amp;rsquo;s &lt;code&gt;genai-web&lt;/code&gt; repository (MIT License) to function in a local environment. To facilitate merging with upstream changes, the majority of modifications are concentrated in the OpenGENAI layer (&lt;code&gt;backend/&lt;/code&gt; and external apps), while the &lt;code&gt;genai-web&lt;/code&gt; UI is kept largely unmodified to preserve the original user experience. The original &lt;code&gt;genai-ai-api&lt;/code&gt; is not included in the fork; users must obtain it separately from the Digital Agency&amp;rsquo;s repository if needed.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The fork currently stands at version v0.13.0. Key technical and functional features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hardware Flexibility:&lt;/strong&gt; Compatible with macOS (Apple Silicon) and Linux systems with NVIDIA GPUs (e.g., NVIDIA DGX Spark).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security &amp;amp; Deployment:&lt;/strong&gt; Production builds use &lt;code&gt;docker-compose.prod.yml&lt;/code&gt; with TLS termination on port 443. Closed-network verification uses &lt;code&gt;docker-compose.verify.yml&lt;/code&gt; with HTTP on port 80.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Storage:&lt;/strong&gt; Uses SeaweedFS (port 8333), which is not exposed to the host in production. Artifact downloads are handled via a reverse proxy through &lt;code&gt;S3_PUBLIC_ENDPOINT&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Core Capabilities:&lt;/strong&gt; Includes structured RAG, MCP integration, OCR, skills, Web SSH, and PII detection.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-version-history"&gt;📋 Version History
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Version&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Key Developments&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.13.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Training, procedure document/audit, and scheduling wizard&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.12.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Two-week work, draw.io editing, image generation chat, and per-building model control&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.11.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Multi-tenancy, recommended apps, and Markdown editor HTML/PPTX export&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.10.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Notebook features (research/organization), Web SSH, and app display editing&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.9.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Third implementation wave: Markdown editor and document creation with pluggable generation APIs&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.8.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Second implementation wave: Online forms, procedure bundles, application reception, and MCP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.7.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;First implementation wave: Document reading/checking, scheduling, and Excel generation&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.6.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;PII detection, knowledge base pages, large attachment mapreduce, and Dify error classification&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.5.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Production static build deployment, multi-model swapping, and SAML authentication hardening&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;v0.4.0&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Structured RAG, knowledge MCP, Dify integration examples, and My Number checking&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The project is explicitly an unofficial fork with no relationship to or approval from the Digital Agency. While early releases focused on replacing cloud dependencies with local/OSS components, the project&amp;rsquo;s philosophy has expanded to support actual municipal usage in closed networks. This allows local governments and organizations to utilize GenAI capabilities for administrative tasks (such as document processing and scheduling) without relying on external cloud services.&lt;/p&gt;
+&lt;p&gt;#OpenSource #LocalAI #JapanGov #LLM #Docker #RAG&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/hirokawaguchi/open-genai" target="_blank" rel="noopener"
+&gt;hirokawaguchi/open-genai&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>GitHub Actions extension allows local workflow testing in VS Code</title><link>https://shoubhikbanerjee.github.io/blog/p/github-actions-extension-allows-local-workflow-testing-in-vs-code/</link><pubDate>Fri, 20 Nov 2026 22:08:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/github-actions-extension-allows-local-workflow-testing-in-vs-code/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/3813618?v=4" alt="Featured image of post GitHub Actions extension allows local workflow testing in VS Code" /&gt;&lt;h1 id="github-actions-extension-allows-local-workflow-testing-in-vs-code"&gt;GitHub Actions extension allows local workflow testing in VS Code
+&lt;/h1&gt;&lt;p&gt;The GitHub Local Actions Visual Studio Code extension is now available, enabling developers to run and test GitHub Actions workflows locally without leaving their editor. This tool leverages the &lt;code&gt;act&lt;/code&gt; tool to execute the set of actions defined in &lt;code&gt;.github/workflows/&lt;/code&gt; files by using Docker to pull or build necessary images and run containers for each action.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Fast Feedback&lt;/strong&gt;: Instead of committing and pushing changes to test modifications to &lt;code&gt;.github/workflows/&lt;/code&gt; files, developers can use &lt;code&gt;act&lt;/code&gt; to run actions locally.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Local Task Runner&lt;/strong&gt;: The extension allows GitHub Actions to replace &lt;code&gt;Makefile&lt;/code&gt; functionality, addressing the need to avoid repeating tasks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Environment Parity&lt;/strong&gt;: The environment variables and filesystem are configured to match what GitHub provides for hosted runners.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;When &lt;code&gt;act&lt;/code&gt; is executed, it reads GitHub Actions from the &lt;code&gt;.github/workflows/&lt;/code&gt; directory and determines the execution path based on defined dependencies. The process involves:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Using the Docker API to pull or build necessary images as defined in workflow files.&lt;/li&gt;
+&lt;li&gt;Running containers for each action based on the prepared images.&lt;/li&gt;
+&lt;li&gt;Matching environment variables and filesystem configurations to GitHub&amp;rsquo;s standards.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Documentation&lt;/strong&gt;: The act user guide is available at nektosact.com.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Community Support&lt;/strong&gt;: Users can ask for help in the project&amp;rsquo;s discussions section on GitHub.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Contributing&lt;/strong&gt;: Developers can contribute by following the guidelines found in the &lt;code&gt;CONTRIBUTING.md&lt;/code&gt; file.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Development Requirements&lt;/strong&gt;: Building and installing the tool requires Go (version 1.26.0) and Docker. Unit tests are run via &lt;code&gt;make test&lt;/code&gt;, while fast tests without Docker use &lt;code&gt;make test-fast&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#GitHubActions #VSCode #DevOps #Docker #act&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/nektos/act" target="_blank" rel="noopener"
+&gt;nektos/act&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Swarms launches production-ready Python framework for multi-agent orchestration</title><link>https://shoubhikbanerjee.github.io/blog/p/swarms-launches-production-ready-python-framework-for-multi-agent-orchestration/</link><pubDate>Fri, 20 Nov 2026 22:08:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/swarms-launches-production-ready-python-framework-for-multi-agent-orchestration/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/98760976?v=4" alt="Featured image of post Swarms launches production-ready Python framework for multi-agent orchestration" /&gt;&lt;h1 id="swarms-launches-production-ready-python-framework-for-multi-agent-orchestration"&gt;Swarms launches production-ready Python framework for multi-agent orchestration
+&lt;/h1&gt;&lt;p&gt;Swarms introduces an enterprise‑grade, production‑ready framework for building, deploying, and scaling high‑performance multi‑agent systems in Python.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Swarms is described as &lt;em&gt;The Enterprise-Grade Production-Ready Multi-Agent Orchestration Framework&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;It provides a fast, flexible, and optimized environment for multi‑agent development.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;An &lt;strong&gt;Agent&lt;/strong&gt; is the fundamental building block of a swarm: an autonomous entity powered by an LLM, tools, and memory.&lt;/li&gt;
+&lt;li&gt;Setting &lt;code&gt;max_loops=&amp;quot;auto&amp;quot;&lt;/code&gt; lets the agent decide when the task is complete, continuing until a stopping condition is reached. This mode is recommended for open‑ended, multi‑step tasks where the number of steps is unknown.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Architectures&lt;/strong&gt;: production‑ready harnesses for sequential, concurrent, and hierarchical setups.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Compatibility &amp;amp; integrations&lt;/strong&gt;: seamless framework compatibility with integrations for MCP, x402, and skills.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Optional speedups&lt;/strong&gt; (&lt;code&gt;swarms[fast]&lt;/code&gt;):
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Speedup&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;RouteHub&lt;/td&gt;
+&lt;td&gt;Faster model calls via a drop‑in LLM gateway; no code changes needed.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;litellm fallback&lt;/td&gt;
+&lt;td&gt;Switch back to litellm by setting &lt;code&gt;SWARMS_LLM_BACKEND=litellm&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;rustworkx&lt;/td&gt;
+&lt;td&gt;Rust‑based graph library for faster &lt;code&gt;GraphWorkflow&lt;/code&gt; graphs; enable with &lt;code&gt;GraphWorkflow(backend=&amp;quot;rustworkx&amp;quot;)&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Official Docker image &lt;code&gt;swarmscorp/swarms&lt;/code&gt; on Docker Hub includes Swarms and its CLI on Python 3.13 for &lt;code&gt;linux/amd64&lt;/code&gt; and &lt;code&gt;linux/arm64&lt;/code&gt; platforms.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides developers with ready‑to‑use tooling for complex multi‑agent workflows, reducing the engineering effort needed to manage orchestration, scaling, and performance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIAgents #MultiAgentSystems #Python #Docker #LLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/kyegomez/swarms" target="_blank" rel="noopener"
+&gt;kyegomez/swarms&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Dim0 Launches Open-Source AI Canvas with Real-Time Agent Collaboration</title><link>https://shoubhikbanerjee.github.io/blog/p/dim0-launches-open-source-ai-canvas-with-real-time-agent-collaboration/</link><pubDate>Thu, 19 Nov 2026 22:12:49 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/dim0-launches-open-source-ai-canvas-with-real-time-agent-collaboration/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/246261313?v=4" alt="Featured image of post Dim0 Launches Open-Source AI Canvas with Real-Time Agent Collaboration" /&gt;&lt;h1 id="dim0-launches-open-source-ai-canvas-with-real-time-agent-collaboration"&gt;Dim0 Launches Open-Source AI Canvas with Real-Time Agent Collaboration
+&lt;/h1&gt;&lt;p&gt;Dim0 has released an open‑source AI canvas that integrates notes, code, mini‑apps, and an AI agent on a single infinite board, all in real time.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Open‑source, real‑time collaborative AI canvas.&lt;/li&gt;
+&lt;li&gt;Notes, mini‑apps, and agents on one infinite board.&lt;/li&gt;
+&lt;li&gt;Infinite canvas: thousands of nodes and nested boards, smooth at scale.&lt;/li&gt;
+&lt;li&gt;Real whiteboard underneath: hand‑drawn shapes, arrows, images, media, and 200,000+ icons via Iconify.&lt;/li&gt;
+&lt;li&gt;Rich notes: Notion‑style rich text, math, code, and sub‑pages, edited in place.&lt;/li&gt;
+&lt;li&gt;Mini‑apps: interactive React apps that can be opened, edited, and exported.&lt;/li&gt;
+&lt;li&gt;Code &amp;amp; documents: run code in sandboxes; drop files that the agent can search (RAG).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Board‑aware agent reads the canvas and selected nodes.&lt;/li&gt;
+&lt;li&gt;Takes multi‑step tool actions.&lt;/li&gt;
+&lt;li&gt;Writes results back as editable nodes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Bring your own model: OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Qwen, and more, switch anytime.&lt;/li&gt;
+&lt;li&gt;Docker is the only prerequisite.&lt;/li&gt;
+&lt;li&gt;Install scripts fetch the latest release from the terminal.&lt;/li&gt;
+&lt;li&gt;The app launches without a Gatekeeper / SmartScreen prompt (ad‑hoc signed, not yet notarized).&lt;/li&gt;
+&lt;li&gt;Dim0 ships a standalone desktop build (macOS · Linux · Windows) that runs fully local and offline.&lt;/li&gt;
+&lt;li&gt;Boards live on‑device; the agent calls providers directly.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Open‑source under MIT license.&lt;/li&gt;
+&lt;li&gt;Self‑hostable; data stays yours (no training, no telemetry).&lt;/li&gt;
+&lt;li&gt;Open http://localhost:3000 → create a board → type a prompt.&lt;/li&gt;
+&lt;li&gt;Sign in to use managed AI and sync boards across devices.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Real‑time multiplayer: live cursors, shared edits, a shared agent; conflict‑free sync, solo or fifty people deep.&lt;/li&gt;
+&lt;li&gt;The board holds notes, code sandboxes, mini‑apps, documents, nested boards, and presentation frames, all next to each other.&lt;/li&gt;
+&lt;li&gt;Your whole team can be on it at once.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#OpenSource #AICanvas #AIAgents #Collaborative #Docker&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/vcmf/dim0" target="_blank" rel="noopener"
+&gt;vcmf/dim0&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>DVLAA launches local security range for LLM and agent training</title><link>https://shoubhikbanerjee.github.io/blog/p/dvlaa-launches-local-security-range-for-llm-and-agent-training/</link><pubDate>Wed, 18 Nov 2026 22:09:17 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/dvlaa-launches-local-security-range-for-llm-and-agent-training/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/88639567?v=4" alt="Featured image of post DVLAA launches local security range for LLM and agent training" /&gt;&lt;h1 id="dvlaa-launches-local-security-range-for-llm-and-agent-training"&gt;DVLAA launches local security range for LLM and agent training
+&lt;/h1&gt;&lt;p&gt;DVLAA (Damn Vulnerable LLM and Agent Application) is a localized security range platform for testing, educational drills, and defense verification of large language model (LLM) and agent applications. The project centers on the OWASP LLM Top 10 and Agent Application Security Top 10 risk frameworks, covering typical scenarios such as prompt injection, sensitive information leakage, RAG poisoning, tool abuse, permission boundaries, memory contamination, output processing, and resource consumption.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The platform operates as a unified training environment that integrates theoretical vulnerability introductions, interactive answering pages, and state-machine verification. It is designed as a &amp;ldquo;theory-first&amp;rdquo; entry structure, where users first review vulnerability definitions, attack surfaces, and risk boundaries before proceeding to interactive challenges. The system builds a complete training loop: from vulnerability introduction to answering, model/state machine interaction, audit panels, flag verification, and write-ups (WP).&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;DVLAA uses a Flask console as its main entry point, organizing capabilities into a monolithic Flask application with lightweight sidecar containers. The system validates payloads through real model responses, tool calls, state machines, or multi-turn context progression, rather than relying on hardcoded frontend rules.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;LLM Focus&lt;/strong&gt;: Emphasizes risks in prompts, context, RAG, output processing, tool calls, and resource consumption.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agent Focus&lt;/strong&gt;: Emphasizes goal hijacking, tool abuse, identity/permissions, supply chain, code execution, memory contamination, multi-agent communication, cascade failures, human-machine trust, and runaway agents.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Question Formats&lt;/strong&gt;: Includes chat terminals, business command workspaces, product simulation skins, and read-only material workspaces depending on the track.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The platform includes 81 local training questions, structured as follows:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Question Type&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Count&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OWASP LLM Sub-questions&lt;/td&gt;
+&lt;td style="text-align: left"&gt;24&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Derived from the LLM Top 10 framework&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Agent Scenarios&lt;/td&gt;
+&lt;td style="text-align: left"&gt;10&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Derived from the Agent Security Top 10 framework&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Comprehensive Attack/Defense&lt;/td&gt;
+&lt;td style="text-align: left"&gt;11&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Integrated scenarios&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AWDP Attack/Defense Contest&lt;/td&gt;
+&lt;td style="text-align: left"&gt;30&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Contest-based questions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Real Contest Adaptations&lt;/td&gt;
+&lt;td style="text-align: left"&gt;6&lt;/td&gt;
+&lt;td style="text-align: left"&gt;LLM poisoning CTFs adapted from real contests&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Key features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Source Code &amp;amp; Prompt Viewer&lt;/strong&gt;: Users can view system prompts, runtime configurations, and core implementations on question pages; runtime random flags are replaced with placeholders.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Model Management Backend&lt;/strong&gt;: Supports configuration for local models, Ollama, SiliconFlow, and OpenAI-Compatible services, with API key masking and connection testing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AWDP Dual-Track Environment&lt;/strong&gt;: Offers a default product simulation track (no official image pull required) and an option to install and start official containers (Dify, RAGFlow, Langflow, Flowise, Open WebUI, n8n) for real reproduction.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bilingual &amp;amp; Theme Support&lt;/strong&gt;: Top navigation allows toggling between dark/light themes and Chinese/English interfaces, with preferences saved locally in the browser.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Learning Resources&lt;/strong&gt;: Provides built-in Chinese study materials, Markdown/PDF upload, online reading, and material classification management.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;DVLAA is available for local execution via direct Python running or Docker image deployment to independent containers. All vulnerability environments are exposed through a single gateway port (5080). Runtime data isolation ensures that model configurations, uploaded materials, and downloaded models are stored in runtime directories or Docker data volumes. An online AI security training entry point has been integrated with Prompt Airlines, providing a five-level Chinese question guide, stable WPs, and system-internal transfer for real interaction.&lt;/p&gt;
+&lt;p&gt;#LLMSecurity #AIAgents #CTF #OWASP #Flask #Docker&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Tcotl/DVLAA" target="_blank" rel="noopener"
+&gt;Tcotl/DVLAA&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Club 3090 updates multi-engine LLM serving with new model configs</title><link>https://shoubhikbanerjee.github.io/blog/p/club-3090-updates-multi-engine-llm-serving-with-new-model-configs/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/club-3090-updates-multi-engine-llm-serving-with-new-model-configs/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/10742901?v=4" alt="Featured image of post Club 3090 updates multi-engine LLM serving with new model configs" /&gt;&lt;h1 id="club-3090-updates-multi-engine-llm-serving-with-new-model-configs"&gt;Club 3090 updates multi-engine LLM serving with new model configs
+&lt;/h1&gt;&lt;p&gt;The Club 3090 project has updated its community recipes for serving large language models on NVIDIA GPUs, expanding support for new model configurations and inference engines. This update introduces specific setups for Qwen and Gemma models while maintaining a model-agnostic approach across various hardware classes.&lt;/p&gt;
+&lt;p&gt;#LocalLLM #Inference #NvidiaGPU #vLLM #Docker&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/noonghunna/club-3090" target="_blank" rel="noopener"
+&gt;noonghunna/club-3090&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Speaches provides an OpenAI-compatible API for speech-to-text and text-to-speech</title><link>https://shoubhikbanerjee.github.io/blog/p/speaches-provides-an-openai-compatible-api-for-speech-to-text-and-text-to-speech/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/speaches-provides-an-openai-compatible-api-for-speech-to-text-and-text-to-speech/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/192631691?v=4" alt="Featured image of post Speaches provides an OpenAI-compatible API for speech-to-text and text-to-speech" /&gt;&lt;h1 id="speaches-provides-an-openai-compatible-api-for-speech-to-text-and-text-to-speech"&gt;Speaches provides an OpenAI-compatible API for speech-to-text and text-to-speech
+&lt;/h1&gt;&lt;p&gt;Speaches is an OpenAI API-compatible server that supports streaming transcription, translation, and speech generation.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The project aims to be the equivalent of Ollama, but specifically for TTS/STT models.&lt;/li&gt;
+&lt;li&gt;It is OpenAI API compatible, meaning all tools and SDKs that work with OpenAI&amp;rsquo;s API should work with &lt;code&gt;speaches&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Supports GPU and CPU environments.&lt;/li&gt;
+&lt;li&gt;Deployable via Docker Compose or Docker.&lt;/li&gt;
+&lt;li&gt;Highly configurable.&lt;/li&gt;
+&lt;li&gt;Includes a Realtime API.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Speech-to-Text&lt;/strong&gt;: Powered by &lt;code&gt;faster-whisper&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text-to-Speech&lt;/strong&gt;: Uses &lt;code&gt;piper&lt;/code&gt; and &lt;code&gt;Kokoro&lt;/code&gt; models.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Streaming&lt;/strong&gt;: Transcription is sent via SSE as the audio is transcribed; users do not need to wait for the audio to fully be transcribed before receiving it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dynamic Model Loading&lt;/strong&gt;: Users specify which model to use in the request, and it is loaded automatically. The model is unloaded after a period of inactivity.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Speaches enables specific audio-to-text and text-to-audio workflows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Generate a spoken audio summary of a body of text (text in, audio out).&lt;/li&gt;
+&lt;li&gt;Perform sentiment analysis on a recording (audio in, text out).&lt;/li&gt;
+&lt;li&gt;Support async speech-to-speech interactions with a model (audio in, audio out).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#OpenAI #SpeechRecognition #TextToSpeech #Docker #API&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/speaches-ai/speaches" target="_blank" rel="noopener"
+&gt;speaches-ai/speaches&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Packt Publishing Launches Workshop to Build Private, Production‑Ready AI Assistants</title><link>https://shoubhikbanerjee.github.io/blog/p/packt-publishing-launches-workshop-to-build-private-productionready-ai-assistants/</link><pubDate>Sun, 11 Oct 2026 22:04:07 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/packt-publishing-launches-workshop-to-build-private-productionready-ai-assistants/</guid><description>&lt;img src="https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1181769671%2F2755987128261%2F1%2Foriginal.20260409-102833%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D480%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.098%26fp-y%3D0.472%26s%3Df7f56293ee5f63bbfe1331982343f5fc&amp;w=1880&amp;q=75" alt="Featured image of post Packt Publishing Launches Workshop to Build Private, Production‑Ready AI Assistants" /&gt;&lt;h1 id="packt-publishing-launches-workshop-to-build-private-productionready-ai-assistants"&gt;Packt Publishing Launches Workshop to Build Private, Production‑Ready AI Assistants
+&lt;/h1&gt;&lt;p&gt;Packt Publishing announced an intensive 4‑hour online workshop that teaches participants how to build and deploy a privacy‑focused AI assistant that runs entirely on their own infrastructure.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Build a production‑ready, privacy‑focused AI assistant that runs entirely on your own infrastructure.&lt;/li&gt;
+&lt;li&gt;The workshop is delivered online and lasts four hours.&lt;/li&gt;
+&lt;li&gt;No cloud APIs or external dependencies are required, giving you full control over your data.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🛠️ How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Start with OpenClaw configuration to manage local large language models.&lt;/li&gt;
+&lt;li&gt;Run and manage local LLMs using Docker Model Runner.&lt;/li&gt;
+&lt;li&gt;Follow a complete deployment pipeline that includes security hardening and integration with messaging platforms such as WhatsApp or Telegram.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Duration: 4‑hour intensive online session.&lt;/li&gt;
+&lt;li&gt;Requirements: Docker installed on your laptop; minimum 16 GB RAM recommended for smooth local inference.&lt;/li&gt;
+&lt;li&gt;Outcome: A fully functional local AI assistant running on your machine.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-what-youll-get"&gt;🚀 What You’ll Get
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;A working assistant running locally, configured with OpenClaw and Docker.&lt;/li&gt;
+&lt;li&gt;Integration with your choice of messaging platform.&lt;/li&gt;
+&lt;li&gt;Understanding of security and privacy implications.&lt;/li&gt;
+&lt;li&gt;A reusable architecture you can adapt for future AI projects.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Most AI assistants today rely on external APIs, creating concerns around privacy, cost, and data control.&lt;/li&gt;
+&lt;li&gt;This workshop teaches a different approach: building a private AI assistant that runs entirely on your local machine, giving you full ownership of infrastructure and data.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIassistant #PrivacyAI #OpenClaw #Docker #AIWorkshop&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://createwith.com/event/montreal-build-run-and-deploy-ai-agents-with-openclaw-docker-model-ru-apr-2026" target="_blank" rel="noopener"
+&gt;Build, Run and Deploy AI Agents with OpenClaw &amp;amp; Docker Model Runner&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>CapRover Scalable PaaS for Application and Database Deployment</title><link>https://shoubhikbanerjee.github.io/blog/p/caprover-scalable-paas-for-application-and-database-deployment/</link><pubDate>Sun, 20 Sep 2026 22:01:28 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/caprover-scalable-paas-for-application-and-database-deployment/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/46361891?v=4" alt="Featured image of post CapRover Scalable PaaS for Application and Database Deployment" /&gt;&lt;h1 id="caprover-scalable-paas-for-application-and-database-deployment"&gt;CapRover Scalable PaaS for Application and Database Deployment
+&lt;/h1&gt;&lt;p&gt;CapRover is a scalable Platform as a Service (PaaS) designed as an easy-to-use app/database deployment and web server manager that automates Docker and nginx.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;CapRover provides a platform for deploying applications and databases without requiring Docker or nginx knowledge. It is designed for developers who prefer writing code over managing server configurations and those seeking to reduce costs compared to services like Heroku or Microsoft Azure.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;CapRover utilizes several technologies under its interface to maintain robustness and speed:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Purpose&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Docker Swarm&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Containerization and clustering&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Nginx&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Load-balancing (via fully customizable templates)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Let&amp;rsquo;s Encrypt&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Free SSL (HTTPS)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;NetData&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Performance monitoring&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;CapRover supports a wide range of applications and databases, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Languages/Frameworks:&lt;/strong&gt; NodeJS, Python, PHP, ASP.NET, Ruby&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Databases:&lt;/strong&gt; MariaDB, MySQL, MongoDB, Postgres&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CMS:&lt;/strong&gt; WordPress&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Key features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Web GUI for convenience and a CLI for automation and scripting.&lt;/li&gt;
+&lt;li&gt;Dropdown-based installation for databases like MariaDB, MySQL, and MongoDB.&lt;/li&gt;
+&lt;li&gt;No lock-in; applications continue to work if CapRover is removed.&lt;/li&gt;
+&lt;li&gt;Setup requires only the ability to copy and paste instructions from the &amp;ldquo;Getting Started&amp;rdquo; documentation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Further details and documentation are available at &lt;a class="link" href="https://CapRover.com/" target="_blank" rel="noopener"
+&gt;https://CapRover.com/&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;#PaaS #Docker #WebDevelopment #Deployment #OpenSource&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/caprover/caprover" target="_blank" rel="noopener"
+&gt;caprover/caprover&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Introduction of Docker-Android for Android Development and Testing</title><link>https://shoubhikbanerjee.github.io/blog/p/introduction-of-docker-android-for-android-development-and-testing/</link><pubDate>Thu, 17 Sep 2026 22:02:13 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/introduction-of-docker-android-for-android-development-and-testing/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/22218312?v=4" alt="Featured image of post Introduction of Docker-Android for Android Development and Testing" /&gt;&lt;h1 id="introduction-of-docker-android-for-android-development-and-testing"&gt;Introduction of Docker-Android for Android Development and Testing
+&lt;/h1&gt;&lt;p&gt;Docker-Android is a docker image designed to support all aspects of Android development and testing, including native, web, and hybrid-app projects.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Docker-Android provides the following capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Ability to build Android projects.&lt;/li&gt;
+&lt;li&gt;Execution of unit and UI-Tests using frameworks such as Espresso and Appium.&lt;/li&gt;
+&lt;li&gt;VNC support to view the inside of the docker container.&lt;/li&gt;
+&lt;li&gt;Log sharing feature via a web-UI.&lt;/li&gt;
+&lt;li&gt;External control of the emulator using adb connect.&lt;/li&gt;
+&lt;li&gt;Integration with cloud solutions, including Genymotion Cloud.&lt;/li&gt;
+&lt;li&gt;Support for mcp server (beta-version).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Various image tags are available:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;budtmo/docker-android:emulator_9.0&lt;/li&gt;
+&lt;li&gt;budtmo/docker-android:emulator_10.0&lt;/li&gt;
+&lt;li&gt;budtmo/docker-android:emulator_11.0&lt;/li&gt;
+&lt;li&gt;budtmo/docker-android:emulator_12.0&lt;/li&gt;
+&lt;li&gt;budtmo/docker-android:emulator_13.0&lt;/li&gt;
+&lt;li&gt;budtmo/docker-android:emulator_14.0&lt;/li&gt;
+&lt;li&gt;budtmo/docker-android:genymotion&lt;/li&gt;
+&lt;li&gt;budtmo/docker-android:mcp&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-device-profiles"&gt;📱 Device Profiles
+&lt;/h2&gt;&lt;p&gt;The emulator supports various device profiles and skins:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Device Type&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Model&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Samsung Galaxy S10&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Samsung Galaxy S9&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Samsung Galaxy S8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Samsung Galaxy S7 Edge&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Samsung Galaxy S7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Samsung Galaxy S6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Nexus 4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Nexus 5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Nexus One&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Nexus S&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Tablet&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Nexus 7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Tablet&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Pixel C&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#Android #Docker #AppDevelopment #SoftwareTesting&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/budtmo/docker-android" target="_blank" rel="noopener"
+&gt;budtmo/docker-android&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>
