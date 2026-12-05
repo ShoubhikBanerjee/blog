@@ -2,7 +2,7 @@
 title: "A curated list of papers on continual self-supervised learning"
 slug: "a-curated-list-of-papers-on-continual-self-supervised-learning"
 description: "A new resource collects papers where continual learning and self-supervised learning intersect. The compilation focuses on two specific approaches: continual self-supervised learning and continual..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [ContinualLearning, SelfSupervisedLearning, MachineLearning, PaperList, UnsupervisedLearning]
 categories: ["AI", "Machine Learning", "Computer Vision", "NLP", "Research"]
 image: "https://avatars.githubusercontent.com/u/12959227?v=4"

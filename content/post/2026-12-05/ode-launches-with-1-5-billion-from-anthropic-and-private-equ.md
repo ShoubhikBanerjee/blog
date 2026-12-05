@@ -2,7 +2,7 @@
 title: "Ode Launches with $1.5 Billion from Anthropic and Private Equity Investors"
 slug: "ode-launches-with-1-5-billion-from-anthropic-and-private-equity-investors"
 description: "Ode has launched with $1.5 billion in total funding from Anthropic, Blackstone, Hellman & Friedman, and other investors. Built quietly for two and a half years under the name Fractional AI, the..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [Ode, FractionalAI, Anthropic, ClaudeCode, GenerativeAI]
 categories: ["AI", "Software Engineering", "Venture Capital", "Artificial Intelligence"]
 image: "https://latent.space/og/card/post/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/3a8b3f0e63b542162fc670a6a80933ed11eaa62c43a5246e8f23b3ca7996bc42.png"

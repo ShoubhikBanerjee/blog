@@ -2,7 +2,7 @@
 title: "SGLang and Datawhale Complete Joint LLM Inference Course"
 slug: "sglang-and-datawhale-complete-joint-llm-inference-course"
 description: "The official joint course on Large Language Model (LLM) inference by SGLang and Datawhale has reached completion status. The project, launched in collaboration with RadixArk (the company founded by..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [SGLang, LLMInference, OpenSource, Datawhale, AIEngineering]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Software Development", "Computer Science Education"]
 image: "https://avatars.githubusercontent.com/u/46047812?v=4"

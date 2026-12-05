@@ -2,7 +2,7 @@
 title: "Alibaba releases SparkStreamer and SparkDiffusion for accelerated video generation"
 slug: "alibaba-releases-sparkstreamer-and-sparkdiffusion-for-accelerated-video-generation"
 description: "Alibaba has released SparkStreamer, a unified acceleration framework for streaming audio-visual generation, alongside the SparkDiffusion model weights for video generation acceleration."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [Alibaba, VideoGeneration, SparkStreamer, SparkDiffusion, DiT, InferenceOptimization]
 categories: ["AI", "Generative AI", "Computer Vision", "Audio Processing", "Model Optimization"]
 image: "https://avatars.githubusercontent.com/u/109347596?v=4"

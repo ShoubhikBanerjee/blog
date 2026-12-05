@@ -2,7 +2,7 @@
 title: "New Guide Links AI Security Practices to Defending AI Systems"
 slug: "new-guide-links-ai-security-practices-to-defending-ai-systems"
 description: "A new, curated, evidence-led guide has been released that brings together resources on AI for security and security for AI. It targets security practitioners, AI engineers, researchers, educators,..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [AISecurity, SecurityforAI, MCPSecurity, RedTeaming, DefensiveResearch]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "AI Safety", "Threat Intelligence"]
 image: "https://avatars.githubusercontent.com/u/201400231?v=4"

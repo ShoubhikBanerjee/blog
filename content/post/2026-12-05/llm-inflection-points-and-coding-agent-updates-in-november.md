@@ -2,7 +2,7 @@
 title: "LLM inflection points and coding agent updates in November"
 slug: "llm-inflection-points-and-coding-agent-updates-in-november"
 description: "Recent developments in Large Language Models (LLMs) and coding agents have highlighted three key inflection points over the past twelve months. These changes are influencing how engineering teams..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [LLM, CodingAgents, Claude, AIECodeSummit]
 categories: ["AI", "Large Language Models", "AI Agents", "Software Engineering", "Browser Development"]
 author: "Shoubhik Banerjee"

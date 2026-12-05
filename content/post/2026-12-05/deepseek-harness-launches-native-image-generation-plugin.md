@@ -2,7 +2,7 @@
 title: "DeepSeek Harness Launches Native Image Generation Plugin"
 slug: "deepseek-harness-launches-native-image-generation-plugin"
 description: "The `dsh-image-gen` is a native image creation plugin for DeepSeek Harness (日更新板块). It allows agents to learn to generate, edit, and compare images within a conversation. Users can utilize 500+..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [D, e, e, p, S, e, e, k, H, a, r, n, e, s, s, I, m, a, g, e, G, e, n, e, r, a, t, i, o, n, I, m, a, g, e, P, l, u, g, i, n, A, I, W, o, r, k, f, l, o, w, s]
 categories: ["AI", "A", "I", "I", "m", "a", "g", "e", "G", "e", "n", "e", "r", "a", "t", "i", "o", "n", ",", "P", "l", "u", "g", "i", "n", "D", "e", "v", "e", "l", "o", "p", "m", "e", "n", "t", ",", "C", "o", "m", "p", "u", "t", "e", "r", "V", "i", "s", "i", "o", "n", ",", "A", "g", "e", "n", "t", "T", "e", "c", "h", "n", "o", "l", "o", "g", "y"]
 image: "https://avatars.githubusercontent.com/u/83563400?v=4"

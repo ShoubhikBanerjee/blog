@@ -2,7 +2,7 @@
 title: "Google to Stop Trusting ECDSA P-256 Certificates in 2027"
 slug: "google-to-stop-trusting-ecdsa-p-256-certificates-in-2027"
 description: "Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys starting March 2027. This move aims to accelerate the industry's..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [GoogleChrome, ECDSAP256, PostQuantum, Cybersecurity, NSA, Cryptography]
 categories: ["AI", "Cybersecurity", "Cryptography", "Post-Quantum"]
 image: "https://www.bleepstatic.com/content/hl-images/2021/09/23/Chrome.jpg"

@@ -2,7 +2,7 @@
 title: "New AI Agent platform decouples governance from LangGraph runtime for production"
 slug: "new-ai-agent-platform-decouples-governance-from-langgraph-runtime-for-production"
 description: "A new AI Agent platform base has been introduced to address the difficulties of moving agent development from demo to enterprise production. The system is built on the LangGraph ecosystem and focuses..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [AIAgents, LangGraph, DevOps, EnterpriseAI, MCP, BackendArchitecture]
 categories: ["AI", "AI Agents", "Software Engineering", "Platform Architecture", "Observability"]
 image: "https://avatars.githubusercontent.com/u/49424737?v=4"

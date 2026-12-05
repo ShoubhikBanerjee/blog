@@ -2,7 +2,7 @@
 title: "Azure SRE Agent Automates AKS Diagnostics and Remediation"
 slug: "azure-sre-agent-automates-aks-diagnostics-and-remediation"
 description: "A new fully automated Azure environment is available for demonstrating Azure SRE Agent capabilities. Users can deploy a breakable multi-service application on AKS and allow the SRE Agent to diagnose..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [S, R, E, A, g, e, n, t, A, z, u, r, e, K, u, b, e, r, n, e, t, e, s, D, e, v, O, p, s, A, I, K, 8, s, A, u, t, o, m, a, t, i, o, n]
 categories: ["AI", "A", "I", "A", "g", "e", "n", "t", "s", ",", "A", "z", "u", "r", "e", ",", "K", "u", "b", "e", "r", "n", "e", "t", "e", "s", ",", "O", "p", "e", "r", "a", "t", "i", "o", "n", "s"]
 image: "https://avatars.githubusercontent.com/u/23407342?v=4"

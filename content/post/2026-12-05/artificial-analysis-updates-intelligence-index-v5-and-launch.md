@@ -2,7 +2,7 @@
 title: "Artificial Analysis Updates Intelligence Index v5 and Launches Tokedex Token Router"
 slug: "artificial-analysis-updates-intelligence-index-v5-and-launches-tokedex-token-router"
 description: "Artificial Analysis cofounders Micah Hill-Smith and George Cameron detailed major updates to their benchmarking platform, including Intelligence Index v5, the AA-Briefcase agent evaluation framework,..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [ArtificialAnalysis, AIBenchmarks, Tokedex, LLM, AIAgents]
 categories: ["AI", "Artificial Intelligence", "Model Benchmarking", "AI Agents", "Developer Tools"]
 image: "https://latent.space/og/card/post/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/fb6240406d464fa9547d1c28b80aa499d92f3246e8e77b891599bd933e106fd1.png"

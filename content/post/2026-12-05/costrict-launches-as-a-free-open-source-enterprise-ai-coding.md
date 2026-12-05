@@ -2,7 +2,7 @@
 title: "CoStrict launches as a free, open-source enterprise AI coding assistant"
 slug: "costrict-launches-as-a-free-open-source-enterprise-ai-coding-assistant"
 description: "CoStrict has been released as a free, open-source AI-powered coding assistant designed specifically for enterprise-grade development. The tool focuses on quality-first workflows, enabling..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [CoStrict, OpenSource, EnterpriseAI, CodingAssistant, RAG]
 categories: ["AI", "Software Development", "AI Agents", "Developer Tools", "Enterprise Technology"]
 image: "https://avatars.githubusercontent.com/u/182084062?v=4"

@@ -2,7 +2,7 @@
 title: "Alibaba Releases Qwen4-35B-A3B and MiniMax Unveils M4"
 slug: "alibaba-releases-qwen4-35b-a3b-and-minimax-unveils-m4"
 description: "Alibaba released Qwen4-35B-A3B, a native multimodal MoE model licensed under Apache 2.0, while MiniMax released its new flagship model, M4."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [Alibaba, Qwen4, MiniMax, MoE, OpenSourceAI]
 categories: ["AI", "Large Language Models", "Model Architecture", "Benchmarks", "Hardware Optimization"]
 image: "https://latent.space/og/card/post/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/3eb35d7b08f7ecc9afa3883c9d7250632d5f218073b4c897eb0e2d5406c25af8.png"

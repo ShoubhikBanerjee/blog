@@ -2,7 +2,7 @@
 title: "DeepRAG implements production-grade Agentic RAG with CRAG and hybrid retrieval"
 slug: "deeprag-implements-production-grade-agentic-rag-with-crag-and-hybrid-retrieval"
 description: "DeepRAG is a production-style Agentic RAG system that implements Corrective Retrieval-Augmented Generation (CRAG) as a LangGraph 1.x state machine. The system operates through a defined flow:..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [DeepRAG, AgenticRAG, CRAG, LangGraph, HybridRetrieval]
 categories: ["AI", "AI Agents", "Retrieval-Augmented Generation", "Natural Language Processing", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/178989639?v=4"

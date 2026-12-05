@@ -2,7 +2,7 @@
 title: "agentOS: Capability-Secured I/O Platform on seL4 Microkernel"
 slug: "agentos-capability-secured-i-o-platform-on-sel4-microkernel"
 description: "agentOS is a bootable, capability-secured I/O and isolation platform built on the seL4 microkernel. It owns devices in user mode and hosts Linux and FreeBSD as virtio guests. QEMU serves as the..."
-date: 2026-12-05T18:06:40+05:30
+date: 2026-12-05T22:07:35+05:30
 tags: [agentOS, seL4, Microkernel, Virtualization, SystemSecurity]
 categories: ["AI", "Operating Systems", "Virtualization", "System Security", "Embedded Systems"]
 image: "https://avatars.githubusercontent.com/u/5066252?v=4"
