@@ -2,7 +2,7 @@
 title: "Lawrence Lessig Argues for Consistency in AI Use Between Ordinary and Powerful People"
 slug: "lawrence-lessig-argues-for-consistency-in-ai-use-between-ordinary-and-powerful-people"
 description: "Lawrence Lessig, in a piece titled 'Against AI-shaming' dated 5th December 2026, argues that society should be consistent regarding the use of writing assistants and staff."
-date: 2026-12-05T12:07:06+05:30
+date: 2026-12-05T18:06:40+05:30
 tags: [LawrenceLessig, AIshaming, Writings, Society, AIethics]
 categories: ["AI", "Sociology", "Ethics", "Writing", "Technology"]
 author: "Shoubhik Banerjee"

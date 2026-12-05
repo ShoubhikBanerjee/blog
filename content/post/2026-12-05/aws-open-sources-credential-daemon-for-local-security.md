@@ -2,7 +2,7 @@
 title: "AWS Open-Sources Credential Daemon for Local Security"
 slug: "aws-open-sources-credential-daemon-for-local-security"
 description: "AWS is announcing the open source release of AWS Credential Daemon (credsd). This release brings hardware-backed local credential custody to the AWS CLI, local AI coding agents, and Strands Box."
-date: 2026-12-05T12:07:06+05:30
+date: 2026-12-05T18:06:40+05:30
 tags: [A, W, S, S, e, c, u, r, i, t, y, A, I, A, g, e, n, t, s, C, r, e, d, e, n, t, i, a, l, M, a, n, a, g, e, m, e, n, t, L, o, c, a, l, D, e, v]
 categories: ["AI", "D", "e", "v", "e", "l", "o", "p", "e", "r", "T", "o", "o", "l", "s", ",", "S", "e", "c", "u", "r", "i", "t", "y", ",", "A", "I", "A", "g", "e", "n", "t", "s", ",", "C", "l", "o", "u", "d", "I", "n", "f", "r", "a", "s", "t", "r", "u", "c", "t", "u", "r", "e"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/04/hardware-security.jpeg"

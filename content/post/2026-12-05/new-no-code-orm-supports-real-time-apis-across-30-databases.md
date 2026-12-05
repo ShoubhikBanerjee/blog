@@ -2,7 +2,7 @@
 title: "New No-Code ORM Supports Real-Time APIs Across 30+ Databases"
 slug: "new-no-code-orm-supports-real-time-apis-across-30-databases"
 description: "A new real-time no-code Object-Relational Mapping (ORM) library is available, designed to provide secure and powerful data access. This tool allows backends to generate APIs and documentation without..."
-date: 2026-12-05T12:07:06+05:30
+date: 2026-12-05T18:06:40+05:30
 tags: [NoCode, ORM, Database, APIs, DataInfrastructure]
 categories: ["AI", "Software Development", "Database Management", "APIs"]
 image: "https://avatars.githubusercontent.com/u/41146037?v=4"

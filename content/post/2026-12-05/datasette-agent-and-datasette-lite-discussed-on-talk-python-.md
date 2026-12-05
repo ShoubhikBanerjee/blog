@@ -2,7 +2,7 @@
 title: "Datasette Agent and Datasette Lite Discussed on Talk Python Podcast"
 slug: "datasette-agent-and-datasette-lite-discussed-on-talk-python-podcast"
 description: "A guest appeared on the latest episode of the Talk Python podcast with Michael Kennedy to discuss recent developments including Datasette Lite and Datasette Agent. The episode covers updates on these..."
-date: 2026-12-05T12:07:06+05:30
+date: 2026-12-05T18:06:40+05:30
 tags: [Python, Datasette, Podcast, AIagents]
 categories: ["AI", "Software Development", "AI Agents", "Python Programming"]
 author: "Shoubhik Banerjee"

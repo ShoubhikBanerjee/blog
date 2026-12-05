@@ -2,7 +2,7 @@
 title: "Open-source prompts and hooks standardize GPT-6.2 behavior across coding tools"
 slug: "open-source-prompts-and-hooks-standardize-gpt-6-2-behavior-across-coding-tools"
 description: "A new set of open-source prompts and optional turn reminders has been released to standardize how GPT-6.2 models respond within popular coding environments. The tool, gpt-with-taste, targets specific..."
-date: 2026-12-05T12:07:06+05:30
+date: 2026-12-05T18:06:40+05:30
 tags: [OpenAI, GPT62, CodingTools, AI, DeveloperProductivity]
 categories: ["AI", "Large Language Models", "Developer Tools", "AI Agents", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/320855961?v=4"

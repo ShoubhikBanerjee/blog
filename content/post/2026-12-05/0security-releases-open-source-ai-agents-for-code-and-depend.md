@@ -2,7 +2,7 @@
 title: "0security releases open-source AI agents for code and dependency auditing"
 slug: "0security-releases-open-source-ai-agents-for-code-and-dependency-auditing"
 description: "0security is an open-source software package that deploys persistent AI security agents designed to find and fix security risks across any tech stack. The tool works with any model provider and can..."
-date: 2026-12-05T12:07:06+05:30
+date: 2026-12-05T18:06:40+05:30
 tags: [AISecurity, OpenSource, DevSecOps, CodeReview, DependencyAuditing]
 categories: ["AI", "AI Security", "Developer Tools", "Open Source", "DevSecOps"]
 image: "https://avatars.githubusercontent.com/u/274613126?v=4"
