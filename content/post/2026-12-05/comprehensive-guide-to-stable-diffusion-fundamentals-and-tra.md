@@ -2,7 +2,7 @@
 title: "Comprehensive Guide to Stable Diffusion Fundamentals and Trade‑offs"
 slug: "comprehensive-guide-to-stable-diffusion-fundamentals-and-tradeoffs"
 description: "A new reference guide compiles structured, continuously updated information on Stable Diffusion, focusing on fundamentals, trade‑offs, and practical constraints rather than one‑click recipes."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [StableDiffusion, GenerativeAI, OpenSource, MachineLearning, ComputerVision]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Computer Vision", "Generative Models"]
 image: "https://avatars.githubusercontent.com/u/285700970?v=4"

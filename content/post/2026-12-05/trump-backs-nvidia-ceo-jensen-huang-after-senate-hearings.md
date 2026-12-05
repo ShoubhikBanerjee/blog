@@ -2,7 +2,7 @@
 title: "Trump Backs Nvidia CEO Jensen Huang After Senate Hearings"
 slug: "trump-backs-nvidia-ceo-jensen-huang-after-senate-hearings"
 description: "President Donald Trump has reaffirmed his support for Nvidia CEO Jensen Huang following a two-day grilling before the Senate Banking Committee, signaling a shift from earlier speculation that the..."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [Nvidia, JensenHuang, DonaldTrump, SenateHearings, TechPolitics]
 categories: ["AI", "Politics", "Technology", "Business", "Government Oversight"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2297774940.jpg?quality=90&strip=all&crop=0%2C12.22929670334%2C100%2C75.541406593319&w=1200"

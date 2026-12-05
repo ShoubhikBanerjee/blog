@@ -2,7 +2,7 @@
 title: "Meta Long Memory Search Modeling Adapts RAG for Ad Recommendations"
 slug: "meta-long-memory-search-modeling-adapts-rag-for-ad-recommendations"
 description: "Meta has introduced Long Memory Search Modeling, a machine learning technology designed to leverage longer user engagement history to improve ad recommendations. By adapting retrieval-augmented..."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [Meta, AdTech, RetrievalAugmentedGeneration, MachineLearning, AdsRecommendation]
 categories: ["AI", "Machine Learning", "Advertising Technology", "AI Systems", "Data Engineering"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Long-Memory-Search-Modeling.png"

@@ -2,7 +2,7 @@
 title: "AWS Introduces IAM Agent and Workload Identity for AI Agents"
 slug: "aws-introduces-iam-agent-and-workload-identity-for-ai-agents"
 description: "This week, AWS introduced a capability to provide each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity. This..."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [AWS, IAM, AIagents, WorkloadIdentity, Security]
 categories: ["AI", "AI Agents", "Cloud Security", "Identity and Access Management"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/01/ahmedalmaslamani-ai-generated-8857204_1920-1260x630.jpg"

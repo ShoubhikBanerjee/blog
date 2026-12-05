@@ -2,7 +2,7 @@
 title: "Hackers Targeting JetBrains TeamCity via Recent Authentication Bypass"
 slug: "hackers-targeting-jetbrains-teamcity-via-recent-authentication-bypass"
 description: "Hackers are actively exploiting a critical vulnerability in JetBrains TeamCity On-Premises to hijack build agents, activity observed just one day after the vulnerability's public disclosure."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [T, e, a, m, C, i, t, y]
 categories: ["AI", "Cybersecurity", "Software Vulnerabilities", "DevOps", "Build Automation"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/09/24/TeamCity.jpg"

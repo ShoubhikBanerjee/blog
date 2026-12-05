@@ -2,7 +2,7 @@
 title: "Snyk Labs releases agentic toolkit to build cryptography bills of materials"
 slug: "snyk-labs-releases-agentic-toolkit-to-build-cryptography-bills-of-materials"
 description: "Snyk Labs has released a toolkit that allows coding agents to build a cryptography bill of materials (CBOM) directly from a service's Docker image. This development follows the National Security..."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [Snyk, NSA, PostQuantumCryptography, Cybersecurity, AIAgents, CBOM]
 categories: ["AI", "Cybersecurity", "AI Agents", "Cryptography", "Software Development"]
 image: "https://res.cloudinary.com/snyk/image/upload/v1686004185/feature-insights-context.jpg"

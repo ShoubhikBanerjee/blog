@@ -2,7 +2,7 @@
 title: "Clawker releases open-source sandbox for isolated AI coding agents"
 slug: "clawker-releases-open-source-sandbox-for-isolated-ai-coding-agents"
 description: "Clawker is a free, open-source, self-hosted AI coding agent sandbox that runs agent harnesses like Claude Code and Codex in isolated Docker containers on macOS or Linux hosts."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [Clawker, AIAgents, DevSecOps, Docker, OpenSource]
 categories: ["AI", "AI Agents", "Developer Tools", "Security", "DevOps"]
 image: "https://avatars.githubusercontent.com/u/8697299?v=4"

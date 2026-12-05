@@ -2,7 +2,7 @@
 title: "Goosepaper Updates Include Python 3.12 Support and Config Options"
 slug: "goosepaper-updates-include-python-3-12-support-and-config-options"
 description: "Goosepaper has released an update that now targets Python 3.12+, introduces a strict v2 schema for paper configuration, and adds granular controls for layout and styling."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [Goosepaper, reMarkable, Python, Docker, RSS, WeasyPrint]
 categories: ["AI", "Developer Tools", "Hardware Integration", "Open Source", "Productivity"]
 image: "https://avatars.githubusercontent.com/u/693511?v=4"

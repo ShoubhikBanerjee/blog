@@ -2,7 +2,7 @@
 title: "Proton Moves All Accounts to Post‑Quantum Cryptography"
 slug: "proton-moves-all-accounts-to-postquantum-cryptography"
 description: "Proton has announced it is migrating all accounts, including free ones, to post‑quantum cryptography, with a shift to OpenPGP V6 behind the scenes."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [ProtonMail, PostQuantum, OpenPGP, Cybersecurity]
 categories: ["AI", "Security", "Cryptography", "Email", "Technology"]
 author: "Shoubhik Banerjee"

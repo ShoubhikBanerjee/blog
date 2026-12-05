@@ -2,7 +2,7 @@
 title: "NVIDIA NIM Agentic Tuning Delivers Up to 2x LLM Inference Throughput"
 slug: "nvidia-nim-agentic-tuning-delivers-up-to-2x-llm-inference-throughput"
 description: "NVIDIA has released updated tuning configurations for NVIDIA NIM microservices, achieving up to 2x output-token throughput per GPU on open models compared to default open-source engine..."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [NVIDIA, NIM, LLMInference, Optimization, GPU]
 categories: ["AI", "Machine Learning", "System Optimization", "Hardware"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2024/11/nim-microservices-fine-tuning-featured-660x370.jpg"

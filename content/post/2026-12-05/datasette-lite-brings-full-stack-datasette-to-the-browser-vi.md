@@ -2,7 +2,7 @@
 title: "Datasette Lite Brings Full‑Stack Datasette to the Browser via WebAssembly"
 slug: "datasette-lite-brings-fullstack-datasette-to-the-browser-via-webassembly"
 description: "Datasette Lite now runs the full Datasette Python web application directly in the browser, using WebAssembly and Pyodide."
-date: 2026-12-05T06:14:28+05:30
+date: 2026-12-05T12:07:06+05:30
 tags: [Datasette, WebAssembly, Pyodide, DataVisualization]
 categories: ["AI", "Data Tools", "Web Technologies", "Open Source", "Geospatial Data"]
 image: "https://img.youtube.com/vi/NbAp4H3FQms/maxresdefault.jpg"
