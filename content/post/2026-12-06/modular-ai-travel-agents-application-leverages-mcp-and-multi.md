@@ -2,7 +2,7 @@
 title: "Modular AI Travel Agents application leverages MCP and multi-framework orchestration"
 slug: "modular-ai-travel-agents-application-leverages-mcp-and-multi-framework-orchestration"
 description: "A new modular reference application called AI Travel Agents has been deployed on Azure Container Apps. The application demonstrates how to enhance travel agency operations by orchestrating multiple..."
-date: 2026-12-06T12:05:07+05:30
+date: 2026-12-06T18:06:27+05:30
 tags: [AIAgents, MCP, LangChain, LlamaIndex, MicrosoftAgentFramework]
 categories: ["AI", "AI Agents", "Enterprise Software", "DevOps", "Model Context Protocol"]
 image: "https://avatars.githubusercontent.com/u/1844662?v=4"

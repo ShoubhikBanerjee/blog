@@ -2,7 +2,7 @@
 title: "Five AI Researchers Share Their Top 2026 Paper Picks"
 slug: "five-ai-researchers-share-their-top-2026-paper-picks"
 description: "Ahead of NeurIPS in Sydney, Vibhu and swyx interviewed Rehaan Ahmad, Daniel Kim, and Lino Le Van to discuss which AI papers from 2026 are worth reading in full. The team combined reader data from..."
-date: 2026-12-06T12:05:07+05:30
+date: 2026-12-06T18:06:27+05:30
 tags: [NeurIPS2026, AlphaXiv, LLMResearch, PaperIndex, AIAgents]
 categories: ["AI", "Machine Learning", "AI Research", "Robotics", "Interpretability"]
 image: "https://latent.space/og/card/post/top_100_papers_of_2026_neurips_2026_preview_with_alphaxiv/34dd821367eb950068bd56abd7dd67a1fa4eca806769d97eb87b04cd82ac274b.png"

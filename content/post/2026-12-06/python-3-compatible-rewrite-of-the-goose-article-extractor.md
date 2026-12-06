@@ -2,7 +2,7 @@
 title: "Python 3 compatible rewrite of the Goose article extractor"
 slug: "python-3-compatible-rewrite-of-the-goose-article-extractor"
 description: "A Python 3 compatible version of Goose, an article extraction library, is now available. This version represents a complete rewrite in Python, moving away from the original Java-based implementation...."
-date: 2026-12-06T12:05:07+05:30
+date: 2026-12-06T18:06:27+05:30
 tags: [Python, DataExtraction, WebScraping, NLP, Goose]
 categories: ["AI", "Natural Language Processing", "Web Scraping", "Python", "Data Extraction"]
 image: "https://avatars.githubusercontent.com/u/24511568?v=4"

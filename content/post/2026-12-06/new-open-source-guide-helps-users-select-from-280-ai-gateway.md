@@ -2,7 +2,7 @@
 title: "New open-source guide helps users select from 280+ AI gateways"
 slug: "new-open-source-guide-helps-users-select-from-280-ai-gateways"
 description: "The release of a new open-source resource called 'Awesome AI Gateway' provides a comprehensive framework for selecting, understanding, and auditing over 280 AI gateways. The project is designed to..."
-date: 2026-12-06T12:05:07+05:30
+date: 2026-12-06T18:06:27+05:30
 tags: [AIInfrastructure, GatewayManagement, OpenSource, CostOptimization, DevTools]
 categories: ["AI", "AI Infrastructure", "Open Source Software", "Technical Documentation", "Cost Optimization"]
 image: "https://avatars.githubusercontent.com/u/4251372?v=4"
