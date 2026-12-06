@@ -2,7 +2,7 @@
 title: "OpenAI and Anthropic Find Cryptographic Weaknesses, Accelerating Post-Quantum Transition"
 slug: "openai-and-anthropic-find-cryptographic-weaknesses-accelerating-post-quantum-transition"
 description: "OpenAI and Anthropic released a joint statement confirming that researchers at both companies independently identified weaknesses in the cryptography underlying internet security. The companies..."
-date: 2026-12-06T06:07:28+05:30
+date: 2026-12-06T12:05:07+05:30
 tags: [OpenAI, Anthropic, PostQuantumCryptography, Cybersecurity, NSA]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Cryptography", "Technology Policy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK453_PRIVACY_E_CVirginia.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

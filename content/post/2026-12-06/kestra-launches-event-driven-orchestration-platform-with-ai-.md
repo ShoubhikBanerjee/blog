@@ -2,7 +2,7 @@
 title: "Kestra Launches Event-Driven Orchestration Platform with AI Copilot and Agent Skills"
 slug: "kestra-launches-event-driven-orchestration-platform-with-ai-copilot-and-agent-skills"
 description: "Kestra has launched an open-source, event-driven orchestration platform designed for data, AI, and infrastructure workflows. The system unifies scheduled and real-time event-driven automation behind..."
-date: 2026-12-06T06:07:28+05:30
+date: 2026-12-06T12:05:07+05:30
 tags: [Kestra, Orchestration, AI, InfrastructureAsCode, EventDriven]
 categories: ["AI", "Data Engineering", "AI Tools", "DevOps", "Workflow Automation"]
 image: "https://avatars.githubusercontent.com/u/59033362?v=4"

@@ -2,7 +2,7 @@
 title: "Pioneer Works Apologizes After Hosting Palantir Holiday Party"
 slug: "pioneer-works-apologizes-after-hosting-palantir-holiday-party"
 description: "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, has issued a public apology after facing intense backlash for hosting a holiday party for Palantir, a government and military contractor."
-date: 2026-12-06T06:07:28+05:30
+date: 2026-12-06T12:05:07+05:30
 tags: [PioneerWorks, Palantir, Brooklyn, Arts, Community]
 categories: ["AI", "Culture", "Community", "Media", "Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/image.webp?quality=90&strip=all&crop=0%2C10.782006784713%2C100%2C78.435986430574&w=1200"

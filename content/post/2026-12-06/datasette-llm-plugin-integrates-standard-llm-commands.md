@@ -2,7 +2,7 @@
 title: "Datasette LLM plugin integrates standard LLM commands"
 slug: "datasette-llm-plugin-integrates-standard-llm-commands"
 description: "The `datasette-llm` plugin now adds a `datasette llm` sub-command to Datasette, making standard LLM commands available directly within the Datasette environment. This integration resolves a path..."
-date: 2026-12-06T06:07:28+05:30
+date: 2026-12-06T12:05:07+05:30
 tags: [Datasette, LLM, CLI, DeveloperTools, API]
 categories: ["AI", "Developer Tools", "Command Line", "Data", "AI Integration"]
 author: "Shoubhik Banerjee"

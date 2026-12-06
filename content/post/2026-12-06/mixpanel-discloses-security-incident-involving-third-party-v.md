@@ -2,7 +2,7 @@
 title: "Mixpanel Discloses Security Incident Involving Third-Party Vulnerability"
 slug: "mixpanel-discloses-security-incident-involving-third-party-vulnerability"
 description: "Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems. In a security..."
-date: 2026-12-06T06:07:28+05:30
+date: 2026-12-06T12:05:07+05:30
 tags: [Mixpanel, SecurityBreach, ThreatActors, DataSecurity, ThirdPartyRisk]
 categories: ["AI", "Information Security", "Cybersecurity", "Incident Response", "Data Privacy"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/05/mixpanel-header.jpg"
