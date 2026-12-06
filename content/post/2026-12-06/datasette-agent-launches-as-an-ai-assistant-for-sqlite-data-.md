@@ -2,7 +2,7 @@
 title: "Datasette Agent launches as an AI assistant for SQLite data analysis"
 slug: "datasette-agent-launches-as-an-ai-assistant-for-sqlite-data-analysis"
 description: "Datasette Agent is a new AI assistant designed for analyzing data held in SQLite databases. It was announced as part of the Datasette Advent calendar, with a video introduction available to..."
-date: 2026-12-06T18:06:27+05:30
+date: 2026-12-06T22:07:20+05:30
 tags: [Datasette, SQLite, AIAssistant, DataAnalysis, LLM]
 categories: ["AI", "Database Management", "AI Agents", "Data Visualization", "Developer Tools"]
 image: "https://img.youtube.com/vi/K3cf-0cBg9A/maxresdefault.jpg"

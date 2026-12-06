@@ -2,7 +2,7 @@
 title: "Home Kubernetes Infrastructure with Talos, Flux, and GitOps"
 slug: "home-kubernetes-infrastructure-with-talos-flux-and-gitops"
 description: "A mono repository manages home infrastructure and a Kubernetes cluster, following Infrastructure as Code (IaC) and GitOps practices."
-date: 2026-12-06T18:06:27+05:30
+date: 2026-12-06T22:07:20+05:30
 tags: [Kubernetes, GitOps, Talos, Flux, Homelab]
 categories: ["AI", "DevOps", "Cloud Infrastructure", "Kubernetes", "Automation"]
 image: "https://avatars.githubusercontent.com/u/213795?v=4"

@@ -2,7 +2,7 @@
 title: "Neovim plugin bridges editor context to Goose AI agent sessions"
 slug: "neovim-plugin-bridges-editor-context-to-goose-ai-agent-sessions"
 description: "A new Neovim plugin creates a bridge between the editor and the Goose AI agent. It provides a chat interface that captures editor context, such as the current file and selections, to enhance prompts...."
-date: 2026-12-06T18:06:27+05:30
+date: 2026-12-06T22:07:20+05:30
 tags: [Neovim, Goose, AIAgent, DeveloperTools, EditorIntegration]
 categories: ["AI", "Developer Tools", "AI Agents", "Neovim Plugins", "Productivity"]
 image: "https://avatars.githubusercontent.com/u/28627153?v=4"

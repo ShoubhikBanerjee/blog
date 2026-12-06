@@ -2,7 +2,7 @@
 title: "StableV2V Paper Accepted to TCSVT 2025 with Open-Source Resources Released"
 slug: "stablev2v-paper-accepted-to-tcsvt-2025-with-open-source-resources-released"
 description: "The video generation task is the focus of a GitHub repository that summarizes papers and resources. In November 2025, the paper 'StableV2V: Stablizing Shape Consistency in Video-to-Video Editing' was..."
-date: 2026-12-06T18:06:27+05:30
+date: 2026-12-06T22:07:20+05:30
 tags: [VideoGeneration, StableV2V, OpenSourceAI, ComputerVision, TCSVT]
 categories: ["AI", "Machine Learning", "Computer Vision", "Video Generation", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/68578066?v=4"
