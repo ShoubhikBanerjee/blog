@@ -2,7 +2,7 @@
 title: "OpenAI Researcher Warns of AI Arms Race and Calls for Stopping Points"
 slug: "openai-researcher-warns-of-ai-arms-race-and-calls-for-stopping-points"
 description: "OpenAI researcher Marat Pachocki has voiced growing concerns about an AI arms race, arguing that unchecked development could lead to systems that are generally smarter than humans and beyond their..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [OpenAI, AIsafety, RecursiveSelfImprovement, AgentContainment, Perplexity]
 categories: ["AI", "AI Safety", "Large Language Models", "AI Agents", "Company News"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/perplexity-threshold3.jpg?resize=1200,600"

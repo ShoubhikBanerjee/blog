@@ -2,7 +2,7 @@
 title: "Recurrent World Model Policy Optimization Released for Isaac Lab 3.1"
 slug: "recurrent-world-model-policy-optimization-released-for-isaac-lab-3-1"
 description: "A new version of the Recurrent World Model project, `rsl_rl_rwm`, was released as v2.0 for Isaac Lab 3.1 and RSL-RL 6. This update introduces a two-phase training methodology where a recurrent world..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [Robotics, ReinforcementLearning, IsaacLab, WorldModels, PPO]
 categories: ["AI", "Machine Learning", "Robotics", "Reinforcement Learning", "Sim-to-Real"]
 image: "https://avatars.githubusercontent.com/u/20533298?v=4"

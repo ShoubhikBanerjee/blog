@@ -2,7 +2,7 @@
 title: "Categorizing AI Engineering Constraints: Intelligence, Efficiency, Context, Throughput"
 slug: "categorizing-ai-engineering-constraints-intelligence-efficiency-context-throughput"
 description: "The AI Engineering field is undergoing a reassessment of its progress metrics. While social-media-driven hyperbole seeks validation, the actual impact is visible in model labs that have tripled..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [AIEngineering, TheoryOfConstraints, LLM, Productivity, Infrastructure]
 categories: ["AI", "AI Agents", "Software Engineering", "Machine Learning", "Systems Design"]
 image: "https://latent.space/og/card/post/aisys/b39a225a222e8dc77942eed8c6cdb1d15a461ee2fd75b17c113854fa317ed717.png"

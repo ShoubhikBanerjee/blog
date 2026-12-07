@@ -2,7 +2,7 @@
 title: "Krita Stable Diffusion Plugin Deprecated in Favor of AIRunner Workstation"
 slug: "krita-stable-diffusion-plugin-deprecated-in-favor-of-airunner-workstation"
 description: "The original Krita Stable Diffusion plugin has been superseded by **AIRunner** (a local AI art, voice, and LLM workstation) and **AIRunner Art** (a web and art platform). The original plugin is no..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [Krita, StableDiffusion, AIRunner, OpenSource]
 categories: ["AI", "Artificial Intelligence", "Computer Vision", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/25737761?v=4"

@@ -2,7 +2,7 @@
 title: "Provider-agnostic Ruby SDK enables multi-agent AI workflows"
 slug: "provider-agnostic-ruby-sdk-enables-multi-agent-ai-workflows"
 description: "A new provider-agnostic Ruby SDK is available for building multi-agent AI workflows with seamless handoffs, tool calling, and shared context. The framework focuses on multi-agent orchestration,..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [Ruby, SDK, MultiAgent, AI, LLM]
 categories: ["AI", "AI Agents", "Software Development", "LLM Integration"]
 image: "https://avatars.githubusercontent.com/u/23416667?v=4"

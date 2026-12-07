@@ -2,7 +2,7 @@
 title: "Study finds LLMs breach privacy with canary token leaks"
 slug: "study-finds-llms-breach-privacy-with-canary-token-leaks"
 description: "Researchers submitted nearly two million AI prompts containing unique, trackable secrets to AI providers to monitor where those secrets surfaced. The investigation revealed security breaches, prompt..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [LLM, DataPrivacy, AIGovernance, CyberSecurity, CanaryTokens]
 categories: ["AI", "Artificial Intelligence", "Data Security", "Privacy", "Infrastructure"]
 author: "Shoubhik Banerjee"

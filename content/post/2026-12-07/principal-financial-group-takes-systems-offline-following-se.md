@@ -2,7 +2,7 @@
 title: "Principal Financial Group takes systems offline following security breach"
 slug: "principal-financial-group-takes-systems-offline-following-security-breach"
 description: "Principal Financial Group, an insurance and investment services provider, suffered a security breach that forced the company to take all its systems offline, causing service disruptions for customers..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [PrincipalFinancial, SecurityBreach, Insurance, DataBreach, ServiceOutage]
 categories: ["AI", "Cybersecurity", "Data Breaches", "Incident Response", "Financial Services"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/06/principal.jpg"

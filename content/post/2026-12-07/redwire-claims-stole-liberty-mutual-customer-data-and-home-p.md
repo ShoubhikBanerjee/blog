@@ -2,7 +2,7 @@
 title: "Redwire Claims Stole Liberty Mutual Customer Data and Home Photos"
 slug: "redwire-claims-stole-liberty-mutual-customer-data-and-home-photos"
 description: "Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [DataBreach, LibertyMutual, Redwire, CyberSecurity, Insurance]
 categories: ["AI", "Cybersecurity", "Data Breach", "Financial Services", "Ransomware"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/06/liberty-header.jpg"

@@ -2,7 +2,7 @@
 title: "NRG Energy Discloses Data Breach Involving Customer Information"
 slug: "nrg-energy-discloses-data-breach-involving-customer-information"
 description: "NRG Energy, a Fortune 500 company that serves eight million customers across the United States and Canada, has disclosed a data breach after attackers stole personal information from an unknown..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [NRGEnergy, DataBreach, CyberSecurity, EnergySector, IncidentResponse]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Incident Response", "Corporate Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/07/nrg--energy-headpic.jpg"

@@ -2,7 +2,7 @@
 title: "New tool uses 8 AI agents to automate Obsidian vault maintenance"
 slug: "new-tool-uses-8-ai-agents-to-automate-obsidian-vault-maintenance"
 description: "A new tool allows users to dump messy thoughts into a chat interface while 8 AI agents and 14 skills automatically organize their knowledge base. Built by a PhD researcher who found traditional..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [Obsidian, AIAgents, ProductivityTools, Markdown, KnowledgeManagement]
 categories: ["AI", "AI Agents", "Productivity", "Knowledge Management", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/39567665?v=4"

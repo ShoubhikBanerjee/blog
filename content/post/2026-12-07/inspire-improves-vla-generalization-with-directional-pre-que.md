@@ -2,7 +2,7 @@
 title: "InSpire Improves VLA Generalization with Directional Pre-Questioning"
 slug: "inspire-improves-vla-generalization-with-directional-pre-questioning"
 description: "InSpire, a plugin for vision-language-action (VLA) models, improves generalization by adding a directional question to autoregressive VLAs. Accepted to ICRA 2026, the method boosts performance on..."
-date: 2026-12-07T18:07:17+05:30
+date: 2026-12-07T22:12:04+05:30
 tags: [VLA, Robotics, ICRA, InSpire, MachineLearning]
 categories: ["AI", "Machine Learning", "Robotics", "Computer Vision", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/55539960?v=4"
