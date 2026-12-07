@@ -2,7 +2,7 @@
 title: "Gurman: Apple exploring App Store for AI agents"
 slug: "gurman-apple-exploring-app-store-for-ai-agents"
 description: "Apple is reported to be developing an App Store specifically for AI agents, a move that would allow Siri to interact with third-party agentic services. This development comes as Apple races to..."
-date: 2026-12-07T12:08:23+05:30
+date: 2026-12-07T18:07:17+05:30
 tags: [Apple, Siri, AIagents, AppStore, AgenticAI]
 categories: ["AI", "AI Agents", "Mobile Development", "Apple Ecosystem", "Software Distribution"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Siri-AI-Being-invoked-3.jpg?quality=90&strip=all&crop=0%2C10.727837220746%2C100%2C78.544325558509&w=1200"

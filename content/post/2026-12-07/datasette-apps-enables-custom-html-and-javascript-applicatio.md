@@ -2,7 +2,7 @@
 title: "Datasette Apps enables custom HTML and JavaScript applications"
 slug: "datasette-apps-enables-custom-html-and-javascript-applications"
 description: "Datasette Apps is a new feature that allows developers to build custom HTML+JS apps against their data within Datasette."
-date: 2026-12-07T12:08:23+05:30
+date: 2026-12-07T18:07:17+05:30
 tags: [Datasette, HTML, JavaScript, WebApps, DataVisualization]
 categories: ["AI", "Data Management", "Web Development", "Open Source", "Programming Tools"]
 image: "https://img.youtube.com/vi/nOL3aDkAjZg/maxresdefault.jpg"

@@ -2,7 +2,7 @@
 title: "EvoVLA-2 Improves Robotic Manipulation Through Multi-Agent Self-Evolution"
 slug: "evovla-2-improves-robotic-manipulation-through-multi-agent-self-evolution"
 description: "EvoVLA-2 is a new self-evolving framework designed to address 'Stage Hallucination' in robots performing long-horizon manipulation tasks. By extending the original EvoVLA concept, this development..."
-date: 2026-12-07T12:08:23+05:30
+date: 2026-12-07T18:07:17+05:30
 tags: [Robotics, EvoVLA, VisionLanguageAction, AIResearch, ECCV2026]
 categories: ["AI", "Robotics", "Multimodal Learning", "Machine Learning", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/164838097?v=4"

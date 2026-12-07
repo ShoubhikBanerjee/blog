@@ -2,7 +2,7 @@
 title: "9RouterX: Self-Hosted Go LLM Gateway with 394 Providers"
 slug: "9routerx-self-hosted-go-llm-gateway-with-394-providers"
 description: "9RouterX is a newly released open-source, self-hosted LLM gateway written in Go that functions as a native alternative to LiteLLM and 9Router. It compiles into a single binary, eliminating Node.js..."
-date: 2026-12-07T12:08:23+05:30
+date: 2026-12-07T18:07:17+05:30
 tags: [LLM, SelfHosted, Go, APIGateway, DevTools]
 categories: ["AI", "AI Infrastructure", "Developer Tools", "Large Language Models", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/259196357?v=4"

@@ -2,7 +2,7 @@
 title: "Datawhale releases Chinese LLM developer handbook based on Andrew Ng courses"
 slug: "datawhale-releases-chinese-llm-developer-handbook-based-on-andrew-ng-courses"
 description: "A new developer-focused LLM handbook has been launched, designed specifically for domestic developers. The project is based on Andrew Ng's LLM course content, which has been selected, translated,..."
-date: 2026-12-07T12:08:23+05:30
+date: 2026-12-07T18:07:17+05:30
 tags: [LLM, PromptEngineering, LangChain, Datawhale, DeveloperGuide]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Developer Tools", "Education"]
 image: "https://avatars.githubusercontent.com/u/46047812?v=4"
