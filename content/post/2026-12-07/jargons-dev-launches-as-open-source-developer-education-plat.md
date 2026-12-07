@@ -2,7 +2,7 @@
 title: "jargons.dev launches as open source developer education platform"
 slug: "jargons-dev-launches-as-open-source-developer-education-platform"
 description: "jargons.dev is an open source developer literacy and education platform designed to help people understand software development, engineering, and technology through community-created learning..."
-date: 2026-12-07T06:09:31+05:30
+date: 2026-12-07T12:08:23+05:30
 tags: [openSource, developerEducation, webDevelopment, AI, JavaScript]
 categories: ["AI", "Open Source Software", "Web Development", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/168667503?v=4"

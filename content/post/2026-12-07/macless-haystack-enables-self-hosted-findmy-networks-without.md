@@ -2,7 +2,7 @@
 title: "Macless-Haystack Enables Self-Hosted FindMy Networks Without Mac Hardware"
 slug: "macless-haystack-enables-self-hosted-findmy-networks-without-mac-hardware"
 description: "A new open-source project called Macless-Haystack unifies several existing initiatives to create an easy-to-setup custom FindMy network. The primary goal is to allow users to run this network without..."
-date: 2026-12-07T06:09:31+05:30
+date: 2026-12-07T12:08:23+05:30
 tags: [FindMy, SelfHosting, ESP32, OpenSource, Tracking]
 categories: ["AI", "Open Source", "Hardware", "Internet of Things", "Privacy"]
 image: "https://avatars.githubusercontent.com/u/2836933?v=4"
