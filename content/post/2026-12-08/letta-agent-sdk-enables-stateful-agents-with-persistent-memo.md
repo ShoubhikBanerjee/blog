@@ -2,7 +2,7 @@
 title: "Letta Agent SDK enables stateful agents with persistent memory"
 slug: "letta-agent-sdk-enables-stateful-agents-with-persistent-memory"
 description: "The Letta Agent SDK is now available for building stateful agents that maintain identity and long-term memory across conversations, models, and different computer environments."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [Letta, AIagents, SDK, StatefulAgents, Memory]
 categories: ["AI", "AI Agents", "Developer Tools", "Artificial Intelligence", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/177780362?v=4"

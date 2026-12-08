@@ -2,7 +2,7 @@
 title: "Amazon Bedrock AgentCore Caches Document Analysis to Cut Latency"
 slug: "amazon-bedrock-agentcore-caches-document-analysis-to-cut-latency"
 description: "Enterprise teams often spend hours searching through technical manuals and compliance documents. While conversational agents help, conventional implementations re-download, re-extract, and re-render..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [AmazonBedrock, AIAgents, CloudComputing, LatencyOptimization]
 categories: ["AI", "AI Agents", "Cloud Infrastructure", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-20951-featured-image.png"

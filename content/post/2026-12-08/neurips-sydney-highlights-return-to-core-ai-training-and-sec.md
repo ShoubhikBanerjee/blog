@@ -2,7 +2,7 @@
 title: "NeurIPS Sydney Highlights Return to Core AI Training and Security Concerns"
 slug: "neurips-sydney-highlights-return-to-core-ai-training-and-security-concerns"
 description: "The largest AI conference in the world, NeurIPS, is underway in Sydney, marking a shift in research focus back to fundamental model building and training methods, alongside significant developments..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [NeurIPS, AICryptography, LargeLanguageModels, AIRegulation, ReinforcementLearning]
 categories: ["AI", "Machine Learning", "Cryptography", "AI Governance", "Research Conferences"]
 image: "https://latent.space/og/card/post/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/4863ea70f4c73ab6402176db2780fdef6e4adf1c4b8a593e0c989a465ba41d40.png"

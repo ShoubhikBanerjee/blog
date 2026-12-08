@@ -2,7 +2,7 @@
 title: "Copilot Fusion Max ranks first in coding agent index at one-third the cost"
 slug: "copilot-fusion-max-ranks-first-in-coding-agent-index-at-one-third-the-cost"
 description: "GitHub has released Copilot Fusion, an AI coding tool that dynamically selects and orchestrates multiple models for each user prompt. The feature grew out of Project HydraFusion research preview and..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [GitHubCopilot, AIAgents, CodingAssistants, LLMOrchestration]
 categories: ["AI", "AI Agents", "Developer Tools", "Machine Learning", "Software Engineering"]
 image: "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png"

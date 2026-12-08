@@ -2,7 +2,7 @@
 title: "LLM Gains Reasoning Support and OpenAI Endpoint Integration"
 slug: "llm-gains-reasoning-support-and-openai-endpoint-integration"
 description: "LLM, a command-line tool for working with large language models, has updated its feature set in version 0.32. These updates, released in August, introduce support for displaying reasoning tokens and..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [LLM, Datasette, OpenAI, CommandLine, Reasoning]
 categories: ["AI", "Developer Tools", "Large Language Models", "Software Updates", "Artificial Intelligence"]
 image: "https://img.youtube.com/vi/Sseapp4W3yk/maxresdefault.jpg"

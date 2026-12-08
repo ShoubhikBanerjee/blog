@@ -2,7 +2,7 @@
 title: "Amazon Bedrock AgentCore Gateway simplifies AI agent authentication with three OAuth models"
 slug: "amazon-bedrock-agentcore-gateway-simplifies-ai-agent-authentication-with-three-oauth-models"
 description: "Amazon Bedrock AgentCore Gateway now handles authentication for AI coding agents, storing credentials and refreshing tokens automatically so that agents do not directly touch sensitive data. This..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [AmazonBedrock, AIagents, Authentication, MCP, AWS]
 categories: ["AI", "AI Agents", "Cloud Computing", "Security", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/20/ML-21080-featured-image.png"

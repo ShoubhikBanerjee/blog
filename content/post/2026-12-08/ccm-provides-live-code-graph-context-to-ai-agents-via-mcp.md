@@ -2,7 +2,7 @@
 title: "CCM Provides Live Code Graph Context to AI Agents via MCP"
 slug: "ccm-provides-live-code-graph-context-to-ai-agents-via-mcp"
 description: "CCM (Context Code Manager) parses software projects to maintain a live call and import graph, serving this context to AI coding agents like Claude Code, Codex, and Cursor through the Model Context..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [AICoding, MCP, Context, CodeGraphs, CCM]
 categories: ["AI", "AI Agents", "Developer Tools", "Software Engineering", "LLM Context"]
 image: "https://avatars.githubusercontent.com/u/45736551?v=4"

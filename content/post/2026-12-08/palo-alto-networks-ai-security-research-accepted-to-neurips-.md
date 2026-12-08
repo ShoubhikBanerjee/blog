@@ -2,7 +2,7 @@
 title: "Palo Alto Networks AI Security Research Accepted to NeurIPS 2026"
 slug: "palo-alto-networks-ai-security-research-accepted-to-neurips-2026"
 description: "Two original AI security research projects from Palo Alto Networks, Logit-Gap Steering and AdvJudge-Zero, have been accepted to the main conference track of NeurIPS 2026. This acceptance marks an..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [NeurIPS2026, AIFeedback, PaloAltoNetworks, LLMSecurity, AIResearch]
 categories: ["AI", "AI Security", "Machine Learning", "AI Evaluation", "Research"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/08_General_Category_1505x922-1.jpg"

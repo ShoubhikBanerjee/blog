@@ -2,7 +2,7 @@
 title: "Malicious GitHub repositories distribute infostealer via ClickFix attacks"
 slug: "malicious-github-repositories-distribute-infostealer-via-clickfix-attacks"
 description: "Threat actors are flooding GitHub with hundreds of fake repositories impersonating popular Windows applications to distribute information-stealing malware through ClickFix attacks. The campaign uses..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [GitHub, ClickFix, InfoStealer, PowerShell, Malware, Security]
 categories: ["AI", "Cybersecurity", "Malware Analysis", "Threat Intelligence", "Cloud Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2022/09/03/data-theft.jpeg"

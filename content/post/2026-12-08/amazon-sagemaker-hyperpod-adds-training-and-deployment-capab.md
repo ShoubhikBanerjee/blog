@@ -2,7 +2,7 @@
 title: "Amazon SageMaker HyperPod adds training and deployment capabilities to Studio"
 slug: "amazon-sagemaker-hyperpod-adds-training-and-deployment-capabilities-to-studio"
 description: "AWS has announced new developer experience capabilities for Amazon SageMaker HyperPod that integrate training job submission, model deployment, and observability directly into Amazon SageMaker..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [AmazonSageMaker, GenerativeAI, Kubernetes, PyTorch, AWS]
 categories: ["AI", "Machine Learning", "Cloud Infrastructure", "Generative AI", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22379-featured-image.png"

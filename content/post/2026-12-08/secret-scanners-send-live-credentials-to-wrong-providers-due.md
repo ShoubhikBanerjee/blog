@@ -2,7 +2,7 @@
 title: "Secret scanners send live credentials to wrong providers due to overlap"
 slug: "secret-scanners-send-live-credentials-to-wrong-providers-due-to-overlap"
 description: "Researchers committed a working API key from a third-party email provider to a private repository monitored by a widely used commercial secret scanner. The scanner identified the key as a Snyk..."
-date: 2026-12-08T12:11:16+05:30
+date: 2026-12-08T18:10:43+05:30
 tags: [SecretScanning, APIKeys, Cybersecurity, Snyk, ConfusedDeputy, DevSecOps]
 categories: ["AI", "Application Security", "API Security", "DevSecOps", "Credential Management"]
 image: "https://res.cloudinary.com/snyk/image/upload/v1785790842/blog-feature-snyk-secrets_aazgdq.png"
