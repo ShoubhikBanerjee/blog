@@ -2,7 +2,7 @@
 title: "Meta's Velox Execution Engine Joins Linux Foundation, Launches Velox Foundation"
 slug: "meta-s-velox-execution-engine-joins-linux-foundation-launches-velox-foundation"
 description: "Meta announced that its open‑source unified execution engine, Velox, is being contributed to the Linux Foundation and that a new Velox Foundation will be created to steward the ecosystem."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [Velox, OpenSource, LinuxFoundation, DataManagement]
 categories: ["AI", "Open Source Software", "Data Management", "Artificial Intelligence"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Velox-Foundation-1.png"

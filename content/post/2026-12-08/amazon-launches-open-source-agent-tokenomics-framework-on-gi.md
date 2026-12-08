@@ -2,7 +2,7 @@
 title: "Amazon Launches Open-Source Agent Tokenomics Framework on GitHub"
 slug: "amazon-launches-open-source-agent-tokenomics-framework-on-github"
 description: "Amazon has launched the Agent Tokenomics Framework, an open-source reference solution licensed under Apache 2.0 and available on GitHub. The framework provides code, configurations, and design..."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [Amazon, AWS, AI, Agents, CostOptimization]
 categories: ["AI", "AI Agents", "Cloud Computing", "Software Development", "Cost Management"]
 image: "https://d2908q01vomqb2.cloudfront.net/ca3512f4dfa95a03169c5a670a4c91a19b3077b4/2026/11/19/Screenshot-2026-11-19-at-10.46.37 AM-1148x630.png"

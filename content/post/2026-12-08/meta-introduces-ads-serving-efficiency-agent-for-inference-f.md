@@ -2,7 +2,7 @@
 title: "Meta Introduces Ads Serving Efficiency Agent for Inference Fleet Optimization"
 slug: "meta-introduces-ads-serving-efficiency-agent-for-inference-fleet-optimization"
 description: "Meta has introduced the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent designed to coordinate capacity optimization within its ads inference fleet. In its first four months, the..."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [Meta, AIAgents, Inference, MLOps, Optimization]
 categories: ["AI", "AI Agents", "Infrastructure", "Machine Learning"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents.png"

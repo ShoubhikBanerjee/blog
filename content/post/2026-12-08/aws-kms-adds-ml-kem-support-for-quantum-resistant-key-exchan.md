@@ -2,7 +2,7 @@
 title: "AWS KMS Adds ML-KEM Support for Quantum-Resistant Key Exchange"
 slug: "aws-kms-adds-ml-kem-support-for-quantum-resistant-key-exchange"
 description: "AWS KMS, a managed service for creating and controlling the cryptographic keys that protect data, now supports Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM). This quantum-resistant..."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [AWS, KMS, PostQuantum, MLKEM, Cryptography]
 categories: ["AI", "Cryptography", "Cloud Security", "Post-Quantum Computing", "API Development"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/11/27/QuantumComputerShieldAndLatticev2-1260x630.png"

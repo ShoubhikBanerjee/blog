@@ -2,7 +2,7 @@
 title: "Major Tech Companies Back Interoperable Context Standards for AI Agents"
 slug: "major-tech-companies-back-interoperable-context-standards-for-ai-agents"
 description: "OpenAI, Nvidia, Microsoft, and Notion have announced a commitment to adopting new and existing 'Interoperable Context' standards. This initiative, reported earlier by Bloomberg, aims to connect AI..."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [OpenAI, Nvidia, Microsoft, AIAgents, Interoperability]
 categories: ["AI", "AI Agents", "Software Standards", "Developer Tools"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/11/STK414_AI_CVIRGINIA_2_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

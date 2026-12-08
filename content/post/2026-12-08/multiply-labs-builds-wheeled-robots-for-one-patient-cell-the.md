@@ -2,7 +2,7 @@
 title: "Multiply Labs Builds Wheeled Robots for One-Patient Cell Therapy Batches"
 slug: "multiply-labs-builds-wheeled-robots-for-one-patient-cell-therapy-batches"
 description: "Fred Parietti, cofounder and CEO of Multiply Labs, is building robots to address the manufacturing challenge of personalized cell therapies, where a single batch is produced for one patient rather..."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [RoboticAutomation, CellTherapy, Manufacturing, MultiplyLabs, PhysicalAI]
 categories: ["AI", "Robotics", "Biotechnology", "Manufacturing", "AI Agents"]
 image: "https://latent.space/og/card/post/multiply/9c15ae988d2c8f20069a84e4595f4126a07d49915501ae4a4000bd3b6a6b36f1.png"

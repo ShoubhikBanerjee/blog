@@ -2,7 +2,7 @@
 title: "Splunk Integrates Agentic Workflows with AWS Security Services"
 slug: "splunk-integrates-agentic-workflows-with-aws-security-services"
 description: "Traditional security information and event management (SIEM) tools often require months of custom configuration, expensive staffing, and significant cost before providing value. To address these..."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [A, I, a, g, e, n, t, s, S, e, c, u, r, i, t, y, o, p, e, r, a, t, i, o, n, s, A, W, S, S, e, c, u, r, i, t, y, S, p, l, u, n, k, T, h, r, e, a, t, d, e, t, e, c, t, i, o, n]
 categories: ["AI", "A", "I", "A", "g", "e", "n", "t", "s", ",", "A", "W", "S", "C", "l", "o", "u", "d", ",", "S", "e", "c", "u", "r", "i", "t", "y", "O", "p", "e", "r", "a", "t", "i", "o", "n", "s", ",", "T", "h", "r", "e", "a", "t", "D", "e", "t", "e", "c", "t", "i", "o", "n"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/01/SecOps-on-AWS.jpg"

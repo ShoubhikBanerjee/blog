@@ -2,7 +2,7 @@
 title: "LG Energy Solution Suspends Global Battery Production After Cyberattack"
 slug: "lg-energy-solution-suspends-global-battery-production-after-cyberattack"
 description: "LG Energy Solution Co. suspended production at all its global facilities as a precaution after detecting a cyberattack over the weekend. The incident occurred in the early hours of December 6, 2026,..."
-date: 2026-12-08T06:13:21+05:30
+date: 2026-12-08T12:11:16+05:30
 tags: [LGEnergySolution, Cybersecurity, EVBatteries, IndustrialSecurity, SupplyChain]
 categories: ["AI", "Cybersecurity", "Manufacturing", "Energy Storage", "Supply Chain"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/07/LG.jpg"
