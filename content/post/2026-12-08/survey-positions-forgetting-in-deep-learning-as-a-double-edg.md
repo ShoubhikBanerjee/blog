@@ -2,7 +2,7 @@
 title: "Survey positions forgetting in deep learning as a double-edged sword"
 slug: "survey-positions-forgetting-in-deep-learning-as-a-double-edged-sword"
 description: "A new survey expands the understanding of forgetting in deep learning beyond continual learning, arguing that the phenomenon is not always harmful and can be beneficial in specific contexts."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [DeepLearning, ContinualLearning, FederatedLearning, PrivacyPreserving, MachineLearning]
 categories: ["AI", "Machine Learning", "Deep Learning", "Privacy", "Research"]
 image: "https://avatars.githubusercontent.com/u/19388092?v=4"

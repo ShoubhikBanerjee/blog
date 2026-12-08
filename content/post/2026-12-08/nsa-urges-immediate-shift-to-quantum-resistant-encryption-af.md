@@ -2,7 +2,7 @@
 title: "NSA urges immediate shift to quantum-resistant encryption after AI breakthroughs"
 slug: "nsa-urges-immediate-shift-to-quantum-resistant-encryption-after-ai-breakthroughs"
 description: "Government cybersecurity agencies, including the NSA, have reiterated warnings that businesses should move to stronger types of encryption that remain safe against both strong quantum computers and..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [Cryptography, NSA, QuantumComputing, AI, Cloudflare]
 categories: ["AI", "Cybersecurity", "AI & Machine Learning", "Government Policy", "Technology"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/communicators3.jpg?resize=1200,600"

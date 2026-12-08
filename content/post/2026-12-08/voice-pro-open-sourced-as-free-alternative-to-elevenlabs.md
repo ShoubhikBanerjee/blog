@@ -2,7 +2,7 @@
 title: "Voice-Pro open-sourced as free alternative to ElevenLabs"
 slug: "voice-pro-open-sourced-as-free-alternative-to-elevenlabs"
 description: "Voice-Pro, a state-of-the-art web application for multimedia content creation, has been made fully open source and free. Developed by WeConnect, the tool is now freely distributable and modifiable,..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [VoicePro, OpenSource, TextToSpeech, VoiceCloning, AI]
 categories: ["AI", "Natural Language Processing", "Speech Recognition", "Open Source Software", "Audio AI"]
 image: "https://avatars.githubusercontent.com/u/161691694?v=4"

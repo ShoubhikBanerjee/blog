@@ -2,7 +2,7 @@
 title: "Australia Post Discloses Breach Affecting Five Million Customers"
 slug: "australia-post-discloses-breach-affecting-five-million-customers"
 description: "Australia Post has disclosed a data breach after attackers stole the data of millions of customers and employees in a recent cyberattack. The incident was detected on Friday and involved the exposure..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [AustraliaPost, DataBreach, CyberSecurity, Privacy, Ransomware]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Infrastructure", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/08/Australia_Post.jpg"

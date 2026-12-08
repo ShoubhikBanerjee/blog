@@ -2,7 +2,7 @@
 title: "sd.cpp-webui: Lightweight Gradio Interface for Stable-Diffusion.cpp"
 slug: "sd-cpp-webui-lightweight-gradio-interface-for-stable-diffusion-cpp"
 description: "sd.cpp-webui is a new lightweight, Gradio-based web interface designed for stable-diffusion.cpp. It allows users to run local AI text-to-image and video generation models without heavy dependencies,..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [AI, StableDiffusion, OpenSource, LocalAI, WebUI]
 categories: ["AI", "Artificial Intelligence", "Generative AI", "Developer Tools", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/57776841?v=4"

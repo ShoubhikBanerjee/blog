@@ -2,7 +2,7 @@
 title: "Fortra revokes Cobalt Strike licenses after AI-driven cyberattack"
 slug: "fortra-revokes-cobalt-strike-licenses-after-ai-driven-cyberattack"
 description: "Fortra has taken the Cobalt Strike download server offline and revoked all license keys following what the company described as an 'AI-driven cybersecurity event.' The company is currently..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [CobaltStrike, Fortra, Cybersecurity, AIthreats, IncidentResponse]
 categories: ["AI", "Cybersecurity", "Incident Response", "Threat Intelligence", "Enterprise Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/08/Fortra.jpg"

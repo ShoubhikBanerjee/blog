@@ -2,7 +2,7 @@
 title: "New York Times Sues SpaceX Over Grok Copyright Infringement"
 slug: "new-york-times-sues-spacex-over-grok-copyright-infringement"
 description: "The New York Times has filed a lawsuit against Elon Musk’s SpaceX, alleging that the company unlawfully used its news articles to train and run its AI chatbot, Grok. This legal action marks the..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [NewYorkTimes, SpaceX, Grok, CopyrightLawsuit, AIRegulation]
 categories: ["AI", "Media & News", "AI Ethics & Law", "Corporate Litigation", "Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2297254919.jpg?quality=90&strip=all&crop=0%2C10.726602525648%2C100%2C78.546794948703&w=1200"

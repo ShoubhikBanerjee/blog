@@ -2,7 +2,7 @@
 title: "Datasette adds user interface for managing LLM model permissions"
 slug: "datasette-adds-user-interface-for-managing-llm-model-permissions"
 description: "Users with the new manage-llm-models permission can now interact with LLM settings directly within Datasette, choosing default models for specific purposes and controlling which models are allowed or..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [Datasette, LLM, Permissions, AI]
 categories: ["AI", "Database", "LLM Management", "Web Development", "AI Tools"]
 image: "https://static.simonwillison.net/static/2026/datasette-llm-ui.webp"

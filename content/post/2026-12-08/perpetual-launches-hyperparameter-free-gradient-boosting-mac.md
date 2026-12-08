@@ -2,7 +2,7 @@
 title: "Perpetual Launches Hyperparameter-Free Gradient Boosting Machine Built in Rust"
 slug: "perpetual-launches-hyperparameter-free-gradient-boosting-machine-built-in-rust"
 description: "Perpetual (also referred to as PerpetualBooster) is a high-performance gradient boosting machine (GBM) that operates without requiring hyperparameter optimization. Built with a native Rust core, the..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [MachineLearning, GradientBoosting, Rust, DataScience, AutoML]
 categories: ["AI", "Machine Learning", "Data Science", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/31016182?v=4"

@@ -2,7 +2,7 @@
 title: "The Shift to Human Factors in AI Development"
 slug: "the-shift-to-human-factors-in-ai-development"
 description: "The frontier of AI development is currently undergoing a paradigm shift. The industry has recognized a blindspot regarding the impact of human factors and organizational structure, moving beyond the..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [A, I, O, r, g, a, n, i, z, a, t, i, o, n, s, R, S, I, T, e, c, h, n, i, q, u, e, A, I, C, o, m, p, e, t, i, t, i, o, n, A, I, M, a, n, a, g, e, m, e, n, t, A, n, t, h, r, o, p, i, c, S, a, f, e, t, y]
 categories: ["AI", "A", "r", "t", "i", "f", "i", "c", "i", "a", "l", "I", "n", "t", "e", "l", "l", "i", "g", "e", "n", "c", "e", ",", "M", "a", "c", "h", "i", "n", "e", "L", "e", "a", "r", "n", "i", "n", "g", "R", "e", "s", "e", "a", "r", "c", "h", ",", "S", "t", "r", "a", "t", "e", "g", "i", "c", "O", "p", "e", "r", "a", "t", "i", "o", "n", "s", ",", "A", "I", "E", "t", "h", "i", "c", "s"]
 image: "https://substackcdn.com/image/fetch/$s_!nV0-!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F886d0791-66b0-4cd0-90e9-c9ebefa24843_3182x1790.png"

@@ -2,7 +2,7 @@
 title: "AARP Takes Online Systems Offline to Strengthen AI Security Safeguards"
 slug: "aarp-takes-online-systems-offline-to-strengthen-ai-security-safeguards"
 description: "AARP, the U.S. nonprofit organization advocating for Americans aged 50 and older, has taken some of its online systems offline to strengthen security safeguards amid rapid changes in artificial..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [AARP, Cybersecurity, AI, Security]
 categories: ["AI", "AI Security", "Organizational News", "Cybersecurity"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/07/aarp.jpg"

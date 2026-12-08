@@ -2,7 +2,7 @@
 title: "Hackers Compromise HashiCorp Bots to Steal Release Credentials"
 slug: "hackers-compromise-hashicorp-bots-to-steal-release-credentials"
 description: "Researchers at application security company Aikido reported that hackers compromised two HashiCorp bot accounts to execute credential-stealing workflows across 12 repositories. The attack likely..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [HashiCorp, Aikido, SupplyChain, Cybersecurity, Terraform]
 categories: ["AI", "Cybersecurity", "Incident Response", "Software Supply Chain", "Cloud Infrastructure"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/07/key.jpg"

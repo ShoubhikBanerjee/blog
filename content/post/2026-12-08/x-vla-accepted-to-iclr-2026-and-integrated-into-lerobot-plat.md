@@ -2,7 +2,7 @@
 title: "X-VLA Accepted to ICLR 2026 and Integrated into LeRobot Platform"
 slug: "x-vla-accepted-to-iclr-2026-and-integrated-into-lerobot-platform"
 description: "We are thrilled to announce that X-VLA, a Vision–Language–Action (VLA) model, has been accepted to ICLR 2026. This announcement comes alongside the native integration of X-VLA into the LeRobot..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [Robotics, VLA, MachineLearning, OpenSourceAI]
 categories: ["AI", "Robotics", "Machine Learning", "Artificial Intelligence"]
 image: "https://avatars.githubusercontent.com/u/54488861?v=4"

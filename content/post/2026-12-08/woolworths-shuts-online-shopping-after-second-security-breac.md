@@ -2,7 +2,7 @@
 title: "Woolworths Shuts Online Shopping After Second Security Breach"
 slug: "woolworths-shuts-online-shopping-after-second-security-breach"
 description: "Woolworths, the operator of Australia's largest supermarket chain, has temporarily shut down its website and online shopping services following the detection of a new cybersecurity incident. This..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [Woolworths, DataBreach, Cybersecurity, Retail, Australia]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Retail Industry", "Information Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/04/Woolworths.jpg"

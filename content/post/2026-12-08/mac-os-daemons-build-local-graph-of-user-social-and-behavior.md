@@ -2,7 +2,7 @@
 title: "Mac OS Daemons Build Local Graph of User Social and Behavioral Data"
 slug: "mac-os-daemons-build-local-graph-of-user-social-and-behavioral-data"
 description: "Recent analysis indicates that Mac computers ship with a pair of daemons dedicated to building a graph about the user and their social circle. This graph captures who the user is, whom they know, how..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [Privacy, MacOS, LLM, DataCollection, Security]
 categories: ["AI", "Security", "Privacy", "Operating Systems"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Hugging Face SSH Host Key Rotation with Post-Quantum Security"
 slug: "hugging-face-ssh-host-key-rotation-with-post-quantum-security"
 description: "Hugging Face will rotate the SSH host keys for its Git, Spaces, and Jobs services on Wednesday, December 9, 2026, at 09:00 UTC. This update introduces new security features, including post-quantum..."
-date: 2026-12-08T18:10:43+05:30
+date: 2026-12-08T22:07:57+05:30
 tags: [HuggingFace, PostQuantum, SSH, GitSecurity, KeyRotation]
 categories: ["AI", "Cybersecurity", "DevOps", "Cloud Infrastructure", "Developer Tools"]
 image: "https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png"
