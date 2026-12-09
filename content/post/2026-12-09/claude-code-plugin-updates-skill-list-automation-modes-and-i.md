@@ -2,7 +2,7 @@
 title: "Claude Code plugin updates skill list, automation modes, and image generation integrations"
 slug: "claude-code-plugin-updates-skill-list-automation-modes-and-image-generation-integrations"
 description: "The main Claude Code plugin has updated its complete skill list and configuration options, introducing new automation workflows for code review and specific image generation capabilities via Google..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [ClaudeCode, OpenAICodex, Gemini, ImageGeneration, Automation]
 categories: ["AI", "AI Agents", "Developer Tools", "Image Generation", "Automation"]
 image: "https://avatars.githubusercontent.com/u/676637?v=4"

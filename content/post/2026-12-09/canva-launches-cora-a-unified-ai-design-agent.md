@@ -2,7 +2,7 @@
 title: "Canva launches Cora, a unified AI design agent"
 slug: "canva-launches-cora-a-unified-ai-design-agent"
 description: "Canva is upgrading its platform with a new AI agent called Cora that can design across the entire suite."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Canva, AI, DesignAgents, Cora]
 categories: ["AI", "Artificial Intelligence", "AI Agents", "Design Tools", "Product Updates"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Templates.png?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"

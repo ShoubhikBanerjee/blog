@@ -2,7 +2,7 @@
 title: "Emperador ransomware group deploys Microsoft-signed SystemKiller tool"
 slug: "emperador-ransomware-group-deploys-microsoft-signed-systemkiller-tool"
 description: "A ransomware group identified as Emperador is using a custom, Microsoft-signed tool called SystemKiller to disable security products from at least 30 vendors before encrypting files. The group has..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [ransomware, Emperador, SystemKiller, Symantec, BYOVD, cybersecurity]
 categories: ["AI", "Cybersecurity", "Ransomware", "Malware Analysis", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/03/Hacker-ransomware.jpg"

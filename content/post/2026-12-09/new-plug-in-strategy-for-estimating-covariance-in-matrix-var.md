@@ -2,7 +2,7 @@
 title: "New plug-in strategy for estimating covariance in matrix-variate t-distributions"
 slug: "new-plug-in-strategy-for-estimating-covariance-in-matrix-variate-t-distributions"
 description: "A new paper investigates the maximum likelihood estimation (MLE) of the covariance matrix for the matrix-variate centered $t$- distribution over $\mathbb{R}^{p\times n}$. The study focuses on an..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Statistics, MachineLearning, CovarianceEstimation, EEG, BCI, Mathematics]
 categories: ["AI", "Statistics", "Machine Learning", "Signal Processing", "Mathematics"]
 author: "Shoubhik Banerjee"

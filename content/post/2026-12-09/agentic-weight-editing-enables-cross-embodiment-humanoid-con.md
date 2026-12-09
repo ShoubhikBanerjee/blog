@@ -2,7 +2,7 @@
 title: "Agentic Weight Editing Enables Cross-Embodiment Humanoid Control Without Retraining"
 slug: "agentic-weight-editing-enables-cross-embodiment-humanoid-control-without-retraining"
 description: "Researchers have introduced AgentMimic, a new method that transfers whole-body motion tracking policies pretrained on one humanoid robot to new embodiments by directly editing network weights,..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Robotics, AIagents, HumanoidRobots, AgentMimic, MachineLearning]
 categories: ["AI", "Robotics", "AI Agents", "Machine Learning"]
 author: "Shoubhik Banerjee"

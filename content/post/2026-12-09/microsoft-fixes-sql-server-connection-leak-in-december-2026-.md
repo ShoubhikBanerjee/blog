@@ -2,7 +2,7 @@
 title: "Microsoft Fixes SQL Server Connection Leak in December 2026 Updates"
 slug: "microsoft-fixes-sql-server-connection-leak-in-december-2026-updates"
 description: "Microsoft has released a fix for a known issue that caused SQL Server performance and stability problems after installing Windows updates from October 2026."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Microsoft, SQLServer, WindowsUpdates, ITSecurity]
 categories: ["AI", "Enterprise IT", "Database Management", "Security Updates", "Windows"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/09/Windows-headpic.jpg"

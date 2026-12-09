@@ -2,7 +2,7 @@
 title: "SAP Patches 24 Vulnerabilities Including Two Maximum-Severity Flaws"
 slug: "sap-patches-24-vulnerabilities-including-two-maximum-severity-flaws"
 description: "SAP released its December security updates addressing 24 vulnerabilities, including two maximum-severity issues rated 10/10 on the CVSS scale affecting Commerce Cloud and Kyma API Gateway, plus five..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [SAP, Security, Vulnerability, Patch, CVE, Enterprise]
 categories: ["AI", "Cybersecurity", "Software Security", "Enterprise Software", "Vulnerability Management"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/09/SAP.jpg"

@@ -2,7 +2,7 @@
 title: "MotionAlign Framework Achieves Automatic Human-Robot Spatial Alignment"
 slug: "motionalign-framework-achieves-automatic-human-robot-spatial-alignment"
 description: "Accurate spatial alignment between heterogeneous agents is essential for human--robot collaboration but remains challenging due to asymmetric sensing perspectives, geometric degeneracy, association..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Robotics, HumanRobotCollaboration, SpatialAlignment, ComputerVision]
 categories: ["AI", "Robotics", "Computer Vision", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

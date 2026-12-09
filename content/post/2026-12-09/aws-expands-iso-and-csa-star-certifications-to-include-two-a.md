@@ -2,7 +2,7 @@
 title: "AWS Expands ISO and CSA STAR Certifications to Include Two Additional Services"
 slug: "aws-expands-iso-and-csa-star-certifications-to-include-two-additional-services"
 description: "Amazon Web Services (AWS) has successfully completed an onboarding audit with zero findings, enabling the expansion of its ISO and Cloud Security Alliance (CSA) STAR certifications to include two..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [AWS, CloudSecurity, Compliance, ISO, CSASTAR]
 categories: ["AI", "Cloud Computing", "Cybersecurity", "Compliance and Standards"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/05/05/aws_logo.jpg"

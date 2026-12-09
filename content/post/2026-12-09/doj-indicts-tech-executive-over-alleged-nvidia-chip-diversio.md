@@ -2,7 +2,7 @@
 title: "DOJ Indicts Tech Executive Over Alleged Nvidia Chip Diversion to China"
 slug: "doj-indicts-tech-executive-over-alleged-nvidia-chip-diversion-to-china"
 description: "An updated federal indictment unsealed today by the US Department of Justice alleges that Chinese tech executive Shuwei “Sam” Shao worked on behalf of Singapore-based Megaspeed to procure and divert..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Nvidia, Megaspeed, SuperMicro, DOJ, Hardware]
 categories: ["AI", "Artificial Intelligence", "Government Policy", "Hardware", "Legal Developments"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2303986855.jpg?quality=90&strip=all&crop=0%2C10.729595992589%2C100%2C78.540808014822&w=1200"

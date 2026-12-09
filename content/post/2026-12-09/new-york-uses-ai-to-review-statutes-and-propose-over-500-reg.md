@@ -2,7 +2,7 @@
 title: "New York Uses AI to Review Statutes and Propose Over 500 Regulatory Reforms"
 slug: "new-york-uses-ai-to-review-statutes-and-propose-over-500-regulatory-reforms"
 description: "New York Governor Kathy Hochul announced more than 500 regulatory reforms across dozens of state agencies, using artificial intelligence to identify outdated rules, fees, and fines. The initiative is..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [ArtificialIntelligence, NewYork, GovernmentTech, PublicPolicy]
 categories: ["AI", "Artificial Intelligence", "Government Tech", "Public Policy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2305071747.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

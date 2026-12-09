@@ -2,7 +2,7 @@
 title: "New self-hosted web UI for Qdrant Vector Search Engine"
 slug: "new-self-hosted-web-ui-for-qdrant-vector-search-engine"
 description: "A new self-hosted web UI for the Qdrant Vector Search Engine has been introduced. While this interface is designed to be served by Qdrant itself, it can also be used as a standalone application. Its..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Qdrant, VectorSearch, WebUI, SelfHosted, OpenSource]
 categories: ["AI", "Vector Databases", "Developer Tools", "Open Source", "Web Development"]
 image: "https://avatars.githubusercontent.com/u/73504361?v=4"

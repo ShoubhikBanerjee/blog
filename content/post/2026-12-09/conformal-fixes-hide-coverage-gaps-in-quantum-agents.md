@@ -2,7 +2,7 @@
 title: "Conformal Fixes Hide Coverage Gaps in Quantum Agents"
 slug: "conformal-fixes-hide-coverage-gaps-in-quantum-agents"
 description: "Agents that fit models to simulated quantum experiments produce error bars that miss far more often than claimed. A standard conformal fix restores the average coverage while hiding large gaps..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [QuantumComputing, UncertaintyQuantification, AIAgents, Benchmarking, ConformalInference]
 categories: ["AI", "Quantum Computing", "Uncertainty Quantification", "AI Agents", "Benchmarking"]
 author: "Shoubhik Banerjee"

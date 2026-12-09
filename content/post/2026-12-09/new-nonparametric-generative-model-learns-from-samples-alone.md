@@ -2,7 +2,7 @@
 title: "New Nonparametric Generative Model Learns From Samples Alone"
 slug: "new-nonparametric-generative-model-learns-from-samples-alone"
 description: "Researchers have introduced a novel nonparametric generative modeling approach that learns directly from target samples without requiring density evaluations, enabling efficient sample generation in..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [GenerativeAI, SteinOperators, KernelMethods, DataAugmentation, ProbabilisticModeling]
 categories: ["AI", "Machine Learning", "Generative Models", "Statistical Methods", "Data Science"]
 author: "Shoubhik Banerjee"

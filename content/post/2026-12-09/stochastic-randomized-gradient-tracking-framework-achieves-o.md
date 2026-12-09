@@ -2,7 +2,7 @@
 title: "Stochastic randomized gradient tracking framework achieves optimal convergence rates"
 slug: "stochastic-randomized-gradient-tracking-framework-achieves-optimal-convergence-rates"
 description: "A new stochastic randomized gradient tracking framework has been proposed to address limitations in decentralized optimization over networks. The method introduces flexibility through randomized..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [DeceentralizedOptimization, StochasticGradientDescent, MachineLearning, Algorithms, Research]
 categories: ["AI", "Machine Learning", "Optimization", "Distributed Computing", "Algorithms"]
 author: "Shoubhik Banerjee"

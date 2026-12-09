@@ -2,7 +2,7 @@
 title: "Exact Time Reversal Theory for Generative Diffusion Models"
 slug: "exact-time-reversal-theory-for-generative-diffusion-models"
 description: "A new time reversal theory has been developed for generative diffusion models driven by Gaussian Volterra noising processes, including fractional Brownian motion of arbitrary Hurst index."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [DiffusionModels, GenerativeAI, VolterraProcesses, StochasticCalculus, Mathematics]
 categories: ["AI", "Machine Learning", "Mathematics", "AI Research"]
 author: "Shoubhik Banerjee"

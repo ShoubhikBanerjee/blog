@@ -2,7 +2,7 @@
 title: "textGrain Uses Entropy Calibration to Balance AI Text Watermarking"
 slug: "textgrain-uses-entropy-calibration-to-balance-ai-text-watermarking"
 description: "On December 8, 2026, a new paper was submitted introducing textGrain, an unbiased watermarking method for language model text. The approach is designed to balance detection power with generation..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [textGrain, Watermarking, LanguageModels, EntropicCalibration, AI]
 categories: ["AI", "Natural Language Processing", "Artificial Intelligence", "Security & Privacy", "Machine Learning"]
 author: "Shoubhik Banerjee"

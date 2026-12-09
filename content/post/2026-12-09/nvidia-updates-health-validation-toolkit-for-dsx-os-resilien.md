@@ -2,7 +2,7 @@
 title: "NVIDIA Updates Health Validation Toolkit for DSX OS Resilience Monitoring"
 slug: "nvidia-updates-health-validation-toolkit-for-dsx-os-resilience-monitoring"
 description: "NVIDIA has updated Health Validation to support the health and resilience capabilities of NVIDIA DSX OS, the operating layer within the broader NVIDIA DSX AI factory platform portfolio. This update..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [NVIDIA, DSXOS, AIInfrastructure, HealthValidation, GPUMonitoring]
 categories: ["AI", "AI Infrastructure", "System Monitoring", "High-Performance Computing", "Software Development"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/ai-factory-health-monitoring-1-660x370.jpg"

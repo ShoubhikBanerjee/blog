@@ -2,7 +2,7 @@
 title: "New Navigation Framework Integrates Active Inference for Range-Based Robot Navigation"
 slug: "new-navigation-framework-integrates-active-inference-for-range-based-robot-navigation"
 description: "Researchers have developed a novel navigation framework that integrates active inference with large-scale sampling-based probabilistic inference for range-based robot navigation on a prior map."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Robotics, ActiveInference, RobotNavigation, AutonomousSystems]
 categories: ["AI", "Robotics", "Artificial Intelligence", "Autonomous Navigation"]
 author: "Shoubhik Banerjee"

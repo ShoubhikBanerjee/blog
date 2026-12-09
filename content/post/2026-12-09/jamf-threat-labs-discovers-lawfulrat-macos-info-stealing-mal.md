@@ -2,7 +2,7 @@
 title: "Jamf Threat Labs Discovers LawfulRAT macOS Info-Stealing Malware"
 slug: "jamf-threat-labs-discovers-lawfulrat-macos-info-stealing-malware"
 description: "Researchers at Jamf Threat Labs discovered LawfulRAT, a new Rust-based macOS info-stealing malware that mimics system components to let operators control infected computers and remotely manipulate..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [macOS, LawfulRAT, Malware, Cybersecurity, JamfThreatLabs]
 categories: ["AI", "Cybersecurity", "macOS Security", "Malware Analysis"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/05/18/Apple.jpg"

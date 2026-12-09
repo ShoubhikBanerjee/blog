@@ -2,7 +2,7 @@
 title: "Cohere Transcribe 2 powers new live-transcription web app"
 slug: "cohere-transcribe-2-powers-new-live-transcription-web-app"
 description: "A web app for running live transcription through Cohere Transcribe 2 was announced on 7th December 2026."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Cohere, Transcription, WebApp]
 categories: ["AI", "Artificial Intelligence", "Natural Language Processing", "Web Applications"]
 image: "https://img.youtube.com/vi/bCYrY5N1Rzo/maxresdefault.jpg"

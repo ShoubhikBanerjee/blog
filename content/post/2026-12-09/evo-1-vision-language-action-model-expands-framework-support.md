@@ -2,7 +2,7 @@
 title: "Evo-1 Vision-Language-Action Model Expands Framework Support and Hardware Compatibility"
 slug: "evo-1-vision-language-action-model-expands-framework-support-and-hardware-compatibility"
 description: "Evo-1, a lightweight Vision-Language-Action (VLA) model featuring preserved semantic alignment, has reached several new development milestones. The model has been accepted for CVPR 2026 and earned..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [CVPR2026, Robotics, OpenSourceAI, ComputerVision]
 categories: ["AI", "Robotics", "Computer Vision", "Artificial Intelligence"]
 image: "https://avatars.githubusercontent.com/u/206432009?v=4"

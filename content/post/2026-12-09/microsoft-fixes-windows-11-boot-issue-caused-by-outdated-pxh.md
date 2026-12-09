@@ -2,7 +2,7 @@
 title: "Microsoft fixes Windows 11 boot issue caused by outdated PxHlpa64.sys driver"
 slug: "microsoft-fixes-windows-11-boot-issue-caused-by-outdated-pxhlpa64-sys-driver"
 description: "Microsoft has resolved a known issue that caused boot problems on systems with outdated PxHlpa64.sys drivers after installing Windows 11 updates released since October 2026."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Windows11, BootIssue, VBS]
 categories: ["AI", "Operating Systems", "Security", "System Administration"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/09/Windows-11.jpg"

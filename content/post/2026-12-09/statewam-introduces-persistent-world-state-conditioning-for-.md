@@ -2,7 +2,7 @@
 title: "StateWAM Introduces Persistent World State Conditioning for World Action Models"
 slug: "statewam-introduces-persistent-world-state-conditioning-for-world-action-models"
 description: "Researchers have presented StateWAM, a world-state-action modeling framework introduced in a computer science robotics paper submitted on December 6, 2026. While traditional world action models..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [StateWAM, Robotics, WorldActionModels, AI]
 categories: ["AI", "Robotics", "Artificial Intelligence", "Machine Learning"]
 author: "Shoubhik Banerjee"

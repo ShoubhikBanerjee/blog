@@ -2,7 +2,7 @@
 title: "Amazon Transcribe adds synchronous API for instant transcription of recorded audio"
 slug: "amazon-transcribe-adds-synchronous-api-for-instant-transcription-of-recorded-audio"
 description: "Amazon Transcribe announced a new synchronous API, **TranscribeAudio**, on November 20, 2026. The API lets you send a complete audio file (up to one hour) in a single request and receive the full..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [AmazonTranscribe, SpeechRecognition, SyncAPI]
 categories: ["AI", "Cloud Computing", "Speech Recognition", "Artificial Intelligence"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/20/ML-22387-featured-image.png"

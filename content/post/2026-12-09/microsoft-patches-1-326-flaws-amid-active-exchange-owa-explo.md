@@ -2,7 +2,7 @@
 title: "Microsoft patches 1,326 flaws amid active Exchange OWA exploitation"
 slug: "microsoft-patches-1-326-flaws-amid-active-exchange-owa-exploitation"
 description: "Microsoft released its closing Patch Tuesday update for 2026, addressing 1,326 vulnerabilities in Windows and related software. The update was the second-largest in the company's history, driven by..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Microsoft, PatchTuesday, Exchange, Security, Vulnerability, CVE]
 categories: ["AI", "Cybersecurity", "Software Updates", "Enterprise IT", "Vulnerability Management"]
 author: "Shoubhik Banerjee"

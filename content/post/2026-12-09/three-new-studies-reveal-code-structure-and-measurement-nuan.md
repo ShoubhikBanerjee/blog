@@ -2,7 +2,7 @@
 title: "Three New Studies Reveal Code Structure and Measurement Nuances in LLM Reasoning"
 slug: "three-new-studies-reveal-code-structure-and-measurement-nuances-in-llm-reasoning"
 description: "Recent academic submissions highlight developments in how Large Language Models (LLMs) process and measure reasoning. New research indicates that not all code is equal for training purposes, that..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [LLMReasoning, CodeComplexity, ModelEvaluation, KnowledgeDistillation, LoopLMs]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Evaluation", "Model Optimization"]
 author: "Shoubhik Banerjee"

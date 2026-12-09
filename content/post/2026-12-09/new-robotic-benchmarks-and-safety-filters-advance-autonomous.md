@@ -2,7 +2,7 @@
 title: "New robotic benchmarks and safety filters advance autonomous manipulation"
 slug: "new-robotic-benchmarks-and-safety-filters-advance-autonomous-manipulation"
 description: "Recent developments in robotics research have produced new tools for benchmarking world models, evaluating quantitative manipulation, and ensuring safe policy execution."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Robotics, Manipulation, Benchmarks, Safety, SimtoReal]
 categories: ["AI", "Robotics", "Machine Learning", "Computer Vision", "Autonomous Systems"]
 author: "Shoubhik Banerjee"

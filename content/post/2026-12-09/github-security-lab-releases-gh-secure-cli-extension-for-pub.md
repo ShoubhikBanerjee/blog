@@ -2,7 +2,7 @@
 title: "GitHub Security Lab releases gh secure CLI extension for public repositories"
 slug: "github-security-lab-releases-gh-secure-cli-extension-for-public-repositories"
 description: "The GitHub Security Lab has released gh secure, a free command line extension designed to configure core security settings for public repositories in a single pass. The tool enables administrators to..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [GitHub, Security, CLI, OpenSource, DevSecOps]
 categories: ["AI", "Security", "Open Source", "Developer Tools"]
 image: "https://blog.github.com/media/blog/secure-your-repository-in-two-minutes-gh-secure/header.png"

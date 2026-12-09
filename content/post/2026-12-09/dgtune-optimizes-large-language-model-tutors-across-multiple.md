@@ -2,7 +2,7 @@
 title: "DGTune optimizes large language model tutors across multiple pedagogical dimensions"
 slug: "dgtune-optimizes-large-language-model-tutors-across-multiple-pedagogical-dimensions"
 description: "Researchers have proposed DGTune, a new training method designed to improve large language models (LLMs) that serve as tutor models for students."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [LLMs, Tutoring, Pedagogy, AIResearch, DGTune]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Educational Technology", "AI Research"]
 author: "Shoubhik Banerjee"

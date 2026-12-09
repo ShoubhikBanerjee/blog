@@ -2,7 +2,7 @@
 title: "Theoretical analysis of why noise features improve random forest performance"
 slug: "theoretical-analysis-of-why-noise-features-improve-random-forest-performance"
 description: "A new paper provides a theoretical analysis explaining why random forests trained on feature sets augmented with independent noise variables show improved predictive performance. This phenomenon,..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [RandomForests, MachineLearning, TheoreticalAnalysis, FeatureEngineering]
 categories: ["AI", "Machine Learning", "Data Science", "Algorithms"]
 author: "Shoubhik Banerjee"

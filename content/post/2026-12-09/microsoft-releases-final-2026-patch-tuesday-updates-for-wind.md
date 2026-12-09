@@ -2,7 +2,7 @@
 title: "Microsoft Releases Final 2026 Patch Tuesday Updates for Windows 11"
 slug: "microsoft-releases-final-2026-patch-tuesday-updates-for-windows-11"
 description: "Microsoft has released the Patch Tuesday Windows 11 KB535566 and KB5135564 cumulative updates for versions 26H2, 25H2, 24H2, and 26H1. This release addresses security vulnerabilities and bugs, while..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Windows11, Microsoft, PatchTuesday, SoftwareUpdate]
 categories: ["AI", "Operating Systems", "Software Updates", "Security Patches"]
 image: "https://www.bleepstatic.com/content/hl-images/2023/02/13/0_Windows_11.jpg"

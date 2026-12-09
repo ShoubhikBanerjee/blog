@@ -2,7 +2,7 @@
 title: "Google DeepMind Launches Nano Banana 3 for Precise Image Editing"
 slug: "google-deepmind-launches-nano-banana-3-for-precise-image-editing"
 description: "Google DeepMind has launched Nano Banana 3 (NB3), a new image editing model designed for precision and step-by-step edits. It's positioned as an editing and precision model rather than a raw..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [GoogleDeepMind, NanoBanana3, ImageEditing, AI, Google]
 categories: ["AI", "Machine Learning", "Computer Vision", "Image Processing", "AI Tools"]
 image: "https://latent.space/og/card/post/ainews-nano-banana-3-editability-is-all-you-need/56aefd10acad8d7000efe071b86c7544fca5bb1fdec24850ebcfd81f470cb3b7.png"

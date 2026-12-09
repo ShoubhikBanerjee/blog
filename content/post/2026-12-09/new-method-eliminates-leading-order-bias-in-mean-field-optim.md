@@ -2,7 +2,7 @@
 title: "New Method Eliminates Leading-Order Bias in Mean-Field Optimisation"
 slug: "new-method-eliminates-leading-order-bias-in-mean-field-optimisation"
 description: "A new approach explicitly characterises the leading term in the systematic bias introduced by finite-particle approximations to entropy-regularised mean-field optimisation problems. This expansion is..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [MachineLearning, ComputationalStatistics, MeanField, Optimisation]
 categories: ["AI", "Machine Learning", "Statistical Computing", "Optimization"]
 author: "Shoubhik Banerjee"

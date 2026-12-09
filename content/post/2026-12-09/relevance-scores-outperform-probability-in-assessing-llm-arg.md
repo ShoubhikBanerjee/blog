@@ -2,7 +2,7 @@
 title: "Relevance scores outperform probability in assessing LLM argument soundness"
 slug: "relevance-scores-outperform-probability-in-assessing-llm-argument-soundness"
 description: "Researchers have adapted a relevance measure from confirmation theory to evaluate large language models (LLMs), finding that relevance scores often distinguish sound arguments from unsound ones more..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [LLMs, MachineLearning, ConfirmationTheory, AIEvaluation, NaturalLanguageProcessing]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Research", "Model Evaluation"]
 author: "Shoubhik Banerjee"

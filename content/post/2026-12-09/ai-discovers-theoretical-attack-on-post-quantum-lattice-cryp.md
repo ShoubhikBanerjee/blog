@@ -2,7 +2,7 @@
 title: "AI discovers theoretical attack on post-quantum lattice cryptography"
 slug: "ai-discovers-theoretical-attack-on-post-quantum-lattice-cryptography"
 description: "Anthropic’s AI system has discovered a cryptanalytic result against a lattice-based algorithm, an event that has occurred at least twice in the last week. While the attack is not practical enough to..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [Anthropic, Cryptography, PostQuantum, AIResearch, NSA, LatticeAlgorithms]
 categories: ["AI", "Artificial Intelligence", "Cryptanalysis", "Information Security", "Algorithms"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "PT-SVD Establishes Theoretical Foundation for Subspace Transfer Learning"
 slug: "pt-svd-establishes-theoretical-foundation-for-subspace-transfer-learning"
 description: "Transfer learning is a technique that improves statistical estimation when target data are limited or signals are weak by borrowing information from related sources. A new theoretical framework..."
-date: 2026-12-09T18:13:32+05:30
+date: 2026-12-09T22:09:01+05:30
 tags: [TransferLearning, StatisticalEstimation, SubspaceEstimation, MatrixAnalysis, BiCrossValidation]
 categories: ["AI", "Machine Learning", "Statistical Computing", "Data Science"]
 author: "Shoubhik Banerjee"
