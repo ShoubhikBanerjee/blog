@@ -2,7 +2,7 @@
 title: "Anthropic Updates Claude Policy to Block Cryptography Breaks"
 slug: "anthropic-updates-claude-policy-to-block-cryptography-breaks"
 description: "Anthropic has updated its usage policy to block its Claude models from researching ways to break widely used cryptography. The changes come after the company and OpenAI discovered mathematical..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Anthropic, Cryptography, AI, Cybersecurity, PostQuantum]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Cryptography", "Technology Policy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK269_ANTHROPIC_2_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

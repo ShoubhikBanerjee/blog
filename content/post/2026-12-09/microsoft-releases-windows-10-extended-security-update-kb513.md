@@ -2,7 +2,7 @@
 title: "Microsoft Releases Windows 10 Extended Security Update KB5134642"
 slug: "microsoft-releases-windows-10-extended-security-update-kb5134642"
 description: "Microsoft has released the Windows 10 KB5134642 extended security update, which incorporates the December 2026 Patch Tuesday fixes along with specific bug fixes and security enhancements."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Windows10, Microsoft, Cybersecurity, PatchTuesday, SoftwareUpdates]
 categories: ["AI", "Operating Systems", "Cybersecurity", "Software Updates"]
 image: "https://www.bleepstatic.com/content/hl-images/2024/09/10/windows-10-gradient.jpg"

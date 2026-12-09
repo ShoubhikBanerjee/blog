@@ -2,7 +2,7 @@
 title: "Cohere Transcribe 2 Nano Model Optimized for Browser-Based Transcription"
 slug: "cohere-transcribe-2-nano-model-optimized-for-browser-based-transcription"
 description: "The Cohere Transcribe 2 Nano model has been optimized for browser-based, real-time transcription, overcoming previous file size limitations that hindered WebAssembly integration."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [AI, Transcription, ONNX, WebAssembly, Quantization]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Web Development"]
 author: "Shoubhik Banerjee"

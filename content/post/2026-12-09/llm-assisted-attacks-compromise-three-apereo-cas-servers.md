@@ -2,7 +2,7 @@
 title: "LLM-assisted attacks compromise three Apereo CAS servers"
 slug: "llm-assisted-attacks-compromise-three-apereo-cas-servers"
 description: "A threat actor used an LLM-assisted attack framework to compromise three organizations running Apereo Central Authentication Service (CAS), an open-source single sign-on (SSO) solution. The campaign,..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [CrowdStrike, ApereoCAS, LLM, Cybersecurity, SpelInjection]
 categories: ["AI", "Cybersecurity", "Threat Intelligence", "Identity Management", "AI in Cybersecurity"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/09/robot-hacker.jpg"

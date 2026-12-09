@@ -2,7 +2,7 @@
 title: "Texas Workforce Commission Offline Following Reported Unemployment Account Takeovers"
 slug: "texas-workforce-commission-offline-following-reported-unemployment-account-takeovers"
 description: "The Texas Workforce Commission (TWC) has taken its unemployment benefits portal and several business systems offline for emergency maintenance following reports from residents that their accounts..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [TexasWorkforceCommission, Cybersecurity, AccountTakeover, Outage, Unemployment]
 categories: ["AI", "Cybersecurity", "Government", "Data Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/08/twc-header.jpg"

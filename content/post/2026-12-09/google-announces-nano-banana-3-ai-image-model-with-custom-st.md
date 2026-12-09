@@ -2,7 +2,7 @@
 title: "Google Announces Nano Banana 3 AI Image Model with Custom Style Controls"
 slug: "google-announces-nano-banana-3-ai-image-model-with-custom-style-controls"
 description: "Google has announced Nano Banana 3, its newest AI image model, alongside an updated image generation experience in the Gemini app. The model is built to provide users with increased precision and..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Google, NanoBanana3, Gemini, AIImageGeneration, ArtificialIntelligence]
 categories: ["AI", "Artificial Intelligence", "Image Generation", "Machine Learning", "Product Release"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Styles_-Shawna-X-.png?quality=90&strip=all&crop=0%2C2.5648728292278%2C100%2C94.870254341544&w=1200"

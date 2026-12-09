@@ -2,7 +2,7 @@
 title: "AGCO Corporation Reports Cybersecurity Incident Affecting PTx Precision Agriculture Business"
 slug: "agco-corporation-reports-cybersecurity-incident-affecting-ptx-precision-agriculture-business"
 description: "AGCO Corporation has disclosed a cybersecurity incident impacting PTx, its precision agriculture technology business, which has resulted in service disruptions and delays in customer order..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Cybersecurity, AGCO, PrecisionAgriculture, BusinessContinuity]
 categories: ["AI", "Cybersecurity", "Agriculture Technology", "Corporate News"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/08/agco.jpg"

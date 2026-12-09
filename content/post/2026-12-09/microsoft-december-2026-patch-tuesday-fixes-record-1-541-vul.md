@@ -2,7 +2,7 @@
 title: "Microsoft December 2026 Patch Tuesday fixes record 1,541 vulnerabilities, including four zero‑days"
 slug: "microsoft-december-2026-patch-tuesday-fixes-record-1-541-vulnerabilities-including-four-zerodays"
 description: "Microsoft's December 2026 Patch Tuesday set a new record, delivering updates for 1,541 vulnerabilities across its product portfolio, with AI playing a key role in discovery and remediation."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Microsoft, PatchTuesday, Security, ZeroDay]
 categories: ["AI", "Cybersecurity", "Software Updates", "Cloud Security", "Operating Systems"]
 image: "https://www.bleepstatic.com/content/hl-images/2024/10/08/patch_tuesday_microsoft.jpg"

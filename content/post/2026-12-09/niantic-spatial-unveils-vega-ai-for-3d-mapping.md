@@ -2,7 +2,7 @@
 title: "Niantic Spatial Unveils Vega AI for 3D Mapping"
 slug: "niantic-spatial-unveils-vega-ai-for-3d-mapping"
 description: "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Niantic, Vega, 3Dmapping, AI, robotics, spatialcomputing]
 categories: ["AI", "Computer Vision", "AI Models", "Robotics", "Spatial Computing"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/vega_neural-map.png?resize=1200,600"

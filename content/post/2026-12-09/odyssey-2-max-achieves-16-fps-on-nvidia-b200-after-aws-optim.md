@@ -2,7 +2,7 @@
 title: "Odyssey-2 Max Achieves 16 FPS on NVIDIA B200 After AWS Optimization"
 slug: "odyssey-2-max-achieves-16-fps-on-nvidia-b200-after-aws-optimization"
 description: "Odyssey, an AI lab building foundation world models, partnered with AWS Forward Deployed Engineering to optimize its Odyssey-2 Max model for NVIDIA B200 GPUs. This effort bridged the performance gap..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [NVIDIA, AWS, AI, GPUs, Odyssey, Performance]
 categories: ["AI", "Artificial Intelligence", "Cloud Computing", "Hardware", "Machine Learning"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-featured-image.png"

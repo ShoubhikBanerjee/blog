@@ -2,7 +2,7 @@
 title: "AWS and CentralSquare Run Workshops on AI-Driven Development Lifecycle"
 slug: "aws-and-centralsquare-run-workshops-on-ai-driven-development-lifecycle"
 description: "Between March and June 2026, Amazon Web Services (AWS) and CentralSquare ran five in-person, hands-on workshops where CentralSquare’s engineering teams applied the AI-Driven Development Lifecycle..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [AWS, AmazonBedrock, AIDLC, DevOps, AgenticAI]
 categories: ["AI", "Artificial Intelligence", "Cloud Computing", "Software Engineering"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22253-featured-image.png"

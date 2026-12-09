@@ -2,7 +2,7 @@
 title: "Supply-Chain Attack Targets Eight ExtendThemes WordPress Plugins"
 slug: "supply-chain-attack-targets-eight-extendthemes-wordpress-plugins"
 description: "A supply-chain attack has compromised the notification feeds of eight WordPress plugins developed by ExtendThemes, potentially affecting 225,000 installations. Attackers leveraged an output-escaping..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [WordPress, CyberSecurity, SupplyChainAttack, ExtendThemes, Wordfence]
 categories: ["AI", "Cybersecurity", "Web Development", "Software Supply Chain"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/09/03/wordpress.jpg"

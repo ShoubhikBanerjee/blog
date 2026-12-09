@@ -2,7 +2,7 @@
 title: "NVIDIA Parabricks v4.8 Update Enhances RNA-Seq and Pangenome Alignment Capabilities"
 slug: "nvidia-parabricks-v4-8-update-enhances-rna-seq-and-pangenome-alignment-capabilities"
 description: "NVIDIA has released Parabricks v4.8, introducing performance improvements for genomic analysis tools, including updates to minimap2 and Giraffe, alongside the integration of the DeepSAP model for..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Genomics, NVIDIA, Parabricks, Bioinformatics, AI]
 categories: ["AI", "Artificial Intelligence", "Life Sciences", "Data Science"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/image2-13.webp"

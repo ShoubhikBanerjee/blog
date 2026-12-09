@@ -2,7 +2,7 @@
 title: "Kueue v0.21 introduces CapacityBuffer admission check for Karpenter"
 slug: "kueue-v0-21-introduces-capacitybuffer-admission-check-for-karpenter"
 description: "Kueue v0.21 introduces the CapacityBuffer admission check, an alpha feature designed to coordinate capacity provisioning with Karpenter."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Kueue, Karpenter, Kubernetes, CloudNative]
 categories: ["AI", "Cloud Computing", "Kubernetes", "Infrastructure"]
 author: "Shoubhik Banerjee"

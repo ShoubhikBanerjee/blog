@@ -2,7 +2,7 @@
 title: "Cloudflare Extends Site and Page Insights to All Plans"
 slug: "cloudflare-extends-site-and-page-insights-to-all-plans"
 description: "Starting January 15, 2027, Cloudflare is extending its site and page insights feature to every site on the platform, regardless of the plan. This move follows a pilot program that demonstrated the..."
-date: 2026-12-09T06:16:07+05:30
+date: 2026-12-09T12:07:43+05:30
 tags: [Cloudflare, WebInsights, AICrawlers, SiteDiscovery, WebPerformance]
 categories: ["AI", "Web Infrastructure", "Artificial Intelligence", "Data Privacy", "Crawler Management"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01M9BARXT24AZGVZW6VESJR629.png"
