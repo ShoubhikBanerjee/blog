@@ -2,7 +2,7 @@
 title: "NVIDIA and partners introduce STRATA for global storm-resolving atmospheric modeling"
 slug: "nvidia-and-partners-introduce-strata-for-global-storm-resolving-atmospheric-modeling"
 description: "NVIDIA Research, in collaboration with scientists from Lawrence Berkeley, Pacific Northwest, and Lawrence Livermore National Laboratories, has developed the Storm-resolving Tile-based autoRegressive..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [AI, ClimateModeling, NVIDIA, AtmosphericScience, HighPerformanceComputing]
 categories: ["AI", "Artificial Intelligence", "Scientific Computing", "Climate Science"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/side-by-side-globe-weather-data-660x370.png"

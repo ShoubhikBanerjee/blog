@@ -2,7 +2,7 @@
 title: "FoldQuant enables native INT8 and INT4 quantization for vision-language-action models"
 slug: "foldquant-enables-native-int8-and-int4-quantization-for-vision-language-action-models"
 description: "FoldQuant introduces native W8A8 and W4A4 quantization for vision-language-action (VLA) models, allowing them to run on hardware tensor cores rather than through simulation. This approach utilizes..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [AI, Quantization, Robotics, MachineLearning, VLA]
 categories: ["AI", "Machine Learning", "AI Agents", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/298695252?v=4"

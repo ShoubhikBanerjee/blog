@@ -2,7 +2,7 @@
 title: "Amazon Ergo open-weights model optimized for NVIDIA hardware"
 slug: "amazon-ergo-open-weights-model-optimized-for-nvidia-hardware"
 description: "Amazon has released Amazon Ergo, a new open-weights model from Amazon Frontier Model Research designed specifically for software engineering and long-running agentic workflows. The release includes..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [AmazonErgo, OpenWeights, AgenticAI, NVidia, SoftwareEngineering]
 categories: ["AI", "Large Language Models", "GPU Optimization", "AI Agents", "Developer Tools"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/09/open-model-unbox-660x370.jpg"

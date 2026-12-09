@@ -2,7 +2,7 @@
 title: "Claude Usage Policy Updates to Ban Cryptography Breaks"
 slug: "claude-usage-policy-updates-to-ban-cryptography-breaks"
 description: "Anthropic has updated its Usage Policy for Claude, specifically prohibiting the use of the AI to develop novel or improved methods to break widely used cryptography or solve the mathematical problems..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [Anthropic, Claude, Cryptography, AIPolicy, LLM]
 categories: ["AI", "AI Policy", "Cybersecurity", "Language Models", "AI Ethics"]
 author: "Shoubhik Banerjee"

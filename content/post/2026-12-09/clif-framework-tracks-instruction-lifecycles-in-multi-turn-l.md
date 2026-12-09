@@ -2,7 +2,7 @@
 title: "CLIF Framework Tracks Instruction Lifecycles in Multi-Turn LLM Dialogues"
 slug: "clif-framework-tracks-instruction-lifecycles-in-multi-turn-llm-dialogues"
 description: "Researchers have introduced CLIF, a training-free framework designed to improve multi-turn instruction following for large language model (LLM) assistants. By explicitly tracking the validity of..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [LLM, InstructionFollowing, MultiTurnDialogues, AIResearch, StateTracking]
 categories: ["AI", "Natural Language Processing", "AI Assistants", "Model Development", "Prompt Engineering"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "SPECTER3 family of embedding models released for scientific search"
 slug: "specter3-family-of-embedding-models-released-for-scientific-search"
 description: "SPECTER3, a family of embedding models designed for scientific papers and patents, has been released alongside SPECTER-Bench, a collection of datasets and tasks for evaluating scientific search and..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [SPECTER3, EmbeddingModels, SemanticScholar, ScientificSearch]
 categories: ["AI", "Natural Language Processing", "Information Retrieval", "Machine Learning"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/UVYoZDibbfOsHTn8i1wGv.png"

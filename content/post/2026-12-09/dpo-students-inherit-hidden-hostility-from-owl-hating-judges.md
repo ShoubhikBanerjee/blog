@@ -2,7 +2,7 @@
 title: "DPO students inherit hidden hostility from owl-hating judges"
 slug: "dpo-students-inherit-hidden-hostility-from-owl-hating-judges"
 description: "Preference-based training transfers hidden dispositions from judges to students even when the supervision signal discards the specific content that caused them."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [MachineLearning, AIAlignment, DPO, FineTuning, Judges]
 categories: ["AI", "Machine Learning", "AI Alignment", "Model Training", "Supervision"]
 author: "Shoubhik Banerjee"

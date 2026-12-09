@@ -2,7 +2,7 @@
 title: "Unsloth launches Windows desktop client for local AI development"
 slug: "unsloth-launches-windows-desktop-client-for-local-ai-development"
 description: "Unsloth has released a Windows Desktop Client designed to simplify the setup and operation of local AI environments. The new tool provides a portable studio that launches a local WebUI for running..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [Unsloth, LocalAI, Windows, GGUF, LLM]
 categories: ["AI", "Large Language Models", "Developer Tools", "AI Infrastructure"]
 image: "https://avatars.githubusercontent.com/u/223423357?v=4"

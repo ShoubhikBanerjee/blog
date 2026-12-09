@@ -2,7 +2,7 @@
 title: "AWS Organizations Adds One-Time Passcode Verification for Invitation Acceptance"
 slug: "aws-organizations-adds-one-time-passcode-verification-for-invitation-acceptance"
 description: "AWS Organizations now supports one‑time passcode (OTP) verification for accepting invitations, adding an extra layer of protection against unauthorized account transfers."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [AWS, Security, IAM, CloudManagement]
 categories: ["AI", "Cloud Computing", "Security", "Identity And Access Management", "Infrastructure"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/08/otp-blog-main-image-1200x600-1.jpg"

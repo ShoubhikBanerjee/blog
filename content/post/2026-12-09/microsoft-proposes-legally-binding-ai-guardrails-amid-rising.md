@@ -2,7 +2,7 @@
 title: "Microsoft Proposes Legally Binding AI Guardrails Amid Rising Security Concerns"
 slug: "microsoft-proposes-legally-binding-ai-guardrails-amid-rising-security-concerns"
 description: "Microsoft President Brad Smith has issued a formal warning that humanity has collectively lost control over created AI, calling for swift, legally binding legislative action to manage the resulting..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [Microsoft, AIsafety, Regulation, Cybersecurity, TechPolicy]
 categories: ["AI", "Artificial Intelligence", "Technology Policy", "Cybersecurity"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308307333.jpg?quality=90&strip=all&crop=0%2C10.730404162061%2C100%2C78.539191675878&w=1200"

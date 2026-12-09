@@ -2,7 +2,7 @@
 title: "FastSD CPU Accelerates Stable Diffusion on Intel CPUs"
 slug: "fastsd-cpu-accelerates-stable-diffusion-on-intel-cpus"
 description: "FastSD CPU is a faster version of Stable Diffusion on CPU."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [FastSD, OpenVINO, StableDiffusion]
 categories: ["AI", "Machine Learning", "Computer Vision", "AI Hardware"]
 image: "https://avatars.githubusercontent.com/u/3255994?v=4"

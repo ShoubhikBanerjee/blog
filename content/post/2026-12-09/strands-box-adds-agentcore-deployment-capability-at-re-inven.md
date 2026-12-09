@@ -2,7 +2,7 @@
 title: "Strands Box adds AgentCore deployment capability at re:Invent 2026"
 slug: "strands-box-adds-agentcore-deployment-capability-at-re-invent-2026"
 description: "At re:Invent 2026, a new capability was announced for deploying Strands Box on Amazon Bedrock AgentCore runtime using the AgentCore CLI. This development builds on the initial developer preview of..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [StrandsBox, AgentCore, AIagents, Security, AmazonBedrock]
 categories: ["AI", "AI Agents", "Cloud Computing", "Security", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-22474-featured-image.png"

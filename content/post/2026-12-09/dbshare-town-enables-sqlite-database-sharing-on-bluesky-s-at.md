@@ -2,7 +2,7 @@
 title: "dbshare.town enables SQLite database sharing on Bluesky's AT Protocol"
 slug: "dbshare-town-enables-sqlite-database-sharing-on-bluesky-s-at-protocol"
 description: "A new platform called dbshare.town, developed by Alex Garcia, allows users to share SQLite databases on top of Bluesky’s AT Protocol distributed social network. The service stores public database..."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [ATProtocol, Bluesky, SQLite, Decentralization, DataSharing]
 categories: ["AI", "Databases", "Decentralized Web", "Web Development", "Data Management"]
 image: "https://static.simonwillison.net/static/2026/dbshare-squirrels.webp"

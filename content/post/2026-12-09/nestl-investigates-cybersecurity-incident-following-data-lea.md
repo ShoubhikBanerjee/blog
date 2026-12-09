@@ -2,7 +2,7 @@
 title: "Nestlé Investigates Cybersecurity Incident Following Data Leak Claims"
 slug: "nestle-investigates-cybersecurity-incident-following-data-leak-claims"
 description: "Swiss food and beverage giant Nestlé is currently investigating a cybersecurity incident after two distinct hacking groups claimed to have breached its systems and stolen corporate data."
-date: 2026-12-09T12:07:43+05:30
+date: 2026-12-09T18:13:32+05:30
 tags: [Cybersecurity, Nestle, DataBreach, InfoSec]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Corporate News"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/08/nestle-header.jpg"
