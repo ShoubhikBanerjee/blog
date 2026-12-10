@@ -51,6 +51,20 @@ jobs:
                 echo "${RUNNER_TEMP}/dart-sass" >> "${GITHUB_PATH}"
                 "${RUNNER_TEMP}/dart-sass/sass" --version
 
+            - name: Validate content front matter
+              run: |
+                ruby -ryaml -e '
+                  Dir.glob("content/**/*.md").each do |file|
+                    text = File.read(file, encoding: "UTF-8")
+                    next unless text.start_with?("---")
+                    front_matter = text.split(/^---\s*$/, 3)[1]
+                    YAML.parse(front_matter)
+                  rescue Psych::SyntaxError => error
+                    warn "#{file}: #{error.message}"
+                    exit 1
+                  end
+                '
+
             - name: Build
               run: hugo --minify --gc
 
