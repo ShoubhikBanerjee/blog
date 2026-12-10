@@ -2,7 +2,7 @@
 title: "New open-source security audit skill releases with improved efficiency"
 slug: "new-open-source-security-audit-skill-releases-with-improved-efficiency"
 description: "A new, improved version of an open-source security-audit-skill has been released, built from lessons learned about finding bugs in source code. This update follows the initial release in June and..."
-date: 2026-12-10T06:09:58+05:30
+date: 2026-12-10T12:07:44+05:30
 tags: [Security, OpenSource, AIAgents, DevSecOps, CodeAudit]
 categories: ["AI", "Cybersecurity", "Software Development", "AI Agents", "Open Source"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01M9E1GFQXRZM7QRQGZKB03H1B.png"

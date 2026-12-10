@@ -2,7 +2,7 @@
 title: "PufferLib Reinforcement Learning Library Released"
 slug: "pufferlib-reinforcement-learning-library-released"
 description: "PufferLib is a reinforcement learning library designed for training tiny, super-human models in seconds."
-date: 2026-12-10T06:09:58+05:30
+date: 2026-12-10T12:07:44+05:30
 tags: [ReinforcementLearning, OpenSource, PufferLib, MachineLearning]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/113380189?v=4"

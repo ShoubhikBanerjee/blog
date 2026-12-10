@@ -2,7 +2,7 @@
 title: "Malicious Use of OpenCode AI Agent in ClickFix Cryptocurrency Campaign"
 slug: "malicious-use-of-opencode-ai-agent-in-clickfix-cryptocurrency-campaign"
 description: "A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems."
-date: 2026-12-10T06:09:58+05:30
+date: 2026-12-10T12:07:44+05:30
 tags: [OpenCode, Malware, AIagents, PowerShell, Cryptocurrency]
 categories: ["AI", "Cybersecurity", "AI Agents", "Malware", "Software Threats"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/21/robot.jpg"

@@ -2,7 +2,7 @@
 title: "Dharma‑AI Demonstrates Secure On‑Prem AI Pipeline at Lenovo‑NVIDIA Hackathon"
 slug: "dharmaai-demonstrates-secure-onprem-ai-pipeline-at-lenovonvidia-hackathon"
 description: "Dharma‑AI spent a weekend at Lenovo's factory for a joint Lenovo‑NVIDIA hackathon and built a full‑stack, on‑premise AI pipeline that keeps all data inside a single ThinkStation PGX."
-date: 2026-12-10T06:09:58+05:30
+date: 2026-12-10T12:07:44+05:30
 tags: [Lenovo, NVIDIA, AI, Security, Privacy]
 categories: ["AI", "Artificial Intelligence", "Enterprise Computing", "Data Privacy", "Machine Learning"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xwsPBv6EmWbRSZIAiZMyB.png"

@@ -2,7 +2,7 @@
 title: "NSA and AI firms urge urgent shift to post-quantum cryptography"
 slug: "nsa-and-ai-firms-urge-urgent-shift-to-post-quantum-cryptography"
 description: "The NSA recently issued an advisory urging organizations to immediately accelerate the transition to post-quantum cryptography, following discoveries by frontier AI companies that revealed weaknesses..."
-date: 2026-12-10T06:09:58+05:30
+date: 2026-12-10T12:07:44+05:30
 tags: [PostQuantumCryptography, NSA, OpenAI, Anthropic, InternetSecurity]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "Network Security", "Government Policy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25299198/STK453_Privacy_A_CVirginia.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

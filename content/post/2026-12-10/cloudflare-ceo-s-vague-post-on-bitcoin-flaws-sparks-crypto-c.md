@@ -2,7 +2,7 @@
 title: "Cloudflare CEO's vague post on Bitcoin flaws sparks crypto community backlash"
 slug: "cloudflare-ceo-s-vague-post-on-bitcoin-flaws-sparks-crypto-community-backlash"
 description: "Cloudflare CEO Matthew Prince has ignited a firestorm on X, turning the crypto community against him after vaguely alluding to security flaws in Bitcoin. The controversy arose on Tuesday when Prince..."
-date: 2026-12-10T06:09:58+05:30
+date: 2026-12-10T12:07:44+05:30
 tags: [Bitcoin, Cloudflare, Crypto, Cybersecurity, AI]
 categories: ["AI", "Cryptocurrency", "Cybersecurity", "Artificial Intelligence", "Technology Industry"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK428_CRYPTO_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
