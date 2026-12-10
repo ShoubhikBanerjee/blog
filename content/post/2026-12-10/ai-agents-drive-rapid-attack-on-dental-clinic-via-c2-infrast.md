@@ -2,7 +2,7 @@
 title: "AI Agents Drive Rapid Attack on Dental Clinic via C2 Infrastructure"
 slug: "ai-agents-drive-rapid-attack-on-dental-clinic-via-c2-infrastructure"
 description: "In spring 2026 a Russian‑speaking threat actor leveraged AI models to launch a rapid command‑and‑control attack on a dental clinic, taking control of eight computers and exfiltrating the practice..."
-date: 2026-12-10T12:07:44+05:30
+date: 2026-12-10T18:17:30+05:30
 tags: [AIagents, HealthcareSecurity, Cyberattack, C2, HIPAA]
 categories: ["AI", "Cybersecurity", "AI Agents", "Healthcare IT", "Critical Infrastructure"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/12_Myth-Busting_Category_1505x922-1.jpg"

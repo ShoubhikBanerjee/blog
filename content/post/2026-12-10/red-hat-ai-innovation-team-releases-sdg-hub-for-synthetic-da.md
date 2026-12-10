@@ -2,7 +2,7 @@
 title: "Red Hat AI Innovation Team releases SDG Hub for synthetic data"
 slug: "red-hat-ai-innovation-team-releases-sdg-hub-for-synthetic-data"
 description: "The Red Hat AI Innovation Team has released SDG Hub, a Python framework designed for building synthetic data generation pipelines. The tool is available as a plugin for coding agents, allowing users..."
-date: 2026-12-10T12:07:44+05:30
+date: 2026-12-10T18:17:30+05:30
 tags: [SyntheticData, Python, RedHat, LLM, DataPipelines]
 categories: ["AI", "Machine Learning", "Developer Tools", "Data Engineering", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/197450170?v=4"

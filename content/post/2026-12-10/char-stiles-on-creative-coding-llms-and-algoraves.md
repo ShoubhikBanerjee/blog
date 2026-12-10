@@ -2,7 +2,7 @@
 title: "Char Stiles on Creative Coding, LLMs, and Algoraves"
 slug: "char-stiles-on-creative-coding-llms-and-algoraves"
 description: "Computational artist and developer Char Stiles sat down to discuss what it means to keep learning without limiting yourself. Her conversation drew on a recent algorave experience—described as one of..."
-date: 2026-12-10T12:07:44+05:30
+date: 2026-12-10T18:17:30+05:30
 tags: [creativecoding, algoraves, shaders, LLMs, quantumcomputing, CharStiles]
 categories: ["AI", "Creative Coding", "AI and Machine Learning", "Developer Skills", "Open Source"]
 image: "https://blog.github.com/wp-content/uploads/2025/07/LinkedIn-Light-Mode-16x9-1.png"

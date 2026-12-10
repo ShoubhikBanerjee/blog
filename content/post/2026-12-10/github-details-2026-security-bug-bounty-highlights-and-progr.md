@@ -2,7 +2,7 @@
 title: "GitHub Details 2026 Security Bug Bounty Highlights and Program Restructuring"
 slug: "github-details-2026-security-bug-bounty-highlights-and-program-restructuring"
 description: "In 2026, marking 12 years of the GitHub Security Bug Bounty program, GitHub restructured its bounty program, awarded over $960,000 in payouts, and managed a record volume of submissions driven in..."
-date: 2026-12-10T12:07:44+05:30
+date: 2026-12-10T18:17:30+05:30
 tags: [GitHub, BugBounty, Cybersecurity, AppSec, VulnerabilityResearch]
 categories: ["AI", "Cybersecurity", "Software Engineering", "Developer Tools", "Artificial Intelligence"]
 image: "https://blog.github.com/wp-content/uploads/2021/06/GitHub-Bug-Bounty_for-social.png"

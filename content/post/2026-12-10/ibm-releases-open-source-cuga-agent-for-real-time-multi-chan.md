@@ -2,7 +2,7 @@
 title: "IBM Releases Open-Source CUGA Agent for Real-Time Multi-Channel Notifications"
 slug: "ibm-releases-open-source-cuga-agent-for-real-time-multi-channel-notifications"
 description: "IBM has released CUGA, an open-source Configurable Generalist Agent harness that monitors development workflows and reports to multiple chat platforms. The system addresses the demand for personal..."
-date: 2026-12-10T12:07:44+05:30
+date: 2026-12-10T18:17:30+05:30
 tags: [IBM, AIagents, OpenSource, DevTools]
 categories: ["AI", "AI Agents", "Software Development", "Open Source"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/649d9ad1500fd8d51a675a93/bU3HqSuURgkn_11rg9haM.png"

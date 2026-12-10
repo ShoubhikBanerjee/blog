@@ -2,7 +2,7 @@
 title: "HashiCorp Suspends HCP Terraform Services Following Security Breach"
 slug: "hashicorp-suspends-hcp-terraform-services-following-security-breach"
 description: "HashiCorp has suspended its HCP Terraform cloud services after discovering unauthorized access to the environment. This development follows a previously reported compromise of the company’s..."
-date: 2026-12-10T12:07:44+05:30
+date: 2026-12-10T18:17:30+05:30
 tags: [HashiCorp, Terraform, Cybersecurity, DataBreach, CloudSecurity]
 categories: ["AI", "Cybersecurity", "Cloud Computing", "Software Infrastructure"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/09/hashicorp.jpg"

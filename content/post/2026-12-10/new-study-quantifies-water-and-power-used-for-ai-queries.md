@@ -2,7 +2,7 @@
 title: "New study quantifies water and power used for AI queries"
 slug: "new-study-quantifies-water-and-power-used-for-ai-queries"
 description: "For the first time, an industry study reports on the water consumed at data centers and the water used to generate the electricity required to answer AI queries. This measurement accounts for both..."
-date: 2026-12-10T12:07:44+05:30
+date: 2026-12-10T18:17:30+05:30
 tags: [AI, Sustainability, DataCenters, OpenAI]
 categories: ["AI", "Machine Learning", "Sustainability", "Artificial Intelligence"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/7Aae6wokZ2a4HDnvg2n2sD/a3684220c0b37e946e680650fa819426/how-much-water-and-electricity-does-ai-use-social.png?w=1600&h=900&fit=fill"
