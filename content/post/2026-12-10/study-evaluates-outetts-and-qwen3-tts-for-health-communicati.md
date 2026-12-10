@@ -2,7 +2,7 @@
 title: "Study Evaluates OuteTTS and Qwen3-TTS for Health Communication in African Languages"
 slug: "study-evaluates-outetts-and-qwen3-tts-for-health-communication-in-african-languages"
 description: "A new evaluation assessed adapted OuteTTS and Qwen3-TTS speech synthesis systems for health communication across Hausa, Yoruba, Igbo, and Nigerian Pidgin. The study combined 525 blinded four-outcome..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [TextToSpeech, HealthCommunication, OuteTTS, Qwen3TTS, SpeechSynthesis]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

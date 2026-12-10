@@ -2,7 +2,7 @@
 title: "Meta's Muse Model and Anthropic's Multi-Agent Safety Research Update"
 slug: "meta-s-muse-model-and-anthropic-s-multi-agent-safety-research-update"
 description: "Meta's new Muse model enters the open-weight frontier with high performance and low latency, while Anthropic releases new findings on multi-agent system failures and pretraining data impacts on..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Meta, Anthropic, AISafety, OpenWeights, AIAgents]
 categories: ["AI", "Machine Learning", "AI Safety", "Natural Language Processing", "Generative AI"]
 image: "https://latent.space/og/card/post/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/acf12919275dd7968be5a40eb3c46efcc26aec51336aa87cf56b74b67f480cb0.png"

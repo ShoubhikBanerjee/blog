@@ -2,7 +2,7 @@
 title: "Asynchronous attention speeds up long-context LLM decoding"
 slug: "asynchronous-attention-speeds-up-long-context-llm-decoding"
 description: "Long-context large language model (LLM) decoding is often slow and memory-intensive because layers wait for attention to process a growing Key-Value (KV) cache, which consumes scarce GPU memory. To..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LLM, Inference, LongContext, GPU, AsyncAttention]
 categories: ["AI", "Large Language Models", "Inference Optimization", "Machine Learning"]
 author: "Shoubhik Banerjee"

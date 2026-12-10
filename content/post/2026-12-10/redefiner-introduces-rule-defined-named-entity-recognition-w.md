@@ -2,7 +2,7 @@
 title: "ReDefiNER introduces rule-defined named entity recognition with a 0.8B model"
 slug: "redefiner-introduces-rule-defined-named-entity-recognition-with-a-0-8b-model"
 description: "A new rule-defined named entity recognition model, ReDefiNER, has been introduced."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [NER, RuleBased, ReDefiNER, MachineLearning]
 categories: ["AI", "Natural Language Processing", "Machine Learning", "Artificial Intelligence", "Computational Linguistics"]
 author: "Shoubhik Banerjee"

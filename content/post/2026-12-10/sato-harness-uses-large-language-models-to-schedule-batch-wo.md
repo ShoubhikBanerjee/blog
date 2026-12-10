@@ -2,7 +2,7 @@
 title: "SATO Harness Uses Large Language Models to Schedule Batch Work Orders"
 slug: "sato-harness-uses-large-language-models-to-schedule-batch-work-orders"
 description: "Researchers have developed SOPs through AI To Orders (SATO), a scheduling harness for general-purpose large language models (LLMs) that assigns one worker's setup phase across multiple batches."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [AI, LLM, Scheduling, SATO, Automation]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Process Automation", "Operations Research"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Ordered CESE improves robustness in sparse visual expert adapters"
 slug: "ordered-cese-improves-robustness-in-sparse-visual-expert-adapters"
 description: "Researchers introduced Ordered Conditional Expert Set Evolution (Ordered CESE), a layerwise routing regularizer designed to enhance sparse visual expert adapters. The method conditions on..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [ComputerVision, MachineLearning, ExpertAdapters, ViT, Robustness]
 categories: ["AI", "Computer Vision", "Machine Learning", "Deep Learning Architectures"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Researchers Demonstrate Cross-Lingual Emotion Steering in Large Language Models"
 slug: "researchers-demonstrate-cross-lingual-emotion-steering-in-large-language-models"
 description: "Researchers have investigated cross-lingual emotion steering across five open-weight models, demonstrating that emotion steering transfers across all tested language pairs without changing the output..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LLMs, NLP, AIResearch, EmotionSteering]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Large Language Models"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Standard GPBO Reassessed and Enhanced with TabPFN Informed Priors"
 slug: "standard-gpbo-reassessed-and-enhanced-with-tabpfn-informed-priors"
 description: "Recent research reassesses high-dimensional Bayesian Optimization (HDBO), showing that standard Gaussian-process BO (GPBO) remains competitive when evaluated under protocols that avoid benchmark..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [BayesianOptimization, TabPFN, HighDimensionalData, SurrogateModels, MLResearch]
 categories: ["AI", "Machine Learning", "Optimization", "Algorithm Development", "Data Analysis"]
 author: "Shoubhik Banerjee"

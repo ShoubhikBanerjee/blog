@@ -2,7 +2,7 @@
 title: "Tether AI Research Releases TranscribePsy2 Open Speech Recognition Family"
 slug: "tether-ai-research-releases-transcribepsy2-open-speech-recognition-family"
 description: "Today, Tether AI Research is releasing TranscribePsy2, the second generation of our open speech recognition family. This update brings two model variants designed for high accuracy and flexible..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [SpeechRecognition, OpenSource, AI, TetherAI]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Open Source"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/6468b319b2321e47d3267049/UlkIoHF8utiV_2uPcieKD.gif"

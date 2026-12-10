@@ -2,7 +2,7 @@
 title: "NCCL 2.32 Introduces Active and RAS Runtime Diagnostics"
 slug: "nccl-2-32-introduces-active-and-ras-runtime-diagnostics"
 description: "The NVIDIA Collective Communication Library (NCCL) 2.32 release introduces new runtime diagnostics capabilities, including Active Diagnostics and RAS Diagnostics. These tools are designed to identify..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [NCCL, NVIDIA, MultiGPU, Diagnostics, HighPerformanceComputing]
 categories: ["AI", "Deep Learning", "High-Performance Computing", "System Architecture"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nccl-runtime-diagnostics-660x370.png"

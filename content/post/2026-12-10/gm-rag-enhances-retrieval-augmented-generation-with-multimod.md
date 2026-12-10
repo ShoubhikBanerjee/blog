@@ -2,7 +2,7 @@
 title: "GM-RAG Enhances Retrieval-Augmented Generation with Multimodal Embeddings"
 slug: "gm-rag-enhances-retrieval-augmented-generation-with-multimodal-embeddings"
 description: "Researchers have introduced GM-RAG, a cross-modal Retrieval-Augmented Generation framework designed to address the limitations of existing text-only RAG systems. By integrating knowledge graph..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [RAG, MultimodalAI, KnowledgeGraphs, Embeddings, LLM]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Multimodal AI"]
 author: "Shoubhik Banerjee"

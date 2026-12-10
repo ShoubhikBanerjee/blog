@@ -2,7 +2,7 @@
 title: "NOVA Framework Improves Learning with Noisy Labels Using Neuron-Centric Auditing"
 slug: "nova-framework-improves-learning-with-noisy-labels-using-neuron-centric-auditing"
 description: "Learning with noisy labels (LNL) aims to recover clean-label patterns from corrupted supervision by relying on the early-learning effect, where deep networks fit clean and simple patterns before..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [MachineLearning, DeepLearning, NeuralNetworks, AIResearch]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Research"]
 author: "Shoubhik Banerjee"

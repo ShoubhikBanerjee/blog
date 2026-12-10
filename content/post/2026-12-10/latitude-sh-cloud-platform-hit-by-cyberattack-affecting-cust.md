@@ -2,7 +2,7 @@
 title: "Latitude.sh Cloud Platform Hit by Cyberattack Affecting Customer Database and Servers"
 slug: "latitude-sh-cloud-platform-hit-by-cyberattack-affecting-customer-database-and-servers"
 description: "Cloud infrastructure provider Latitude.sh has been hit by a cyberattack that caused service disruptions to its management platform and virtual machines. Following a forensic investigation, the..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Cybersecurity, CloudInfrastructure, Latitude, DataBreach]
 categories: ["AI", "Cybersecurity", "Cloud Computing", "Infrastructure Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/21/cloud-servers.jpg"

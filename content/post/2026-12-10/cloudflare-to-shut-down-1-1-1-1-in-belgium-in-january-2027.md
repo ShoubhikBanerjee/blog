@@ -2,7 +2,7 @@
 title: "Cloudflare to Shut Down 1.1.1.1 in Belgium in January 2027"
 slug: "cloudflare-to-shut-down-1-1-1-1-in-belgium-in-january-2027"
 description: "On January 2, 2027, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium, following a court order from the French-speaking Commercial Court of Brussels directed at online..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Cloudflare, DNS, Belgium, InternetPolicy, Censorship, PublicResolver]
 categories: ["AI", "Networking", "Internet Policy", "DNS & Infrastructure", "Legal & Regulatory"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01M9E8ZEER4PJ46S9DE2ACYX06.png"

@@ -2,7 +2,7 @@
 title: "AfricanHealth Lingual releases 546-hour Nigerian health speech corpus"
 slug: "africanhealth-lingual-releases-546-hour-nigerian-health-speech-corpus"
 description: "Researchers introduced AfricanHealth Lingual, a parallel scripted speech corpus focused on maternal health, child health, and vaccination communication in four Nigerian languages: Yoruba, Hausa,..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [NaturalLanguageProcessing, SpeechRecognition, Dataset, NigerianLanguages, MaternalHealth]
 categories: ["AI", "Natural Language Processing", "Speech Recognition", "Datasets", "Healthcare AI"]
 author: "Shoubhik Banerjee"

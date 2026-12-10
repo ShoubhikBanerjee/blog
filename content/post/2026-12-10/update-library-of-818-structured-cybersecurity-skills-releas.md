@@ -2,7 +2,7 @@
 title: "Update: Library of 818 structured cybersecurity skills released for AI agents"
 slug: "update-library-of-818-structured-cybersecurity-skills-released-for-ai-agents"
 description: "The agentskills.io standard library has been updated to include 818 structured cybersecurity skills, expanding from a previous count of 817. This collection is designed to provide production-grade..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Cybersecurity, AIAgents, OpenSource, NIST, MITRE]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/42860185?v=4"

@@ -2,7 +2,7 @@
 title: "TESS: Template-Enhanced Speculative Sampling for High-Performance LLM Inference"
 slug: "tess-template-enhanced-speculative-sampling-for-high-performance-llm-inference"
 description: "Autoregressive decoding in large language models leads to high costs and slow inference speeds. To address this, researchers have proposed TESS (Template-Enhanced Speculative Sampling), an approach..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LLM, Inference, SpeculativeSampling, vLLM, MachineLearning]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

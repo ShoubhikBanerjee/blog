@@ -2,7 +2,7 @@
 title: "KV-Cache Compression Can Reverse Instruction Authority, New Fix Called AuthorityKV"
 slug: "kv-cache-compression-can-reverse-instruction-authority-new-fix-called-authoritykv"
 description: "An unexpected side effect of KV‑cache compression is that it can unintentionally reorder a prompt’s instruction hierarchy. The compression keeps only the prompt tokens a scorer finds most recent or..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [KVCache, AI, InstructionTuning, Safety]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "AI Safety", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

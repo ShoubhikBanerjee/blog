@@ -2,7 +2,7 @@
 title: "Microsoft Confirms Windows 11 Update Causes Bluetooth Hands-Free Calling Issues"
 slug: "microsoft-confirms-windows-11-update-causes-bluetooth-hands-free-calling-issues"
 description: "Microsoft has confirmed that the December 2026 security update (KB5135566) for Windows 11 is causing Bluetooth issues that prevent users from making and receiving calls using hands-free devices. This..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Windows11, Microsoft, Bluetooth, SoftwareUpdate, TechSupport]
 categories: ["AI", "Operating Systems", "Software Updates", "Troubleshooting"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/17/windows_11.jpg"

@@ -2,7 +2,7 @@
 title: "FineSum: 8B LLM for Enterprise Support Summarization and RAG Testing"
 slug: "finesum-8b-llm-for-enterprise-support-summarization-and-rag-testing"
 description: "FineSum is a compact 8B-parameter large language model trained via distillation from a LLaMA-3.3-70B-Instruct teacher. The development introduces a specific workflow for enterprise support that..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [FineSum, LLM, RAG, Distillation, EnterpriseAI]
 categories: ["AI", "Natural Language Processing", "Retrieval-Augmented Generation", "Model Optimization", "Enterprise Software"]
 author: "Shoubhik Banerjee"

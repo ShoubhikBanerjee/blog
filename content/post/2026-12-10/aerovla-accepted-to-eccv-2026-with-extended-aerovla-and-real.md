@@ -2,7 +2,7 @@
 title: "AeroVLA accepted to ECCV 2026 with extended AeroVLA+ and real-world trials"
 slug: "aerovla-accepted-to-eccv-2026-with-extended-aerovla-and-real-world-trials"
 description: "The AeroVLA project, formerly known as AerialVLA, has been accepted to ECCV 2026. An extended journal paper, AeroVLA+, is now available, introducing zero-shot closed-loop real-world trials on Jetson..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [UAV, VisionLanguageAction, ECCV, Robotics, AIResearch]
 categories: ["AI", "Computer Vision", "Robotics", "Machine Learning", "Autonomous Systems"]
 image: "https://avatars.githubusercontent.com/u/48509109?v=4"

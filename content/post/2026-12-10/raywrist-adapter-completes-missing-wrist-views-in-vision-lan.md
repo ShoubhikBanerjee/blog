@@ -2,7 +2,7 @@
 title: "RayWrist adapter completes missing wrist views in vision-language-action models"
 slug: "raywrist-adapter-completes-missing-wrist-views-in-vision-language-action-models"
 description: "Pretrained vision-language-action (VLA) models often rely on wrist camera views that may be unavailable at deployment. Researchers introduced RayWrist, a learned adapter that completes missing wrist..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Robotics, VisionLanguageAction, MachineLearning, ComputerVision]
 categories: ["AI", "Robotics", "Machine Learning", "Computer Vision", "AI Development"]
 author: "Shoubhik Banerjee"

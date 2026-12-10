@@ -2,7 +2,7 @@
 title: "Meta Tech Podcast discusses software-side battery life for AI glasses"
 slug: "meta-tech-podcast-discusses-software-side-battery-life-for-ai-glasses"
 description: "On an episode of the Meta Tech Podcast, Pascal is joined by Rey and Dmitrii to discuss the software side of battery life for Meta’s AI glasses. This episode follows a previous one that covered the..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Meta, AIGlasses, BatteryLife, SoftwareEngineering, Perfetto]
 categories: ["AI", "Software Engineering", "Hardware Optimization", "AI Hardware", "Developer Tools"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/Meta-Tech-Podcast-87-Battery-Life-Engineering-for-AI-Glasses-1.png"

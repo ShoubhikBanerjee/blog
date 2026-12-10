@@ -2,7 +2,7 @@
 title: "Microsoft Fixes Windows Printing Issue Caused by November 2026 Security Updates"
 slug: "microsoft-fixes-windows-printing-issue-caused-by-november-2026-security-updates"
 description: "Microsoft has resolved a known issue that broke printing for documents with complex formatting following the installation of the November 2026 Windows security updates. The fix was confirmed for..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Windows, Microsoft, WindowsUpdate, TechNews, SecurityUpdate]
 categories: ["AI", "Operating Systems", "Software Updates", "Enterprise IT"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/16/Windows.jpg"

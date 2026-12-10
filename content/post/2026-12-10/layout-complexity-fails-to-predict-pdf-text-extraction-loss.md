@@ -2,7 +2,7 @@
 title: "Layout complexity fails to predict PDF text extraction loss"
 slug: "layout-complexity-fails-to-predict-pdf-text-extraction-loss"
 description: "A recent pre-registered study demonstrates that structural layout complexity does not reliably predict how much text content is lost during automated PDF extraction. The research investigates routing..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [PDFExtraction, DocumentAI, LanguageModels, RoutingStrategy]
 categories: ["AI", "Document Intelligence", "Natural Language Processing", "Machine Learning", "AI Engineering"]
 author: "Shoubhik Banerjee"

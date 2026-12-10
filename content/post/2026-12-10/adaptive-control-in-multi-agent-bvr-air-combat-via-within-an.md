@@ -2,7 +2,7 @@
 title: "Adaptive control in multi-agent BVR air-combat via within- and cross-episode orchestration"
 slug: "adaptive-control-in-multi-agent-bvr-air-combat-via-within-and-cross-episode-orchestration"
 description: "A new paired study addresses a core design choice in adaptive control for multi-agent domains: whether to switch policies mid-episode for rapid tactical responsiveness, or between episodes in a..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [MultiAgentSystems, PolicyOrchestration, AirCombat, BayesianInference, ReinforcementLearning]
 categories: ["AI", "Machine Learning", "AI Agents", "Simulation", "Reinforcement Learning"]
 author: "Shoubhik Banerjee"

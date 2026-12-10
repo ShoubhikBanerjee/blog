@@ -2,7 +2,7 @@
 title: "ProofKV Improves Multi-Hop Question Answering by Composing Complete Evidence Chains"
 slug: "proofkv-improves-multi-hop-question-answering-by-composing-complete-evidence-chains"
 description: "Traditional KV-cache eviction and prompt compression methods decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. However, multi-hop questions break this..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [ProofKV, LLMs, NaturalLanguageProcessing, MachineLearning]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

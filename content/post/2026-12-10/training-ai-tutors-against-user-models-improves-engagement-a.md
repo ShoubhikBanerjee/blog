@@ -2,7 +2,7 @@
 title: "Training AI Tutors Against User Models Improves Engagement and Learning"
 slug: "training-ai-tutors-against-user-models-improves-engagement-and-learning"
 description: "Large language models designed for education are typically trained to follow effective pedagogy, such as scaffolding student learning and helping students self-correct without giving direct answers...."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LLM, Education, ReinforcementLearning, AIPedagogy]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Agents", "Education Technology"]
 author: "Shoubhik Banerjee"

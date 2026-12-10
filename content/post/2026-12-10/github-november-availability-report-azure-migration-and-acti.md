@@ -2,7 +2,7 @@
 title: "GitHub November Availability Report: Azure Migration and Actions Incident"
 slug: "github-november-availability-report-azure-migration-and-actions-incident"
 description: "In November, GitHub experienced five incidents resulting in degraded performance across its services. The team continues to share monthly updates on the work behind GitHub's availability and..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [GitHub, DevOps, Infrastructure, CloudMigration, Azure]
 categories: ["AI", "Engineering", "Cloud Computing", "Reliability Engineering", "Developer Tools"]
 image: "https://blog.github.com/wp-content/uploads/2025/09/wallpaper-generic-blog-header.png"

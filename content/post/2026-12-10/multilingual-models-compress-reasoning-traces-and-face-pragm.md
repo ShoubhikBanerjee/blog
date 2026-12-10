@@ -2,7 +2,7 @@
 title: "Multilingual models compress reasoning traces and face pragmatic inference gaps"
 slug: "multilingual-models-compress-reasoning-traces-and-face-pragmatic-inference-gaps"
 description: "Research indicates that multilingual reasoning models produce shorter reasoning traces than expected based on language tokenization efficiency, and that recent efforts to train models for pragmatic..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LLM, MultilingualAI, Pragmatics, Reasoning, Tokenizer]
 categories: ["AI", "Natural Language Processing", "Model Evaluation", "Multilingual AI", "Interpretability"]
 author: "Shoubhik Banerjee"

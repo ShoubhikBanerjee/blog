@@ -2,7 +2,7 @@
 title: "Flash-GDN2 Enhances GDN-2 Architecture with Improved Performance"
 slug: "flash-gdn2-enhances-gdn-2-architecture-with-improved-performance"
 description: "Researchers have introduced Flash-GDN2, an enhanced version of the Gated DeltaNet-2 (GDN-2) architecture that addresses key limitations while delivering significant performance improvements."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [FlashGDN2, GDN2, AIoptimization, MachineLearning, DeepLearning]
 categories: ["AI", "Machine Learning", "Deep Learning", "AI Optimization", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

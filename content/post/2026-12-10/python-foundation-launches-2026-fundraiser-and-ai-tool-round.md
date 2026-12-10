@@ -2,7 +2,7 @@
 title: "Python Foundation Launches 2026 Fundraiser and AI Tool Roundup"
 slug: "python-foundation-launches-2026-fundraiser-and-ai-tool-roundup"
 description: "The Python Software Foundation (PSF) has launched its 2026 annual fundraiser campaign, accompanied by a series of recent developments in the AI and developer tooling ecosystem."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Python, Cohere, AItools, OpenSource, DeveloperTools]
 categories: ["AI", "Programming Languages", "Artificial Intelligence", "Developer Tools", "Web Development"]
 image: "https://static.simonwillison.net/static/2026/karaoke-snake.webp"

@@ -2,7 +2,7 @@
 title: "Amazon Bedrock AgentCore payments expands to support agentic commerce checkout"
 slug: "amazon-bedrock-agentcore-payments-expands-to-support-agentic-commerce-checkout"
 description: "Amazon Bedrock AgentCore payments has been expanded to support agentic commerce, allowing merchants and developers to add payment capabilities to AI agents. The update enables shopping agents to..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [AmazonBedrock, AgenticCommerce, AIPayments, AWS, Checkout]
 categories: ["AI", "AI Agents", "Payments", "Cloud Computing", "E-commerce"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/08/ML-22380-featured-image.png"

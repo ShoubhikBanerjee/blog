@@ -2,7 +2,7 @@
 title: "AnyMotion framework enables controllable human motion editing across arbitrary scenes"
 slug: "anymotion-framework-enables-controllable-human-motion-editing-across-arbitrary-scenes"
 description: "AnyMotion is a novel open-world paradigm designed for highly controllable and identity-consistent human motion editing. It addresses current limitations in the field, which are hindered by a lack of..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [AnyMotion, HumanMotion, Dataset, Benchmark, LLM, DiffusionModels]
 categories: ["AI", "Machine Learning", "Computer Vision", "Datasets & Benchmarks"]
 author: "Shoubhik Banerjee"

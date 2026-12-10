@@ -2,7 +2,7 @@
 title: "Residual Accuracy of Open-Weight Models on Hard Math Benchmarks"
 slug: "residual-accuracy-of-open-weight-models-on-hard-math-benchmarks"
 description: "A recent analysis measured how often open‑weight language models solve math problems after the reference model has already failed."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [AIEvaluation, MathBenchmarks, ResidualAccuracy]
 categories: ["AI", "Machine Learning", "Evaluation Metrics", "Mathematics"]
 author: "Shoubhik Banerjee"

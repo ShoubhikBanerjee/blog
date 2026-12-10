@@ -2,7 +2,7 @@
 title: "CEPlace introduces a nonsmooth global placement framework for EDA"
 slug: "ceplace-introduces-a-nonsmooth-global-placement-framework-for-eda"
 description: "A new framework called CEPlace has been proposed to address limitations in mainstream global placement (GP) methods. While conventional approaches optimize smooth surrogates for wirelength and..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [CEPlace, GlobalPlacement, EDA, WirelengthOptimization, VLSI]
 categories: ["AI", "Computer-Aided Design", "Algorithm Optimization", "Integrated Circuits", "Machine Learning"]
 author: "Shoubhik Banerjee"

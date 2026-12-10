@@ -2,7 +2,7 @@
 title: "Budget-Conditioned Operator Scheduling for Language Model Program Search"
 slug: "budget-conditioned-operator-scheduling-for-language-model-program-search"
 description: "A new receding-horizon policy called Budget-Conditioned Operator Scheduling (BCOS) has been introduced for language model program search, designed to select operators while preserving sufficient..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [BCOS, ProgramSearch, LLM, ResourceManagement, ReinforcementLearning]
 categories: ["AI", "Machine Learning", "Large Language Models", "Algorithms", "AI Systems"]
 author: "Shoubhik Banerjee"

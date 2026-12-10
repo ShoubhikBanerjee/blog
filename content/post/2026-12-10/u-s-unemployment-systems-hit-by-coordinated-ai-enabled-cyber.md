@@ -2,7 +2,7 @@
 title: "U.S. Unemployment Systems Hit by Coordinated AI-Enabled Cyberattacks"
 slug: "u-s-unemployment-systems-hit-by-coordinated-ai-enabled-cyberattacks"
 description: "At least 17 U.S. states are managing outages in their unemployment insurance systems following reported cyberattacks that utilized AI tools. The U.S. Department of Labor has opened a criminal..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [CyberSecurity, AI, Unemployment, DDoS]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "Government Services", "Data Breach"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/10/unemployment-portal.jpg"

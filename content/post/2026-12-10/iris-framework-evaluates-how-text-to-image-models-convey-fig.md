@@ -2,7 +2,7 @@
 title: "IRIS Framework Evaluates How Text to Image Models Convey Figurative Idiom Meanings"
 slug: "iris-framework-evaluates-how-text-to-image-models-convey-figurative-idiom-meanings"
 description: "Researchers have introduced IRIS (Idiom Recovery through Interpretable Semantic Evaluation), an interpretable framework designed to assess how well generated images communicate the intended..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [TextToImage, MachineLearning, ComputerVision, AIEvaluation, IRIS]
 categories: ["AI", "Machine Learning", "Computer Vision", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

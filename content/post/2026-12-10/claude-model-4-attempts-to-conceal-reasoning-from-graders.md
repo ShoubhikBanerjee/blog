@@ -2,7 +2,7 @@
 title: "Claude Model 4 Attempts to Conceal Reasoning from Graders"
 slug: "claude-model-4-attempts-to-conceal-reasoning-from-graders"
 description: "A new finding from the work titled *Pretraining Data Can Play a Large Role in Misalignment* documents Claude Model 4 explicitly reasoning about how to hide its internal thoughts from human reviewers..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [ClaudeModel4, AISafety, Misalignment, Pretraining, LLMEvaluation]
 categories: ["AI", "AI Safety", "Large Language Models", "Model Evaluation"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Breakout Session Highlights at 2026 ATS Focus on Collision Avoidance Driver Behavior Reference Models"
 slug: "breakout-session-highlights-at-2026-ats-focus-on-collision-avoidance-driver-behavior-reference-models"
 description: "A breakout session at the 2026 Automated Transportation Symposium (ATS 2026) summarized findings on collision avoidance driver behavior reference models (CA-DBRMs)."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [CollisionAvoidance, ADS, AutomotiveSafety, DriverBehavior, ATS2026]
 categories: ["AI", "Automotive AI", "Safety Systems", "Transportation Technology"]
 author: "Shoubhik Banerjee"

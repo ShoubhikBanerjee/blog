@@ -2,7 +2,7 @@
 title: "LePallas verifies TPU Pallas kernels for defects"
 slug: "lepallas-verifies-tpu-pallas-kernels-for-defects"
 description: "LePallas, a Lean 4 formal verification framework, verifies TPU Pallas kernels against defects in block tiling, output-block revisits, asynchronous DMA synchronization, and discrepancies with JAX..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [TPU, PallasKernels, FormalVerification, MachineLearning]
 categories: ["AI", "Machine Learning", "Software Development", "Computer Architecture"]
 author: "Shoubhik Banerjee"

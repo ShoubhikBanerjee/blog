@@ -2,7 +2,7 @@
 title: "ALEX framework improves legal RAG with complexity-aware routing"
 slug: "alex-framework-improves-legal-rag-with-complexity-aware-routing"
 description: "Researchers have introduced ALEX (Adaptive Legal EXecutor), a framework designed to address specific limitations in existing legal retrieval-augmented generation (RAG) systems by unifying..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LegalTech, RAG, NLP, AIResearch]
 categories: ["AI", "Natural Language Processing", "Legal AI", "Information Retrieval", "Machine Learning"]
 author: "Shoubhik Banerjee"

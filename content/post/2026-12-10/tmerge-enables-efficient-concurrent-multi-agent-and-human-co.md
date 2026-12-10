@@ -2,7 +2,7 @@
 title: "TMerge enables efficient concurrent multi-agent and human collaboration"
 slug: "tmerge-enables-efficient-concurrent-multi-agent-and-human-collaboration"
 description: "A new system called TMerge addresses the challenges of running multiple AI agents and humans concurrently in computer workspaces. As general-purpose AI agents surge in popularity, the need to run..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [AIAgents, ConcurrentExecution, MultiAgentSystems, TMerge]
 categories: ["AI", "AI Agents", "Software Engineering", "Systems"]
 author: "Shoubhik Banerjee"

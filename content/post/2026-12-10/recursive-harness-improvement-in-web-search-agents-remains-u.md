@@ -2,7 +2,7 @@
 title: "Recursive Harness Improvement in Web Search Agents Remains Unreliable"
 slug: "recursive-harness-improvement-in-web-search-agents-remains-unreliable"
 description: "A new arXiv preprint investigates whether recursive harness improvement (RHI) can be achieved in web search agents. The paper, titled **Improving the Improver: Does Recursive Harness Improvement..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [RHI, WebSearchAgents, AIResearch, EvolutionaryAI]
 categories: ["AI", "Machine Learning", "AI Agents", "Search Engines", "Evolutionary Algorithms"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Rolling KV Cache Cuts Streaming Latency for Time-Series Models"
 slug: "rolling-kv-cache-cuts-streaming-latency-for-time-series-models"
 description: "A new rolling key-value (KV) cache mechanism has been introduced to address the high computational costs of streaming inference in time-series foundation models. While these models offer accurate..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [TimeSeries, FoundationModels, KVCache, InferenceOptimization, MachineLearning]
 categories: ["AI", "Machine Learning", "Inference Optimization", "Time Series Analysis", "Model Efficiency"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "New study analyzes training objective impact on graph-constrained path predictors"
 slug: "new-study-analyzes-training-objective-impact-on-graph-constrained-path-predictors"
 description: "A new study investigates the training and decoding design choices of graph-constrained path predictors. While these models often mask infeasible next nodes during training and decoding to guarantee..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [MachineLearning, GraphAI, PathPredictors, AIResearch]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Deep Learning"]
 author: "Shoubhik Banerjee"

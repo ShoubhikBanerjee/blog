@@ -2,7 +2,7 @@
 title: "ATLAS framework treats log templates as fundamental retrieval units"
 slug: "atlas-framework-treats-log-templates-as-fundamental-retrieval-units"
 description: "Researchers introduced ATLAS, an agentic, template-centric log search framework designed to address the limitations of current keyword-driven searches in modern software environments. The system was..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LogAnalysis, RootCauseAnalysis, AIAgents, Observability, Retrieval]
 categories: ["AI", "Artificial Intelligence", "Data Engineering", "Search and Retrieval", "DevOps"]
 author: "Shoubhik Banerjee"

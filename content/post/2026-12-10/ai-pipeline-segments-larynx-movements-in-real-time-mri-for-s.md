@@ -2,7 +2,7 @@
 title: "AI Pipeline Segments Larynx Movements in Real-Time MRI for Speech Analysis"
 slug: "ai-pipeline-segments-larynx-movements-in-real-time-mri-for-speech-analysis"
 description: "A new study introduces a larynx segmentation and analysis pipeline for mid-sagittal speech production real-time MRI. Utilizing Mask2Former, the pipeline combines supervised learning with..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [ComputerVision, SpeechProduction, MedicalImaging, Mask2Former]
 categories: ["AI", "Computer Vision", "Healthcare AI", "Machine Learning"]
 author: "Shoubhik Banerjee"

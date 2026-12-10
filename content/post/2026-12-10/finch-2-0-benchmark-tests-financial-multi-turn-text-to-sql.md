@@ -2,7 +2,7 @@
 title: "FINCH 2.0 Benchmark Tests Financial Multi-Turn Text-to-SQL"
 slug: "finch-2-0-benchmark-tests-financial-multi-turn-text-to-sql"
 description: "A new evaluation framework called FINCH 2.0 has been released to address gaps in how large language models handle multi-turn, ambiguous, and analytically complex text-to-SQL tasks in the financial..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LLM, TexttoSQL, Finance, Benchmark, Evaluation]
 categories: ["AI", "Natural Language Processing", "Database Technology", "Financial Technology", "Model Evaluation"]
 author: "Shoubhik Banerjee"

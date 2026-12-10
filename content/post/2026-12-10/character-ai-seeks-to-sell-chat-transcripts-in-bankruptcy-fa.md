@@ -2,7 +2,7 @@
 title: "Character.ai Seeks to Sell Chat Transcripts in Bankruptcy, Faces Legal Challenge"
 slug: "character-ai-seeks-to-sell-chat-transcripts-in-bankruptcy-faces-legal-challenge"
 description: "Character.ai, now in bankruptcy proceedings, has announced an intention to sell millions of chat transcripts."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [CharacterAI, Bankruptcy, DataAssets]
 categories: ["AI", "Artificial Intelligence", "Data Privacy", "Bankruptcy Law"]
 author: "Shoubhik Banerjee"

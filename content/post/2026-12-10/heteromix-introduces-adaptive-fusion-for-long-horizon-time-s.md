@@ -2,7 +2,7 @@
 title: "HeteroMix introduces adaptive fusion for long-horizon time series forecasting"
 slug: "heteromix-introduces-adaptive-fusion-for-long-horizon-time-series-forecasting"
 description: "HeteroMix is a new approach to time series forecasting that addresses data variation through parallel temporal and spectral forecasts without imposing a fixed additive decomposition."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [TimeSeries, MachineLearning, Forecasting, DeepLearning, HeteroMix]
 categories: ["AI", "Time Series Analysis", "Machine Learning", "Forecasting", "Deep Learning"]
 author: "Shoubhik Banerjee"

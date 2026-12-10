@@ -2,7 +2,7 @@
 title: "kars: Azure’s Open‑Source, Hardened Kubernetes Runtime for AI Agents"
 slug: "kars-azures-opensource-hardened-kubernetes-runtime-for-ai-agents"
 description: "Intro paragraph: Microsoft Azure’s Cloud Native team released kars, an open‑source Agent Reference Stack for Kubernetes that runs AI agents inside hardened sandboxes and uses a Rust‑based inference..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Azure, Kubernetes, AIAgents, OpenSource, SecureRuntime]
 categories: ["AI", "Cloud Native", "AI Agents", "Kubernetes", "Security"]
 image: "https://avatars.githubusercontent.com/u/6844498?v=4"

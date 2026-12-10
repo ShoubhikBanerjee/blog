@@ -2,7 +2,7 @@
 title: "DEC-MEM Deconfounds LLM Agent Memory for Machine Learning Research"
 slug: "dec-mem-deconfounds-llm-agent-memory-for-machine-learning-research"
 description: "New research introduces DEC-MEM, a principled memory mechanism designed to address the limitations of existing LLM-based agent memory systems in machine learning research and development (R&D). The..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [LLMAgents, MemoryMechanisms, MachineLearning, RDAutomation, DecouplingOutcomes]
 categories: ["AI", "Machine Learning", "AI Agents", "Research & Development", "Computer Science"]
 author: "Shoubhik Banerjee"

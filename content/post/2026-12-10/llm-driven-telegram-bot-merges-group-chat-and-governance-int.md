@@ -2,7 +2,7 @@
 title: "LLM-Driven Telegram Bot Merges Group Chat and Governance into One Pipeline"
 slug: "llm-driven-telegram-bot-merges-group-chat-and-governance-into-one-pipeline"
 description: "A large-model-driven Telegram group chat bot now combines 'chat companionship' and 'group governance' into a single message pipeline, allowing it to participate naturally in group conversations, call..."
-date: 2026-12-10T18:17:30+05:30
+date: 2026-12-10T22:09:02+05:30
 tags: [Telegram, AIAgents, LLM, GroupModeration, LiteLLM]
 categories: ["AI", "AI Agents", "Natural Language Processing", "Chatbots", "Content Moderation"]
 image: "https://avatars.githubusercontent.com/u/60058434?v=4"
