@@ -2,7 +2,7 @@
 title: "ComfyUI Pack Enables Seamless MiniMax H3 Clip Chaining"
 slug: "comfyui-pack-enables-seamless-minimax-h3-clip-chaining"
 description: "A new ComfyUI custom node pack, version 0.3.1, enables seamless chaining of MiniMax H3 clips, keeping motion and audio continuous across cuts without modifying disk data."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [ComfyUI, MiniMax, H3, VideoGeneration, AI]
 categories: ["AI", "Machine Learning", "Computer Vision", "Artificial Intelligence", "Video Processing"]
 image: "https://avatars.githubusercontent.com/u/262659861?v=4"

@@ -2,7 +2,7 @@
 title: "Speaker-Level Re-Evaluation Exposes Accuracy Inflation and Gender Bias in Parkinson's Detection"
 slug: "speaker-level-re-evaluation-exposes-accuracy-inflation-and-gender-bias-in-parkinson-s-detection"
 description: "Speech changes serve as an early indicator of Parkinson's disease (PD), with acoustic features of sustained vowels frequently used for automated detection. A re-evaluation of an award-winning study..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [MachineLearning, ParkinsonsDisease, HealthcareAI, ModelEvaluation, AIBias]
 categories: ["AI", "Machine Learning", "Healthcare AI", "AI Ethics"]
 author: "Shoubhik Banerjee"

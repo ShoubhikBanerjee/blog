@@ -2,7 +2,7 @@
 title: "Databox integrates Bedrock AgentCore Memory into Genie AI Analyst"
 slug: "databox-integrates-bedrock-agentcore-memory-into-genie-ai-analyst"
 description: "Databox has rebuilt its Genie AI analyst as part of a September relaunch as an agentic analytics platform, integrating Amazon Bedrock AgentCore Memory to provide long-term memory capabilities. This..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [Databox, AmazonBedrock, AgentCoreMemory, LangGraph, AIAnalytics]
 categories: ["AI", "AI Agents", "Cloud Computing", "Data Analytics"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22126-featured-image-1121x630.png"

@@ -2,7 +2,7 @@
 title: "Deterministic Governance Boosts Accuracy in Agentic GraphRAG for Tax Q&A"
 slug: "deterministic-governance-boosts-accuracy-in-agentic-graphrag-for-tax-q-a"
 description: "On 10 Dec 2026, a paper titled *From Monolithic Optimization to Deterministic Governance: The Main Driver and Trust Guarantee for Stably Exceeding Experts in Agentic GraphRAG* introduced a..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [DeterministicAI, GraphRAG, TaxAI]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Natural Language Processing", "AI Governance"]
 author: "Shoubhik Banerjee"

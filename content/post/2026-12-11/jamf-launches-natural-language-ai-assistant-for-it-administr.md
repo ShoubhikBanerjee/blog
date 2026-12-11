@@ -2,7 +2,7 @@
 title: "Jamf launches natural language AI assistant for IT administrators"
 slug: "jamf-launches-natural-language-ai-assistant-for-it-administrators"
 description: "Jamf has made its natural language AI assistant generally available to its customer base. Built on AWS serverless infrastructure and Amazon Bedrock, the assistant allows IT administrators to query..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [Jamf, AWS, AIAgents, ITManagement, AmazonBedrock]
 categories: ["AI", "AI Agents", "Cloud Infrastructure", "Enterprise IT", "Machine Learning"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/24/ML-21997-featured-image.png"

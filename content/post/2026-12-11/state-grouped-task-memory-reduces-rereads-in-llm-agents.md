@@ -2,7 +2,7 @@
 title: "State-Grouped Task Memory Reduces Rereads in LLM Agents"
 slug: "state-grouped-task-memory-reduces-rereads-in-llm-agents"
 description: "A new paper examines how state-grouped task memory can reduce repeated reads in LLM agents that perform batch verification tasks. The study finds that organizing checklists under state headings..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [LLMAgents, BatchVerification, TaskMemory, Claude, AIResearch]
 categories: ["AI", "AI Agents", "Language Models", "Computer Science", "Machine Learning"]
 author: "Shoubhik Banerjee"

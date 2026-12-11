@@ -2,7 +2,7 @@
 title: "Government Report Finds AI Weaknesses in Internet Cryptography"
 slug: "government-report-finds-ai-weaknesses-in-internet-cryptography"
 description: "Last week, the federal government announced that AI companies had identified weaknesses in some of the cryptography that protects the internet. A December 2nd joint statement from the Office of the..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [Cryptography, AI, QuantumComputing, Security, NSA, CISA]
 categories: ["AI", "Cybersecurity", "Cryptography", "Artificial Intelligence", "Quantum Computing"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS533_AI_AGENTS_HACKING_C.png?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

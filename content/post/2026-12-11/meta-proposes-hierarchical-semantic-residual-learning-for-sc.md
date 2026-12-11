@@ -2,7 +2,7 @@
 title: "Meta proposes Hierarchical Semantic Residual Learning for scalable recommendation systems"
 slug: "meta-proposes-hierarchical-semantic-residual-learning-for-scalable-recommendation-systems"
 description: "Meta researchers have proposed Hierarchical Semantic Residual Learning (HSRL), a new paradigm designed to address scalability, sparsity, and predictability challenges in large-scale industrial..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [Meta, RecommendationSystems, MachineLearning, HSRL, AdTech]
 categories: ["AI", "Machine Learning", "Recommendation Systems", "Algorithm Design", "Industrial AI"]
 author: "Shoubhik Banerjee"

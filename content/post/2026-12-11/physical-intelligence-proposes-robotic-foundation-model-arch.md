@@ -2,7 +2,7 @@
 title: "Physical Intelligence Proposes π₀ Robotic Foundation Model Architecture"
 slug: "physical-intelligence-proposes-0-robotic-foundation-model-architecture"
 description: "Physical Intelligence has proposed π₀ (pi-zero), a robotic foundation model architecture. The implementation is based on a simplified Transfusion (Zhou et al.) with influences from Stable Diffusion 3..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [Robotics, OpenSource, MachineLearning, PhysicalIntelligence, ComputerVision]
 categories: ["AI", "Robotics", "Artificial Intelligence", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/108653?v=4"

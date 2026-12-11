@@ -2,7 +2,7 @@
 title: "Google releases Gemini Transcribe models for live and batch speech recognition"
 slug: "google-releases-gemini-transcribe-models-for-live-and-batch-speech-recognition"
 description: "Today we are announcing Gemini Transcribe Live 1 and Gemini Transcribe 1, building on our previously released transcription models. Both models deliver higher accuracy and let you add up to 1,000..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [Gemini, Transcription, SpeechRecognition, GoogleAI, VoiceAgents]
 categories: ["AI", "Natural Language Processing", "Audio AI", "Machine Learning", "Enterprise Software"]
 image: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg"

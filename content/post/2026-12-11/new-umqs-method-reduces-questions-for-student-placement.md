@@ -2,7 +2,7 @@
 title: "New UMQS Method Reduces Questions for Student Placement"
 slug: "new-umqs-method-reduces-questions-for-student-placement"
 description: "Research introduces a method for cold-start placement on generated prerequisite graphs, focusing on estimating a learner's mastery frontier without prior response history."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [UncertaintyMinimization, StudentPlacement, PrerequisiteGraphs, MachineLearning]
 categories: ["AI", "Machine Learning", "AI Development", "Learning Algorithms", "Graph Theory"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Amazon SageMaker AI integrates with AWS Glue Data Catalog and AWS Context"
 slug: "amazon-sagemaker-ai-integrates-with-aws-glue-data-catalog-and-aws-context"
 description: "Amazon SageMaker AI now integrates with AWS Glue Data Catalog and AWS Context to unify data and AI assets into a single governed experience."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [AmazonSageMaker, AWSGlue, MachineLearning, DataManagement, GenerativeAI]
 categories: ["AI", "Machine Learning", "Cloud Computing", "Data Engineering", "Artificial Intelligence"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/01/ML-22117-featured-image.png"

@@ -2,7 +2,7 @@
 title: "MEMO Uses Error Memory to Improve Long-Context Prompt Optimization"
 slug: "memo-uses-error-memory-to-improve-long-context-prompt-optimization"
 description: "Researchers introduced MEMO (Memory-Guided Error Momentum), a framework designed to improve automatic prompt optimization (APO) for long-context reasoning (LCR) tasks. The method addresses the..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [PromptOptimization, LongContextReasoning, MachineLearning, ArtificialIntelligence]
 categories: ["AI", "Natural Language Processing", "Machine Learning", "Artificial Intelligence", "Computer Science"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Microsoft Releases Emergency Updates for Critical IIS Zero-Day Vulnerability"
 slug: "microsoft-releases-emergency-updates-for-critical-iis-zero-day-vulnerability"
 description: "Microsoft has released emergency out-of-band security updates to patch a new critical vulnerability in Internet Information Services (IIS), tracked as CVE-2026-105519, which attackers have exploited..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [Cybersecurity, Microsoft, IIS, ZeroDay, SecurityUpdate]
 categories: ["AI", "Cybersecurity", "Software Updates", "Server Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2024/01/26/microsoft-red-header.jpg"

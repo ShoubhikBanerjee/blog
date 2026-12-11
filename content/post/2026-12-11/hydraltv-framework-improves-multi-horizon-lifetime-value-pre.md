@@ -2,7 +2,7 @@
 title: "HydraLTV Framework Improves Multi-Horizon Lifetime Value Prediction for Ride-Hailing"
 slug: "hydraltv-framework-improves-multi-horizon-lifetime-value-prediction-for-ride-hailing"
 description: "Researchers introduced HydraLTV on December 10, 2026, a framework designed to improve Customer Lifetime Value (LTV) prediction in ride-hailing platforms by addressing the limitations of existing..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [AI, MachineLearning, RideHailing, DataScience, LTVPrediction]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Data Science"]
 author: "Shoubhik Banerjee"

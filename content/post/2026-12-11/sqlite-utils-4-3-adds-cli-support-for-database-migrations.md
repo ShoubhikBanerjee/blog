@@ -2,7 +2,7 @@
 title: "sqlite-utils 4.3 Adds CLI Support for Database Migrations"
 slug: "sqlite-utils-4-3-adds-cli-support-for-database-migrations"
 description: "On 10 December 2026 a blog post announced that sqlite-utils version 4.3 adds command‑line support for creating and updating migration files, extending the migrations feature first introduced in..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [sqliteutils, databasemigrations, cli, adventcalendar]
 categories: ["AI", "Software Development", "Database Tools", "Open Source"]
 image: "https://img.youtube.com/vi/cHWTj4e5B2Q/maxresdefault.jpg"

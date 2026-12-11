@@ -2,7 +2,7 @@
 title: "NVIDIA Introduces Halos SAFE Safety Evaluation Framework for Autonomous Vehicle Validation"
 slug: "nvidia-introduces-halos-safe-safety-evaluation-framework-for-autonomous-vehicle-validation"
 description: "NVIDIA has introduced Halos SAFE, a safety evaluation framework that leverages simulation-based NCAP, DCAS, and SOTIF test suites to accelerate autonomous vehicle (AV) validation. Built to address..."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [NVIDIA, AutonomousVehicles, AISafety, Alpamayo, Simulation]
 categories: ["AI", "Autonomous Vehicles", "AI Safety", "Simulation", "Machine Learning"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/halos-safe.gif"

@@ -2,7 +2,7 @@
 title: "New frameworks HarnessWeaver and B-MEM improve LLM agent reliability and efficiency"
 slug: "new-frameworks-harnessweaver-and-b-mem-improve-llm-agent-reliability-and-efficiency"
 description: "Recent developments in AI agent research have introduced two distinct frameworks—HarnessWeaver and B-MEM—that address the limitations of current self-improvement and skill retrieval methods...."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [AIAgents, LLMs, HarnessWeaver, BMEM, SelfImprovement]
 categories: ["AI", "AI Agents", "Machine Learning", "Natural Language Processing", "Reinforcement Learning"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "SEEK-MATH Enables Structured AI-Assisted Theorem Proving"
 slug: "seek-math-enables-structured-ai-assisted-theorem-proving"
 description: "Researchers introduced SEEK-MATH, an open‑source system that brings software‑engineering concepts to long‑term mathematical research involving humans and AI agents."
-date: 2026-12-11T12:10:48+05:30
+date: 2026-12-11T18:15:43+05:30
 tags: [AIagents, Mathematics, SoftwareEngineering, OpenSource]
 categories: ["AI", "Artificial Intelligence", "Mathematics", "Software Engineering", "Research Tools"]
 author: "Shoubhik Banerjee"
