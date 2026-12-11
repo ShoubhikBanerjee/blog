@@ -2,7 +2,7 @@
 title: "Spatially-Grounded Lifelong Memory Improves Safe Task Planning for Embodied Agents"
 slug: "spatially-grounded-lifelong-memory-improves-safe-task-planning-for-embodied-agents"
 description: "A new method introduces spatially‑grounded lifelong memory to enhance safe task planning in embodied agents. Submitted on 10 Dec 2026."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AI, Robotics, VisionLanguage, EmbodiedAgents, Safety]
 categories: ["AI", "Machine Learning", "Robotics", "Computer Vision", "AI Agents"]
 author: "Shoubhik Banerjee"

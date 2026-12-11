@@ -2,7 +2,7 @@
 title: "Study evaluates conversational fact-checking assistant using LLMs and experts"
 slug: "study-evaluates-conversational-fact-checking-assistant-using-llms-and-experts"
 description: "A new paper submitted in December 2026 presents the first evaluation of a conversational fact-checking assistant that pairs multilingual LLM simulation with a study involving professional..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [FactChecking, LLM, AIEvaluation, ConversationalAI]
 categories: ["AI", "Natural Language Processing", "AI Evaluation", "Computer Science", "Fact Checking"]
 author: "Shoubhik Banerjee"

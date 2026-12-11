@@ -2,7 +2,7 @@
 title: "Testing AI-Refactored NVIDIA OptiX Code with MockOptix"
 slug: "testing-ai-refactored-nvidia-optix-code-with-mockoptix"
 description: "AI coding agents can quickly refactor NVIDIA OptiX applications or add new features, but changes to API calls or complex structures can remain hidden until GPU work begins. The NVIDIA OptiX Toolkit..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [NVIDIA, MockOptix, OptiX, UnitTesting, AICoding]
 categories: ["AI", "AI Agents", "Software Testing", "GPU Computing"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/As-Nocturne-3840-2160-660x370.jpg"

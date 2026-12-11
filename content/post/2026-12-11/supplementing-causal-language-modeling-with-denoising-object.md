@@ -2,7 +2,7 @@
 title: "Supplementing causal language modeling with denoising objectives reduces overfitting"
 slug: "supplementing-causal-language-modeling-with-denoising-objectives-reduces-overfitting"
 description: "Researchers have proposed supplementing causal language modeling (CLM) with denoising objectives to mitigate overfitting in modern AI training regimes."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [MachineLearning, Pretraining, Overfitting, ScalingLaws, NLP]
 categories: ["AI", "Machine Learning", "Model Training", "Natural Language Processing", "AI Research"]
 author: "Shoubhik Banerjee"

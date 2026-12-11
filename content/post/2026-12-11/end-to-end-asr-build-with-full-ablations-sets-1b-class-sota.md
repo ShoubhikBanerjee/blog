@@ -2,7 +2,7 @@
 title: "End-to-End ASR Build With Full Ablations Sets 1B-Class SoTA"
 slug: "end-to-end-asr-build-with-full-ablations-sets-1b-class-sota"
 description: "A new technical report (v1, 10 Dec 2026) describes building an automatic speech recognition (ASR) system end to end, with full ablation and sweep details at every training stage, and reports..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [ASR, SpeechRecognition, LLM, GRPO, MachineLearning, Research]
 categories: ["AI", "Speech Recognition", "Natural Language Processing", "Machine Learning", "Research"]
 author: "Shoubhik Banerjee"

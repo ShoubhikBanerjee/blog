@@ -2,7 +2,7 @@
 title: "Pre-Tool Gate Failure Semantics and Audit Findings for AI Agent Harnesses"
 slug: "pre-tool-gate-failure-semantics-and-audit-findings-for-ai-agent-harnesses"
 description: "Recent technical work models the behavior of pre-tool gates in production AI agent harnesses, moving beyond binary security classifications to account for software failure modes like crashes,..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AIAgents, Security, LLMEvaluation, SoftwareReliability]
 categories: ["AI", "AI Agents", "Software Security", "Model Evaluation", "Systems Engineering"]
 author: "Shoubhik Banerjee"

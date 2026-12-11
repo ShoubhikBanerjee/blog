@@ -2,7 +2,7 @@
 title: "Automated Knowledge Annotation Framework for Online Judge Systems Using LLMs"
 slug: "automated-knowledge-annotation-framework-for-online-judge-systems-using-llms"
 description: "Online judge systems efficiently verify functional correctness in student programs, but often fail to evaluate true mastery of underlying knowledge as students may use hard-coded answers or..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [ArtificialIntelligence, ProgrammingEducation, LargeLanguageModels, EdTech]
 categories: ["AI", "Artificial Intelligence", "Education", "Machine Learning"]
 author: "Shoubhik Banerjee"

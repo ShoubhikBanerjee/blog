@@ -2,7 +2,7 @@
 title: "Study evaluates primate-derived finger proportions in robotic hands"
 slug: "study-evaluates-primate-derived-finger-proportions-in-robotic-hands"
 description: "A study submitted on 10 December 2026 investigates how thumb and index finger length proportions derived from primates affect fingertip reachability and two-finger manipulation capabilities in..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Robotics, PrimateAnatomy, Kinematics, Manipulation, Grasping]
 categories: ["AI", "Robotics", "Bio-inspired Engineering", "Kinematics"]
 author: "Shoubhik Banerjee"

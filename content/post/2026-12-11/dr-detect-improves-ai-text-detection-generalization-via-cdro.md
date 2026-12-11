@@ -2,7 +2,7 @@
 title: "DR-Detect Improves AI Text Detection Generalization via CDRO"
 slug: "dr-detect-improves-ai-text-detection-generalization-via-cdro"
 description: "Researchers have introduced DR-Detect, a method designed to address the lack of generalization in existing machine-generated text detectors when faced with varying data distributions. The system..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [MachineLearning, TextDetection, NLP, RobustOptimization, LLM]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Ethics", "Algorithm Development"]
 author: "Shoubhik Banerjee"

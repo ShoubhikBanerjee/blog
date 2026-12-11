@@ -2,7 +2,7 @@
 title: "LabFixer and YOMO Advance Reliable Embodied Manipulation Policies"
 slug: "labfixer-and-yomo-advance-reliable-embodied-manipulation-policies"
 description: "Recent developments in embodied AI introduce two distinct frameworks designed to improve the reliability and efficiency of physical manipulation tasks. LabFixer addresses localization errors in..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [EmbodiedAI, Robotics, Manipulation, LabAutomation, SoftGrippers]
 categories: ["AI", "Robotics", "Embodied AI", "Computer Vision", "Automation"]
 author: "Shoubhik Banerjee"

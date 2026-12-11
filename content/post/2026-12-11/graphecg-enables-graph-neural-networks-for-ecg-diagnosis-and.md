@@ -2,7 +2,7 @@
 title: "GraphECG Enables Graph Neural Networks for ECG Diagnosis and Explainability"
 slug: "graphecg-enables-graph-neural-networks-for-ecg-diagnosis-and-explainability"
 description: "GraphECG introduces a physically grounded, electrode‑based representation of ECGs that can be processed by graph neural networks (GNNs)."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [GraphNeuralNetworks, ECG, MedicalAI]
 categories: ["AI", "Machine Learning", "Healthcare AI", "Graph Neural Networks"]
 author: "Shoubhik Banerjee"

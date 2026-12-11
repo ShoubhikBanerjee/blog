@@ -2,7 +2,7 @@
 title: "Live Imitation Algorithm Speeds Up Robot Manipulation Learning Without Offline Data"
 slug: "live-imitation-algorithm-speeds-up-robot-manipulation-learning-without-offline-data"
 description: "Researchers have introduced an algorithm called live imitation that improves both the time and sample efficiency of robot policy learning. The approach allows robots to learn new manipulation tasks..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Robotics, MachineLearning, ImitationLearning, ReinforcementLearning, AI]
 categories: ["AI", "Robotics", "Machine Learning", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

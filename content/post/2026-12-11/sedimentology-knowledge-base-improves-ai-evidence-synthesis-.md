@@ -2,7 +2,7 @@
 title: "Sedimentology knowledge base improves AI evidence synthesis accuracy"
 slug: "sedimentology-knowledge-base-improves-ai-evidence-synthesis-accuracy"
 description: "A new knowledge base for sedimentology and stratigraphy has been constructed to address the issue of factual errors in AI-generated literature reviews. By integrating entity-level data with a..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AI, Sedimentology, KnowledgeBase, LLMs, ScientificResearch]
 categories: ["AI", "Natural Language Processing", "Knowledge Graphs", "Earth Sciences", "AI Evaluation"]
 author: "Shoubhik Banerjee"

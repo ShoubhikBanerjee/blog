@@ -2,7 +2,7 @@
 title: "PLAR Enhances Vision‑Language Agents with Latent Lookahead"
 slug: "plar-enhances-visionlanguage-agents-with-latent-lookahead"
 description: "Vision‑language agents have struggled to solve long‑horizon visual puzzles because explicit reasoning requires thousands of tokens per move and fine‑tuning to write reasoning does not generalize...."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [VisionLanguage, AIagents, LatentReasoning, Puzzles]
 categories: ["AI", "Machine Learning", "AI Agents", "Computer Vision"]
 author: "Shoubhik Banerjee"

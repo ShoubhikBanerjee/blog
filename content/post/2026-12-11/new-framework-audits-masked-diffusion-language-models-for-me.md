@@ -2,7 +2,7 @@
 title: "New Framework Audits Masked Diffusion Language Models for Memorized Data"
 slug: "new-framework-audits-masked-diffusion-language-models-for-memorized-data"
 description: "Researchers have introduced DL-MIA, described as the first systematic framework for pretraining membership inference in Diffusion Language Models (DLMs). This development addresses a gap in prior..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [DiffusionLanguageModels, AI, MachineLearning, Privacy, Auditing]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Safety", "Computer Science"]
 author: "Shoubhik Banerjee"

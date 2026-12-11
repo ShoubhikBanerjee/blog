@@ -2,7 +2,7 @@
 title: "Critical Unpatched Vulnerabilities Discovered in Python orjson Library"
 slug: "critical-unpatched-vulnerabilities-discovered-in-python-orjson-library"
 description: "Critical vulnerabilities have been found in the orjson Python/C JSON parsing library, and no patched version is currently available."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [orjson, Python, Security, OpenSource]
 categories: ["AI", "Software Security", "Open Source", "Python"]
 author: "Shoubhik Banerjee"

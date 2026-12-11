@@ -2,7 +2,7 @@
 title: "Apple HomeView Update Enables Third-Party AI Chatbot Conversations"
 slug: "apple-homeview-update-enables-third-party-ai-chatbot-conversations"
 description: "Apple released HomeView Software Version 27.3, the first major update for the recently released smart display. This update allows users to converse with third-party AI chatbots such as ChatGPT,..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Apple, HomeView, AIChatbots, Siri]
 categories: ["AI", "Smart Home", "Consumer Electronics", "Natural Language Processing"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/IMG_1686.jpg?quality=90&strip=all&crop=0%2C15.095986038394%2C100%2C69.808027923211&w=1200"

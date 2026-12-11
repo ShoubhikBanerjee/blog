@@ -2,7 +2,7 @@
 title: "New AI methods for summarization, translation, and prompt optimization evaluation"
 slug: "new-ai-methods-for-summarization-translation-and-prompt-optimization-evaluation"
 description: "Recent research submissions introduce three distinct advancements in natural language processing evaluation and optimization: DecisionScore for summarization, BeyondAdeEval (BAE) for machine..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [NLP, EvaluationMetrics, PromptOptimization, MachineTranslation, LLMs]
 categories: ["AI", "Natural Language Processing", "Model Evaluation", "Prompt Engineering", "Machine Translation"]
 author: "Shoubhik Banerjee"

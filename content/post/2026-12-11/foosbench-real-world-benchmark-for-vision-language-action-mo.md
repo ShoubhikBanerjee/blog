@@ -2,7 +2,7 @@
 title: "FoosBench: Real‑World Benchmark for Vision‑Language‑Action Models on a Foosball Table"
 slug: "foosbench-realworld-benchmark-for-visionlanguageaction-models-on-a-foosball-table"
 description: "A new benchmark called FoosBench has been introduced to evaluate vision‑language‑action (VLA) models in fast‑paced, dynamic environments."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [FoosBench, VisionLanguageAction, Robotics, AIbenchmark]
 categories: ["AI", "Robotics", "Artificial Intelligence", "Machine Learning"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "LLM Agent Automates Systematic Epidemiology Reviews in Hours"
 slug: "llm-agent-automates-systematic-epidemiology-reviews-in-hours"
 description: "EpiParamAgent, a large language model (LLM)-based agent, was developed to automate the systematic review workflow for estimating epidemiological parameters, completing the process from query to final..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AIAgents, Epidemiology, LLMs, PublicHealth]
 categories: ["AI", "Artificial Intelligence", "Public Health", "Data Analysis"]
 author: "Shoubhik Banerjee"

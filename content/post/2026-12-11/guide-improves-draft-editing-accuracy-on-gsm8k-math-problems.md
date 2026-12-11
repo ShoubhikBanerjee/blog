@@ -2,7 +2,7 @@
 title: "GUIDE Improves Draft Editing Accuracy on GSM8K Math Problems"
 slug: "guide-improves-draft-editing-accuracy-on-gsm8k-math-problems"
 description: "A new system called GUIDE was introduced to address errors that propagate in language‑model‑generated math solutions, showing higher accuracy than the previous Speculative Refinement baseline."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AI, MathSolving, GUIDE, SpecRef]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

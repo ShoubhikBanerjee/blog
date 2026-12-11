@@ -2,7 +2,7 @@
 title: "mmGrasp Robotic System Retrieves Fully Occluded Objects Using mmWave Radar"
 slug: "mmgrasp-robotic-system-retrieves-fully-occluded-objects-using-mmwave-radar"
 description: "Researchers have developed mmGrasp, a robotic system that utilizes a commercial off-the-shelf millimeter-wave (mmWave) radar to see through occlusions and retrieve fully occluded objects."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Robotics, mmWaveRadar, ComputerVision, Automation]
 categories: ["AI", "Robotics", "Computer Vision", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

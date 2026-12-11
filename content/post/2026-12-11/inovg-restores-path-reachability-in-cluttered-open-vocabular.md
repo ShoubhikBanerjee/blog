@@ -2,7 +2,7 @@
 title: "INOVG Restores Path Reachability in Cluttered Open-Vocabulary Navigation"
 slug: "inovg-restores-path-reachability-in-cluttered-open-vocabulary-navigation"
 description: "Researchers proposed INOVG, an interactive navigation approach designed to handle open-vocabulary object goals in cluttered environments, addressing the challenges posed by open-set objects and..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [EmbodiedIntelligence, ObjectNav, Robotics, ComputerVision, AIResearch]
 categories: ["AI", "Robotics", "Computer Vision", "Embodied Intelligence", "Machine Learning"]
 author: "Shoubhik Banerjee"

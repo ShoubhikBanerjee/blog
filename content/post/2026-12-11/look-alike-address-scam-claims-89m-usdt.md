@@ -2,7 +2,7 @@
 title: "Look‑Alike Address Scam Claims 89M USDT"
 slug: "lookalike-address-scam-claims-89m-usdt"
 description: "A new cryptocurrency scam exploits look‑alike addresses to trick users into sending funds to fake wallets."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [CryptoScam, USDT, Blockchain, Fraud]
 categories: ["AI", "Cryptocurrency", "Security", "Financial Fraud"]
 author: "Shoubhik Banerjee"

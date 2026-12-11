@@ -2,7 +2,7 @@
 title: "AWS releases Security Architect Agent for open source MCP"
 slug: "aws-releases-security-architect-agent-for-open-source-mcp"
 description: "Today, AWS released Security Architect Agent for AWS (SA3), an open source Model Context Protocol (MCP) server that connects AI coding assistants with AWS Security Reference Architecture (AWS SRA)..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AWS, MCP, SecurityArchitecture, AIAgents, OpenSource]
 categories: ["AI", "AI Agents", "Security", "Cloud Computing", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/09/Request-flow-draft-social.jpg"

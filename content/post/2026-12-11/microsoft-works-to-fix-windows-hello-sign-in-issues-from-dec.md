@@ -2,7 +2,7 @@
 title: "Microsoft Works to Fix Windows Hello Sign-In Issues from December Update"
 slug: "microsoft-works-to-fix-windows-hello-sign-in-issues-from-december-update"
 description: "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update. Windows Hello..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Windows11, WindowsHello, Microsoft, Cybersecurity]
 categories: ["AI", "Operating Systems", "Cybersecurity", "IT Administration"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/Windows_Hello-error.jpg"

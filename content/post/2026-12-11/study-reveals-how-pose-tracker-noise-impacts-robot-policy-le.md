@@ -2,7 +2,7 @@
 title: "Study reveals how pose tracker noise impacts robot policy learning"
 slug: "study-reveals-how-pose-tracker-noise-impacts-robot-policy-learning"
 description: "A new empirical study, submitted in December 2026, evaluates the impact of pose-tracker errors on robot policy learning to address a gap in robot research where data acquisition quality has been less..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Robotics, PoseTracking, MachineLearning, RobotLearning, DataQuality]
 categories: ["AI", "Robotics", "Computer Science", "Machine Learning"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "New Benchmark Tests If AI Agents Can Infer Rules From Experience"
 slug: "new-benchmark-tests-if-ai-agents-can-infer-rules-from-experience"
 description: "A new benchmark called ExperienceReaderBench (ERB) has been introduced to evaluate whether language agents can effectively reuse recorded experience instead of being retrained. The benchmark..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AIAgents, LLMEvaluation, MachineLearning, Benchmarking, ExperienceReaderBench]
 categories: ["AI", "Machine Learning", "AI Agents", "Evaluation", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

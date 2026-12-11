@@ -2,7 +2,7 @@
 title: "Two post-hoc interventions correct style conflicts in scalar reward models"
 slug: "two-post-hoc-interventions-correct-style-conflicts-in-scalar-reward-models"
 description: "Recent research proposes two post-hoc interventions to address a specific flaw in scalar reward models (RMs) where style can override correctness. By using verifiable correctness supervision, these..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [RewardModels, ReinforcementLearning, BiasCorrection, LLMs, TaskArithmetic]
 categories: ["AI", "Machine Learning", "AI Safety", "Natural Language Processing", "Reinforcement Learning"]
 author: "Shoubhik Banerjee"

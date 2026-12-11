@@ -2,7 +2,7 @@
 title: "GPT-6.2 Astra Reconstructs Molecular Structures via CryoAnalysisBench Benchmark"
 slug: "gpt-6-2-astra-reconstructs-molecular-structures-via-cryoanalysisbench-benchmark"
 description: "OpenAI has introduced CryoAnalysisBench, a benchmark designed to evaluate how GPT-6.2 Astra contributes to the study of molecular structures using cryo-electron microscopy (cryo-EM) data. The..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [GPT62, CryoEM, CryoAnalysisBench, MolecularStructure, AIagents]
 categories: ["AI", "Artificial Intelligence", "Computational Biology", "Drug Discovery", "Benchmarking"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/5cpdDuGFAF9RnbxGAmqKTr/daaa9e353a4e501bd6f036d2f6834bab/reconstructing-molecular-structures-with-ai-social.png?w=1600&h=900&fit=fill"

@@ -2,7 +2,7 @@
 title: "Soft Robot Soccer: Contact-Rich Manipulation via Analytic Gradients"
 slug: "soft-robot-soccer-contact-rich-manipulation-via-analytic-gradients"
 description: "Researchers demonstrated that analytic policy gradients are viable for contact-rich manipulation in soft robots, countering the prevailing view that such methods are impractical due to contact..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [SoftRobots, ReinforcementLearning, DifferentiableSimulation, ContactRichManipulation, LocoManipulation]
 categories: ["AI", "Robotics", "Machine Learning", "Simulation", "Optimization"]
 author: "Shoubhik Banerjee"

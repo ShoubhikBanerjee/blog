@@ -2,7 +2,7 @@
 title: "New Project Released Under Unlicense With CI/CD Pipeline"
 slug: "new-project-released-under-unlicense-with-ci-cd-pipeline"
 description: "A new software project has been released under the Unlicense, embracing the unrestricted sharing principles of early hacker culture and early UNIX. The project includes a GitHub Actions workflow to..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Unlicense, OpenSource, HackerCulture, IOS, CICD, BuildAutomation]
 categories: ["AI", "Software Development", "Open Source", "iOS Development", "DevOps"]
 image: "https://avatars.githubusercontent.com/u/111606963?v=4"

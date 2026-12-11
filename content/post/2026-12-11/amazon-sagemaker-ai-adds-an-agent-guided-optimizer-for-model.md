@@ -2,7 +2,7 @@
 title: "Amazon SageMaker AI adds an agent‑guided optimizer for model selection and deployment"
 slug: "amazon-sagemaker-ai-adds-an-agentguided-optimizer-for-model-selection-and-deployment"
 description: "Amazon SageMaker AI has introduced the SageMaker AI optimizer, an agent‑guided experience that helps machine learning engineers and data scientists find or build models that meet quality, latency,..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [AmazonSageMaker, AIOptimizer, MachineLearning, DataScience, ModelSelection]
 categories: ["AI", "Machine Learning", "AI Agents", "Data Science", "Model Development"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22441-featured-image-1121x630.png"

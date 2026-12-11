@@ -2,7 +2,7 @@
 title: "HASP Robot Hand Reallocates Actuators to Improve Supported Dexterity"
 slug: "hasp-robot-hand-reallocates-actuators-to-improve-supported-dexterity"
 description: "A new approach to robot hand design shifts the focus from how many degrees of freedom a hand needs to where its actuators should be placed. Researchers have introduced HASP (Hold-and-Act with a..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Robotics, HardwareDesign, DexterousManipulation, HASP]
 categories: ["AI", "Robotics", "Hardware Design", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

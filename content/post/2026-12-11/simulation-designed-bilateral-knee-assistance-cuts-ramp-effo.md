@@ -2,7 +2,7 @@
 title: "Simulation-designed bilateral knee assistance cuts ramp effort"
 slug: "simulation-designed-bilateral-knee-assistance-cuts-ramp-effort"
 description: "Knee exoskeletons can reduce user effort, but scaling assistance across changing walking speeds and terrains has required extensive human testing, data collection, and controller tuning. A presented..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Exoskeletons, Biomechanics, Simulation, WearableRobotics]
 categories: ["AI", "Robotics", "Biomechanics", "Simulation", "Health Technology"]
 author: "Shoubhik Banerjee"

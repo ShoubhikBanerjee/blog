@@ -2,7 +2,7 @@
 title: "CUPA: An LLM-Augmented Uplift Learning Framework for Advertiser Incentives"
 slug: "cupa-an-llm-augmented-uplift-learning-framework-for-advertiser-incentives"
 description: "A new framework called CUPA (LLM-augmented uplift learning) has been developed to address a less-explored advertiser-side incentive setting, where platforms aim to identify advertisers whose adoption..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [UpliftModeling, LLM, Advertising, MachineLearning, CausalInference]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Causal Inference", "Advertising Technology"]
 author: "Shoubhik Banerjee"

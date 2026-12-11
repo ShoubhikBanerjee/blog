@@ -2,7 +2,7 @@
 title: "US Cyber Command Breached by Unknown Attackers in Latest Cyber Incident"
 slug: "us-cyber-command-breached-by-unknown-attackers-in-latest-cyber-incident"
 description: "Unknown attackers recently breached the US Cyber Command (USCYBERCOM), an organization that coordinates US military cyberspace operations and defends Department of Defense networks. According to..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [USCYBERCOM, CyberSecurity, DoD, Breach, CriticalInfrastructure]
 categories: ["AI", "Cybersecurity", "Incident Response", "Threat Intelligence", "Government Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/USCYBERCOM-headpic.jpg"

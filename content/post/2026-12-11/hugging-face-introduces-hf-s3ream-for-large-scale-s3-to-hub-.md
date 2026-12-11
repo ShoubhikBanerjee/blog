@@ -2,7 +2,7 @@
 title: "Hugging Face introduces hf-s3ream for large-scale S3 to Hub data transfer"
 slug: "hugging-face-introduces-hf-s3ream-for-large-scale-s3-to-hub-data-transfer"
 description: "Hugging Face has introduced hf-s3ream, a tool designed to copy data from AWS S3 buckets into Hugging Face Storage Buckets. The tool is open source and is suggested for partners bringing large..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [HuggingFace, DataTransfer, AWS, OpenSource, Cloud]
 categories: ["AI", "Cloud Infrastructure", "Data Engineering", "Open Source", "Machine Learning"]
 image: "https://huggingface.co/blog/assets/hf-s3ream/thumbnail.png"

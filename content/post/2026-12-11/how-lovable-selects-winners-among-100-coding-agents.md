@@ -2,7 +2,7 @@
 title: "How Lovable Selects Winners Among 100 Coding Agents"
 slug: "how-lovable-selects-winners-among-100-coding-agents"
 description: "At AI Engineer CODE, Lovable cofounder and CTO Fabian Hedin discussed his team's process for selecting winners from a pool of 100 coding agents tackling the same problem. The team utilizes strict..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Lovable, CodingAgents, FabianHedin, AIEngineering]
 categories: ["AI", "AI Agents", "Software Development", "Engineering Culture"]
 image: "https://latent.space/og/card/post/lovable/c2d86f53a41b83e268ed7f6bd56fec95aee0200c46138a7826cbb45eda2a515c.png"

@@ -2,7 +2,7 @@
 title: "TypeScript MusicXML Player Uses Web Audio and MIDI for Browser Playback"
 slug: "typescript-musicxml-player-uses-web-audio-and-midi-for-browser-playback"
 description: "A TypeScript component enables loading and playing MusicXML files directly in web browsers using Web Audio and Web MIDI APIs."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [TypeScript, MusicXML, WebAudio, WebMIDI, MusicNotation, OpenSource]
 categories: ["AI", "Web Development", "Music Technology", "Audio Processing", "Open Source Software"]
 image: "https://avatars.githubusercontent.com/u/92977?v=4"

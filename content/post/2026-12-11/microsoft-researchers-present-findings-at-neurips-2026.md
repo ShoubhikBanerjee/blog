@@ -2,7 +2,7 @@
 title: "Microsoft Researchers Present Findings at NeurIPS 2026"
 slug: "microsoft-researchers-present-findings-at-neurips-2026"
 description: "At the Conference on Neural Information Processing Systems (NeurIPS) 2026, Microsoft researchers and their collaborators have 175 accepted papers, including seven selected for oral presentation."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [NeurIPS2026, Microsoft, ArtificialIntelligence, MachineLearning, AIResearch]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "AI Research", "Computer Vision"]
 image: "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/NeurIPS26-Story-FB_X_BSKY_LI_1200x627.jpg"

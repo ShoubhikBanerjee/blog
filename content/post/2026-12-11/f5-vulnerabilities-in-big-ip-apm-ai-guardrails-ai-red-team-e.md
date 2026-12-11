@@ -2,7 +2,7 @@
 title: "F5 Vulnerabilities in BIG‑IP APM, AI Guardrails, AI Red Team Exposed in Zero‑Day Attacks"
 slug: "f5-vulnerabilities-in-bigip-apm-ai-guardrails-ai-red-team-exposed-in-zeroday-attacks"
 description: "F5 Networks has warned that several vulnerabilities affecting its BIG‑IP APM, AI Guardrails, and AI Red Team products have been exploited in the wild, prompting urgent patching."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [F5, Cybersecurity, ZeroDay, CVE, AI]
 categories: ["AI", "Cybersecurity", "Network Security", "Artificial Intelligence", "Security Vulnerabilities"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/19/F5-headpic.jpg"

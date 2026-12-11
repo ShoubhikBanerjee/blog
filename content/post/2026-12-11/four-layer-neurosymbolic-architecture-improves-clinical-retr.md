@@ -2,7 +2,7 @@
 title: "Four-Layer Neurosymbolic Architecture Improves Clinical Retrieval-Augmented Generation Performance"
 slug: "four-layer-neurosymbolic-architecture-improves-clinical-retrieval-augmented-generation-performance"
 description: "A new architectural approach called the Four-Layer Neurosymbolic Hyperontology Architecture (auto-hyperontology v0.5.0) has been presented to address structural trade-offs in Retrieval-Augmented..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [RAG, NeurosymbolicAI, MedicalNLP, KnowledgeGraphs, LocalLLMs]
 categories: ["AI", "Retrieval-Augmented Generation", "Knowledge Graphs", "Medical Informatics", "Neurosymbolic AI"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "CoMeL: Training-Free Framework for Medical Knowledge Extraction"
 slug: "comel-training-free-framework-for-medical-knowledge-extraction"
 description: "Researchers have proposed CoMeL, a training-free framework designed to extract and validate medical knowledge by integrating the semantic understanding of large language models (LLMs) with core..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [MedicalAI, KnowledgeGraphs, LLMs, NLP, ComputerScience]
 categories: ["AI", "Natural Language Processing", "Knowledge Representation", "Healthcare AI", "Machine Learning"]
 author: "Shoubhik Banerjee"

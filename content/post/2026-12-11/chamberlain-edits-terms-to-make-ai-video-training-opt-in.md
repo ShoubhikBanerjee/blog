@@ -2,7 +2,7 @@
 title: "Chamberlain edits terms to make AI video training opt-in"
 slug: "chamberlain-edits-terms-to-make-ai-video-training-opt-in"
 description: "Chamberlain Group has edited the Terms of Service for its MyQ platform to clarify its data practices. The changes address a previous version of the document, effective January 6th, which appeared to..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Chamberlain, MyQ, SmartHome, DataPrivacy, TermsOfService, AI]
 categories: ["AI", "Data Privacy", "Smart Home", "Terms of Service", "AI Ethics"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ItemImage-104217-fj3v3ps8b7gpc59cxvgkqzk9.jpg?quality=90&strip=all&crop=0,23.821989528796,100,52.356020942408"

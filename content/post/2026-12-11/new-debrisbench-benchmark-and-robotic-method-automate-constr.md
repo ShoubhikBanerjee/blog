@@ -2,7 +2,7 @@
 title: "New DebrisBench Benchmark and Robotic Method Automate Construction Waste Sorting"
 slug: "new-debrisbench-benchmark-and-robotic-method-automate-construction-waste-sorting"
 description: "Researchers have proposed DebrisBench, a new benchmark designed to evaluate robotic sorting and grasping of construction and demolition debris, alongside a new method to improve sorting performance..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [Robotics, ComputerVision, DebrisBench, Automation]
 categories: ["AI", "Robotics", "Computer Vision", "Machine Learning"]
 author: "Shoubhik Banerjee"

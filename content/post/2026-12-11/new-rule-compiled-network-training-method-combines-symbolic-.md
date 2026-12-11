@@ -2,7 +2,7 @@
 title: "New Rule-Compiled Network Training Method Combines Symbolic Theories and Local Credit"
 slug: "new-rule-compiled-network-training-method-combines-symbolic-theories-and-local-credit"
 description: "A novel AI development compiles rules written as AND/OR/m-of-n theories into a network where units carry a learned certainty and a possibly non-monotone verdict, trained via abductive local credit..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [ArtificialIntelligence, MachineLearning, NeuralNetworks, SymbolicAI]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Research"]
 author: "Shoubhik Banerjee"

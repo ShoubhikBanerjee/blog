@@ -2,7 +2,7 @@
 title: "GitHub confirms breach of 4,300 internal repositories by TeamPCP"
 slug: "github-confirms-breach-of-4-300-internal-repositories-by-teampcp"
 description: "GitHub reported that threat actors breached approximately 4,300 internal repositories in a security incident that occurred in May 2026. The breach originated from a malicious version of the Nx..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [GitHub, TeamPCP, SupplyChainAttack, Cybersecurity, NPM]
 categories: ["AI", "Cybersecurity", "Software Development", "Supply Chain Security", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg"

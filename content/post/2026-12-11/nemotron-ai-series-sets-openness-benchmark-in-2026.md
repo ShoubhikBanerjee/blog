@@ -2,7 +2,7 @@
 title: "Nemotron AI Series Sets Openness Benchmark in 2026"
 slug: "nemotron-ai-series-sets-openness-benchmark-in-2026"
 description: "Nemotron’s latest AI releases continue to set the benchmark for openness, with four models achieving 83 / 100 on the Artificial Analysis Openness Index and being the sole open‑source family offering..."
-date: 2026-12-11T18:15:43+05:30
+date: 2026-12-11T22:18:39+05:30
 tags: [OpenSource, TrainingData, SyntheticData, NVIDIA, Mozilla]
 categories: ["AI", "Machine Learning", "Open Source AI", "Data Generation", "AI Training"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/bYDLlZ7wNENkPPLdi-NfX.png"
