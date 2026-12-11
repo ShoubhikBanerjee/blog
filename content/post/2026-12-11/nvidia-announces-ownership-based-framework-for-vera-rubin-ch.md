@@ -2,7 +2,7 @@
 title: "Nvidia Announces Ownership‑Based Framework for Vera Rubin Chip Access"
 slug: "nvidia-announces-ownershipbased-framework-for-vera-rubin-chip-access"
 description: "Nvidia announced a new compliance framework that limits access to its latest Vera Rubin AI chips to regional cloud providers and retains ownership of the supplied systems."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [Nvidia, AIchips, Security, ExportControl]
 categories: ["AI", "Artificial Intelligence", "Hardware", "Cybersecurity", "Government Policy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308605474.jpg?quality=90&strip=all&crop=0%2C10.738933841028%2C100%2C78.522132317944&w=1200"

@@ -2,7 +2,7 @@
 title: "AWS adds Linux SDK to connect AI voice agents to Amazon IVS Real-Time Streaming"
 slug: "aws-adds-linux-sdk-to-connect-ai-voice-agents-to-amazon-ivs-real-time-streaming"
 description: "Amazon has released the Amazon IVS Broadcast SDK for Linux, enabling server-side voice agents to join real-time WebRTC sessions via Amazon Interactive Video Service (Amazon IVS). This development..."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [AWS, VoiceAI, WebRTC, AmazonIVS, AmazonNova, RealTimeStreaming]
 categories: ["AI", "AI Agents", "Cloud Infrastructure", "Voice Technology", "Real-Time Communication"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22251-featured-image-1121x630.png"

@@ -2,7 +2,7 @@
 title: "GitHub Completes Review of May 2026 Internal Repository Data Exfiltration Incident"
 slug: "github-completes-review-of-may-2026-internal-repository-data-exfiltration-incident"
 description: "GitHub has completed an extensive review of a May 2026 data exfiltration incident involving a malicious Visual Studio Code extension. The investigation details the root cause, impact, and actions..."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [GitHub, Cybersecurity, SupplyChainAttack, VSCode, DataExfiltration]
 categories: ["AI", "Cybersecurity", "Software Development", "Enterprise Software"]
 image: "https://blog.github.com/media/blog/update-on-the-may-2026-github-security-incident/header.png"

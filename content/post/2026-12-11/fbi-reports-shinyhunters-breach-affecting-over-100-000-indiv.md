@@ -2,7 +2,7 @@
 title: "FBI Reports ShinyHunters Breach Affecting Over 100,000 Individuals"
 slug: "fbi-reports-shinyhunters-breach-affecting-over-100-000-individuals"
 description: "The FBI informed Congress that the personal information of at least 100,000 people was compromised in a September cyberattack by the ShinyHunters extortion gang. The agency warned that the total..."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [FBI, ShinyHunters, Cybersecurity, DataBreach, NCIC]
 categories: ["AI", "Cybersecurity", "Data Breaches", "Law Enforcement", "Government IT"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/05/27/FBI.jpg"

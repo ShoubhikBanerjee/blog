@@ -2,7 +2,7 @@
 title: "Meta Uses Oblivious HTTP to Shield User Identity in WhatsApp and Messenger"
 slug: "meta-uses-oblivious-http-to-shield-user-identity-in-whatsapp-and-messenger"
 description: "Meta is deploying Oblivious HTTP (OHTTP) across select features in WhatsApp and Messenger to separate a user's identity from the requests they make, ensuring that no single party—including Meta or..."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [OHTTP, Privacy, Meta, WhatsApp, Messenger, Cryptography]
 categories: ["AI", "Privacy Engineering", "Cryptography", "AI Systems", "Product Security"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/OHTTP-at-Meta.png"

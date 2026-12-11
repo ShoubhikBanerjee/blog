@@ -2,7 +2,7 @@
 title: "Open‑Source Voice AI Agent Reads Page and Highlights Content"
 slug: "opensource-voice-ai-agent-reads-page-and-highlights-content"
 description: "A new open‑source voice AI agent lets a single page tag enable voice interaction, reading and highlighting the page without a backend."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [VoiceAI, OpenSource, WebComponents, GeminiLive]
 categories: ["AI", "Machine Learning", "AI Agents", "Web Development"]
 image: "https://avatars.githubusercontent.com/u/3485075?v=4"

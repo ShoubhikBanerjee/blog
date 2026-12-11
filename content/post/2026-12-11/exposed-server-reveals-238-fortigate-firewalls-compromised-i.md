@@ -2,7 +2,7 @@
 title: "Exposed Server Reveals 238 FortiGate Firewalls Compromised in Ransomware Campaign"
 slug: "exposed-server-reveals-238-fortigate-firewalls-compromised-in-ransomware-campaign"
 description: "Cybersecurity company SOCRadar discovered a ransomware staging server that had been mistakenly exposed by an unauthenticated Python HTTP server, revealing a threat actor's compromise of 238 Fortinet..."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [FortiGate, Ransomware, Contracon, SOCRadar, Cybersecurity, FirewallSecurity]
 categories: ["AI", "Cybersecurity", "Ransomware", "Network Security", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2024/12/10/hacker-box.jpg"

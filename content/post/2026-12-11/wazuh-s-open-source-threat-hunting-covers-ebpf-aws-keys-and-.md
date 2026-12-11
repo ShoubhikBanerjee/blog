@@ -2,7 +2,7 @@
 title: "Wazuh's Open-Source Threat Hunting Covers eBPF, AWS Keys, and Windows Persistence"
 slug: "wazuh-s-open-source-threat-hunting-covers-ebpf-aws-keys-and-windows-persistence"
 description: "Threat hunting is the proactive search for threats that are already inside an environment. Wazuh, a free and open-source security platform that unifies XDR and SIEM capabilities across endpoints and..."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [Wazuh, ThreatHunting, SecurityOperations, LinuxSecurity, CloudSecurity, MITREATTACK]
 categories: ["AI", "Cybersecurity", "Open Source Tools", "Cloud Security", "Threat Detection"]
 image: "https://www.bleepstatic.com/content/posts/2026/12/09/threat-hunting-with-wazuh.jpg"

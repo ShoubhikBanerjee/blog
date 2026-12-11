@@ -2,7 +2,7 @@
 title: "Amazon Bedrock AgentCore Adds Continuous Insights for Failure Pattern Tracking"
 slug: "amazon-bedrock-agentcore-adds-continuous-insights-for-failure-pattern-tracking"
 description: "Today Amazon announced **Continuous Insights**, a new capability in Amazon Bedrock AgentCore optimization that turns individual failures into clear patterns and keeps the whole flow within AWS."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [AWS, Bedrock, AI, AgentCore, ContinuousInsights]
 categories: ["AI", "Machine Learning", "AI Agents", "Cloud Computing"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/03/ML-22429-featured-image.png"

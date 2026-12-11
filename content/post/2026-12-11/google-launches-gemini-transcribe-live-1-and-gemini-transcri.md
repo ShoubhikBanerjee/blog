@@ -2,7 +2,7 @@
 title: "Google Launches Gemini Transcribe Live 1 and Gemini Transcribe 1 Models"
 slug: "google-launches-gemini-transcribe-live-1-and-gemini-transcribe-1-models"
 description: "Google has announced two new Gemini Audio transcription models that deliver higher accuracy and support custom terminology."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [Google, Gemini, AudioTranscription, AI, MachineLearning]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Audio Processing", "Product Releases"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/01/STK255_Google_Gemini_D.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

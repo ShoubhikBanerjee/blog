@@ -2,7 +2,7 @@
 title: "Provider updates Australian privacy transparency notice for personal data use"
 slug: "provider-updates-australian-privacy-transparency-notice-for-personal-data-use"
 description: "A service provider has provided specific information to ensure transparency for Australian users regarding how their personal information is managed in accordance with Australian privacy law."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [Privacy, DataProtection, AI, Australia, Transparency]
 categories: ["AI", "Data Privacy", "AI Governance", "Regulatory Compliance"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/2ZvnganSbDqeRLZ86SMUZU/897adb4c64135c37304a5999b96f77aa/au-privacy-information-social.png?w=1600&h=900&fit=fill"

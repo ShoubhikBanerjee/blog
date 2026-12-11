@@ -2,7 +2,7 @@
 title: "GUESS Builds Virtual Styling Assistant Powered by Amazon Bedrock"
 slug: "guess-builds-virtual-styling-assistant-powered-by-amazon-bedrock"
 description: "GUESS has built a virtual styling assistant powered by Amazon Bedrock to help shoppers instantly discover complete, shoppable looks from its live catalog. The assistant helps customers find..."
-date: 2026-12-11T06:13:09+05:30
+date: 2026-12-11T12:10:48+05:30
 tags: [GUESS, AmazonBedrock, AWS, GenerativeAI, RetailTech]
 categories: ["AI", "Generative AI", "Retail", "Cloud Computing"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-21044-featured-image-1121x630.png"
