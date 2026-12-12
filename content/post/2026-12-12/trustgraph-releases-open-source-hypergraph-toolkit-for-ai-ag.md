@@ -2,7 +2,7 @@
 title: "TrustGraph releases open-source hypergraph toolkit for AI agents"
 slug: "trustgraph-releases-open-source-hypergraph-toolkit-for-ai-agents"
 description: "TrustGraph has launched as an open-source ontology hypergraph toolkit designed specifically for AI agents. The platform positions itself as a proprietary alternative to vendor-locked stacks,..."
-date: 2026-12-12T06:09:33+05:30
+date: 2026-12-12T12:07:58+05:30
 tags: [AIAgents, Hypergraph, Ontology, EnterpriseAI, OpenSource]
 categories: ["AI", "AI Infrastructure", "Knowledge Graphs", "AI Agents", "Data Governance"]
 image: "https://avatars.githubusercontent.com/u/169048307?v=4"

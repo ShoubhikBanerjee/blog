@@ -2,7 +2,7 @@
 title: "Google SynthID Detector now supports C2PA content credentials"
 slug: "google-synthid-detector-now-supports-c2pa-content-credentials"
 description: "Google has updated its SynthID Detector to check for C2PA content credentials, allowing it to flag more instances of AI-generated or AI-edited media and provide background on how the content was made."
-date: 2026-12-12T06:09:33+05:30
+date: 2026-12-12T12:07:58+05:30
 tags: [Google, SynthID, C2PA, AIDetection, Deepfakes, Metadata]
 categories: ["AI", "AI Safety", "Machine Learning", "Digital Content", "Verification"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/google-c2pa-in-synthid-detector.jpg?quality=90&strip=all&crop=6.4924942016602%2C15.469156959248%2C86.228123474121%2C73.518077575083&w=1200"

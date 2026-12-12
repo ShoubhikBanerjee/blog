@@ -2,7 +2,7 @@
 title: "OpenAI rolls out GPT-6.3 Astra with native audio and video perception"
 slug: "openai-rolls-out-gpt-6-3-astra-with-native-audio-and-video-perception"
 description: "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time. Instead of using tools that broke motion..."
-date: 2026-12-12T06:09:33+05:30
+date: 2026-12-12T12:07:58+05:30
 tags: [OpenAI, GPT63, MultimodalAI, Coding, AI]
 categories: ["AI", "Large Language Models", "Multimodal Learning", "AI Safety", "Software Development"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-11-at-1.36.25-PM.png?quality=90&strip=all&crop=0%2C3.9869775787268%2C100%2C92.026044842546&w=1200"

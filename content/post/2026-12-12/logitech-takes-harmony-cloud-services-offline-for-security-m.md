@@ -2,7 +2,7 @@
 title: "Logitech takes Harmony cloud services offline for security maintenance"
 slug: "logitech-takes-harmony-cloud-services-offline-for-security-maintenance"
 description: "Logitech has confirmed that it took its Harmony cloud services offline to perform security maintenance, a move that has left many users unable to control their TVs and home theater systems via..."
-date: 2026-12-12T06:09:33+05:30
+date: 2026-12-12T12:07:58+05:30
 tags: [Logitech, Harmony, CloudOutage, SecurityMaintenance, IoT]
 categories: ["AI", "Information Security", "Consumer Electronics", "Cloud Infrastructure", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/logitech-harmony.jpg"

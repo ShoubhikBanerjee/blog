@@ -2,7 +2,7 @@
 title: "NVIDIA Retail AI Blueprint Optimizes Inference Cost and Traces Model Behavior"
 slug: "nvidia-retail-ai-blueprint-optimizes-inference-cost-and-traces-model-behavior"
 description: "The NVIDIA AI Blueprint for retail shopping assistants is an open reference agent built on the LangChain Deep Agents harness and NVIDIA Nemotron 3.5 Super VL. It helps retailers measure and optimize..."
-date: 2026-12-12T06:09:33+05:30
+date: 2026-12-12T12:07:58+05:30
 tags: [NVIDIA, RetailAI, LLMOps, AIagents]
 categories: ["AI", "AI Agents", "Retail Technology", "Inference Optimization", "Large Language Models"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/retail-shopping-assistant-featured-1920x1080-1-660x370.jpeg"
