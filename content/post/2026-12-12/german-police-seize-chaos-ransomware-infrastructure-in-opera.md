@@ -2,7 +2,7 @@
 title: "German Police Seize Chaos Ransomware Infrastructure in Operation Checkmate"
 slug: "german-police-seize-chaos-ransomware-infrastructure-in-operation-checkmate"
 description: "German police seized the dark‑web data‑leak and extortion sites used by the Chaos ransomware gang as part of an international crackdown."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [ransomware, cybersecurity, lawenforcement, operationcheckmate]
 categories: ["AI", "Cybersecurity", "Ransomware", "Law Enforcement", "International Crime"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/chaos-ransomware-header.jpg"

@@ -2,7 +2,7 @@
 title: "New open-source repo combines quant trading course and AI agent team"
 slug: "new-open-source-repo-combines-quant-trading-course-and-ai-agent-team"
 description: "A new open-source repository offers two distinct paths for users: a structured course to learn quantitative trading from scratch, or an immediate trading setup using a team of AI agents powered by..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [AI, QuantitativeTrading, OpenSource, GPT, FinancialTech]
 categories: ["AI", "AI Agents", "Financial Technology", "Open Source", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/360441996?v=4"

@@ -2,7 +2,7 @@
 title: "OpenCode Releases Experimental Persistent Agent Memory Plugin Inspired by Letta"
 slug: "opencode-releases-experimental-persistent-agent-memory-plugin-inspired-by-letta"
 description: "OpenCode has introduced an experimental plugin that provides its agents with persistent, self-editable memory blocks. Inspired by Letta's shared memory blocks pattern, the plugin utilizes markdown..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [OpenCode, AIagents, Letta, LLM]
 categories: ["AI", "AI Agents", "Software Development", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/19896267?v=4"

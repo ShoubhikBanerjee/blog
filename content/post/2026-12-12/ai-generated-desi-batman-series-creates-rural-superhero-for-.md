@@ -2,7 +2,7 @@
 title: "AI-generated Desi Batman series creates rural superhero for pennies"
 slug: "ai-generated-desi-batman-series-creates-rural-superhero-for-pennies"
 description: "A few weeks back, 23-year-old Sujal Jaiswar began posting a series of AI-generated videos inspired by DC Comics’ Batman. The project, dubbed Desi Batman, features a masked, Indian man protecting his..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [DesiBatman, AIVideo, SujalJaiswar, GenerativeAI, SuperheroCulture]
 categories: ["AI", "Generative AI", "Creative Technology", "Digital Media", "Cultural Studies"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AIBatman.jpg?quality=90&strip=all&crop=0%2C9.1523755470503%2C92.466247558594%2C76.601304984074&w=1200"

@@ -2,7 +2,7 @@
 title: "DemoGPT Launches AgentHub and nightskill for LLM Agent Development"
 slug: "demogpt-launches-agenthub-and-nightskill-for-llm-agent-development"
 description: "DemoGPT, a library for creating and customizing AI agents, has introduced new capabilities including nightskill, a tool that enables agents to learn software usage. These additions aim to consolidate..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [AIagents, DemoGPT, LLM, OpenSource, MCP]
 categories: ["AI", "AI Agents", "Software Development", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/34304254?v=4"

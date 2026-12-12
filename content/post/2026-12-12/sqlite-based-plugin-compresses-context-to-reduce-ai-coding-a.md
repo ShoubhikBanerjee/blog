@@ -2,7 +2,7 @@
 title: "SQLite-based plugin compresses context to reduce AI coding agent token costs"
 slug: "sqlite-based-plugin-compresses-context-to-reduce-ai-coding-agent-token-costs"
 description: "LLM-Context-Token-Compressor is a local SQLite-based compression plugin designed to significantly reduce token usage for AI coding agents. By managing and compressing context locally before it is..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [LLM, AIagents, Tokencompression, SQLite, APIcosts, LocalAI]
 categories: ["AI", "AI Tools", "Developer Infrastructure", "Cost Optimization", "Privacy"]
 image: "https://avatars.githubusercontent.com/u/342892275?v=4"

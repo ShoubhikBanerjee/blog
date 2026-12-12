@@ -2,7 +2,7 @@
 title: "Bullet: An Open-Source Rust Skin and Mod Manager for League of Legends"
 slug: "bullet-an-open-source-rust-skin-and-mod-manager-for-league-of-legends"
 description: "Bullet is an open-source League of Legends skin changer and custom mod manager developed in Rust for Windows and macOS. The tool enables players to load skins, chromas, and custom modifications..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [LeagueOfLegends, Rust, OpenSource, GameMods]
 categories: ["AI", "Gaming", "Open Source Software", "Game Customization"]
 image: "https://avatars.githubusercontent.com/u/109770894?v=4"

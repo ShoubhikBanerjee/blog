@@ -2,7 +2,7 @@
 title: "Hex Adds Local Voice Dictation and Multi-Model Support"
 slug: "hex-adds-local-voice-dictation-and-multi-model-support"
 description: "Hex has released an update to its local voice dictation software for Mac, Windows, and Linux. The new version expands model options, introduces experimental features in a Labs section, and clarifies..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [Hex, VoiceDictation, LocalAI, Transcription, Productivity]
 categories: ["AI", "Speech Recognition", "Developer Tools", "Productivity", "Local AI"]
 image: "https://avatars.githubusercontent.com/u/66570915?v=4"

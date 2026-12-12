@@ -2,7 +2,7 @@
 title: "Maximem Introduces Synap Memory Layer for Production AI Agents"
 slug: "maximem-introduces-synap-memory-layer-for-production-ai-agents"
 description: "Maximem has detailed Synap, a memory and context-management layer designed to provide persistent memory for production AI agents across conversations, sessions, and devices."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [Maximem, Synap, AIAgents, MachineLearning, DeveloperTools]
 categories: ["AI", "AI Agents", "Machine Learning", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/218974558?v=4"

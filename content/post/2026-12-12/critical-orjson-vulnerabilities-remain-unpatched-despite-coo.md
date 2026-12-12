@@ -2,7 +2,7 @@
 title: "Critical orjson Vulnerabilities Remain Unpatched Despite Coordinated Disclosure Attempts"
 slug: "critical-orjson-vulnerabilities-remain-unpatched-despite-coordinated-disclosure-attempts"
 description: "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched. Researchers warn that attackers could exploit these flaws to escalate privileges,..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [orjson, PythonSecurity, CVE2026111182, TrailOfBits, OpenSource, VulnerabilityDisclosure]
 categories: ["AI", "Security", "Programming Languages", "Software Development", "Cybersecurity"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/Python_Package_Pipeline.jpg"

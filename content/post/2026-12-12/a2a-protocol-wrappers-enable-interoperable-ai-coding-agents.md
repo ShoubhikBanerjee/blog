@@ -2,7 +2,7 @@
 title: "A2A Protocol Wrappers Enable Interoperable AI Coding Agents"
 slug: "a2a-protocol-wrappers-enable-interoperable-ai-coding-agents"
 description: "A set of A2A protocol wrappers has been released, allowing AI backends to function as interoperable agents. These tools convert coding agents into spec-compliant A2A servers, enabling other agents to..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [AIAgents, A2AProtocol, DeveloperTools, Interoperability, CodingAgents]
 categories: ["AI", "AI Agents", "Developer Tools", "Software Engineering", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/124822098?v=4"

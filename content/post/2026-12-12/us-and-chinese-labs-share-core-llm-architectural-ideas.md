@@ -2,7 +2,7 @@
 title: "US and Chinese Labs Share Core LLM Architectural Ideas"
 slug: "us-and-chinese-labs-share-core-llm-architectural-ideas"
 description: "A recent analysis of Large Language Model (LLM) architectures reveals significant overlap in design components between US and Chinese open-weight models. The evidence suggests that the progress of..."
-date: 2026-12-12T18:07:32+05:30
+date: 2026-12-12T22:07:44+05:30
 tags: [LLM, OpenSource, AI, MachineLearning, China, USA]
 categories: ["AI", "Large Language Models", "AI Research", "Deep Learning", "Open Source"]
 image: "https://substackcdn.com/image/fetch/$s_!B2RK!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa8592ecc-e30b-4597-b341-5c0dca72be6e_4000x3520.png"
