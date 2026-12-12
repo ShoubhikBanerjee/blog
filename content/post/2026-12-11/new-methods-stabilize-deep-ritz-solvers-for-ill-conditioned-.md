@@ -1,7 +1,7 @@
 ---
 title: "New Methods Stabilize Deep Ritz Solvers for Ill-Conditioned PDEs"
 slug: "new-methods-stabilize-deep-ritz-solvers-for-ill-conditioned-pdes"
-description: "Training Deep Ritz neural solvers on fourth-order biharmonic partial differential equations (PDEs) has historically stalled or diverged due to severe operator ill-conditioning ($\kappa^2$ growth) and..."
+description: 'Training Deep Ritz neural solvers on fourth-order biharmonic partial differential equations (PDEs) has historically stalled or diverged due to severe operator ill-conditioning ($\kappa^2$ growth) and...'
 date: 2026-12-11T22:18:39+05:30
 tags: [DeepLearning, PDEs, JAX, NeuralSolvers, PhysicsInformedAI]
 categories: ["AI", "Machine Learning", "Scientific Computing", "Mathematics", "AI Research"]

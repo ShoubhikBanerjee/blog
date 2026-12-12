@@ -43,17 +43,36 @@ jobs:
                 echo "${RUNNER_TEMP}/dart-sass" >> "${GITHUB_PATH}"
                 "${RUNNER_TEMP}/dart-sass/sass" --version
 
-            - name: Validate content front matter
+            - name: Normalize and validate content front matter
               run: |
                 ruby -ryaml -e '
                   Dir.glob("content/**/*.md").each do |file|
                     text = File.read(file, encoding: "UTF-8")
                     next unless text.start_with?("---")
-                    front_matter = text.split(/^---\s*$/, 3)[1]
-                    YAML.parse(front_matter)
-                  rescue Psych::SyntaxError => error
-                    warn "#{file}: #{error.message}"
-                    exit 1
+                    parts = text.split(/^---\s*$/, 3)
+                    front_matter = parts[1]
+                    begin
+                      YAML.parse(front_matter)
+                    rescue Psych::SyntaxError
+                      normalized = front_matter.lines.map do |line|
+                        match = /\A(title|slug|description|author):\s*"([^"]*)"\s*$/.match(line)
+                        if match
+                          value = match[2].gsub("'", "''")
+                          quote = "\u0027"
+                          "#{match[1]}: #{quote}#{value}#{quote}\n"
+                        else
+                          line
+                        end
+                      end.join
+                      text = parts[0] + "---\n" + normalized + "---\n" + parts[2].to_s
+                      File.write(file, text, encoding: "UTF-8")
+                      begin
+                        YAML.parse(normalized)
+                      rescue Psych::SyntaxError => error
+                        warn "#{file}: #{error.message}"
+                        exit 1
+                      end
+                    end
                   end
                 '
 
