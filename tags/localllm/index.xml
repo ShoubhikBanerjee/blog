@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LocalLLM on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/localllm/</link><description>Recent content in LocalLLM on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 12 Dec 2026 22:07:44 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/localllm/index.xml" rel="self" type="application/rss+xml"/><item><title>Run MoE models larger than device RAM on stock llama.cpp</title><link>https://shoubhikbanerjee.github.io/blog/p/run-moe-models-larger-than-device-ram-on-stock-llama-cpp/</link><pubDate>Sat, 12 Dec 2026 22:07:44 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/run-moe-models-larger-than-device-ram-on-stock-llama-cpp/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/74499579?v=4" alt="Featured image of post Run MoE models larger than device RAM on stock llama.cpp" /&gt;&lt;h1 id="run-moe-models-larger-than-device-ram-on-stock-llamacpp"&gt;Run MoE models larger than device RAM on stock llama.cpp
+&lt;/h1&gt;&lt;p&gt;A new adaptive streaming optimizer enables running Mixture-of-Experts (MoE) models larger than a device&amp;rsquo;s RAM on existing hardware. The tool is built on stock llama.cpp and allows frontier-size MoE models to run on phones, laptops, and edge devices, supporting any model, quantization, and operating system.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The engine keeps the weights every token needs and the experts used most in memory, while reading the rest from flash storage when the model requests them.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It operates as a local OpenAI-compatible server.&lt;/li&gt;
+&lt;li&gt;It supports any MoE GGUF file that llama.cpp can load, in any quantization, with no code required per model.&lt;/li&gt;
+&lt;li&gt;Outputs match the model held whole in memory, with tests comparing the two byte for byte.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The optimizer runs on a wide range of hardware, including CPUs, integrated GPUs, NPUs, and multiple graphics cards from any vendor, across Android, iOS, macOS, Windows, and Linux.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Hardware&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Model&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Configuration&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;12 GB Android phone&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Qwen3.6-35B-A3B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Experts stream from flash with a 4.2 GiB cache; Hexagon NPU reads prompt, CPU writes answer.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;16 GB Apple-silicon laptop&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Qwen3.6-35B-A3B Q4_K_M&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Experts stream from flash with a 6.5 GiB cache; prompt on GPU, tokens on CPU.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Desktop (12 GB NVIDIA + 8-core CPU)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Qwen3.6-35B-A3B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Card holds 14 layers and reads prompt; CPU computes rest with expert cache; experts stream from drive.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Desktop (2x 16 GB NVIDIA + 64 GB RAM)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Qwen3.8-Flash-Next 125B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Each card holds half layers and most-used experts; CPU computes missed experts from RAM cache.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;Note: The laptop example is a capture; the phone and desktop examples are design previews with example figures.&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The tool can be run as a desktop or phone app.&lt;/li&gt;
+&lt;li&gt;It is available as &lt;code&gt;bmoe-server&lt;/code&gt;, which speaks the OpenAI and Anthropic APIs, allowing coding agents to connect to it.&lt;/li&gt;
+&lt;li&gt;The app includes its own agent and can read images when a model&amp;rsquo;s projector file is added.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#MoE #llama.cpp #EdgeAI #Optimization #LocalLLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Helldez/BigMoeOnEdge" target="_blank" rel="noopener"
+&gt;Helldez/BigMoeOnEdge&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Datasette plugin enables offline AI agents using local llama.cpp models</title><link>https://shoubhikbanerjee.github.io/blog/p/datasette-plugin-enables-offline-ai-agents-using-local-llama-cpp-models/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/datasette-plugin-enables-offline-ai-agents-using-local-llama-cpp-models/</guid><description>&lt;img src="https://img.youtube.com/vi/_cUd4W6HMXI/maxresdefault.jpg" alt="Featured image of post Datasette plugin enables offline AI agents using local llama.cpp models" /&gt;&lt;h1 id="datasette-plugin-enables-offline-ai-agents-using-local-llamacpp-models"&gt;Datasette plugin enables offline AI agents using local llama.cpp models
+&lt;/h1&gt;&lt;p&gt;Datasette now supports a new plugin called datasette-llama-server, which integrates local large language models into its Agent capabilities. This development allows users to run large models entirely offline once the model files are installed, leveraging the llama-server subprocess from the llama.cpp project.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The integration relies on the llama-server binary from the llama.cpp project, which serves GGUF models from Hugging Face. It provides an OpenAI-compatible API covering both chat completion and responses, alongside a JavaScript UI. The server exposes HTTP API endpoints for loading models and checking server status, which enables the Datasette plugin to manage the subprocess.&lt;/p&gt;
+&lt;p&gt;When installed, Datasette gains a dedicated page for managing the llama-server subprocess. This interface allows users to select which models are loading and install new ones directly from Hugging Face.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;For macOS users, a specific package called datasette-llama-server-mac is available. This plugin bundles the latest compiled macOS binary of llama-server, designed to start a working combination of Datasette, Datasette Agent, and llama-server with a single command.&lt;/p&gt;
+&lt;p&gt;The following command demonstrates how to start the server on a Mac using the &lt;code&gt;uvx&lt;/code&gt; package manager:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;uvx --with datasette-apps &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;--with datasette-llama-server-mac &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;--with datasette-agent &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;datasette content.db --root --internal internal.db
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;A copy of the &lt;code&gt;content.db&lt;/code&gt; database used for demonstrations can be retrieved via:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://datasette.io/content.db
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;A recent demonstration showed the plugin running two specific models on a Mac to explore data, answer questions, and build custom dashboards using Datasette Apps:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Qwen 3.5 4B&lt;/strong&gt;: A smaller model with a size of 2.7 GB.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Qwen 4 35B-A3B&lt;/strong&gt;: A larger model with a size of 58.8 GB.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Because these are local models, the entire workflow operates offline after the initial model installation. A full demo of this functionality is included in the latest Datasette Advent calendar video.&lt;/p&gt;
+&lt;p&gt;#Datasette #LlamaCpp #LocalLLM #AIagents #Python&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Dec/9/running-local-llms/" target="_blank" rel="noopener"
+&gt;Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/" target="_blank" rel="noopener"
+&gt;Release: datasette-llama-server-mac 1.1.1a0&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Dec/9/datasette-llama-server/" target="_blank" rel="noopener"
+&gt;Release: datasette-llama-server 0.1a0&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Hermes Agent gains 7-layer local memory OS and 60 bug fixes</title><link>https://shoubhikbanerjee.github.io/blog/p/hermes-agent-gains-7-layer-local-memory-os-and-60-bug-fixes/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/hermes-agent-gains-7-layer-local-memory-os-and-60-bug-fixes/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/242654945?v=4" alt="Featured image of post Hermes Agent gains 7-layer local memory OS and 60 bug fixes" /&gt;&lt;h1 id="hermes-agent-gains-7-layer-local-memory-os-and-60-bug-fixes"&gt;Hermes Agent gains 7-layer local memory OS and 60 bug fixes
+&lt;/h1&gt;&lt;p&gt;Hermes Agent has received a new 7-layer memory operating system alongside 60 commits of defect fixes since version 0.2.0, establishing persistent, locally-run memory infrastructure that works with any LLM provider.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The memory infrastructure runs entirely on the local machine and supports any LLM provider, including OpenRouter, OpenAI, Anthropic, Ollama, or local models. The system utilizes a 7-layer architecture that includes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Persistent memory with Qdrant&lt;/li&gt;
+&lt;li&gt;Structured facts with trust scoring&lt;/li&gt;
+&lt;li&gt;Fabric recall&lt;/li&gt;
+&lt;li&gt;Auto-curated wiki&lt;/li&gt;
+&lt;li&gt;Automatic, intelligent context injection&lt;/li&gt;
+&lt;li&gt;Semantic search across every conversation&lt;/li&gt;
+&lt;li&gt;A self-curating wiki pipeline&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The update addresses specific technical defects and improves setup reliability. Notable fixes include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The worker no longer crash-loops when the collection name is a Qdrant alias. It now asks Qdrant whether the name exists rather than checking against a list of real collections that excludes aliases.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;scripts/bulk_wiki_ingest.py&lt;/code&gt; now uses the configured embedding backend. It previously ignored &lt;code&gt;EMBEDDING_API_BASE&lt;/code&gt;, &lt;code&gt;EMBEDDING_API_KEY&lt;/code&gt;, and &lt;code&gt;EMBEDDING_DIMS&lt;/code&gt;, causing bulk ingestion to always call OpenRouter with 4096 dimensions even when a local model was used. It now follows the worker&amp;rsquo;s settings, and a local endpoint requires no key.&lt;/li&gt;
+&lt;li&gt;The wiki path guard uses &lt;code&gt;Path.is_relative_to&lt;/code&gt;, preventing sibling paths such as &lt;code&gt;/wiki-shared&lt;/code&gt; from passing validation.&lt;/li&gt;
+&lt;li&gt;The Redis password no longer shows in &lt;code&gt;docker inspect&lt;/code&gt;, and every direct Qdrant call now sends the API key.&lt;/li&gt;
+&lt;li&gt;An empty Qdrant or Redis secret no longer switches authentication on by accident.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;setup.sh&lt;/code&gt; works on a clean Ubuntu 24.04 without pip or sudo, supporting both the older Hermes layout and Hermes v1.0 (uv and the interpreter under &lt;code&gt;~/.hermes/tools&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;With no embedding key and no local endpoint, the system stops and explains how to fix it instead of reporting success with a worker that refuses every job.&lt;/li&gt;
+&lt;li&gt;A second run keeps the worker&amp;rsquo;s endpoints instead of handing it the host-only 127.0.0.1 form.&lt;/li&gt;
+&lt;li&gt;Icarus is enabled on Hermes 0.21+, where user plugins are opt-in.&lt;/li&gt;
+&lt;li&gt;The installer no longer hangs on &lt;code&gt;hermes gateway restart&lt;/code&gt; and accepts a ZIP or tarball checkout.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This update removes vendor lock-in and memory subscription requirements by keeping all memory infrastructure local. Every defect listed in the acceptance review was reproduced first, then fixed and re-tested, most of them on clean disposable machines through the documented install path.&lt;/p&gt;
+&lt;p&gt;#HermesAgent #MemoryOS #LocalLLM #Qdrant #BugFixes&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/ClaudioDrews/memory-os" target="_blank" rel="noopener"
+&gt;ClaudioDrews/memory-os&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>ExLlamaV2 Windows WebUI Standalone Build v3.4.4 Released</title><link>https://shoubhikbanerjee.github.io/blog/p/exllamav2-windows-webui-standalone-build-v3-4-4-released/</link><pubDate>Tue, 08 Dec 2026 22:07:57 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/exllamav2-windows-webui-standalone-build-v3-4-4-released/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/363718081?v=4" alt="Featured image of post ExLlamaV2 Windows WebUI Standalone Build v3.4.4 Released" /&gt;&lt;h1 id="exllamav2-windows-webui-standalone-build-v344-released"&gt;ExLlamaV2 Windows WebUI Standalone Build v3.4.4 Released
+&lt;/h1&gt;&lt;p&gt;The ExLlamaV2 Windows WebUI has released a standalone build and mod loader for Windows 10 and 11 x64 systems, marking version v3.4.4 of the ExLlamaV2 Windows package.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The release functions as a high-throughput local inference runtime for Windows 10/11 (x64). It utilizes a JSON-RPC 2.0 stdio/SSE dispatcher and includes a pre-configured workflow pack. The system supports multiple compute precisions, including fp8_e4m3fn, bf16, and fp16.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Package Name:&lt;/strong&gt; exllamav2-windows-webui&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Version:&lt;/strong&gt; v3.4.4 (Build 0xBEBDB3)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Architecture:&lt;/strong&gt; win64_x86_64&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Transport Framing:&lt;/strong&gt; stdio / SSE JSON-RPC 2.0&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Compute Precision:&lt;/strong&gt; fp8_e4m3fn / bf16 / fp16&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;License:&lt;/strong&gt; MIT&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration Path:&lt;/strong&gt; ./config/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Source Bindings:&lt;/strong&gt; ./runtime/&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Renderer Sync:&lt;/strong&gt; borderless_180hz&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hot Reload:&lt;/strong&gt; Enabled&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Auto-Verify SHA-256:&lt;/strong&gt; Enabled&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="keyboard-shortcuts"&gt;Keyboard Shortcuts
+&lt;/h3&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Action&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Key&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Toggle Panel&lt;/td&gt;
+&lt;td style="text-align: left"&gt;VK_INSERT&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Reload Preset&lt;/td&gt;
+&lt;td style="text-align: left"&gt;VK_F6&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Safe Unload&lt;/td&gt;
+&lt;td style="text-align: left"&gt;VK_END&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The precompiled Windows x64 build is available as a zip archive. Users can download the &lt;code&gt;exllamav2-windows-webui-v3.4.4-x64.zip&lt;/code&gt; file via the official release link located in the top-right About sidebar. The package includes an SHA-256 checksum for verification.&lt;/p&gt;
+&lt;h3 id="download-instructions"&gt;Download Instructions
+&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;Access the official release link in the About section.&lt;/li&gt;
+&lt;li&gt;Complete the 3-second package verification on the portal page.&lt;/li&gt;
+&lt;li&gt;Download the portable &lt;code&gt;exllamav2-windows-webui-v3.4.4-x64.zip&lt;/code&gt; bundle.&lt;/li&gt;
+&lt;li&gt;Run the launcher; default configuration files are stored in &lt;code&gt;./config/&lt;/code&gt; and source bindings in &lt;code&gt;./runtime/&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;#ExLlamaV2 #WindowsAI #LocalLLM #InferenceRuntime #Windows11&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/sqlite248/exllamav2-windows-webui" target="_blank" rel="noopener"
+&gt;sqlite248/exllamav2-windows-webui&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Selfhost AI offers one-command installer for self-hosted AI stack</title><link>https://shoubhikbanerjee.github.io/blog/p/selfhost-ai-offers-one-command-installer-for-self-hosted-ai-stack/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/selfhost-ai-offers-one-command-installer-for-self-hosted-ai-stack/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/11432603?v=4" alt="Featured image of post Selfhost AI offers one-command installer for self-hosted AI stack" /&gt;&lt;h1 id="selfhost-ai-offers-one-command-installer-for-self-hosted-ai-stack"&gt;Selfhost AI offers one-command installer for self-hosted AI stack
+&lt;/h1&gt;&lt;p&gt;Selfhost AI is a Docker Compose installer that deploys a private AI homelab consisting of 30+ open-source AI and automation tools on your own server using a single command.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;One-command install&lt;/strong&gt;: An interactive wizard guides the setup, picks the services, generates every secret, and requires no manual configuration.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Automatic HTTPS&lt;/strong&gt;: Caddy acts as a reverse proxy with Let&amp;rsquo;s Encrypt, putting all services behind automatic HTTPS. Services are reached only through Caddy, with an optional Cloudflare Tunnel.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Built-in monitoring&lt;/strong&gt;: Includes Grafana and Prometheus with an n8n workflow dashboard and ready-made alerts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Production ready&lt;/strong&gt;: Features health checks, service dependencies, make doctor diagnostics, and updates that preserve settings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Requirements&lt;/strong&gt;: A VPS with a public IP running Ubuntu 24.04 LTS. Specifications vary by load: 4 GB RAM / 2 CPU for n8n and monitoring, or 20 GB RAM / 4 CPU / 60 GB disk for everything.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Domain setup&lt;/strong&gt;: Requires a domain and a wildcard DNS record A (*.yourdomain.com -&amp;gt; YOUR_SERVER_IP).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;License&lt;/strong&gt;: Free and open source under the Apache 2.0 license, with no vendor lock-in.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Always installed&lt;/strong&gt;: Caddy, PostgreSQL, and Valkey (Redis-compatible).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-included-components"&gt;📦 Included Components
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Ollama&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Runs LLMs locally on CPU, NVIDIA, or AMD GPUs, including multi-GPU support.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Open WebUI&lt;/td&gt;
+&lt;td style="text-align: left"&gt;ChatGPT-like interface for local and API LLMs and n8n agents.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;n8n&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Workflow automation with 400+ integrations, queue mode, and an MCP server for AI IDEs.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Dify&lt;/td&gt;
+&lt;td style="text-align: left"&gt;AI application platform with LLMOps, RAG pipelines, and agent orchestration.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Letta&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Agent server and SDK with persistent memory (formerly MemGPT).&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;ComfyUI&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Node-based Stable Diffusion / Flux image generation UI.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Qdrant&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Vector database for RAG engines.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Supabase&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Backend service included in the stack.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Postiz&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Social media scheduling and publishing.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;WAHA&lt;/td&gt;
+&lt;td style="text-align: left"&gt;WhatsApp HTTP API using WEBJS, NOWEB, and GOWS engines.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Privacy&lt;/strong&gt;: Run LLMs locally with Ollama; your data stays on your server.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Alternative to SaaS&lt;/strong&gt;: Serves as a free, self-hosted alternative to Zapier, Make, and ChatGPT.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Automation&lt;/strong&gt;: n8n provides queue mode with scalable workers and 300+ optional community workflows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#SelfHosting #OpenSourceAI #Docker #LocalLLM #Automation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/kossakovsky/selfhost-ai" target="_blank" rel="noopener"
+&gt;kossakovsky/selfhost-ai&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Stable Diffusion WebUI v3.6.3 Launches as Standalone Windows Runner</title><link>https://shoubhikbanerjee.github.io/blog/p/stable-diffusion-webui-v3-6-3-launches-as-standalone-windows-runner/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/stable-diffusion-webui-v3-6-3-launches-as-standalone-windows-runner/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/357692361?v=4" alt="Featured image of post Stable Diffusion WebUI v3.6.3 Launches as Standalone Windows Runner" /&gt;&lt;h1 id="stable-diffusion-webui-v363-launches-as-standalone-windows-runner"&gt;Stable Diffusion WebUI v3.6.3 Launches as Standalone Windows Runner
+&lt;/h1&gt;&lt;p&gt;Stable Diffusion WebUI has released version 3.6.3 as a standalone, pre-configured distribution for Windows 10 and 11. This release functions as a self-contained local inference runner that bundles CUDA 12.8, Triton, and quantization runtimes, allowing users to launch the application without global Python environment conflicts or manual C++ wheel compilation.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The distribution is designed for low-VRAM efficiency and accelerated processing. Key technical implementations include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GGUF &amp;amp; FP8 Low-VRAM Quantization&lt;/strong&gt;: Optimized memory offloading supports NVIDIA RTX GPUs with 8GB, 12GB, 16GB, and 24GB of memory. Default quantization settings include &lt;code&gt;GGUF_Q4_K_M&lt;/code&gt; and &lt;code&gt;FP8&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FlashAttention-2 &amp;amp; SageAttention&lt;/strong&gt;: Accelerated attention kernels provide up to 2.4x faster generation throughput. The default attention mechanism is &lt;code&gt;sageattention_triton&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Portable Directory Structure&lt;/strong&gt;: Checkpoints, LoRAs, and workflow JSONs are organized within a single portable folder.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dual Server Capability&lt;/strong&gt;: The application launches both an interactive browser studio at &lt;code&gt;127.0.0.1:7860&lt;/code&gt; and an OpenAI-compatible API endpoint.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The release is built for the Windows x64 architecture and includes specific system requirements and bundled dependencies:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Specification&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Release Version&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;v3.6.3 (Stable x64 Build 924289c1)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;OS Support&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Windows 10 (22H2) / Windows 11 (23H2 / 24H2) 64-Bit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;x86_64&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Memory&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;4 GB RAM minimum (8 GB+ recommended)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Dependencies&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Visual C++ Redistributable (vcruntime140.dll bundled)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Bundled Runtimes&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;CUDA 12.8, Triton, FlashAttention-2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Users can obtain the tool via two methods:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Method 1 (Recommended)&lt;/strong&gt;: Use the instant Windows 10/11 setup command provided on the release portal.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Method 2 (Offline Archive)&lt;/strong&gt;: Download the standalone &lt;code&gt;.zip&lt;/code&gt; archive and extract it to a local folder.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;After extraction, users can review local settings in &lt;code&gt;config/settings.json&lt;/code&gt; and run the application.&lt;/p&gt;
+&lt;p&gt;#StableDiffusion #Windows #CUDA #Quantization #LocalLLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/piotrhanson15/stable-diffusion-webui-portable" target="_blank" rel="noopener"
+&gt;piotrhanson15/stable-diffusion-webui-portable&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Otaku Launches as Free Open Source LLM Frontend for Roleplay</title><link>https://shoubhikbanerjee.github.io/blog/p/otaku-launches-as-free-open-source-llm-frontend-for-roleplay/</link><pubDate>Sun, 29 Nov 2026 22:08:58 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/otaku-launches-as-free-open-source-llm-frontend-for-roleplay/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/293312193?v=4" alt="Featured image of post Otaku Launches as Free Open Source LLM Frontend for Roleplay" /&gt;&lt;h1 id="otaku-launches-as-free-open-source-llm-frontend-for-roleplay"&gt;Otaku Launches as Free Open Source LLM Frontend for Roleplay
+&lt;/h1&gt;&lt;p&gt;Otaku is a free, open-source LLM frontend designed specifically for roleplay scenarios. It operates on the user&amp;rsquo;s machine by connecting to local LLM backends and cloud providers, requiring minimal configuration to start.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The application manages complex narrative interactions through a structured memory and context system:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Story State&lt;/strong&gt;: An expanded state is maintained by a supervisor agent and injected into the context tail. This includes the story premise (sent to the system message), scene summaries for long-term memory, and the story cast, with some characters linked to cards in a gallery.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Memory System&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;Short-term&lt;/em&gt;: Updated after each turn to track current state (configurable).&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;Long-term&lt;/em&gt;: The story is split into scenes with two-level summaries (per scene and cumulative). Characters also maintain their own long-term memories via perspective-specific summaries.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Context Management&lt;/strong&gt;: The first and last messages are sent verbatim. As context grows, middle messages are replaced by summaries. Character cards and pinned messages are always sent as is. Users can view the final context in the &amp;ldquo;Context&amp;rdquo; menu to see token usage per section (system, injections, summaries) and set custom limits on overall size.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-features"&gt;⚙️ Key features
+&lt;/h2&gt;&lt;p&gt;Otaku provides two distinct interfaces, both sharing stories and functions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Web Interface&lt;/strong&gt;: Optimized for mobile use with a streamlined UI.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Terminal Interface&lt;/strong&gt;: Mimics a coding agent session experience within a terminal window.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability-and-setup"&gt;🚀 Availability and Setup
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Installation&lt;/strong&gt;: The tool installs in one command with no dependencies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Autodiscovery&lt;/strong&gt;: It automatically detects local LLM backends and models.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Demos&lt;/strong&gt;: Fully functional demos are available on the website (excluding background work for agents). These include two sample stories and a scripted model for UI testing.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#LLM #Roleplay #OpenSource #AI #LocalLLM #Frontend&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/enclavum/otaku" target="_blank" rel="noopener"
+&gt;enclavum/otaku&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Local AI Session Manager Runs in a Single 138 MB Rust Binary</title><link>https://shoubhikbanerjee.github.io/blog/p/local-ai-session-manager-runs-in-a-single-138-mb-rust-binary/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/local-ai-session-manager-runs-in-a-single-138-mb-rust-binary/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/1927846?v=4" alt="Featured image of post Local AI Session Manager Runs in a Single 138 MB Rust Binary" /&gt;&lt;h1 id="local-ai-session-manager-runs-in-a-single-138mb-rust-binary"&gt;Local AI Session Manager Runs in a Single 138 MB Rust Binary
+&lt;/h1&gt;&lt;p&gt;A new self‑reflective AI session manager can run entirely locally from one Rust binary of about 138 MB, embedding SQLite and a vector index, and requiring no containers, database servers, Python, or API keys.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Single executable (~138 MB) written in Rust&lt;/li&gt;
+&lt;li&gt;Embedded SQLite stores chunks, embeddings, and enrichment state&lt;/li&gt;
+&lt;li&gt;In‑memory HNSW vector index for fast local search&lt;/li&gt;
+&lt;li&gt;FastEmbed provides 384‑dimensional local embeddings&lt;/li&gt;
+&lt;li&gt;No external dependencies such as Docker, database servers, or API keys&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Sessions start with a concise recap paragraph that states intent, completed work, settled items, open items, and the next step.&lt;/li&gt;
+&lt;li&gt;Every clause in a session can carry a receipt linking to a commit, task, verdict, or correction; clauses without evidence are omitted.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dreams&lt;/strong&gt;: the system checks past conclusions against git history and marks stale anchors with the commit that changed them.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Compaction&lt;/strong&gt;: after a compact, the system stores pointers to the original turns and can retrieve them via &lt;code&gt;csr_transcript&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;A companion pane shows what the AI was told, what it missed, and any user corrections.&lt;/li&gt;
+&lt;li&gt;The plumbing layer uses SQLite and a local vector index to search past sessions; the AI can invoke this directly through MCP tools.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;CI on 2026‑11‑18: &lt;code&gt;cargo test --locked --no-fail-fast&lt;/code&gt; → 6,939 passed, 0 failed, 34 ignored&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;cargo fmt&lt;/code&gt;, &lt;code&gt;clippy -D warnings&lt;/code&gt;, and &lt;code&gt;actionlint&lt;/code&gt; report no issues&lt;/li&gt;
+&lt;li&gt;Installer tests pass 58 of 58&lt;/li&gt;
+&lt;li&gt;Repo can be scanned manually with &lt;code&gt;csr-engine codemap scan --repo &amp;lt;path&amp;gt;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Local vector search and embedding generation require zero external services&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The binary runs locally in a single process; no Docker, no remote services, and no API keys are needed.&lt;/li&gt;
+&lt;li&gt;Users can map a repository to enable code‑aware answers across all worktrees.&lt;/li&gt;
+&lt;li&gt;The system integrates with Claude via the Self‑Reflect plugin to maintain session continuity.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AI #Rust #LocalLLM #SelfReflect #DeveloperTools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/ramakay/claude-self-reflect" target="_blank" rel="noopener"
+&gt;ramakay/claude-self-reflect&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Simple Python bindings for llama.cpp released</title><link>https://shoubhikbanerjee.github.io/blog/p/simple-python-bindings-for-llama-cpp-released/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/simple-python-bindings-for-llama-cpp-released/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/6826477?v=4" alt="Featured image of post Simple Python bindings for llama.cpp released" /&gt;&lt;h1 id="simple-python-bindings-for-llamacpp-released"&gt;Simple Python bindings for llama.cpp released
+&lt;/h1&gt;&lt;p&gt;Simple Python bindings for the &lt;code&gt;llama.cpp&lt;/code&gt; library are now available, providing low-level access to the C API via &lt;code&gt;ctypes&lt;/code&gt; and a high-level Python API for text completion.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The package allows developers to integrate &lt;code&gt;llama.cpp&lt;/code&gt; into Python environments with several key interfaces:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Low-level access&lt;/strong&gt;: Direct access to the C API through a &lt;code&gt;ctypes&lt;/code&gt; interface.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;High-level API&lt;/strong&gt;: A Python API designed for text completion.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OpenAI-like API&lt;/strong&gt;: Compatibility with standard OpenAI-style interfaces.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Framework Support&lt;/strong&gt;: Includes compatibility with LangChain and LlamaIndex.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Web Server&lt;/strong&gt;: Features an OpenAI compatible web server.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The server component supports a range of additional capabilities, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Function Calling support&lt;/li&gt;
+&lt;li&gt;Vision API support for multimodal models&lt;/li&gt;
+&lt;li&gt;Configuration and multi-model support&lt;/li&gt;
+&lt;li&gt;Local Copilot replacement for code completion&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Installation requires Python 3.8+ and a C compiler. The build process compiles &lt;code&gt;llama.cpp&lt;/code&gt; from source and installs it alongside the Python package. Hardware acceleration backends are supported via specific environment variables:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;OpenBLAS&lt;/strong&gt;: Set &lt;code&gt;GGML_BLAS&lt;/code&gt; and &lt;code&gt;GGML_BLAS_VENDOR&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CUDA&lt;/strong&gt;: Set &lt;code&gt;GGML_CUDA=on&lt;/code&gt;. Supported CUDA versions include 11.8, 12.1, 12.2, 12.3, 12.4, 12.5, 13.0, or 13.2. GPU compute capability requirements vary by version: 6.0–8.9 for CUDA 11.8, 6.0+ for CUDA 12, and 7.5+ for CUDA 13. Pre-built wheels for CUDA support Python 3.10, 3.11, or 3.12.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Metal (MPS)&lt;/strong&gt;: Set &lt;code&gt;GGML_METAL=on&lt;/code&gt;. Requires macOS 11.0 or later.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;All &lt;code&gt;llama.cpp&lt;/code&gt; cmake build options can be configured via the &lt;code&gt;CMAKE_ARGS&lt;/code&gt; environment variable or the &lt;code&gt;--config-settings / -C&lt;/code&gt; CLI flag during installation.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Documentation is available at &lt;a class="link" href="https://llama-cpp-python.readthedocs.io/en/latest" target="_blank" rel="noopener"
+&gt;https://llama-cpp-python.readthedocs.io/en/latest&lt;/a&gt;. Installation is supported on Linux (gcc or clang), Windows (Visual Studio or MinGW), and MacOS (Xcode).&lt;/p&gt;
+&lt;p&gt;#llama.cpp #Python #Llama #LocalLLM #CTypes&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/abetlen/llama-cpp-python" target="_blank" rel="noopener"
+&gt;abetlen/llama-cpp-python&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Club 3090 updates multi-engine LLM serving with new model configs</title><link>https://shoubhikbanerjee.github.io/blog/p/club-3090-updates-multi-engine-llm-serving-with-new-model-configs/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/club-3090-updates-multi-engine-llm-serving-with-new-model-configs/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/10742901?v=4" alt="Featured image of post Club 3090 updates multi-engine LLM serving with new model configs" /&gt;&lt;h1 id="club-3090-updates-multi-engine-llm-serving-with-new-model-configs"&gt;Club 3090 updates multi-engine LLM serving with new model configs
+&lt;/h1&gt;&lt;p&gt;The Club 3090 project has updated its community recipes for serving large language models on NVIDIA GPUs, expanding support for new model configurations and inference engines. This update introduces specific setups for Qwen and Gemma models while maintaining a model-agnostic approach across various hardware classes.&lt;/p&gt;
+&lt;p&gt;#LocalLLM #Inference #NvidiaGPU #vLLM #Docker&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/noonghunna/club-3090" target="_blank" rel="noopener"
+&gt;noonghunna/club-3090&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>MLX-Serve enables local AI on Macs and iPhones with OpenAI compatibility</title><link>https://shoubhikbanerjee.github.io/blog/p/mlx-serve-enables-local-ai-on-macs-and-iphones-with-openai-compatibility/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/mlx-serve-enables-local-ai-on-macs-and-iphones-with-openai-compatibility/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/3418467?v=4" alt="Featured image of post MLX-Serve enables local AI on Macs and iPhones with OpenAI compatibility" /&gt;&lt;h1 id="mlx-serve-enables-local-ai-on-macs-and-iphones-with-openai-compatibility"&gt;MLX-Serve enables local AI on Macs and iPhones with OpenAI compatibility
+&lt;/h1&gt;&lt;p&gt;MLX-Serve is a native application and local server for macOS that allows users to run open models locally for chat, coding agents, image generation, video, music, speech, and 3D tasks. It speaks the OpenAI, Anthropic, and Ollama APIs, runs offline, requires no Python or account, and is MIT licensed.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;: Requires macOS 26.2 or later on Apple Silicon. It includes a native app and a local server listening on &lt;code&gt;http://localhost:11234&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;iPhone&lt;/strong&gt;: An extension called MLX-Serve puts the engine on iPhone, supporting A17 Pro-class devices or newer running iOS 26.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;: Release downloads are available for NVIDIA GPUs, supporting x64 for RTX 20 to 50 cards, and arm64 for DGX Spark, GH200, and Jetson Thor.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Windows&lt;/strong&gt;: A script is provided to build it on Windows systems with NVIDIA cards.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Licensing&lt;/strong&gt;: The project is MIT licensed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The tool provides a unified local endpoint that supports multiple API standards simultaneously. This allows users to connect existing OpenAI, Anthropic, or Ollama clients to local models without cloud dependencies.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;h3 id="api-and-model-support"&gt;API and Model Support
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Supports OpenAI chat, completions, and Responses; Anthropic Messages; and Ollama APIs.&lt;/li&gt;
+&lt;li&gt;Features include streaming, tool calls, JSON schemas, vision, and reasoning.&lt;/li&gt;
+&lt;li&gt;Compatible with any MLX model with a supported architecture and any GGUF format.&lt;/li&gt;
+&lt;li&gt;Specific models supported include GLM-5.3-Flash and DeepSeek-V4.1-Flash (runnable on a 128 GB Mac by reading experts from the SSD).&lt;/li&gt;
+&lt;li&gt;Generative models available in the app or over HTTP include FLUX.2, Qwen-Image, Krea, MOSS-Image, LTX-Video, MiniMax-H3, ACE-Step, YuE2, Qwen3-TTS with voice cloning, and Hunyuan3D.&lt;/li&gt;
+&lt;li&gt;Speech-to-text is supported in 30 languages with word timings and speaker identification.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="performance-and-hardware"&gt;Performance and Hardware
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Mac Clustering&lt;/strong&gt;: Two Macs connected via a Thunderbolt 5 cable can run one model together; Macs on a network can also use each other&amp;rsquo;s models.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Speed Improvements&lt;/strong&gt;: On an M4 Max, models decode 10% to 51% faster in v26.11.1 compared to v26.8.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Integration&lt;/strong&gt;: &lt;code&gt;mlx-serve launch claude&lt;/code&gt; starts Claude Code against the local Mac, configured with the model&amp;rsquo;s actual context window.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Updates&lt;/strong&gt;: The application updates itself automatically and suggests models that fit the specific Mac.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The server provides a built-in web console accessible by opening the local address in a browser. It is designed to run offline, removing the need for cloud accounts or Python environments.&lt;/p&gt;
+&lt;p&gt;#MLX-Serve #LocalLLM #AppleSilicon #OpenAI #Mac&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/hekmon/comfyui-openai-api" target="_blank" rel="noopener"
+&gt;hekmon/comfyui-openai-api&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/ddalcu/mlx-serve" target="_blank" rel="noopener"
+&gt;ddalcu/mlx-serve&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Qwen 3.8 27B Runs Locally on a Laptop, Interpreting Model Weights</title><link>https://shoubhikbanerjee.github.io/blog/p/qwen-3-8-27b-runs-locally-on-a-laptop-interpreting-model-weights/</link><pubDate>Thu, 05 Nov 2026 22:04:09 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/qwen-3-8-27b-runs-locally-on-a-laptop-interpreting-model-weights/</guid><description>&lt;h1 id="qwen-38-27b-runs-locally-on-a-laptop-interpreting-model-weights"&gt;Qwen 3.8 27B Runs Locally on a Laptop, Interpreting Model Weights
+&lt;/h1&gt;&lt;p&gt;A new update shows that the Qwen 3.8 27B large language model can be run on a typical laptop and is capable of interpreting its own model weights.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;On 3 November 2026, the author reported that Qwen 3.8 27B was successfully executed on a laptop.&lt;/li&gt;
+&lt;li&gt;The model was able to interpret its own weights during this local inference.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The demonstration involved loading the 27‑billion‑parameter Qwen 3.8 model on consumer‑grade hardware.&lt;/li&gt;
+&lt;li&gt;Weight interpretation functionality was verified as part of the run.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Model&lt;/strong&gt;: Qwen 3.8 27B&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hardware&lt;/strong&gt;: Laptop (specific specs not disclosed)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Capability&lt;/strong&gt;: Local execution with weight interpretation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The observation was made on 3 November 2026; no formal release notes or distribution details are provided in the evidence.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Demonstrates that models of this size can be operated without large‑scale server infrastructure.&lt;/li&gt;
+&lt;li&gt;Shows progress in making high‑capacity LLMs more accessible for on‑device experimentation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Qwen #LocalLLM #ModelWeights&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/4/datasette-llm/" target="_blank" rel="noopener"
+&gt;Release: datasette-llm 0.1a10&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>🚀 Devstral-Small-2505: The Open-Source Lightweight Coding Agent That Outperforms GPT-4.1 Mini</title><link>https://shoubhikbanerjee.github.io/blog/p/devstral-small-2505-the-open-source-lightweight-coding-agent-that-outperforms-gpt-4.1-mini/</link><pubDate>Thu, 29 May 2025 19:03:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/devstral-small-2505-the-open-source-lightweight-coding-agent-that-outperforms-gpt-4.1-mini/</guid><description>&lt;img src="https://huggingface.co/mistralai/Devstral-Small-2505/resolve/main/assets/swe_bench.png" alt="Featured image of post 🚀 Devstral-Small-2505: The Open-Source Lightweight Coding Agent That Outperforms GPT-4.1 Mini" /&gt;&lt;h1 id="-devstral-small-2505-the-open-source-lightweight-coding-agent-that-outperforms-gpt-41-mini"&gt;🚀 Devstral-Small-2505: The Open-Source Lightweight Coding Agent That Outperforms GPT-4.1 Mini
+&lt;/h1&gt;&lt;p&gt;&lt;strong&gt;Summary:&lt;/strong&gt; Discover Mistral AI and All Hands AI&amp;rsquo;s groundbreaking collaborative creation - Devstral-Small-2505. This compact 24B parameter model runs locally on consumer hardware yet crushes SWE-Bench benchmarks with 46.8% verified score, making it the #1 open-source model for software engineering tasks. Learn how to deploy and use this Apache 2.0 licensed coding assistant with multiple deployment options.&lt;/p&gt;
+&lt;h2 id="-meet-devstral-a-new-champion-in-agentic-coding"&gt;🤖 Meet Devstral: A New Champion in Agentic Coding
+&lt;/h2&gt;&lt;p&gt;The software development landscape has just shifted dramatically with the release of Devstral-Small-2505, a revolutionary lightweight model that punches far above its weight class. As a collaboration between Mistral AI and All Hands AI, this specialized model represents a significant milestone in accessible, powerful coding assistance.&lt;/p&gt;
+&lt;p&gt;What makes Devstral particularly exciting is its focus on 𝗮𝗴𝗲𝗻𝘁𝗶𝗰 𝗰𝗼𝗱𝗶𝗻𝗴 - the ability to actively explore codebases, edit multiple files simultaneously, and power sophisticated software engineering workflows. Unlike general-purpose LLMs, Devstral was specifically fine-tuned from Mistral-Small-3.1 with software engineering tasks in mind.&lt;/p&gt;
+&lt;p&gt;The results speak for themselves: Devstral achieves a remarkable 46.8% score on SWE-Bench Verified, outperforming the previous open-source state-of-the-art by 6%. More impressively, it beats GPT-4.1-mini by a massive margin (46.8% vs 23.6%) and even edges out Claude 3.5 Haiku (40.6%).&lt;/p&gt;
+&lt;h2 id="-small-size-big-capabilities"&gt;💻 Small Size, Big Capabilities
+&lt;/h2&gt;&lt;p&gt;Perhaps the most compelling aspect of Devstral is its accessibility. With just 24 billion parameters, you can run this model locally on:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A single RTX 4090&lt;/li&gt;
+&lt;li&gt;A Mac with 32GB RAM&lt;/li&gt;
+&lt;li&gt;Other consumer-grade hardware&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This lightweight profile doesn&amp;rsquo;t come at the expense of capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;🔍 &lt;strong&gt;Massive Context Window&lt;/strong&gt;: 128k tokens let Devstral understand large codebases&lt;/li&gt;
+&lt;li&gt;🔤 &lt;strong&gt;Advanced Tokenizer&lt;/strong&gt;: Tekken tokenizer with 131k vocabulary for efficient code representation&lt;/li&gt;
+&lt;li&gt;📜 &lt;strong&gt;Apache 2.0 License&lt;/strong&gt;: Full commercial and non-commercial use permissions&lt;/li&gt;
+&lt;li&gt;🛠️ &lt;strong&gt;Tool Usage&lt;/strong&gt;: Built specifically to excel at using software tools for exploration and modification&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The removal of the vision encoder from the base Mistral-Small-3.1 model focuses Devstral entirely on text-based software engineering tasks, resulting in more efficient performance for its intended purpose.&lt;/p&gt;
+&lt;h2 id="-getting-started-with-devstral"&gt;🔧 Getting Started with Devstral
+&lt;/h2&gt;&lt;p&gt;There are several ways to use Devstral in your development workflow. Let&amp;rsquo;s explore the most accessible approaches.&lt;/p&gt;
+&lt;h3 id="𝗕𝗲𝘀𝘁-𝗢𝗽𝘁𝗶𝗼𝗻-𝗢𝗽𝗲𝗻𝗛𝗮𝗻𝗱𝘀-𝗦𝗰𝗮𝗳𝗳𝗼𝗹𝗱"&gt;𝗕𝗲𝘀𝘁 𝗢𝗽𝘁𝗶𝗼𝗻: 𝗢𝗽𝗲𝗻𝗛𝗮𝗻𝗱𝘀 𝗦𝗰𝗮𝗳𝗳𝗼𝗹𝗱
+&lt;/h3&gt;&lt;p&gt;For the optimal experience with Devstral, the OpenHands scaffold is recommended. You can use it through Mistral&amp;rsquo;s API or by running it locally.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Using Mistral&amp;rsquo;s API&lt;/strong&gt;:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Create a Mistral account and obtain an API key&lt;/li&gt;
+&lt;li&gt;Set up OpenHands through a Docker container:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-gdscript3" data-lang="gdscript3"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;export&lt;/span&gt; &lt;span class="n"&gt;MISTRAL_API_KEY&lt;/span&gt;&lt;span class="o"&gt;=&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;MY_KEY&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;docker&lt;/span&gt; &lt;span class="n"&gt;pull&lt;/span&gt; &lt;span class="n"&gt;docker&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;all&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;hands&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;dev&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;all&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;hands&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;ai&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;runtime&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="mf"&gt;0.39&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;nikolaik&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Additional setup commands...&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Running Locally&lt;/strong&gt;:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Launch a vLLM server:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-gdscript3" data-lang="gdscript3"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;vllm&lt;/span&gt; &lt;span class="n"&gt;serve&lt;/span&gt; &lt;span class="n"&gt;mistralai&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;Devstral&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;Small&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mi"&gt;2505&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;tokenizer_mode&lt;/span&gt; &lt;span class="n"&gt;mistral&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;config_format&lt;/span&gt; &lt;span class="n"&gt;mistral&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;load_format&lt;/span&gt; &lt;span class="n"&gt;mistral&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="k"&gt;tool&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;call&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;parser&lt;/span&gt; &lt;span class="n"&gt;mistral&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;enable&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;auto&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="k"&gt;tool&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;choice&lt;/span&gt; &lt;span class="o"&gt;--&lt;/span&gt;&lt;span class="n"&gt;tensor&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;parallel&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;size&lt;/span&gt; &lt;span class="mi"&gt;2&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="2"&gt;
+&lt;li&gt;Set up OpenHands Docker container&lt;/li&gt;
+&lt;li&gt;Connect via localhost:3000 and configure with your server URL&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;📸 &lt;em&gt;See the code examples in the original documentation for exact Docker commands and configuration.&lt;/em&gt;&lt;/p&gt;
+&lt;h3 id="𝗔𝗹𝘁𝗲𝗿𝗻𝗮𝘁𝗶𝘃𝗲-𝗗𝗲𝗽𝗹𝗼𝘆𝗺𝗲𝗻𝘁-𝗢𝗽𝘁𝗶𝗼𝗻𝘀"&gt;𝗔𝗹𝘁𝗲𝗿𝗻𝗮𝘁𝗶𝘃𝗲 𝗗𝗲𝗽𝗹𝗼𝘆𝗺𝗲𝗻𝘁 𝗢𝗽𝘁𝗶𝗼𝗻𝘀
+&lt;/h3&gt;&lt;p&gt;If OpenHands isn&amp;rsquo;t your preferred workflow, several other deployment options are available:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;vLLM&lt;/strong&gt;: Recommended for production-ready inference pipelines&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;mistral-inference&lt;/strong&gt;: Best for quick &amp;ldquo;vibe checks&amp;rdquo; and experimentation&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Transformers Library&lt;/strong&gt;: For custom Python integration&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LM Studio&lt;/strong&gt;: For a GUI-based local deployment&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;llama.cpp&lt;/strong&gt;: For optimized CPU inference&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ollama&lt;/strong&gt;: For simplified deployment with &lt;code&gt;ollama run devstral&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Each integration method provides different trade-offs between ease of setup, performance, and customization options.&lt;/p&gt;
+&lt;h2 id="-practical-example-building-a-todo-app"&gt;🏆 Practical Example: Building a Todo App
+&lt;/h2&gt;&lt;p&gt;Let&amp;rsquo;s see Devstral in action with a practical example - building a Todo list application from scratch.&lt;/p&gt;
+&lt;p&gt;When prompted to build a Todo app with specific requirements (FastAPI backend, React frontend, SQLite database), Devstral can:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Generate the complete application architecture&lt;/li&gt;
+&lt;li&gt;Create backend API endpoints with proper data models&lt;/li&gt;
+&lt;li&gt;Implement the React frontend components&lt;/li&gt;
+&lt;li&gt;Set up database connections and migrations&lt;/li&gt;
+&lt;li&gt;Provide deployment instructions&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The remarkable aspect is how Devstral can handle multi-file projects coherently, understanding the relationships between different components and maintaining consistency across the codebase.&lt;/p&gt;
+&lt;p&gt;Once the initial app is generated, you can iterate on it through natural language requests:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&amp;ldquo;Add checkbox UI elements instead of click-to-mark&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;&amp;ldquo;Implement filtering by task status&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;&amp;ldquo;Add task editing functionality&amp;rdquo;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;📸 &lt;em&gt;See the Todo app example in action through the OpenHands scaffold.&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id="-real-world-use-case-test-coverage-analysis"&gt;🧠 Real-World Use Case: Test Coverage Analysis
+&lt;/h2&gt;&lt;p&gt;Another impressive demonstration of Devstral&amp;rsquo;s capabilities is its ability to analyze test coverage in existing codebases.&lt;/p&gt;
+&lt;p&gt;In the example provided, Devstral was connected to the mistral-common repository and instructed to check test coverage and create visualizations. The agent:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Browsed the codebase to understand test configuration&lt;/li&gt;
+&lt;li&gt;Set up testing dependencies&lt;/li&gt;
+&lt;li&gt;Launched coverage tests&lt;/li&gt;
+&lt;li&gt;Wrote code to visualize the results&lt;/li&gt;
+&lt;li&gt;Generated multiple plot types showing coverage metrics&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This type of analysis typically requires significant domain knowledge and coding skill, yet Devstral handled it smoothly through natural language instructions.&lt;/p&gt;
+&lt;h2 id="-why-devstral-matters"&gt;🚀 Why Devstral Matters
+&lt;/h2&gt;&lt;p&gt;What makes Devstral truly groundbreaking is how it democratizes access to elite AI coding assistance. While models like GPT-4 and Claude 3.5 Opus offer impressive capabilities, they remain accessible only through APIs with usage costs and potential privacy concerns.&lt;/p&gt;
+&lt;p&gt;Devstral brings competitive performance to local environments with its Apache 2.0 license, making advanced coding assistance available to individual developers, small teams, and organizations with limited resources.&lt;/p&gt;
+&lt;p&gt;The gap between Devstral&amp;rsquo;s 46.8% SWE-Bench score and GPT-4.1-mini&amp;rsquo;s 23.6% demonstrates that open-source models can not just compete with but significantly outperform some commercial offerings.&lt;/p&gt;
+&lt;p&gt;As software development continues to grow in complexity, tools like Devstral will play an increasingly vital role in boosting developer productivity, reducing barriers to entry, and democratizing access to AI assistance.&lt;/p&gt;
+&lt;p&gt;What coding challenges will you tackle with Devstral?&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Credits: Originally posted here: &lt;a class="link" href="https://huggingface.co/mistralai/Devstral-Small-2505" target="_blank" rel="noopener"
+&gt;https://huggingface.co/mistralai/Devstral-Small-2505&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;#DevstralAI #CodingAssistant #LocalLLM #MistralAI #OpenSourceAI #SoftwareDevelopment #AIAgent #DeveloperTools #TechInnovation&lt;/p&gt;</description></item></channel></rss>

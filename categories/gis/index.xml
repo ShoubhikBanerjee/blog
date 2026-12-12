@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GIS on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/gis/</link><description>Recent content in GIS on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 03 Dec 2026 22:10:54 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/gis/index.xml" rel="self" type="application/rss+xml"/><item><title>Django4shell: GeoDjango RasterField Vulnerability Fixed in 6.1.4, 6.0.11, 5.2.20</title><link>https://shoubhikbanerjee.github.io/blog/p/django4shell-geodjango-rasterfield-vulnerability-fixed-in-6-1-4-6-0-11-5-2-20/</link><pubDate>Thu, 03 Dec 2026 22:10:54 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/django4shell-geodjango-rasterfield-vulnerability-fixed-in-6-1-4-6-0-11-5-2-20/</guid><description>&lt;img src="https://res.cloudinary.com/snyk/image/upload/v1676482568/blog-feature-pypi-spoof.jpg" alt="Featured image of post Django4shell: GeoDjango RasterField Vulnerability Fixed in 6.1.4, 6.0.11, 5.2.20" /&gt;&lt;h1 id="django4shell-geodjango-rasterfield-vulnerability-fixed-in-614-6011-5220"&gt;Django4shell: GeoDjango RasterField Vulnerability Fixed in 6.1.4, 6.0.11, 5.2.20
+&lt;/h1&gt;&lt;p&gt;A critical file‑path control vulnerability, dubbed Django4shell, was discovered in Django&amp;rsquo;s GeoDjango RasterField and patched in the 2026 December releases.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The most significant vulnerability is CVE‑2026‑124827, reported by Mohammed Fathy of Robusta Technology Group and named Django4shell.&lt;/li&gt;
+&lt;li&gt;It affects applications that use GeoDjango (django.contrib.gis) with a model that has a RasterField.&lt;/li&gt;
+&lt;li&gt;A signed‑in user who can submit data to a form exposing that field can cause the server to write a file to a path they choose, potentially leading to remote code execution.&lt;/li&gt;
+&lt;li&gt;Snyk rates the vulnerability High, with a CVSS 4.0 score of 8.7 and CVSS 3.1 score of 8.8.&lt;/li&gt;
+&lt;li&gt;Exploitation requires staff‑level access; no exploitation has been reported.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The RasterField accepts a raster data definition as a Python dict or a JSON string.&lt;/li&gt;
+&lt;li&gt;Before the fix, Django passed the definition&amp;rsquo;s name parameter to GDAL without restricting which raster driver GDAL used.&lt;/li&gt;
+&lt;li&gt;With GDAL&amp;rsquo;s in‑memory driver, name is only a label; with a file‑backed driver such as EHdr, GDAL writes the raster to the path in name.&lt;/li&gt;
+&lt;li&gt;An attacker who controls the definition therefore controls where the file lands and what it contains.&lt;/li&gt;
+&lt;li&gt;The write occurs as soon as the value is assigned to the field, including during form validation.&lt;/li&gt;
+&lt;li&gt;Django never needs to write to the database or call model.save() for the file to appear on disk.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Item&lt;/th&gt;
+&lt;th&gt;Detail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CVE&lt;/td&gt;
+&lt;td&gt;CVE‑2026‑124827&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Severity&lt;/td&gt;
+&lt;td&gt;High&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CVSS 4.0&lt;/td&gt;
+&lt;td&gt;8.7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CVSS 3.1&lt;/td&gt;
+&lt;td&gt;8.8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;CWE&lt;/td&gt;
+&lt;td&gt;CWE‑73: External Control of File Name or Path&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;The vulnerability is CWE‑73.&lt;/li&gt;
+&lt;li&gt;Django4shell is a file‑path control weakness in django.contrib.gis.db.models.RasterField.&lt;/li&gt;
+&lt;li&gt;Each release closed one route by which untrusted raster input reached GDAL.&lt;/li&gt;
+&lt;li&gt;The August and October fixes guarded the spatial lookup path; neither guarded the model field itself.&lt;/li&gt;
+&lt;li&gt;Every release before 5.2.20, 6.0.11 and 6.1.4 is vulnerable, including 5.2.17 and 6.0.8, the versions that fixed the August issue.&lt;/li&gt;
+&lt;li&gt;EHdr ships in standard GDAL builds on every major platform and package manager, so nearly every GeoDjango deployment meets this condition.&lt;/li&gt;
+&lt;li&gt;RasterField falls back to Django&amp;rsquo;s CharField form field, registering the model in the admin exposes it by default.&lt;/li&gt;
+&lt;li&gt;In most deployments, an attacker must hold a staff or admin account to submit that form.&lt;/li&gt;
+&lt;li&gt;The Django process must be able to write to a directory that Python later loads code from, such as the project root or site‑packages.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;If you run GeoDjango with a RasterField, update to 6.1.4, 6.0.11 or 5.2.20 and redeploy.&lt;/li&gt;
+&lt;li&gt;Vulnerable versions: 5.2 before 5.2.20, 6.0 before 6.0.11, 6.1 before 6.1.4.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The attacker submits a raster definition as JSON that names a file‑writing driver and sets name to a path outside the media directory, typically with ../ traversal.&lt;/li&gt;
+&lt;li&gt;Django assigns the value while cleaning the form, and GDAL creates the file at that path with content the attacker chose.&lt;/li&gt;
+&lt;li&gt;This happens before any database write.&lt;/li&gt;
+&lt;li&gt;The attacker targets a file that Python runs automatically, such as sitecustomize.py in a directory on sys.path or a .pth file in site‑packages.&lt;/li&gt;
+&lt;li&gt;These execute when the interpreter starts; the next time a Python process starts, the code runs with the privileges of the web server&amp;rsquo;s OS user.&lt;/li&gt;
+&lt;li&gt;A worker restart or fork, a development server reload, a manage.py command or a scheduled job is enough.&lt;/li&gt;
+&lt;li&gt;According to the researcher, the same write can drop web shells into static directories or overwrite application source and configuration files.&lt;/li&gt;
+&lt;li&gt;Once code runs with the web server&amp;rsquo;s privileges, an attacker can read secrets and environment variables, modify data and pivot into the host or network.&lt;/li&gt;
+&lt;li&gt;The LiteLLM supply chain compromise earlier this year used a .pth file the same way.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Django #GeoDjango #Cybersecurity #GDAL #Vulnerability&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://snyk.io/blog/django4shell-cve-2026-124827-geodjango-rasterfield/" target="_blank" rel="noopener"
+&gt;Django4shell: Why GeoDjango Apps Need an Update | Snyk&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

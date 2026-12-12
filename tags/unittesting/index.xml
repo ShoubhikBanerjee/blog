@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>UnitTesting on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/unittesting/</link><description>Recent content in UnitTesting on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 11 Dec 2026 22:18:39 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/unittesting/index.xml" rel="self" type="application/rss+xml"/><item><title>Testing AI-Refactored NVIDIA OptiX Code with MockOptix</title><link>https://shoubhikbanerjee.github.io/blog/p/testing-ai-refactored-nvidia-optix-code-with-mockoptix/</link><pubDate>Fri, 11 Dec 2026 22:18:39 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/testing-ai-refactored-nvidia-optix-code-with-mockoptix/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/As-Nocturne-3840-2160-660x370.jpg" alt="Featured image of post Testing AI-Refactored NVIDIA OptiX Code with MockOptix" /&gt;&lt;h1 id="testing-ai-refactored-nvidia-optix-code-with-mockoptix"&gt;Testing AI-Refactored NVIDIA OptiX Code with MockOptix
+&lt;/h1&gt;&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;AI coding agents can quickly refactor NVIDIA OptiX applications or add new features, but changes to API calls or complex structures can remain hidden until GPU work begins. The NVIDIA OptiX Toolkit provides MockOptix, a tool that uses strict Google Mock-based tests and readable matchers to turn an application&amp;rsquo;s interactions with the OptiX API into readable test code. This approach allows developers to use MockOptix to test AI-assisted changes across three specific workflows: characterizing existing API interactions before refactoring, developing new features using the red/green/refactor test-driven development (TDD) cycle, and systematically injecting errors at each OptiX API call to exercise overlooked failure-handling paths in production host code.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The OptiX API loads dynamically from a shared library into a table of function pointers, while the header &lt;code&gt;&amp;lt;optix_stubs.h&amp;gt;&lt;/code&gt; provides inline global API functions that delegate to this table. This indirection allows a test harness to intercept calls from code that uses OptiX. The testing library&amp;rsquo;s &lt;code&gt;&amp;lt;OptiXToolkit/Testing/MockOptix.h&amp;gt;&lt;/code&gt; uses Google Mock to implement the OptiX API; instantiating MockOptix populates the global function table with delegates to its mock methods. These methods drop the redundant &lt;code&gt;optix&lt;/code&gt; prefix, so &lt;code&gt;optixModuleCreate&lt;/code&gt; becomes &lt;code&gt;MockOptix::moduleCreate&lt;/code&gt;. Production code still calls the ordinary API, while a unit test observes and controls every call without executing that OptiX operation on the GPU.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Unit tests do not replace GPU integration tests, but they quickly check that host code calls OptiX with expected arguments and handles results, catching simple mistakes before integration testing. The testable boundary ensures that if the system under test makes expected calls with matching arguments, the test passes. While Google Mock objects are &amp;ldquo;naggy&amp;rdquo; by default, producing warnings for uninteresting calls, instantiating &lt;code&gt;StrictMockOptix&lt;/code&gt; makes uninteresting calls fail the test. Unsatisfied expectations and unexpected calls already fail the test, and a strict mock catches unexpected follow-on calls.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Workflow&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Purpose&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Characterization Tests&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Record observed OptiX API interactions to identify changes and alert the agent during refactoring.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;TDD (Red/Green/Refactor)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Express intended OptiX interactions as strict mock expectations to guard new feature development.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Error Injection&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Simulate specific OptiX API call failures to verify error propagation, resource cleanup, and recovery.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Developers configure mock methods using the &lt;code&gt;EXPECT_CALL&lt;/code&gt; macro to set expected call counts and arguments, with the implicit call count being 1 and the implicit return value being zero (&lt;code&gt;OPTIX_SUCCESS&lt;/code&gt;). Matchers like &lt;code&gt;NotNull()&lt;/code&gt; make tests readable, though OptiX inputs can become complex, as seen in &lt;code&gt;optixAccelBuild&lt;/code&gt; which takes pointers to build options and input structures. By having agents create one focused test per failure point, rare errors become as easily simulated as success, ensuring that coding agents preserve failure paths while implementing or refactoring features.&lt;/p&gt;
+&lt;p&gt;#NVIDIA #MockOptix #OptiX #UnitTesting #AICoding&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/" target="_blank" rel="noopener"
+&gt;Develop NVIDIA OptiX Applications Faster with MockOptix | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

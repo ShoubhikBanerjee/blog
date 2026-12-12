@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Application Security on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/application-security/</link><description>Recent content in Application Security on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 08 Dec 2026 22:07:57 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/application-security/index.xml" rel="self" type="application/rss+xml"/><item><title>Secret scanners send live credentials to wrong providers due to overlap</title><link>https://shoubhikbanerjee.github.io/blog/p/secret-scanners-send-live-credentials-to-wrong-providers-due-to-overlap/</link><pubDate>Tue, 08 Dec 2026 22:07:57 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/secret-scanners-send-live-credentials-to-wrong-providers-due-to-overlap/</guid><description>&lt;img src="https://res.cloudinary.com/snyk/image/upload/v1785790842/blog-feature-snyk-secrets_aazgdq.png" alt="Featured image of post Secret scanners send live credentials to wrong providers due to overlap" /&gt;&lt;h1 id="secret-scanners-send-live-credentials-to-wrong-providers-due-to-overlap"&gt;Secret scanners send live credentials to wrong providers due to overlap
+&lt;/h1&gt;&lt;p&gt;Researchers committed a working API key from a third-party email provider to a private repository monitored by a widely used commercial secret scanner. The scanner identified the key as a Snyk credential and sent it to Snyk&amp;rsquo;s API to check whether it was live. Because that endpoint belongs to the researchers, they observed the request arriving. This incident highlights a security flaw where secret scanners may send real credentials to unauthorized endpoints outside the user&amp;rsquo;s environment.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The research confirmed that two widely used secret scanners sent live credentials to the wrong provider during real scans. This occurred because overlapping key formats caused the scanners to misidentify the issuing provider. The findings were reported to affected vendors in April 2026, following a standard 90-day disclosure window that has now closed without a response. Snyk Secrets, which combines proprietary ML classification, entropy analysis, and regex to find leaked credentials, runs from the IDE through CI to catch secrets before they land in codebases.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The scanner identifies the provider that issued the secret and calls that provider’s API with the credential to validate it. If the call succeeds, the key is considered live and the finding jumps to the top of the triage queue. However, this process is only safe if the scanner correctly identifies the provider. Many providers issue keys in similar formats, leading to overlapping patterns. When two patterns match the same string, the scanner must pick one, and an incorrect pick sends the key to the wrong company’s validation endpoint. Security engineers define this as a confused deputy problem, where a trusted tool hands a credential to a party the user never authorized.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Misidentification of Providers&lt;/strong&gt;: The scanner classified a key from a third-party email provider as a Snyk credential because Snyk’s own API keys share a format with that provider&amp;rsquo;s keys.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Validation Limitations&lt;/strong&gt;: Snyk Secrets does not validate detected secrets today, a deliberate decision. A scanner can only validate key types it maintains a provider check for, which is a subset of secret types in a typical codebase.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safeguard Failures&lt;/strong&gt;: In one case, a safeguard designed to catch overlapping matches compared the wrong values, sending one provider&amp;rsquo;s live credentials to an unrelated provider&amp;rsquo;s servers. In another case, the safeguard stopped one of two conflicting providers from receiving the key, but which provider it blocked changed from run to run on the same file.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Detector Logic&lt;/strong&gt;: Comparing a published detector catalog against Snyk’s collection of API key patterns revealed multiple validation-enabled detectors overlap across providers. Only part of each tool’s detector logic is visible from the outside, so the actual number of overlaps is likely higher.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Proof of Concept&lt;/strong&gt;: In a controlled test that was never merged into any scanner, researchers wrote a detector that matched a credential in two parts. Each part passed the overlap check on its own, but the receiving endpoint reassembled the full key. A failed validation result offers no protection because the endpoint already has the credential by the time it rejects the request.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Handling&lt;/strong&gt;: To avoid collecting anyone else’s credentials, the researchers’ endpoint logged only that a request had arrived carrying the test key’s prefix; the key itself was never stored.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;A first scan across a few hundred repositories usually returns more findings than a team can triage in a week, making it essential to know which keys still work to sort them. However, the process of checking whether a key works requires sending a real credential to an endpoint outside the user&amp;rsquo;s environment. This exposes organizations to the risk of credentials being sent to untrusted or incorrect parties, undermining the security benefits of secret scanning tools.&lt;/p&gt;
+&lt;p&gt;#SecretScanning #APIKeys #Cybersecurity #Snyk #ConfusedDeputy #DevSecOps&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://snyk.io/blog/secret-validation-credential-leak/" target="_blank" rel="noopener"
+&gt;Why Secret Scanner Validation Can Leak Your API Keys | Snyk&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>OpenAI Releases Codex Security for Vulnerability Detection and Remediation</title><link>https://shoubhikbanerjee.github.io/blog/p/openai-releases-codex-security-for-vulnerability-detection-and-remediation/</link><pubDate>Sun, 22 Nov 2026 22:08:30 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/openai-releases-codex-security-for-vulnerability-detection-and-remediation/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/14957082?v=4" alt="Featured image of post OpenAI Releases Codex Security for Vulnerability Detection and Remediation" /&gt;&lt;h1 id="openai-releases-codex-security-for-vulnerability-detection-and-remediation"&gt;OpenAI Releases Codex Security for Vulnerability Detection and Remediation
+&lt;/h1&gt;&lt;p&gt;OpenAI has released Codex Security, a toolset for finding, investigating, and fixing vulnerabilities in code. It provides security workflows accessible in Codex, a command-line interface, and a TypeScript SDK for automation.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Codex Security helps developers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Scan repositories, selected paths, or Git changes&lt;/li&gt;
+&lt;li&gt;Validate candidate findings, generate patches, and verify existing fixes&lt;/li&gt;
+&lt;li&gt;Draft &lt;code&gt;SECURITY.md&lt;/code&gt; policies and save threat models for later review&lt;/li&gt;
+&lt;li&gt;Browse saved scans and findings, identify duplicates, assess severity against custom rubrics, and suggest owners from source and Git history&lt;/li&gt;
+&lt;li&gt;Preview third-party scanner findings, save them locally, or publish supported reports to Codex Security Cloud&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;h3 id="scan-types"&gt;Scan Types
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Standard scans&lt;/strong&gt; investigate code for vulnerabilities&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Deep scans&lt;/strong&gt; repeat Standard scans and return deduplicated findings&lt;/li&gt;
+&lt;li&gt;Scans use existing root and component &lt;code&gt;SECURITY.md&lt;/code&gt; guidance&lt;/li&gt;
+&lt;li&gt;A completed scan saves a report and findings&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="post-scan-actions"&gt;Post-Scan Actions
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Read the report for source evidence and exclusions&lt;/li&gt;
+&lt;li&gt;Request a patch or ask Codex to verify an existing fix&lt;/li&gt;
+&lt;li&gt;Track findings in Linear, Jira, or GitHub&lt;/li&gt;
+&lt;li&gt;Export results as SARIF, JSON, or CSV&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;h3 id="installation--requirements"&gt;Installation &amp;amp; Requirements
+&lt;/h3&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Component&lt;/th&gt;
+&lt;th&gt;Requirement&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Node.js&lt;/td&gt;
+&lt;td&gt;22.13.0+ within 22.x, or 24.x, or 26.x&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Python&lt;/td&gt;
+&lt;td&gt;3.10+ (Python 3.10 also requires &lt;code&gt;tomli&lt;/code&gt;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="cli-usage"&gt;CLI Usage
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;cs&lt;/code&gt; and &lt;code&gt;codex-security&lt;/code&gt; run the same CLI&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;npx @openai/codex-security&lt;/code&gt; to skip global install or resolve &lt;code&gt;EEXIST&lt;/code&gt; conflicts&lt;/li&gt;
+&lt;li&gt;Run &lt;code&gt;cs scan . --max-time 15&lt;/code&gt; for a 15-minute Standard investigation allowance&lt;/li&gt;
+&lt;li&gt;Use &lt;a class="link" href="sdk/typescript/docs/cli.md#bulk-scans" &gt;bulk scans&lt;/a&gt; for independent repository reviews in one resumable campaign&lt;/li&gt;
+&lt;li&gt;When the scan completes, open the Markdown file at the &lt;strong&gt;REPORT&lt;/strong&gt; path in the terminal&lt;/li&gt;
+&lt;li&gt;Run &lt;code&gt;cs scans show&lt;/code&gt; from the same repository to find its latest completed scan&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="ci-configuration"&gt;CI Configuration
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Set &lt;code&gt;OPENAI_API_KEY&lt;/code&gt; or &lt;code&gt;CODEX_API_KEY&lt;/code&gt; in the scan process&amp;rsquo;s environment&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-integrations--automation"&gt;🔗 Integrations &amp;amp; Automation
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Automate scans across repositories or project components, including in CI and containers&lt;/li&gt;
+&lt;li&gt;Publish completed scans to Codex Security Cloud (optional; local scans work without it)&lt;/li&gt;
+&lt;li&gt;When Codex Security Cloud is available, the Security plugin&amp;rsquo;s &lt;code&gt;$cloud-findings&lt;/code&gt; skill reads findings, reports, recorded assignment and verification, and scan status in Codex desktop or the Codex CLI&lt;/li&gt;
+&lt;li&gt;Linked Git worktrees share scan history and saved findings when they use the same Codex Security state directory&lt;/li&gt;
+&lt;li&gt;Keep &lt;code&gt;CODEX_SECURITY_STATE_DIR&lt;/code&gt; stable to retain shared history and sign-in scope&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-advanced-features--access-programs"&gt;🔐 Advanced Features &amp;amp; Access Programs
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Some cybersecurity requests and protected findings require &lt;a class="link" href="https://chatgpt.com/cyber" target="_blank" rel="noopener"
+&gt;Trusted Access for Cyber&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;For accounts with Daybreak access:
+&lt;ul&gt;
+&lt;li&gt;See &lt;a class="link" href="sdk/typescript/docs/cli.md#daybreak-opt-in" &gt;Daybreak opt-in&lt;/a&gt; for the Codex toggle&lt;/li&gt;
+&lt;li&gt;See &lt;a class="link" href="sdk/typescript/docs/cli.md#select-a-cyber-access-program" &gt;Cyber access programs&lt;/a&gt; to select a program explicitly&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;The &lt;a class="link" href="sdk/typescript/docs/sdk.md" &gt;SDK guide&lt;/a&gt; includes deep-scan configuration, validation, severity classification, owner suggestions, and result handling&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;policy&lt;/code&gt; to draft a new &lt;code&gt;SECURITY.md&lt;/code&gt; or update an existing one&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#OpenAI #CodexSecurity #DevSecOps #VulnerabilityScanning #AItools #CLI&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/openai/codex-security" target="_blank" rel="noopener"
+&gt;openai/codex-security&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

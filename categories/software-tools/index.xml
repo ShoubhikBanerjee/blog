@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Software Tools on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/software-tools/</link><description>Recent content in Software Tools on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 22:12:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/software-tools/index.xml" rel="self" type="application/rss+xml"/><item><title>DeepGym enables sandboxed training of AI policies locally</title><link>https://shoubhikbanerjee.github.io/blog/p/deepgym-enables-sandboxed-training-of-ai-policies-locally/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/deepgym-enables-sandboxed-training-of-ai-policies-locally/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/268364248?v=4" alt="Featured image of post DeepGym enables sandboxed training of AI policies locally" /&gt;&lt;h1 id="deepgym-enables-sandboxed-training-of-ai-policies-locally"&gt;DeepGym enables sandboxed training of AI policies locally
+&lt;/h1&gt;&lt;p&gt;DeepGym, a Python library for teams that build gyms and trace datasets and for researchers who train models on them, runs locally without requiring an account or API key.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides a framework to create “gyms” and trace dataset interactions.&lt;/li&gt;
+&lt;li&gt;Executes each model answer in an isolated sandbox, keeping training data clean.&lt;/li&gt;
+&lt;li&gt;Supports built‑in tasks (e.g., the coin‑change quickstart) for quick scoring.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🛠️ How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Answers are run in a sandbox provider such as Docker, Apple container, Daytona, Modal or E2B.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mode='local'&lt;/code&gt; uses &lt;code&gt;sandbox‑exec&lt;/code&gt; on macOS or &lt;code&gt;bwrap&lt;/code&gt; (bubblewrap) on Linux; without these tools local runs are refused unless &lt;code&gt;DEEPGYM_ALLOW_UNSANDBOXED=1&lt;/code&gt; is set.&lt;/li&gt;
+&lt;li&gt;The verifier contacts the answer only through &lt;code&gt;deepgym_solution&lt;/code&gt; helpers, preventing direct file access.&lt;/li&gt;
+&lt;li&gt;During training, policies are untrusted, so all executions happen inside the chosen sandbox.&lt;/li&gt;
+&lt;li&gt;A mixed‑environment can route completions to different tasks (SWE‑bench Pro, Terminal‑Bench 2.0, built‑ins) behind a single reward function.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Sandbox providers&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Provider&lt;/th&gt;
+&lt;th&gt;Role&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Docker&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Apple container&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Daytona&lt;/td&gt;
+&lt;td&gt;Needed for desktop tasks and network‑required benchmarks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Modal&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;E2B&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Built‑in tasks award a full score of 1.0 only when &lt;strong&gt;every&lt;/strong&gt; case passes; a partially correct answer scores 0.&lt;/li&gt;
+&lt;li&gt;Partial credit is possible when a verifier returns a numeric reward (e.g., an answer returning -1 passes 3 of 25 cases and receives 0.12).&lt;/li&gt;
+&lt;li&gt;The share of passed cases is stored in &lt;code&gt;r.cases&lt;/code&gt; and contributes to metrics.&lt;/li&gt;
+&lt;li&gt;If a sandbox crashes mid‑run, the resulting zero is added to the group baseline, steering the policy away from that answer.&lt;/li&gt;
+&lt;li&gt;Outages that cause infrastructure failures are recorded as “no verdict” so the run is excluded from training.&lt;/li&gt;
+&lt;li&gt;Before training, DeepGym’s QA attacks each environment with reward‑hacking answers (empty or stubbed) and fails the environment if any earn reward.&lt;/li&gt;
+&lt;li&gt;Rewards are forwarded to downstream tools such as verl, TRL, OpenRLHF, Axolotl, or &lt;code&gt;lm‑evaluation‑harness&lt;/code&gt;; episodes are saved as traces with provenance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Runs locally; no external account or API key needed.&lt;/li&gt;
+&lt;li&gt;Linux requires &lt;code&gt;bubblewrap&lt;/code&gt; to be installed.&lt;/li&gt;
+&lt;li&gt;macOS uses &lt;code&gt;sandbox‑exec&lt;/code&gt;; the answer can still read the shell’s environment variables, and DeepGym warns about variables that look like keys.&lt;/li&gt;
+&lt;li&gt;Users start from a template environment that already passes all checks, or they can define a custom environment in code.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#DeepGym #AITraining #Sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/DeepGym/deepgym" target="_blank" rel="noopener"
+&gt;DeepGym/deepgym&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Transcend Releases Penumbra for Browser-Based Stream Encryption and Decryption</title><link>https://shoubhikbanerjee.github.io/blog/p/transcend-releases-penumbra-for-browser-based-stream-encryption-and-decryption/</link><pubDate>Tue, 01 Dec 2026 22:12:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/transcend-releases-penumbra-for-browser-based-stream-encryption-and-decryption/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/29957415?v=4" alt="Featured image of post Transcend Releases Penumbra for Browser-Based Stream Encryption and Decryption" /&gt;&lt;h1 id="transcend-releases-penumbra-for-browser-based-stream-encryption-and-decryption"&gt;Transcend Releases Penumbra for Browser-Based Stream Encryption and Decryption
+&lt;/h1&gt;&lt;p&gt;Transcend has released Penumbra, a library designed to encrypt and decrypt data within the browser using streams on background threads. The tool allows for the efficient decryption of remote resources and provides options to display files in the DOM or download them using conflux.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Penumbra enables developers to handle encryption and decryption tasks without blocking the main thread. Key features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Encrypting and decrypting any data type in the browser.&lt;/li&gt;
+&lt;li&gt;Using streams on background threads for performance.&lt;/li&gt;
+&lt;li&gt;Quick and efficient decryption of remote resources.&lt;/li&gt;
+&lt;li&gt;File management options, including DOM display and downloads via conflux.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;The library utilizes RemoteResource descriptors to specify how resources are requested and handled. These descriptors include several parameters:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Parameter&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;URL&lt;/td&gt;
+&lt;td&gt;The source to fetch the encrypted or unencrypted file from&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;mimetype&lt;/td&gt;
+&lt;td&gt;The mimetype of the resulting file&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;name&lt;/td&gt;
+&lt;td&gt;Underlying file name without the extension&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Encryption params&lt;/td&gt;
+&lt;td&gt;Required parameters if the file is encrypted&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Relative file path&lt;/td&gt;
+&lt;td&gt;Path used for zipping purposes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Fetch options&lt;/td&gt;
+&lt;td&gt;Configuration for the fetch request&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Last modified&lt;/td&gt;
+&lt;td&gt;The date the file was last updated&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Expected file size&lt;/td&gt;
+&lt;td&gt;The anticipated size of the file&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-technical-implementation"&gt;🧩 Technical Implementation
+&lt;/h2&gt;&lt;p&gt;Developers can integrate the library using standard npm commands and imports. The API supports both the retrieval and encryption of files:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;API Functions&lt;/strong&gt;: Use &lt;code&gt;penumbra.get(...resources: RemoteResource[])&lt;/code&gt; to retrieve resources and &lt;code&gt;penumbra.encrypt(options: PenumbraEncryptionOptions, ...files: PenumbraFile[])&lt;/code&gt; to secure files.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Saving&lt;/strong&gt;: Retrieved files can be processed using &lt;code&gt;penumbra.get(...files).then(penumbra.save)&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Event Monitoring&lt;/strong&gt;: Progress can be tracked using the &lt;code&gt;penumbra-progress&lt;/code&gt; and &lt;code&gt;penumbra-complete&lt;/code&gt; event listeners.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration&lt;/strong&gt;: Encryption keys can be provided as a Uint8Array or a base64-encoded string.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Penumbra is available for integration via npm and can be installed with the following command:
+&lt;code&gt;npm install --save @transcend-io/penumbra&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;#Cybersecurity #Encryption #WebDev #JavaScript #Privacy&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/transcend-io/penumbra" target="_blank" rel="noopener"
+&gt;transcend-io/penumbra&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>NVIDIA’s AutoFA Toolkit Enables Systematic Failure Analysis of AI Models</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidias-autofa-toolkit-enables-systematic-failure-analysis-of-ai-models/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidias-autofa-toolkit-enables-systematic-failure-analysis-of-ai-models/</guid><description>&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/dWTfDZquH-ILNmu-ysmu3.png" alt="Featured image of post NVIDIA’s AutoFA Toolkit Enables Systematic Failure Analysis of AI Models" /&gt;&lt;h1 id="nvidias-autofa-toolkit-enables-systematic-failure-analysis-of-ai-models"&gt;NVIDIA’s AutoFA Toolkit Enables Systematic Failure Analysis of AI Models
+&lt;/h1&gt;&lt;p&gt;A new open‑source toolkit called AutoFA lets researchers move past aggregate scores and static taxonomies to understand &lt;em&gt;how&lt;/em&gt; and &lt;em&gt;why&lt;/em&gt; models fail.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Traditional evaluation scores only tell you that a model failed, not the underlying reason.&lt;/li&gt;
+&lt;li&gt;Aggregate metrics hide whether a failure is due to mis‑interpreting an image, exploiting a shortcut, or an incorrect reference answer.&lt;/li&gt;
+&lt;li&gt;Different failure causes require different interventions: better training data, revised reward signals, changes to the evaluation harness, or benchmark corrections.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-autofa-works"&gt;🧩 How AutoFA Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Failure modes&lt;/strong&gt; are defined as recurring patterns of failure across trajectories or benchmarks, not single bad answers.&lt;/li&gt;
+&lt;li&gt;AutoFA builds on a top‑down taxonomy (from Scale AI’s Interaction‑Centric Taxonomy) to classify known failure modes, then expands it with bottom‑up discovery of “unknown unknowns.”&lt;/li&gt;
+&lt;li&gt;An &lt;strong&gt;agentic judge&lt;/strong&gt; assigns each failed attempt a primary cause from the taxonomy and attributes fault to the model, the harness, or the task grader. It cites supporting trace events, abstains when evidence is insufficient, and flags out‑of‑taxonomy failures.&lt;/li&gt;
+&lt;li&gt;A &lt;strong&gt;second review pass&lt;/strong&gt; validates the judge’s classification, allowing confirmation, revision, or withdrawal.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bottom‑up discovery&lt;/strong&gt; runs an auto‑research loop: a coding agent parses traces, hypothesizes new failure mechanisms, and implements reusable Python detectors (often using an LLM‑based classifier). These detectors are then evaluated.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-concrete-failuremode-examples"&gt;📊 Concrete Failure‑Mode Examples
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Chart‑question bias&lt;/strong&gt; – A model correctly reads a chart but, because benchmark conventions assume an answer always exists, it forces a label (e.g., “yellow line”) even when no line stays on top. This mode explains 26 % of BabyVision failures, 21 % of CharXiv, and 12 % of ChartQA Pro. Adding training data with “none” or “cannot tell” answers can target this bias.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Specification‑gap rule&lt;/strong&gt; – An agent (GLM‑5.3, Kimi K3, Qwen 3.8) assumes negative string indices are forbidden for assignment, copying a rule from array handling. The mistaken rule leads the agent to delete its own test and fail hidden tests. This mode accounts for 9‑10 failures per model on the DeepSWE benchmark.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-features"&gt;⚙️ Key Features
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Open‑source and model‑agnostic.&lt;/li&gt;
+&lt;li&gt;Moves from aggregate scores to evidence‑grounded failure taxonomy.&lt;/li&gt;
+&lt;li&gt;Supports both top‑down (predefined) and bottom‑up (discovered) failure categories.&lt;/li&gt;
+&lt;li&gt;Provides an automated loop for hypothesis generation, detector implementation, and evaluation.&lt;/li&gt;
+&lt;li&gt;Encourages concrete interventions: more diverse training data, stricter reward shaping, harness revisions, or benchmark updates.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;AutoFA is released publicly by NVIDIA and can be integrated into existing evaluation pipelines to surface actionable insights from model failures.&lt;/p&gt;
+&lt;p&gt;#AutoFA #FailureAnalysis #AIEvaluation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://huggingface.co/blog/nvidia/autofa" target="_blank" rel="noopener"
+&gt;AutoFA: Towards Targeted AI Improvement&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Stable Diffusion WebUI v3.6.3 Launches as Standalone Windows Runner</title><link>https://shoubhikbanerjee.github.io/blog/p/stable-diffusion-webui-v3-6-3-launches-as-standalone-windows-runner/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/stable-diffusion-webui-v3-6-3-launches-as-standalone-windows-runner/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/357692361?v=4" alt="Featured image of post Stable Diffusion WebUI v3.6.3 Launches as Standalone Windows Runner" /&gt;&lt;h1 id="stable-diffusion-webui-v363-launches-as-standalone-windows-runner"&gt;Stable Diffusion WebUI v3.6.3 Launches as Standalone Windows Runner
+&lt;/h1&gt;&lt;p&gt;Stable Diffusion WebUI has released version 3.6.3 as a standalone, pre-configured distribution for Windows 10 and 11. This release functions as a self-contained local inference runner that bundles CUDA 12.8, Triton, and quantization runtimes, allowing users to launch the application without global Python environment conflicts or manual C++ wheel compilation.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The distribution is designed for low-VRAM efficiency and accelerated processing. Key technical implementations include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GGUF &amp;amp; FP8 Low-VRAM Quantization&lt;/strong&gt;: Optimized memory offloading supports NVIDIA RTX GPUs with 8GB, 12GB, 16GB, and 24GB of memory. Default quantization settings include &lt;code&gt;GGUF_Q4_K_M&lt;/code&gt; and &lt;code&gt;FP8&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FlashAttention-2 &amp;amp; SageAttention&lt;/strong&gt;: Accelerated attention kernels provide up to 2.4x faster generation throughput. The default attention mechanism is &lt;code&gt;sageattention_triton&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Portable Directory Structure&lt;/strong&gt;: Checkpoints, LoRAs, and workflow JSONs are organized within a single portable folder.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dual Server Capability&lt;/strong&gt;: The application launches both an interactive browser studio at &lt;code&gt;127.0.0.1:7860&lt;/code&gt; and an OpenAI-compatible API endpoint.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The release is built for the Windows x64 architecture and includes specific system requirements and bundled dependencies:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Specification&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Release Version&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;v3.6.3 (Stable x64 Build 924289c1)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;OS Support&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Windows 10 (22H2) / Windows 11 (23H2 / 24H2) 64-Bit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Architecture&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;x86_64&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Memory&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;4 GB RAM minimum (8 GB+ recommended)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Dependencies&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Visual C++ Redistributable (vcruntime140.dll bundled)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Bundled Runtimes&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;CUDA 12.8, Triton, FlashAttention-2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Users can obtain the tool via two methods:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Method 1 (Recommended)&lt;/strong&gt;: Use the instant Windows 10/11 setup command provided on the release portal.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Method 2 (Offline Archive)&lt;/strong&gt;: Download the standalone &lt;code&gt;.zip&lt;/code&gt; archive and extract it to a local folder.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;After extraction, users can review local settings in &lt;code&gt;config/settings.json&lt;/code&gt; and run the application.&lt;/p&gt;
+&lt;p&gt;#StableDiffusion #Windows #CUDA #Quantization #LocalLLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/piotrhanson15/stable-diffusion-webui-portable" target="_blank" rel="noopener"
+&gt;piotrhanson15/stable-diffusion-webui-portable&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Idun Agent Platform Is No Longer Maintained as Open-Source Project</title><link>https://shoubhikbanerjee.github.io/blog/p/idun-agent-platform-is-no-longer-maintained-as-open-source-project/</link><pubDate>Wed, 25 Nov 2026 22:10:10 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/idun-agent-platform-is-no-longer-maintained-as-open-source-project/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/170414217?v=4" alt="Featured image of post Idun Agent Platform Is No Longer Maintained as Open-Source Project" /&gt;&lt;h1 id="idun-agent-platform-is-no-longer-maintained-as-open-source-project"&gt;Idun Agent Platform Is No Longer Maintained as Open-Source Project
+&lt;/h1&gt;&lt;p&gt;The Idun Agent Platform is no longer maintained. Its code stays open source under the GPLv3 license, and its official documentation remains online for reference.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Idun Agent Platform was created as an open-source, self-hosted production wrapper for LangGraph and Google ADK agents. It allows developers to deploy agents as production-ready FastAPI services without vendor lock-in.&lt;/p&gt;
+&lt;p&gt;Teams building AI agents typically face a tradeoff: building a custom production wrapper (combining FastAPI, traces, guardrails, and an admin UI), which is slow, or adopting SaaS solutions like LangGraph Cloud or LangSmith, which introduces sovereignty trade-offs. Idun provided a third path by offering a self-sufficient FastAPI process installed via a single &lt;code&gt;pip install&lt;/code&gt; command on local or private infrastructure.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The platform is distributed as a single wheel bundling three Python packages:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Package&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;idun_agent_engine&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The engine SDK providing the FastAPI app factory, Model Context Protocol (MCP) registry, observability, and guardrails.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;idun_agent_standalone&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Provides the &lt;code&gt;idun&lt;/code&gt; CLI, admin REST API, and UIs for chat, administration, and traces.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;idun_agent_schema&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Contains the Pydantic configuration schemas.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Built-in platform capabilities and features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AG-UI copilotkit API and bundled chat UI&lt;/li&gt;
+&lt;li&gt;Admin panel and managed prompts&lt;/li&gt;
+&lt;li&gt;15+ guardrails&lt;/li&gt;
+&lt;li&gt;MCP tool governance&lt;/li&gt;
+&lt;li&gt;OpenTelemetry observability and dedicated trace store&lt;/li&gt;
+&lt;li&gt;OIDC and SSO integration&lt;/li&gt;
+&lt;li&gt;Memory persistence and messaging integrations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-usage-details"&gt;🛠️ Usage details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Prerequisites: Python 3.12 or 3.13.&lt;/li&gt;
+&lt;li&gt;Installation: &lt;code&gt;pip install idun-agent-engine&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;CLI: The &lt;code&gt;idun&lt;/code&gt; executable provides commands including &lt;code&gt;setup&lt;/code&gt;, &lt;code&gt;serve&lt;/code&gt;, &lt;code&gt;init&lt;/code&gt;, &lt;code&gt;hash-password&lt;/code&gt;, and &lt;code&gt;agent serve&lt;/code&gt; via &lt;code&gt;idun_agent_standalone&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Workflow: Users create a directory (such as &lt;code&gt;my-agent/&lt;/code&gt;), save the required files, and run the engine from within that directory or via an absolute path.&lt;/li&gt;
+&lt;li&gt;Path Resolution: The &lt;code&gt;graph_definition: &amp;quot;./agent.py:graph&amp;quot;&lt;/code&gt; setting is resolved relative to the directory where &lt;code&gt;idun init&lt;/code&gt; is run.&lt;/li&gt;
+&lt;li&gt;Endpoints: Launching the service opens a chat UI at &lt;code&gt;http://localhost:8000&lt;/code&gt;. Settings, MCP servers, guardrails, and SSO are configured at &lt;code&gt;/admin&lt;/code&gt;, while trace data is available at &lt;code&gt;/admin/traces&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Maintenance Status: No longer maintained.&lt;/li&gt;
+&lt;li&gt;Licensing: Code remains available open source under GPLv3.&lt;/li&gt;
+&lt;li&gt;Documentation: Stays online for developer reference.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#LangGraph #FastAPI #OpenSource #AIAgents #Python&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Idun-Group/idun-agent-platform" target="_blank" rel="noopener"
+&gt;Idun-Group/idun-agent-platform&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>New Tag Autocomplete Extension for Stable Diffusion AUTOMATIC1111 Web UI</title><link>https://shoubhikbanerjee.github.io/blog/p/new-tag-autocomplete-extension-for-stable-diffusion-automatic1111-web-ui/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/new-tag-autocomplete-extension-for-stable-diffusion-automatic1111-web-ui/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/34448969?v=4" alt="Featured image of post New Tag Autocomplete Extension for Stable Diffusion AUTOMATIC1111 Web UI" /&gt;&lt;h1 id="new-tag-autocomplete-extension-for-stable-diffusion-automatic1111-web-ui"&gt;New Tag Autocomplete Extension for Stable Diffusion AUTOMATIC1111 Web UI
+&lt;/h1&gt;&lt;p&gt;Tag Autocomplete is an extension for the popular AUTOMATIC1111 web UI for Stable Diffusion that provides suggested tags from image booru boards. It displays autocompletion hints for recognized tags to improve prompt accuracy.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The extension displays autocompletion hints for recognized tags from image booru boards such as Danbooru and e621. These tags are primarily used for browsing Anime-style illustrations, but they are relevant to a wide range of Stable Diffusion models.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Danbooru &amp;amp; e621 Tags&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Top 100k tags by post count as of November 2022&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Wildcard Support&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Works with wildcard files from extensions or scripts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Extra Networks&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Support for Extra Network previews&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;UI Modes&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Dark and Light mode support with specific tag colors&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Completion is triggered by typing a double underscore (&lt;code&gt;__&lt;/code&gt;). The extension searches for wildcard files in every extension folder and the &lt;code&gt;scripts/wildcards&lt;/code&gt; folder to support legacy versions. It also supports nested folders for grouped wildcards. Because this was one of the first extensions available, it appears high in the inbuilt extensions list when sorting by &amp;ldquo;oldest first.&amp;rdquo;&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Users can locate the extension by using CTRL + F to search for text on the extensions page. It is compatible with wildcard files used by the AUTOMATIC1111 wildcards extension and other similar scripts. Completion provides exact tags that match training data for many popular models.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Installation is available through three primary methods:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Using the inbuilt available extensions list within the web UI.&lt;/li&gt;
+&lt;li&gt;Manual cloning of the extension files from the repository.&lt;/li&gt;
+&lt;li&gt;Downloading pre-packaged versions from the project&amp;rsquo;s Releases page.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Most custom Stable Diffusion models were trained using booru tag information or merged with models that were. Using exact tags in prompts can improve composition and consistency, even if the model itself is designed for a photorealistic style.&lt;/p&gt;
+&lt;p&gt;#StableDiffusion #Danbooru #AUTOMATIC1111 #AItools #ImageGeneration&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/DominikDoom/a1111-sd-webui-tagcomplete" target="_blank" rel="noopener"
+&gt;DominikDoom/a1111-sd-webui-tagcomplete&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Sygil.Dev Releases Feature-Rich Stable Diffusion WebUI with Low VRAM Support</title><link>https://shoubhikbanerjee.github.io/blog/p/sygil-dev-releases-feature-rich-stable-diffusion-webui-with-low-vram-support/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/sygil-dev-releases-feature-rich-stable-diffusion-webui-with-low-vram-support/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/112985304?v=4" alt="Featured image of post Sygil.Dev Releases Feature-Rich Stable Diffusion WebUI with Low VRAM Support" /&gt;&lt;h1 id="sygildev-releases-feature-rich-stable-diffusion-webui-with-low-vram-support"&gt;Sygil.Dev Releases Feature-Rich Stable Diffusion WebUI with Low VRAM Support
+&lt;/h1&gt;&lt;p&gt;Sygil.Dev has released a WebUI that provides an easy way to work with Stable Diffusion directly from a web browser. The application features a clean, widescreen-compatible user interface designed to streamline image generation and editing tasks.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The tool offers a complete environment for generating and refining images, featuring a dynamic live preview of generations as they are created and an integrated gallery to show outputs for a prompt. It comes with an automated launcher that activates conda and runs Stable Diffusion with a single command. Users can easily customize their defaults right from the WebUI&amp;rsquo;s Settings tab.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The WebUI incorporates a wide range of features to optimize performance and give users detailed control over their generations:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource Management&lt;/strong&gt;: It is designed to be lighter on VRAM, allowing 512x512 Text2Image and Image2Image tasks to work on 4GB of VRAM with the optimized mode enabled in settings. Users can also select GPU usage from the Settings tab or run additional upscaling models on the CPU to save VRAM.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Samplers and Upscalers&lt;/strong&gt;: It supports a collection of K-Diffusion samplers, including k_euler, k_lms, k_euler_a, k_dpm_2, k_dpm_2_a, k_heun, PLMS, and DDIM. It has access to upscaling models including GFPGAN, realESRGAN, and LSDR.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Face and Image Editing&lt;/strong&gt;: Users can improve faces using the GFPGAN model, either at 100% via a checkbox in every tab or by using a dedicated tab with a strength slider. The Gradio advanced img2img editor supports mask and crop capabilities, including mask painting to re-generate specific parts of an image.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Prompt and Seed Control&lt;/strong&gt;: Features include prompt weighting, negative prompts, and prompt validation with warning messages for overly long prompts. A prompt matrix generates images for every combination of prompts separated by the &amp;ldquo;|&amp;rdquo; character. Additionally, users can utilize word seeds instead of seed numbers, sequential seeds for batches, and dynamic prompt entry to change settings based on &amp;ldquo;&amp;ndash;params&amp;rdquo; in a prompt. Loopback mode automatically feeds the last generated sample back into img2img.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Text and Image Extensions&lt;/strong&gt;: The interface supports training custom embeddings on any photo via Textual Inversion training, running existing custom embeddings via the Concepts Library, and an Image to Text feature powered by the CLIP Interrogator. A Text to Video generation feature is also included as a work-in-progress.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Although the older Gradio interface is functional and feature-complete, it is no longer being actively developed by Sygil.Dev and is only receiving bug fixes. However, multiple features are currently in development, including Stable Horde integration, ImgLab, batch inputs, and the Gradio mask editor.&lt;/p&gt;
+&lt;p&gt;#StableDiffusion #SygilDev #WebUI #GenerativeAI #ComputerVision&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Sygil-Dev/sygil-webui" target="_blank" rel="noopener"
+&gt;Sygil-Dev/sygil-webui&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>AI‑Powered CLI Pipeline Generates Custom PDFs for Job Applications</title><link>https://shoubhikbanerjee.github.io/blog/p/aipowered-cli-pipeline-generates-custom-pdfs-for-job-applications/</link><pubDate>Wed, 04 Nov 2026 22:02:53 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/aipowered-cli-pipeline-generates-custom-pdfs-for-job-applications/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/141029718?v=4" alt="Featured image of post AI‑Powered CLI Pipeline Generates Custom PDFs for Job Applications" /&gt;&lt;h1 id="aipowered-cli-pipeline-generates-custom-pdfs-for-job-applications"&gt;AI‑Powered CLI Pipeline Generates Custom PDFs for Job Applications
+&lt;/h1&gt;&lt;p&gt;Um conjunto de agentes de IA (CrewAI + AWS Bedrock/Claude) lê a descrição de uma vaga e a base profissional da pessoa e gera currículos personalizados em PDF/LaTeX, em PT ou EN, sem inventar informações e preservando toda a trajetória de carreira. O autor, profissional de TI com mais de 30 anos de carreira, usou o método e foi contratado 5 meses depois.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Ferramenta: CLI com agentes de IA que automatiza a parte mais trabalhosa do método, produzindo currículos sob medida para cada vaga.&lt;/li&gt;
+&lt;li&gt;Método: passo a passo que organiza a busca, da construção do perfil às retrospectivas que refinam o processo.&lt;/li&gt;
+&lt;li&gt;Abordagem: tratado como um pipeline de dados, em que cada etapa recebe a saída da anterior.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Cria‑se um arquivo &lt;code&gt;profile_truth.md&lt;/code&gt; contendo a versão longa e honesta da carreira.&lt;/li&gt;
+&lt;li&gt;Todo currículo e toda resposta de entrevista são gerados a partir desse arquivo.&lt;/li&gt;
+&lt;li&gt;A IA propõe reordenação, resumo e tradução; o usuário decide o que usar.&lt;/li&gt;
+&lt;li&gt;A IA &lt;strong&gt;não pode inventar&lt;/strong&gt; informações; nada sai com o seu nome sem você ler.&lt;/li&gt;
+&lt;li&gt;Uma planilha simples rastreia quais currículos e fontes de vagas geram respostas.&lt;/li&gt;
+&lt;li&gt;Ao fim de cada prazo definido, uma retrospectiva transforma os dados coletados em ajustes no processo.&lt;/li&gt;
+&lt;li&gt;Duas trilhas seguem o mesmo método; a diferença está em quem produz o currículo (prompts em chat de IA vs. CLI que gera os arquivos).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Requisitos de ambiente&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Assistente de IA&lt;/li&gt;
+&lt;li&gt;Python 3.9+ (ou Python 3.12)&lt;/li&gt;
+&lt;li&gt;LaTeX para gerar PDFs&lt;/li&gt;
+&lt;li&gt;Chave de API de um provedor de IA&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Segurança&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Diretórios &lt;code&gt;input/&lt;/code&gt;, &lt;code&gt;data/&lt;/code&gt;, &lt;code&gt;outputs/&lt;/code&gt; e &lt;code&gt;privado/&lt;/code&gt; estão no &lt;code&gt;.gitignore&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Chaves de API ficam somente no &lt;code&gt;.env&lt;/code&gt;, que também é ignorado pelo git.&lt;/li&gt;
+&lt;li&gt;Senhas, documentos e dados bancários nunca entram em prompts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Limitações da CLI&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Cobre apenas parte do método; não busca nem tria vagas.&lt;/li&gt;
+&lt;li&gt;Usa prompts prontos em um chat de IA para gerar o conteúdo.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Funções automáticas&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Revisão de cobertura automática por posição; prompt disponível para identificar lacunas da vaga.&lt;/li&gt;
+&lt;li&gt;Preparação de entrevista com rascunho automático.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Avisos&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;A IA pode errar datas, exagerar resultados e trocar números.&lt;/li&gt;
+&lt;li&gt;O projeto não serve para fabricar experiência, burlar triagem ou candidatar‑se em massa sem ler as vagas.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Documentação&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Tutorial completo em &lt;code&gt;meu-emprego-novo-pipeline/README.md&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;O código está organizado em pastas (&lt;code&gt;input/&lt;/code&gt;, &lt;code&gt;data/&lt;/code&gt;, &lt;code&gt;outputs/&lt;/code&gt;, &lt;code&gt;privado/&lt;/code&gt;) protegidas por &lt;code&gt;.gitignore&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;O usuário executa um comando que dispara os agentes e gera os arquivos de currículo.&lt;/li&gt;
+&lt;li&gt;As duas trilhas (uso de prompts vs. CLI) utilizam o mesmo perfil‑mestre escrito em &lt;code&gt;profile_truth.md&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Gera currículos personalizados sem inventar informações, preservando a integridade da carreira.&lt;/li&gt;
+&lt;li&gt;Automatiza a parte mais trabalhosa da preparação de candidatura, permitindo foco na revisão e no ajuste contínuo.&lt;/li&gt;
+&lt;li&gt;Fornece métricas simples (planilha) para avaliar quais abordagens geram respostas, apoiando decisões baseadas em dados.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIAgents #ResumeAutomation #CLI #CareerTech&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/R238Company/meu-emprego-novo" target="_blank" rel="noopener"
+&gt;R238Company/meu-emprego-novo&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Taste Skill Update Introduces Agent Design Capabilities and TasteCode Desktop Application</title><link>https://shoubhikbanerjee.github.io/blog/p/taste-skill-update-introduces-agent-design-capabilities-and-tastecode-desktop-application/</link><pubDate>Wed, 14 Oct 2026 22:09:38 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/taste-skill-update-introduces-agent-design-capabilities-and-tastecode-desktop-application/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/219127460?v=4" alt="Featured image of post Taste Skill Update Introduces Agent Design Capabilities and TasteCode Desktop Application" /&gt;&lt;h1 id="taste-skill-update-introduces-agent-design-capabilities-and-tastecode-desktop-application"&gt;Taste Skill Update Introduces Agent Design Capabilities and TasteCode Desktop Application
+&lt;/h1&gt;&lt;p&gt;Taste Skill has released an update to its suite of Agent Skills, enabling coding agents to design custom websites rather than assembling standard landing pages. The update includes the launch of TasteCode, a dedicated desktop application that integrates these design agent capabilities directly into a local environment.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Taste Skill provides a framework for AI agents to move beyond simple assembly. It allows agents to generate original designs by providing art direction and sourcing real photography from open archives. The system is designed to allow agents to visually review and verify their own work within a browser.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system utilizes a default skill set that manages the design and verification process:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Art Direction:&lt;/strong&gt; Provides specific visual guidance to the coding agent.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Asset Sourcing:&lt;/strong&gt; Finds and credits real photographs from open archives.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Visual Review:&lt;/strong&gt; Automatically checks UI output in a real browser instance.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;UI Drafting:&lt;/strong&gt; The design agent briefs, builds, and reviews user interfaces.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Taste Skill and TasteCode are built to operate with minimal configuration and specific environment requirements.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Specification&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Runtime Requirement&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Node 22+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Browser Compatibility&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Chrome, Edge, or Chromium&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Credentials&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No API keys required&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Connectivity&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Network access required for image sourcing&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;License&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Free and open source&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Users can integrate Taste Skill through command-line tools or by using the standalone desktop app.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CLI Installation:&lt;/strong&gt; Users can add the full repository using &lt;code&gt;npx skills add https://github.com/Leonxlnx/taste-skill&lt;/code&gt; or target the specific design skill with the &lt;code&gt;--skill &amp;quot;design-taste-frontend&amp;quot;&lt;/code&gt; flag.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TasteCode App:&lt;/strong&gt; The desktop version is available for download at tastecode.dev and includes the design agent built-in.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Open Source:&lt;/strong&gt; The source code for these tools is available on GitHub.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIagents #WebDesign #OpenSource #TasteCode #WebDev&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener"
+&gt;Leonxlnx/taste-skill&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>SurfSense Launches as Open-Source Research Platform for AI Agents</title><link>https://shoubhikbanerjee.github.io/blog/p/surfsense-launches-as-open-source-research-platform-for-ai-agents/</link><pubDate>Wed, 09 Sep 2026 22:05:26 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/surfsense-launches-as-open-source-research-platform-for-ai-agents/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/122026167?v=4" alt="Featured image of post SurfSense Launches as Open-Source Research Platform for AI Agents" /&gt;&lt;h1 id="surfsense-launches-as-open-source-research-platform-for-ai-agents"&gt;SurfSense Launches as Open-Source Research Platform for AI Agents
+&lt;/h1&gt;&lt;p&gt;SurfSense has launched as an open-source, self-hostable alternative to NotebookLM, designed specifically as a research platform for AI agents. It provides a framework for agents to perform live web research, turning findings into structured briefs and alerts.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;SurfSense functions as an agent harness that manages the infrastructure for web research, including retries, structured output, and credit metering. It allows users to go from a question to a cited brief without building custom plumbing.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Agents access live data through a single REST API or an MCP server. The platform exposes every connector as a native tool, compatible with Claude, Cursor, and other agent frameworks. It also supports external MCP connectors for integration with services like Notion, Slack, and Jira.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Platform&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Data Provided&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Reddit&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Posts, comments, subreddit streams&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;YouTube&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Videos, transcripts, comment threads&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Instagram&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Public profiles, posts, reels&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;TikTok&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Videos, comments, hashtags, profiles&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Google Maps&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Places, ratings, reviews&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Google Search&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Live SERPs&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Indeed&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Public job postings, salaries, descriptions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Amazon&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Prices, ratings, offers, sellers, best-seller ranks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Walmart&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Product data, full review history, prices, variants&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Web Crawl&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Clean, structured content from any web page&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;SurfSense is available as an open-source and self-hosted solution. The platform includes a built-in knowledge base that keeps findings searchable with citations, supporting features such as chat, reports, podcasts, presentations, and automations.&lt;/p&gt;
+&lt;p&gt;#AI #OpenSource #Research #WebAutomation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/MODSetter/SurfSense" target="_blank" rel="noopener"
+&gt;MODSetter/SurfSense&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Memanto introduces autonomous memory management for AI agent fleets</title><link>https://shoubhikbanerjee.github.io/blog/p/memanto-introduces-autonomous-memory-management-for-ai-agent-fleets/</link><pubDate>Wed, 09 Sep 2026 00:51:34 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/memanto-introduces-autonomous-memory-management-for-ai-agent-fleets/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/220075209?v=4" alt="Featured image of post Memanto introduces autonomous memory management for AI agent fleets" /&gt;&lt;h1 id="memanto-introduces-autonomous-memory-management-for-ai-agent-fleets"&gt;Memanto introduces autonomous memory management for AI agent fleets
+&lt;/h1&gt;&lt;p&gt;Memanto, a companion Memory Agent, runs alongside a fleet of AI agents to manage their memories automatically.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;A second agent that runs beside your fleet and performs six autonomous actions.&lt;/li&gt;
+&lt;li&gt;No library calls, no wrapper, no code changes required.&lt;/li&gt;
+&lt;li&gt;Supports macOS, Linux, and Windows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Stream watching&lt;/strong&gt; – Memanto watches the interaction streams of the agents it serves and pulls durable knowledge out of ephemeral traffic (decisions, preferences, facts, failures).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Canonical estate&lt;/strong&gt; – Extracted memories are merged into one canonical estate where duplicates collapse, fragments join, and repeated observations strengthen confidence.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Contradiction handling&lt;/strong&gt; – When new knowledge contradicts old, Memanto supersedes the old entry while preserving the prior belief and its timestamp.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Managed forgetting&lt;/strong&gt; – Decay, expiry, and deliberate deletion are policies Memanto executes, preventing the estate from becoming noisy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pre‑action briefing&lt;/strong&gt; – Before an agent acts, Memanto hands it the minimal relevant slice of the estate.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cross‑framework sharing&lt;/strong&gt; – Through the Open Knowledge Format the estate crosses frameworks and vendors, letting agents such as Claude Code, Cursor, and custom stacks share one memory instead of five silos.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Daily loop&lt;/strong&gt; – Each day new memories are curated, duplicates merged across agents, and contradictions flagged for review.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Features&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Runs as a separate agent alongside your fleet.&lt;/li&gt;
+&lt;li&gt;Watches interaction streams and extracts durable knowledge.&lt;/li&gt;
+&lt;li&gt;Merges memories into a single estate, collapsing duplicates and joining fragments.&lt;/li&gt;
+&lt;li&gt;Supersedes contradictory knowledge while preserving history.&lt;/li&gt;
+&lt;li&gt;Executes decay, expiry, and deletion policies automatically.&lt;/li&gt;
+&lt;li&gt;Provides a minimal relevant memory slice to agents before they act.&lt;/li&gt;
+&lt;li&gt;Shares the estate across different frameworks via the Open Knowledge Format.&lt;/li&gt;
+&lt;li&gt;Daily curation loop with duplicate merging and contradiction flagging.&lt;/li&gt;
+&lt;li&gt;Local UI dashboard (&lt;code&gt;memanto ui&lt;/code&gt;) to browse, search, and audit the estate.&lt;/li&gt;
+&lt;li&gt;Exportable estate as plain Markdown (&lt;code&gt;memanto memory export --okf&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Migration support for Mem0, Letta, Supermemory, or any OKF bundle.&lt;/li&gt;
+&lt;li&gt;No code changes, no wrapper, no rewrite of the agent loop.&lt;/li&gt;
+&lt;li&gt;Available on macOS, Linux, and Windows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Command reference&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Command&lt;/th&gt;
+&lt;th&gt;Purpose&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;memanto connect &amp;lt;agent&amp;gt;&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Connects Memanto to an agent (e.g., claude-code, cursor, codex, windsurf, cline, goose, copilot)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;memanto recall &amp;quot;deployment policy&amp;quot; --as-of 2026-08-05&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Retrieves a memory snapshot as of a specific date&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;memanto recall &amp;quot;deployment policy&amp;quot; --changed-since v2.1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Retrieves changes since a given version&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;memanto ui&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Opens a local dashboard to browse, search, and audit the whole estate&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;memanto memory export --okf&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Exports the estate in Open Knowledge Format (plain Markdown, readable, diffable, committable, greppable)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;memanto migrate&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Imports from or exports to Mem0, Letta, Supermemory, or any OKF bundle&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Install with &lt;code&gt;pip install memanto&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Runs on macOS, Linux, and Windows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Agents share one managed memory estate, eliminating siloed silos.&lt;/li&gt;
+&lt;li&gt;Managed forgetting keeps recall sharp even after a year of operation.&lt;/li&gt;
+&lt;li&gt;Daily automated curation means the fleet knows more than it did yesterday without manual sorting.&lt;/li&gt;
+&lt;li&gt;The Open Knowledge Format makes the estate portable, version‑controlled, and human‑readable.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIAgents #MemoryManagement #OpenKnowledgeFormat&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/moorcheh-ai/memanto" target="_blank" rel="noopener"
+&gt;moorcheh-ai/memanto&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

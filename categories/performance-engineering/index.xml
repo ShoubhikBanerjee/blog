@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Performance Engineering on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/performance-engineering/</link><description>Recent content in Performance Engineering on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 22:12:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/performance-engineering/index.xml" rel="self" type="application/rss+xml"/><item><title>Linux PSI Reveals CPU Waiting on Kubernetes Nodes</title><link>https://shoubhikbanerjee.github.io/blog/p/linux-psi-reveals-cpu-waiting-on-kubernetes-nodes/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/linux-psi-reveals-cpu-waiting-on-kubernetes-nodes/</guid><description>&lt;h1 id="linux-psi-reveals-cpu-waiting-on-kubernetes-nodes"&gt;Linux PSI Reveals CPU Waiting on Kubernetes Nodes
+&lt;/h1&gt;&lt;p&gt;I work on latency‑sensitive AI inference services, where understanding why requests slow down matters. CPU utilization is one of the first things I check, but it doesn&amp;rsquo;t tell me whether workloads are waiting for CPU time. That distinction led me to Linux Pressure Stall Information (PSI).&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;CPU utilization alone cannot reveal waiting tasks.&lt;/li&gt;
+&lt;li&gt;PSI measures the fraction of time at least one task is ready but waiting for CPU.&lt;/li&gt;
+&lt;li&gt;Kubernetes exposes PSI metrics via the kubelet; metrics are stable from Kubernetes v1.36.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-psi-works"&gt;🧩 How PSI Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The kernel reports three averages: avg10, avg60, avg300 (last 10, 60, 300 seconds).&lt;/li&gt;
+&lt;li&gt;avg10 reacts quickly to workload changes; an avg10 of 25 % means at least one task waited about a quarter of the time over the past 10 seconds.&lt;/li&gt;
+&lt;li&gt;PSI values are expressed as percentages of time.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-test-setup"&gt;⚙️ Test Setup
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Used a kind cluster on a machine with four CPUs.&lt;/li&gt;
+&lt;li&gt;Worker node was limited to two CPUs; control plane used the other two, eliminating competition.&lt;/li&gt;
+&lt;li&gt;Workload: a small pod running busy loops; each loop keeps one CPU fully busy when scheduled.&lt;/li&gt;
+&lt;li&gt;Procedure: after starting a run, wait 60 seconds to settle, then read node CPU pressure 12 times, 10 seconds apart.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-results"&gt;📊 Results
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Run&lt;/th&gt;
+&lt;th&gt;Pods / Loops&lt;/th&gt;
+&lt;th&gt;CPU Utilization&lt;/th&gt;
+&lt;th&gt;CPU Pressure&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;A&lt;/td&gt;
+&lt;td&gt;1 pod, 2 loops (2 tasks)&lt;/td&gt;
+&lt;td&gt;2001 m (both CPUs busy)&lt;/td&gt;
+&lt;td&gt;0.33 %&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;B&lt;/td&gt;
+&lt;td&gt;3 pods, 6 loops (6 tasks)&lt;/td&gt;
+&lt;td&gt;2001 m (both CPUs busy)&lt;/td&gt;
+&lt;td&gt;99.63 %&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;In Run A, each loop had its own CPU; the loops rarely waited, reflected by low pressure.&lt;/li&gt;
+&lt;li&gt;In Run B, six loops competed for two CPUs; although utilization stayed at 2001 m, pressure rose to 99.63 %, showing almost constant waiting.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;PSI reveals hidden contention that CPU utilization masks.&lt;/li&gt;
+&lt;li&gt;For latency‑sensitive AI inference, high CPU pressure signals potential request slow‑downs even when utilization looks full.&lt;/li&gt;
+&lt;li&gt;Kubernetes users can monitor PSI directly from the kubelet to diagnose and mitigate CPU‑waiting bottlenecks.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Kubernetes #LinuxPSI #CPUPerformance #AIInference&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/" target="_blank" rel="noopener"
+&gt;Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DeepGym on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/deepgym/</link><description>Recent content in DeepGym on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 22:12:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/deepgym/index.xml" rel="self" type="application/rss+xml"/><item><title>DeepGym enables sandboxed training of AI policies locally</title><link>https://shoubhikbanerjee.github.io/blog/p/deepgym-enables-sandboxed-training-of-ai-policies-locally/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/deepgym-enables-sandboxed-training-of-ai-policies-locally/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/268364248?v=4" alt="Featured image of post DeepGym enables sandboxed training of AI policies locally" /&gt;&lt;h1 id="deepgym-enables-sandboxed-training-of-ai-policies-locally"&gt;DeepGym enables sandboxed training of AI policies locally
+&lt;/h1&gt;&lt;p&gt;DeepGym, a Python library for teams that build gyms and trace datasets and for researchers who train models on them, runs locally without requiring an account or API key.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides a framework to create “gyms” and trace dataset interactions.&lt;/li&gt;
+&lt;li&gt;Executes each model answer in an isolated sandbox, keeping training data clean.&lt;/li&gt;
+&lt;li&gt;Supports built‑in tasks (e.g., the coin‑change quickstart) for quick scoring.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🛠️ How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Answers are run in a sandbox provider such as Docker, Apple container, Daytona, Modal or E2B.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mode='local'&lt;/code&gt; uses &lt;code&gt;sandbox‑exec&lt;/code&gt; on macOS or &lt;code&gt;bwrap&lt;/code&gt; (bubblewrap) on Linux; without these tools local runs are refused unless &lt;code&gt;DEEPGYM_ALLOW_UNSANDBOXED=1&lt;/code&gt; is set.&lt;/li&gt;
+&lt;li&gt;The verifier contacts the answer only through &lt;code&gt;deepgym_solution&lt;/code&gt; helpers, preventing direct file access.&lt;/li&gt;
+&lt;li&gt;During training, policies are untrusted, so all executions happen inside the chosen sandbox.&lt;/li&gt;
+&lt;li&gt;A mixed‑environment can route completions to different tasks (SWE‑bench Pro, Terminal‑Bench 2.0, built‑ins) behind a single reward function.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Sandbox providers&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Provider&lt;/th&gt;
+&lt;th&gt;Role&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Docker&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Apple container&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Daytona&lt;/td&gt;
+&lt;td&gt;Needed for desktop tasks and network‑required benchmarks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Modal&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;E2B&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Built‑in tasks award a full score of 1.0 only when &lt;strong&gt;every&lt;/strong&gt; case passes; a partially correct answer scores 0.&lt;/li&gt;
+&lt;li&gt;Partial credit is possible when a verifier returns a numeric reward (e.g., an answer returning -1 passes 3 of 25 cases and receives 0.12).&lt;/li&gt;
+&lt;li&gt;The share of passed cases is stored in &lt;code&gt;r.cases&lt;/code&gt; and contributes to metrics.&lt;/li&gt;
+&lt;li&gt;If a sandbox crashes mid‑run, the resulting zero is added to the group baseline, steering the policy away from that answer.&lt;/li&gt;
+&lt;li&gt;Outages that cause infrastructure failures are recorded as “no verdict” so the run is excluded from training.&lt;/li&gt;
+&lt;li&gt;Before training, DeepGym’s QA attacks each environment with reward‑hacking answers (empty or stubbed) and fails the environment if any earn reward.&lt;/li&gt;
+&lt;li&gt;Rewards are forwarded to downstream tools such as verl, TRL, OpenRLHF, Axolotl, or &lt;code&gt;lm‑evaluation‑harness&lt;/code&gt;; episodes are saved as traces with provenance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Runs locally; no external account or API key needed.&lt;/li&gt;
+&lt;li&gt;Linux requires &lt;code&gt;bubblewrap&lt;/code&gt; to be installed.&lt;/li&gt;
+&lt;li&gt;macOS uses &lt;code&gt;sandbox‑exec&lt;/code&gt;; the answer can still read the shell’s environment variables, and DeepGym warns about variables that look like keys.&lt;/li&gt;
+&lt;li&gt;Users start from a template environment that already passes all checks, or they can define a custom environment in code.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#DeepGym #AITraining #Sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/DeepGym/deepgym" target="_blank" rel="noopener"
+&gt;DeepGym/deepgym&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

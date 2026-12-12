@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Security &amp; Identity on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/security--identity/</link><description>Recent content in Security &amp; Identity on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 07 Dec 2026 22:12:04 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/security--identity/index.xml" rel="self" type="application/rss+xml"/><item><title>AWS sample enforces shared governance for Bedrock generative AI inference</title><link>https://shoubhikbanerjee.github.io/blog/p/aws-sample-enforces-shared-governance-for-bedrock-generative-ai-inference/</link><pubDate>Mon, 07 Dec 2026 22:12:04 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/aws-sample-enforces-shared-governance-for-bedrock-generative-ai-inference/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/24/ML-22004-featured-image.png" alt="Featured image of post AWS sample enforces shared governance for Bedrock generative AI inference" /&gt;&lt;h1 id="aws-sample-enforces-shared-governance-for-bedrock-generative-ai-inference"&gt;AWS sample enforces shared governance for Bedrock generative AI inference
+&lt;/h1&gt;&lt;p&gt;AWS has released a Governed generative AI inference solution on Amazon Bedrock sample that demonstrates how to deploy a shared set of controls for supported clients that invoke models in Amazon Bedrock. This development provides a framework for managing access to both developer-focused coding agents and business-oriented desktop assistants through a unified identity and access management structure.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The solution addresses two distinct user needs:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Developers who want to use coding agents such as Claude Code, OpenCode, Codex CLI, Pi, and Aider.&lt;/li&gt;
+&lt;li&gt;Business teams who want a desktop assistant such as Claude Desktop or ChatGPT Work, where internal applications call models through the AWS SDKs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The sample generates configurations for the supported coding agents and allows business users to run Claude Desktop with managed configuration on each user’s machine. Internal applications can call Amazon Bedrock through the AWS SDKs using the signed-in user’s temporary credentials.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;With the default Direct STS federation, the solution uses two required components and several optional modules:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;An AWS CloudFormation template creates an IAM OIDC identity provider that trusts the user&amp;rsquo;s Identity Provider (IdP), plus a federated IAM role.&lt;/li&gt;
+&lt;li&gt;A Go binary named credential-process runs on each user’s machine as an external credential process.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The workflow operates as follows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Users sign in with their OpenID Connect (OIDC) IdP.&lt;/li&gt;
+&lt;li&gt;AWS Security Token Service (AWS STS) issues temporary credentials that IAM scopes to approved models and Regions.&lt;/li&gt;
+&lt;li&gt;The coding agent or Claude Desktop asks credential-process for credentials, reusing a cached one or getting a new one through a token refresh or browser sign-in with Proof Key for Code Exchange (PKCE).&lt;/li&gt;
+&lt;li&gt;The credential-process helper exchanges the ID token with AWS STS, which checks it against the IAM OIDC identity provider and the role trust policy, then returns temporary credentials.&lt;/li&gt;
+&lt;li&gt;The client invokes Anthropic Claude models in Amazon Bedrock directly with those credentials.&lt;/li&gt;
+&lt;li&gt;Claude Desktop uses a short-term Amazon Bedrock API key that credential-process generates from these credentials.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Clients that support &lt;code&gt;credential_process&lt;/code&gt; in an AWS profile, such as the AWS CLI, need no sign-in code. Clients that get AWS credentials from the AWS profile that the sample installs use the same sign-in, IAM policy, and optional quota check.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The solution applies specific governance controls via IAM policies and optional modules:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The role’s policy denies the bedrock-mantle endpoint.&lt;/li&gt;
+&lt;li&gt;By default, the policy allows only Anthropic models.&lt;/li&gt;
+&lt;li&gt;Regional calls are limited to allowed Regions.&lt;/li&gt;
+&lt;li&gt;The role’s maximum session duration matches the Max session duration set in &lt;code&gt;gip init&lt;/code&gt;, which is 12 hours by default.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Separate stacks add four optional modules:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Server-side metering and guardrails are service-side and apply per account and Region.&lt;/li&gt;
+&lt;li&gt;Per-user quotas and client telemetry are client-side.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Administrators can allow OpenAI models, including the open-weight gpt-oss models, when deploying the solution. Developers can choose a model supported by their coding agent, unless the walkthrough restricts Claude Code’s model selection. AWS CloudTrail records each Amazon Bedrock call under the role session name, including calls made by Claude Desktop using its short-term API key.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This sample ensures that governance controls are consistent across various clients. It explicitly notes that sign-in requires a person at a browser, meaning the sample’s sign-in and federated role do not cover unattended workloads such as continuous integration jobs. The approach ensures that whether a user is a developer using a CLI agent or a business user using a desktop application, they operate under the same scoped temporary credentials and auditing standards.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/24/ML-22004-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/24/ML-22004-2.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/24/ML-22004-3.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AmazonBedrock #AWS #AIagents #Security #GenerativeAI&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/build-a-governed-generative-ai-inference-solution-on-amazon-bedrock/" target="_blank" rel="noopener"
+&gt;Build a governed generative AI inference solution on Amazon Bedrock | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>AWS Quick adds open-source script for usage analytics via S3</title><link>https://shoubhikbanerjee.github.io/blog/p/aws-quick-adds-open-source-script-for-usage-analytics-via-s3/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/aws-quick-adds-open-source-script-for-usage-analytics-via-s3/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-featured-image.png" alt="Featured image of post AWS Quick adds open-source script for usage analytics via S3" /&gt;&lt;h1 id="aws-quick-adds-open-source-script-for-usage-analytics-via-s3"&gt;AWS Quick adds open-source script for usage analytics via S3
+&lt;/h1&gt;&lt;p&gt;AWS Quick now provides an open-source setup script that delivers usage logs to an Amazon S3 bucket and creates Quick datasets for analytics. This update allows administrators to track chat activity, agent hours, feedback, and index usage within their own AWS account.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;A guided, open-source script automates the creation of monitoring infrastructure. The process involves:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Log Delivery&lt;/strong&gt;: AWS Quick publishes usage events as vended logs. The script creates Amazon CloudWatch Logs deliveries that write these events to an S3 bucket owned by the user.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Resource Creation&lt;/strong&gt;: The script provisions S3 buckets, CloudWatch Logs deliveries, Amazon Athena workgroups, AWS Glue tables, IAM policies, and Quick resources.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dataset Configuration&lt;/strong&gt;: It creates four SPICE datasets in Quick covering chat activity, agent hours, feedback, and index usage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dashboarding&lt;/strong&gt;: An optional starter dashboard is created on these datasets.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data Granularity&lt;/strong&gt;: Logs identify individual users because each &lt;code&gt;user_arn&lt;/code&gt; includes the Quick username, often an email address.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Refresh Schedule&lt;/strong&gt;: When enabled, a daily schedule refreshes each dataset in full at 02:00 UTC. Users can trigger &amp;ldquo;Refresh now&amp;rdquo; for sooner results.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Retention&lt;/strong&gt;: A prompt sets log retention for new buckets, defaulting to 365 days. The &lt;code&gt;--bucket&lt;/code&gt; flag allows reusing an owned bucket, writing files only under &lt;code&gt;quick-usage-analytics/&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kiro Integration&lt;/strong&gt;: For users with a Kiro profile, the script creates &lt;code&gt;kiro-usage-*&lt;/code&gt; datasets. Kiro reports one row per user, day, and client, so monthly reporting requires counting distinct users rather than rows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-data-metrics"&gt;📊 Data metrics
+&lt;/h2&gt;&lt;p&gt;The evidence provides examples of data outputs from the analytics setup:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Example Value&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Calculation&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Messages&lt;/td&gt;
+&lt;td style="text-align: left"&gt;970&lt;/td&gt;
+&lt;td style="text-align: left"&gt;One chat record per message&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Active users&lt;/td&gt;
+&lt;td style="text-align: left"&gt;8&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Distinct &lt;code&gt;user_arn&lt;/code&gt; values&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Ratings&lt;/td&gt;
+&lt;td style="text-align: left"&gt;227&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Total ratings in the period&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Not Useful share&lt;/td&gt;
+&lt;td style="text-align: left"&gt;23.3%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;53 Not Useful ratings divided by all ratings&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Kiro rows&lt;/td&gt;
+&lt;td style="text-align: left"&gt;399&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Loaded into &lt;code&gt;kiro-usage-user_report&lt;/code&gt; dataset&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-prerequisites"&gt;🚀 Prerequisites
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;An AWS account with AWS Quick in the desired Region (e.g., us-east-1).&lt;/li&gt;
+&lt;li&gt;A Quick user with the Admin or Admin Pro role, who becomes the dataset owner.&lt;/li&gt;
+&lt;li&gt;For Kiro integration: a Kiro profile in the same account, Kiro administrator permissions, and CloudShell in that profile’s Region.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-security-and-access"&gt;💡 Security and Access
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;IAM Controls&lt;/strong&gt;: Anyone with IAM access to the S3 bucket can read the records. Users and groups without an IAM policy assignment lose access to the S3, Athena, Amazon Redshift, and Amazon RDS data they use.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sharing&lt;/strong&gt;: In Quick, only the dataset owner can use the datasets and dashboard until they are shared. Once shared, every viewer sees individual activity.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-2.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-22467-3.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AWS #AmazonQuick #Analytics #DataManagement #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/" target="_blank" rel="noopener"
+&gt;Monitor AWS Quick and Kiro usage and adoption across your organization | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

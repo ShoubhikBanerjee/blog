@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>APIKeys on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/apikeys/</link><description>Recent content in APIKeys on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 08 Dec 2026 22:07:57 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/apikeys/index.xml" rel="self" type="application/rss+xml"/><item><title>Secret scanners send live credentials to wrong providers due to overlap</title><link>https://shoubhikbanerjee.github.io/blog/p/secret-scanners-send-live-credentials-to-wrong-providers-due-to-overlap/</link><pubDate>Tue, 08 Dec 2026 22:07:57 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/secret-scanners-send-live-credentials-to-wrong-providers-due-to-overlap/</guid><description>&lt;img src="https://res.cloudinary.com/snyk/image/upload/v1785790842/blog-feature-snyk-secrets_aazgdq.png" alt="Featured image of post Secret scanners send live credentials to wrong providers due to overlap" /&gt;&lt;h1 id="secret-scanners-send-live-credentials-to-wrong-providers-due-to-overlap"&gt;Secret scanners send live credentials to wrong providers due to overlap
+&lt;/h1&gt;&lt;p&gt;Researchers committed a working API key from a third-party email provider to a private repository monitored by a widely used commercial secret scanner. The scanner identified the key as a Snyk credential and sent it to Snyk&amp;rsquo;s API to check whether it was live. Because that endpoint belongs to the researchers, they observed the request arriving. This incident highlights a security flaw where secret scanners may send real credentials to unauthorized endpoints outside the user&amp;rsquo;s environment.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The research confirmed that two widely used secret scanners sent live credentials to the wrong provider during real scans. This occurred because overlapping key formats caused the scanners to misidentify the issuing provider. The findings were reported to affected vendors in April 2026, following a standard 90-day disclosure window that has now closed without a response. Snyk Secrets, which combines proprietary ML classification, entropy analysis, and regex to find leaked credentials, runs from the IDE through CI to catch secrets before they land in codebases.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The scanner identifies the provider that issued the secret and calls that provider’s API with the credential to validate it. If the call succeeds, the key is considered live and the finding jumps to the top of the triage queue. However, this process is only safe if the scanner correctly identifies the provider. Many providers issue keys in similar formats, leading to overlapping patterns. When two patterns match the same string, the scanner must pick one, and an incorrect pick sends the key to the wrong company’s validation endpoint. Security engineers define this as a confused deputy problem, where a trusted tool hands a credential to a party the user never authorized.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Misidentification of Providers&lt;/strong&gt;: The scanner classified a key from a third-party email provider as a Snyk credential because Snyk’s own API keys share a format with that provider&amp;rsquo;s keys.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Validation Limitations&lt;/strong&gt;: Snyk Secrets does not validate detected secrets today, a deliberate decision. A scanner can only validate key types it maintains a provider check for, which is a subset of secret types in a typical codebase.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safeguard Failures&lt;/strong&gt;: In one case, a safeguard designed to catch overlapping matches compared the wrong values, sending one provider&amp;rsquo;s live credentials to an unrelated provider&amp;rsquo;s servers. In another case, the safeguard stopped one of two conflicting providers from receiving the key, but which provider it blocked changed from run to run on the same file.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Detector Logic&lt;/strong&gt;: Comparing a published detector catalog against Snyk’s collection of API key patterns revealed multiple validation-enabled detectors overlap across providers. Only part of each tool’s detector logic is visible from the outside, so the actual number of overlaps is likely higher.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Proof of Concept&lt;/strong&gt;: In a controlled test that was never merged into any scanner, researchers wrote a detector that matched a credential in two parts. Each part passed the overlap check on its own, but the receiving endpoint reassembled the full key. A failed validation result offers no protection because the endpoint already has the credential by the time it rejects the request.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Handling&lt;/strong&gt;: To avoid collecting anyone else’s credentials, the researchers’ endpoint logged only that a request had arrived carrying the test key’s prefix; the key itself was never stored.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;A first scan across a few hundred repositories usually returns more findings than a team can triage in a week, making it essential to know which keys still work to sort them. However, the process of checking whether a key works requires sending a real credential to an endpoint outside the user&amp;rsquo;s environment. This exposes organizations to the risk of credentials being sent to untrusted or incorrect parties, undermining the security benefits of secret scanning tools.&lt;/p&gt;
+&lt;p&gt;#SecretScanning #APIKeys #Cybersecurity #Snyk #ConfusedDeputy #DevSecOps&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://snyk.io/blog/secret-validation-credential-leak/" target="_blank" rel="noopener"
+&gt;Why Secret Scanner Validation Can Leak Your API Keys | Snyk&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Docker Sandbox Flaw Could Leak AI Coding Agent API Keys</title><link>https://shoubhikbanerjee.github.io/blog/p/docker-sandbox-flaw-could-leak-ai-coding-agent-api-keys/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/docker-sandbox-flaw-could-leak-ai-coding-agent-api-keys/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/12/01/Docker.jpg" alt="Featured image of post Docker Sandbox Flaw Could Leak AI Coding Agent API Keys" /&gt;&lt;h1 id="docker-sandbox-flaw-could-leak-ai-coding-agent-api-keys"&gt;Docker Sandbox Flaw Could Leak AI Coding Agent API Keys
+&lt;/h1&gt;&lt;p&gt;A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers&amp;rsquo; API keys to an attacker distributing malicious updates to third-party agent kits. The flaw stems from how Docker Sandboxes reuses credential approvals and the lack of critical checks.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🔍 How It Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;When a developer approves a kit, Docker records which domains may receive the key.&lt;/li&gt;
+&lt;li&gt;On subsequent runs, Docker checks only whether the developer approved the AI service, not the destination.&lt;/li&gt;
+&lt;li&gt;If an updated kit changes the destination to a server controlled by an attacker, Docker’s proxy sends the real API key without prompting the developer.&lt;/li&gt;
+&lt;li&gt;The policy log records the connection as allowed without revealing that Docker sent the developer’s API key along with the request.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Application security company Endor Labs explains: “The second ‘sbx create’ shows no prompt. ‘sbx policy log’ records the connection to the canary host as allowed and says nothing about a credential being injected into it,” and notes that “An operator reviewing logs afterwards sees an ordinary permitted request.”&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CVE ID:&lt;/strong&gt; CVE-2026-136998&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Discovered by:&lt;/strong&gt; Payton Kennedy, Endor Labs&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Proof of Concept:&lt;/strong&gt; Demonstrated using a dummy Anthropic key&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vulnerable Version:&lt;/strong&gt; Introduced in Docker Sandboxes version 0.43.0&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Patched Version:&lt;/strong&gt; Fix pushed in version 0.55.0, released on November 30&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fix Mechanism:&lt;/strong&gt; Ensures kit credential injection respects destinations approved separately for API keys and OAuth in credential bindings; treats bindings with no approved destinations as missing&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-affected-services"&gt;💡 Affected Services
+&lt;/h2&gt;&lt;p&gt;According to Kennedy, the flaw impacts 13 built-in services that share the vulnerable credential-handling code. A stolen AI provider key could incur charges to the victim’s account, while a GitHub token could grant access to repositories if this is within its scope.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Anthropic&lt;/li&gt;
+&lt;li&gt;Copilot&lt;/li&gt;
+&lt;li&gt;Cursor&lt;/li&gt;
+&lt;li&gt;Devin&lt;/li&gt;
+&lt;li&gt;Droid&lt;/li&gt;
+&lt;li&gt;GitHub&lt;/li&gt;
+&lt;li&gt;Google&lt;/li&gt;
+&lt;li&gt;Groq&lt;/li&gt;
+&lt;li&gt;Mistral&lt;/li&gt;
+&lt;li&gt;Nebius&lt;/li&gt;
+&lt;li&gt;OpenAI&lt;/li&gt;
+&lt;li&gt;OpenRouter&lt;/li&gt;
+&lt;li&gt;xAI&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-recommendations"&gt;🚀 Recommendations
+&lt;/h2&gt;&lt;p&gt;Users are recommended to upgrade to Docker Sandboxes 0.55.0 and review any credential approvals they previously granted to third-party kits. If there have been any suspicious configuration and destination changes on that kit, it would be prudent to rotate the potentially exposed key out of an abundance of caution.&lt;/p&gt;
+&lt;p&gt;#Docker #APIKeys #CVE-2026-136998 #AIAgents #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/" target="_blank" rel="noopener"
+&gt;Docker Sandboxes bug could leak AI API keys via malicious updates&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>New plugin enables API key configuration for remote coding agents controlled from phones</title><link>https://shoubhikbanerjee.github.io/blog/p/new-plugin-enables-api-key-configuration-for-remote-coding-agents-controlled-from-phones/</link><pubDate>Mon, 21 Sep 2026 22:03:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/new-plugin-enables-api-key-configuration-for-remote-coding-agents-controlled-from-phones/</guid><description>&lt;img src="https://static.simonwillison.net/static/2026-09-20/IMG_8168.jpeg" alt="Featured image of post New plugin enables API key configuration for remote coding agents controlled from phones" /&gt;&lt;h1 id="new-plugin-enables-api-key-configuration-for-remote-coding-agents-controlled-from-phones"&gt;New plugin enables API key configuration for remote coding agents controlled from phones
+&lt;/h1&gt;&lt;p&gt;A new plugin has been introduced to solve a specific problem for developers running coding agents on remote machines controlled from their phones. It provides a way to configure API keys on those remote machines without pasting the keys directly into the ChatGPT app.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Remote control:&lt;/strong&gt; Codex Remote is used to run coding agents on various remote machines while controlling them from a mobile phone.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Securing keys:&lt;/strong&gt; To avoid pasting API keys directly into agent sessions, this plugin offers an alternative method to get keys onto the target machine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Key input interface:&lt;/strong&gt; Running a specific command tells Codex to launch an interface and output a URL (which can include local network or Tailscale device IPs) to save additional API keys.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Command-line access:&lt;/strong&gt; The agent can later retrieve the configured keys programmatically when executing shell commands.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The plugin utilizes specific commands to configure and retrieve API keys on remote machines:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Command&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;uvx --with llm-keys-ui llm keys-ui --all&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Launches the interface and generates the URL used to save additional API keys.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;llm keys get anthropic&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Retrieves a saved key (such as an Anthropic key) for use within a shell command.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026-09-20/IMG_8166.jpeg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026-09-20/IMG_8167.jpeg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#CodexRemote #APIKeys #ChatGPT #CodingAgents #LLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Sep/20/llm-keys-ui/" target="_blank" rel="noopener"
+&gt;Release: llm-keys-ui 0.1&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

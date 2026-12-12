@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Audio &amp; Speech Technology on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/audio--speech-technology/</link><description>Recent content in Audio &amp; Speech Technology on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 22:09:02 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/audio--speech-technology/index.xml" rel="self" type="application/rss+xml"/><item><title>Color's AI Guardian Speech Pipeline Uses Smart Turn for Better Endpointing</title><link>https://shoubhikbanerjee.github.io/blog/p/color-s-ai-guardian-speech-pipeline-uses-smart-turn-for-better-endpointing/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/color-s-ai-guardian-speech-pipeline-uses-smart-turn-for-better-endpointing/</guid><description>&lt;img src="https://huggingface.co/blog/assets/color-speech/thumbnail.png" alt="Featured image of post Color's AI Guardian Speech Pipeline Uses Smart Turn for Better Endpointing" /&gt;&lt;h1 id="colors-ai-guardian-speech-pipeline-uses-smart-turn-for-better-endpointing"&gt;Color&amp;rsquo;s AI Guardian Speech Pipeline Uses Smart Turn for Better Endpointing
+&lt;/h1&gt;&lt;p&gt;Color is an AI agent designed to function as a personal guardian, remembering important details and handling tasks like booking reservations before the user explicitly asks. It features a distinct personality and voice, aiming to provide a caring experience that feels distinct from other AI agents. The system uses Hugging Face&amp;rsquo;s speech-to-speech framework for its design, allowing for the swapping of components like endpointing models and inference engines to optimize the user experience.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The core challenge for Color’s speech pipeline was distinguishing between natural pauses in conversation and the actual end of a user&amp;rsquo;s turn. For example, if a user says &amp;ldquo;Yes, dinner sounds great…&amp;rdquo; followed by &amp;ldquo;Can you check when my sister gets in?&amp;rdquo;, an earlier system might have treated the first pause as a complete turn, missing the follow-up request.&lt;/p&gt;
+&lt;p&gt;Previously, the system relied on Silero VAD to detect silence and a LiveKit MultiLingual endpointing model to read transcripts and decide when a turn ended. This approach could not differentiate between assertive statements (where the turn is done) and hesitant ones (where more speech is coming), leading to frequent spurious end-of-turn events.&lt;/p&gt;
+&lt;p&gt;The new design retains Silero gate periods for short silences but introduces Pipecat’s Smart Turn v3.2 model. This model analyzes user audio to understand not just the content but also the acoustic characteristics of the speech. It operates alongside Qwen3-ASR, which handles the final transcription of the speech.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The shift to the Smart Turn model resulted in significant performance improvements across several metrics due to its lightweight nature and acoustic endpointing capabilities:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Previous System&lt;/th&gt;
+&lt;th style="text-align: left"&gt;New System&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Change&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Model Size&lt;/td&gt;
+&lt;td style="text-align: left"&gt;LiveKit Multilingual&lt;/td&gt;
+&lt;td style="text-align: left"&gt;8.68 MB ONNX checkpoint&lt;/td&gt;
+&lt;td style="text-align: left"&gt;98% smaller&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Wait Time&lt;/td&gt;
+&lt;td style="text-align: left"&gt;N/A&lt;/td&gt;
+&lt;td style="text-align: left"&gt;N/A&lt;/td&gt;
+&lt;td style="text-align: left"&gt;61% less waiting for detector&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Premature Turn Processing&lt;/td&gt;
+&lt;td style="text-align: left"&gt;N/A&lt;/td&gt;
+&lt;td style="text-align: left"&gt;N/A&lt;/td&gt;
+&lt;td style="text-align: left"&gt;25% lower rate&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Startup Time&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.63 seconds&lt;/td&gt;
+&lt;td style="text-align: left"&gt;178 milliseconds&lt;/td&gt;
+&lt;td style="text-align: left"&gt;89% reduction&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CPU Usage (1 min audio)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;6.33 CPU-seconds&lt;/td&gt;
+&lt;td style="text-align: left"&gt;3.45 seconds&lt;/td&gt;
+&lt;td style="text-align: left"&gt;45% reduction&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Regarding the text-to-speech (TTS) output, the team initially used a patched version of the vLLM-Omni inference engine to serve a custom Qwen3-TTS checkpoint. This custom build preserved voice continuity across turns, avoiding jarring tone jumps common in AI speech systems, but it required maintaining a private fork and custom images that lagged behind upstream releases.&lt;/p&gt;
+&lt;p&gt;To simplify maintenance, the team switched to the HF S2S Qwen speech client, which is compatible with standard vLLM-Omni. Instead of building multi-gigabyte custom images, they packaged Color’s voice speaker embedding and reference audio codes into an 11 KB speaker profile. This allows the team to use stock vLLM-Omni images, upgrade easily to the latest versions, and stream audio with decoder context preserved across chunks and sessions. While most TTS systems do not pair generated audio with phonetic information, Color’s approach ensures that the voice characteristics travel with the model data.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;By replacing heavy transcript-based endpointing with a lightweight acoustic model, Color achieves a faster, more responsive real-time pipeline. This reduces interruptions caused by premature turn processing and lowers computational resource usage, enabling a smoother conversational experience that adheres to the product&amp;rsquo;s direction of providing a caring, proactive AI guardian.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/color-banner.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/speech-path.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AIAgents #SpeechAI #HuggingFace #Real-timeAudio #TTS&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://huggingface.co/blog/color-speech" target="_blank" rel="noopener"
+&gt;Accelerating Color’s beta development with open models&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

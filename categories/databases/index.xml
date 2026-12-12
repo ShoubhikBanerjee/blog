@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Databases on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/databases/</link><description>Recent content in Databases on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/databases/index.xml" rel="self" type="application/rss+xml"/><item><title>dbshare.town enables SQLite database sharing on Bluesky's AT Protocol</title><link>https://shoubhikbanerjee.github.io/blog/p/dbshare-town-enables-sqlite-database-sharing-on-bluesky-s-at-protocol/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/dbshare-town-enables-sqlite-database-sharing-on-bluesky-s-at-protocol/</guid><description>&lt;img src="https://static.simonwillison.net/static/2026/dbshare-squirrels.webp" alt="Featured image of post dbshare.town enables SQLite database sharing on Bluesky's AT Protocol" /&gt;&lt;h1 id="dbsharetown-enables-sqlite-database-sharing-on-blueskys-at-protocol"&gt;dbshare.town enables SQLite database sharing on Bluesky&amp;rsquo;s AT Protocol
+&lt;/h1&gt;&lt;p&gt;A new platform called dbshare.town, developed by Alex Garcia, allows users to share SQLite databases on top of Bluesky’s AT Protocol distributed social network. The service stores public database files directly on the user&amp;rsquo;s Personal Data Server (PDS) and supports private databases using the Spaces mechanism, which entered public beta on December 1st.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The platform functions by having users sign in with their AT Protocol handle, which redirects them to their host (such as Bluesky) and presents an authorization dialog. The app requests specific scopes, including Spaces access to &lt;code&gt;town.dbshare.vault&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;repo:town.dbshare.database&lt;/code&gt;, &lt;code&gt;repo:town.dbshare.like&lt;/code&gt;, and &lt;code&gt;repo:town.dbshare.profile&lt;/code&gt; define collections in the user’s repository that the application can write to. This is where public shared databases are stored on the user&amp;rsquo;s own PDS, not on the dbshare.town service.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;blob:application/x-sqlite3&lt;/code&gt; and &lt;code&gt;blob:image/*&lt;/code&gt; define the types of files that can be uploaded by the app.&lt;/li&gt;
+&lt;li&gt;A &lt;code&gt;space&lt;/code&gt; acts as a namespace within the PDS that is private by default, though specific AT Protocol users or groups can be granted access.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Uploaded data is sent directly to the PDS via the &lt;code&gt;com.atproto.repo.uploadBlob&lt;/code&gt; method. The URL for retrieving a SQLite database file from a PDS is stable, using &lt;code&gt;?did=&lt;/code&gt; for identity and &lt;code&gt;&amp;amp;cid=&lt;/code&gt; for a content hash.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Bluesky’s PDS serves open CORS headers, allowing client-side web apps like Datasette Lite to directly access files hosted there without the application needing to proxy the file upload.&lt;/li&gt;
+&lt;li&gt;Hosting files in a PDS outsources the complexity and liability of content moderation and DMCA takedown notices to the user’s own provider of choice.&lt;/li&gt;
+&lt;li&gt;Apps like dbshare.town act as tools and aggregators but are not responsible for hosting the content themselves.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Being able to sign in with Bluesky or AT Protocol to any web application and have that application push file uploads directly to your PDS is a useful capability for decentralized data storage. An example of this in practice is the sharing of a copy of the NYC squirrel census compiled into a SQLite database.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://static.simonwillison.net/static/2026/atproto-dbshare.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#ATProtocol #Bluesky #SQLite #Decentralization #DataSharing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Dec/9/dbshare-town/" target="_blank" rel="noopener"
+&gt;dbshare.town publishes SQLite databases via AT Protocol and Bluesky&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Datasette GraphQL 3.1a0 adds authentication support and updated GraphiQL</title><link>https://shoubhikbanerjee.github.io/blog/p/datasette-graphql-3-1a0-adds-authentication-support-and-updated-graphiql/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/datasette-graphql-3-1a0-adds-authentication-support-and-updated-graphiql/</guid><description>&lt;h1 id="datasette-graphql-31a0-adds-authentication-support-and-updated-graphiql"&gt;Datasette GraphQL 3.1a0 adds authentication support and updated GraphiQL
+&lt;/h1&gt;&lt;p&gt;datasette-graphql 3.1a0 has been released. This Datasette plugin provides an automatic GraphQL API for SQLite databases. The new version introduces improvements to authentication handling and upgrades the bundled GraphiQL interface.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The primary function of the plugin is to provide an automatic GraphQL API for SQLite databases. This release focuses on making that API work more reliably in environments that require security measures.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Authentication&lt;/strong&gt;: GraphQL queries now run as the signed-in actor. This allows queries to function on instances and tables that require authentication, regardless of whether the actor signed in with a cookie or an API token.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GraphiQL Upgrade&lt;/strong&gt;: The bundled GraphiQL version was upgraded from 1.5.1 to 4.1.2.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Endpoint Fix&lt;/strong&gt;: GraphiQL now sends queries to the correct endpoint when Datasette is running with a base_url, including in Datasette Lite.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Compatibility&lt;/strong&gt;: The plugin now requires Datasette 1.0a47 or later.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Getting GraphiQL working with Datasette Lite allows for linking to live demos of different queries without the need to run a dedicated server. The README now includes links to these live demos in several places. The specific choice to bump to GraphiQL 4.1.2 but no later was made because versions 5 and 6 switch from CodeMirror to Monaco, and Monaco currently does not have a good story for running on a mobile phone.&lt;/p&gt;
+&lt;p&gt;#Datasette #GraphQL #SQLite #GraphiQL #Authentication&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Dec/3/datasette-graphql/" target="_blank" rel="noopener"
+&gt;Release: datasette-graphql 3.1a0&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Weaviate publishes end-to-end examples and integrations repository</title><link>https://shoubhikbanerjee.github.io/blog/p/weaviate-publishes-end-to-end-examples-and-integrations-repository/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/weaviate-publishes-end-to-end-examples-and-integrations-repository/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/37794290?v=4" alt="Featured image of post Weaviate publishes end-to-end examples and integrations repository" /&gt;&lt;h1 id="weaviate-publishes-end-to-end-examples-and-integrations-repository"&gt;Weaviate publishes end-to-end examples and integrations repository
+&lt;/h1&gt;&lt;p&gt;Weaviate has published a repository providing end-to-end examples covering various features and integrations with the platform.&lt;/p&gt;
+&lt;h2 id="-repository-contents"&gt;📂 Repository Contents
+&lt;/h2&gt;&lt;p&gt;The repository is organized to help users ingest data and explore capabilities through ready-to-use datasets and notebooks. Key components include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Datasets&lt;/strong&gt;: Ready to use datasets to ingest data into Weaviate clusters.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Integrations&lt;/strong&gt;: Notebooks showing how to use Weaviate with other technologies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Weaviate Features&lt;/strong&gt;: Notebooks covering vector, hybrid, and generative search, reranking, multi-tenancy, and more.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Query Agent&lt;/strong&gt;: Notebooks showing how to build with Weaviate&amp;rsquo;s Query Agent.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-weaviate-feature-notebooks"&gt;🧩 Weaviate Feature Notebooks
+&lt;/h2&gt;&lt;p&gt;The repository includes specific notebooks for the following Weaviate features:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Model Providers&lt;/strong&gt;: Use Weaviate&amp;rsquo;s &lt;code&gt;nearText&lt;/code&gt;, &lt;code&gt;hybrid&lt;/code&gt;, and &lt;code&gt;.generate&lt;/code&gt; operator with various model providers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Filters&lt;/strong&gt;: Narrow down search results by adding filters to queries.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Search REST API&lt;/strong&gt;: Call bm25, near-text, near-vector, near-object, hybrid and aggregate over plain HTTP.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reranking&lt;/strong&gt;: Add reranking to the pipeline to improve search results.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Media Search&lt;/strong&gt;: Use Weaviate&amp;rsquo;s &lt;code&gt;nearImage&lt;/code&gt; and &lt;code&gt;nearVideo&lt;/code&gt; operator to search using images and videos.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Classification&lt;/strong&gt;: Learn how to use KNN and zero-shot classification.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multi-Tenancy&lt;/strong&gt;: Store tenants on separate shards for complete data isolation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multi-Vector Embeddings&lt;/strong&gt;: Use Weaviate with ColBERT-style embeddings to improve search results.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Product Quantization&lt;/strong&gt;: Compress vector embeddings and reduce the memory footprint using Weaviate&amp;rsquo;s PQ feature.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Drop Vector Index&lt;/strong&gt;: Drop the index of a named vector no longer used and reclaim disk space.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Evaluation&lt;/strong&gt;: Evaluate search systems.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rotational Quantization&lt;/strong&gt;: Compress vectors up to ~8x with 4-bit RQ and centering, measured against exact search.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-query-agent-capabilities"&gt;🤖 Query Agent Capabilities
+&lt;/h2&gt;&lt;p&gt;The Query Agent notebooks demonstrate specific query transformation capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Ask&lt;/strong&gt;: Transforms a query into actionable searches or aggregations and provides a final answer to the question.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Search&lt;/strong&gt;: Transforms a query into actionable searches and returns the matching Weaviate objects directly.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Suggest Queries&lt;/strong&gt;: Suggests queries based on the data in a collection.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-supported-integrations"&gt;🌐 Supported Integrations
+&lt;/h2&gt;&lt;p&gt;The repository covers integrations with a wide range of external technologies, categorized as follows:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Category&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Technologies&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Cloud Hyperscalers&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Google, AWS, NVIDIA&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Compute Infrastructure&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Modal, Replicate&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;LLM and Agent Frameworks&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Agno, CrewAI, Composio, DSPy, Dynamiq, LangChain, LlamaIndex, Pydantic, Semantic Kernel, Ollama, Haystack, Modaic&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Data Platforms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Databricks, Confluent, Box, Boomi, Spark, Unstructured, Firecrawl, Context Data, Aryn, Astronomer, Airbyte, IBM (Docling), Cardinal, Contextual AI, Chonkie, Parallel, Kestra&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Operations&lt;/td&gt;
+&lt;td style="text-align: left"&gt;AIMon, Arize, Cleanlab, Comet, DeepEval, Langtrace, LangWatch, Nomic, Patronus AI, Ragas, TruLens, Weights &amp;amp; Biases&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#Weaviate #VectorDatabase #AIIntegrations #RAG #QueryAgent&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/weaviate/recipes" target="_blank" rel="noopener"
+&gt;weaviate/recipes&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Official n8n Node Released for Qdrant Vector Similarity Search Engine</title><link>https://shoubhikbanerjee.github.io/blog/p/official-n8n-node-released-for-qdrant-vector-similarity-search-engine/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/official-n8n-node-released-for-qdrant-vector-similarity-search-engine/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/73504361?v=4" alt="Featured image of post Official n8n Node Released for Qdrant Vector Similarity Search Engine" /&gt;&lt;h1 id="official-n8n-node-released-for-qdrant-vector-similarity-search-engine"&gt;Official n8n Node Released for Qdrant Vector Similarity Search Engine
+&lt;/h1&gt;&lt;p&gt;An official n8n node has been released to interface with Qdrant. Qdrant is a vector similarity search engine that provides a production-ready service with a convenient API to store, search, and manage vectors.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;To configure the connection to Qdrant, the node requires:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The REST URL of your Qdrant instance&lt;/li&gt;
+&lt;li&gt;Your Qdrant API key if authentication is enabled&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The n8n node supports a comprehensive set of operations to manage your Qdrant data and perform similarity searches:&lt;/p&gt;
+&lt;h3 id="collection-management"&gt;Collection Management
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;List all collections in the Qdrant instance&lt;/li&gt;
+&lt;li&gt;Create a new collection with specified vector parameters&lt;/li&gt;
+&lt;li&gt;Update parameters of an existing collection&lt;/li&gt;
+&lt;li&gt;Get information about a specific collection&lt;/li&gt;
+&lt;li&gt;Check if a collection exists&lt;/li&gt;
+&lt;li&gt;Delete a collection&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="point-and-vector-operations"&gt;Point and Vector Operations
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Insert or update points in a collection&lt;/li&gt;
+&lt;li&gt;Get a single point by ID or get multiple points by their IDs&lt;/li&gt;
+&lt;li&gt;Remove points from a collection&lt;/li&gt;
+&lt;li&gt;Count points in a collection with optional filtering&lt;/li&gt;
+&lt;li&gt;Scroll through all points in a collection&lt;/li&gt;
+&lt;li&gt;Perform multiple point operations in a single request&lt;/li&gt;
+&lt;li&gt;Update vectors for existing points&lt;/li&gt;
+&lt;li&gt;Remove vectors from points&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="search-and-analytics"&gt;Search and Analytics
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Search for similar vectors&lt;/li&gt;
+&lt;li&gt;Perform multiple vector searches in batch&lt;/li&gt;
+&lt;li&gt;Group search results by payload field&lt;/li&gt;
+&lt;li&gt;Calculate distance matrix between pairs of points&lt;/li&gt;
+&lt;li&gt;Calculate distance matrix using offsets&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="payload-and-index-management"&gt;Payload and Index Management
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Set payload for points&lt;/li&gt;
+&lt;li&gt;Replace entire payload for points&lt;/li&gt;
+&lt;li&gt;Remove payload from points&lt;/li&gt;
+&lt;li&gt;Clear all payload fields&lt;/li&gt;
+&lt;li&gt;Get payload field statistics&lt;/li&gt;
+&lt;li&gt;Create an index for payload fields&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#n8n #Qdrant #VectorSearch #Database #Automation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/qdrant/n8n-nodes-qdrant" target="_blank" rel="noopener"
+&gt;qdrant/n8n-nodes-qdrant&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Qdrant releases CLI tool for resumable data migration from multiple vector stores</title><link>https://shoubhikbanerjee.github.io/blog/p/qdrant-releases-cli-tool-for-resumable-data-migration-from-multiple-vector-stores/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/qdrant-releases-cli-tool-for-resumable-data-migration-from-multiple-vector-stores/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/73504361?v=4" alt="Featured image of post Qdrant releases CLI tool for resumable data migration from multiple vector stores" /&gt;&lt;h1 id="qdrant-releases-cli-tool-for-resumable-data-migration-from-multiple-vector-stores"&gt;Qdrant releases CLI tool for resumable data migration from multiple vector stores
+&lt;/h1&gt;&lt;p&gt;Qdrant has introduced a command‑line interface (CLI) tool that enables resumable migration of vector data from a wide range of source databases into Qdrant collections.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The tool supports resumable transfers, allowing migration to continue after interruptions.&lt;/li&gt;
+&lt;li&gt;It can run on any machine that can reach both the source and the Qdrant endpoint.&lt;/li&gt;
+&lt;li&gt;For best performance, a machine with a fast network and low latency to both endpoints is recommended.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Distribution&lt;/strong&gt;: Available as a container image and as a standalone binary.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Container image&lt;/strong&gt;: Runs on any system with Docker, Podman, or similar runtimes. Example commands in the README use Docker.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Binary&lt;/strong&gt;: Install via Homebrew on macOS/Linux (&lt;code&gt;brew install qdrant/tap/qdrant-migration&lt;/code&gt;) or download a release archive from GitHub and place the binary in your PATH.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Source support&lt;/strong&gt;: The binary supports every listed source except FAISS, which is only available in the container image.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Environment&lt;/strong&gt;: Environment variables such as AWS credentials are read from the shell.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration defaults&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;Qdrant gRPC URL: &lt;code&gt;http://localhost:6334&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Optional Qdrant API key.&lt;/li&gt;
+&lt;li&gt;Field for Chroma IDs in Qdrant: &lt;code&gt;__id__&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Field for Chroma documents: &lt;code&gt;document&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Field for Chroma URIs: &lt;code&gt;uri&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Distance metric defaults to the space of the Chroma collection.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Running the container&lt;/strong&gt;: &lt;code&gt;docker pull registry.cloud.qdrant.io/library/qdrant-migration&lt;/code&gt; then &lt;code&gt;docker run --net=host --rm -it registry.cloud.qdrant.io/library/qdrant-migration …&lt;/code&gt; (replace with the binary command if using the standalone version).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chroma migration&lt;/strong&gt;: Use &lt;code&gt;--migration.batch-size&lt;/code&gt; of 300 or lower because Chroma Cloud returns at most 300 records per request.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pinecone migration&lt;/strong&gt;: Only Pinecone serverless indexes support listing all vectors for migration; the tool warns that this is a requirement.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Container image: Pull from &lt;code&gt;registry.cloud.qdrant.io/library/qdrant-migration&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Binary: Install via Homebrew or download from GitHub Releases.&lt;/li&gt;
+&lt;li&gt;Supported sources (binary unless noted):&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Source&lt;/th&gt;
+&lt;th&gt;Binary support&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Chroma&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Pinecone&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Milvus&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Weaviate&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Redis&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MongoDB&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenSearch&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Elasticsearch&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Azure AI Search&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Postgres (pgvector)&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ClickHouse&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Amazon S3 Vectors&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Amazon DynamoDB&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Turbopuffer&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;FAISS&lt;/td&gt;
+&lt;td&gt;No (container only)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Apache Solr&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Another Qdrant instance&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#Qdrant #DataMigration #VectorSearch&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/qdrant/migration" target="_blank" rel="noopener"
+&gt;qdrant/migration&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Minimal modular-monolith starter for Go REST APIs released</title><link>https://shoubhikbanerjee.github.io/blog/p/minimal-modular-monolith-starter-for-go-rest-apis-released/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/minimal-modular-monolith-starter-for-go-rest-apis-released/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/71829822?v=4" alt="Featured image of post Minimal modular-monolith starter for Go REST APIs released" /&gt;&lt;h1 id="minimal-modular-monolith-starter-for-go-rest-apis-released"&gt;Minimal modular-monolith starter for Go REST APIs released
+&lt;/h1&gt;&lt;p&gt;A new minimal modular-monolith starting point for REST APIs in Go on &lt;code&gt;net/http&lt;/code&gt; has been released. The project enforces Clean Architecture layers through architecture tests, implements RFC 9457 errors, and integrates PostgreSQL via &lt;code&gt;pgx&lt;/code&gt; and &lt;code&gt;goose&lt;/code&gt;, OpenTelemetry, and an &lt;code&gt;AGENTS.md&lt;/code&gt; file defining rules for human developers and coding agents.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The core is a minimal, REST-first starting point for HTTP APIs in Go. It ships with one reference module, &lt;code&gt;article&lt;/code&gt;, and provides seams commonly needed by services, including units of work, settings per module, authentication, and in-process events.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Feature modules live under &lt;code&gt;internal/modules&lt;/code&gt;, each containing Clean Architecture layers: a domain, use cases that own their ports, a REST transport, and a Postgres gateway. These are served by &lt;code&gt;net/http&lt;/code&gt; over shared platform packages.&lt;/p&gt;
+&lt;p&gt;Key architectural enforcement includes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Entities guard their own state.&lt;/li&gt;
+&lt;li&gt;Use cases return plain output models.&lt;/li&gt;
+&lt;li&gt;Ports belong to the use cases.&lt;/li&gt;
+&lt;li&gt;A test enforces the import rules to keep the architecture honest.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Units of work allow repositories to run on a pool or a transaction, ensuring writes across multiple repositories commit or roll back together; updates hold the entity&amp;rsquo;s row lock.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTTP &amp;amp; Middleware:&lt;/strong&gt; Uses &lt;code&gt;net/http&lt;/code&gt; routing with &lt;code&gt;ServeMux&lt;/code&gt; patterns, graceful shutdown, and health/readiness probes. Middleware includes request IDs, structured access logs, panic recovery, security headers, CORS, and body limits. Client IPs are derived from &lt;code&gt;X-Forwarded-For&lt;/code&gt; only behind trusted proxies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Errors &amp;amp; Validation:&lt;/strong&gt; Implements RFC 9457 problem responses with stable error codes and request IDs. Validation messages are designed to never repeat the submitted value.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Database:&lt;/strong&gt; PostgreSQL connectivity via &lt;code&gt;pgx&lt;/code&gt; with embedded &lt;code&gt;goose&lt;/code&gt; migrations that tolerate versions merged out of order.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Authentication:&lt;/strong&gt; An authentication seam supports any credential scheme with roles. JWT access tokens plug into this, alongside bcrypt password hashing and random codes/tokens for a sign-in module.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Background Jobs:&lt;/strong&gt; Email is sent over SMTP through a bounded background queue so requests do not wait for the mail server.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security:&lt;/strong&gt; Secret settings (passwords, tokens, connection strings) are kept out of logs and formatted output.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lifecycle:&lt;/strong&gt; Components run and stop together, with resources closed in reverse order.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Observability:&lt;/strong&gt; Production logging uses &lt;code&gt;log/slog&lt;/code&gt; in text or JSON. OpenTelemetry traces and metrics include W3C trace context, spans per request and SQL query, request/query durations, connection pool statistics, and Go runtime metrics. Data is pushed over OTLP/HTTP to a collector. Request IDs equal the trace ID.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration &amp;amp; Docs:&lt;/strong&gt; Configuration is read from environment variables with an optional &lt;code&gt;.env&lt;/code&gt; file; each module reads its own settings. OpenAPI is generated from handler annotations and served with Swagger UI.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;A compose profile is provided that includes an OpenTelemetry Collector and Jaeger.&lt;/p&gt;
+&lt;p&gt;#Go #CleanArchitecture #ModularMonolith #OpenTelemetry #PostgreSQL #DevTools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/snykk/go-rest-boilerplate" target="_blank" rel="noopener"
+&gt;snykk/go-rest-boilerplate&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>sqliter-utils releases sizable bugfix update with community contributions</title><link>https://shoubhikbanerjee.github.io/blog/p/sqliter-utils-releases-sizable-bugfix-update-with-community-contributions/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/sqliter-utils-releases-sizable-bugfix-update-with-community-contributions/</guid><description>&lt;h1 id="sqliter-utils-releases-sizable-bugfix-update-with-community-contributions"&gt;sqliter-utils releases sizable bugfix update with community contributions
+&lt;/h1&gt;&lt;p&gt;sqlite-utils has released a pretty sizable bugfix release, featuring contributions from a wide range of community developers.&lt;/p&gt;
+&lt;h2 id="-contributors"&gt;🧑‍🤝‍🧑 Contributors
+&lt;/h2&gt;&lt;p&gt;The release includes work from the following individuals:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sanidhya Saluja&lt;/li&gt;
+&lt;li&gt;Caldera&lt;/li&gt;
+&lt;li&gt;Ilya Khalafi&lt;/li&gt;
+&lt;li&gt;Syed Ahnaf Raza&lt;/li&gt;
+&lt;li&gt;Pengyi Peng&lt;/li&gt;
+&lt;li&gt;Agustin Saiz&lt;/li&gt;
+&lt;li&gt;Yewan Moon&lt;/li&gt;
+&lt;li&gt;Zihan Dai&lt;/li&gt;
+&lt;li&gt;Tanbir Hossain Ramim&lt;/li&gt;
+&lt;li&gt;Peter Olkhovets&lt;/li&gt;
+&lt;li&gt;LucioLiu&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#sqlite-utils #Bugfix #OpenSource #Database #Python&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/29/sqlite-utils/" target="_blank" rel="noopener"
+&gt;Release: sqlite-utils 4.2.2&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>sqlite3_rsync Enables Remote SQLite Database Copies Over SSH</title><link>https://shoubhikbanerjee.github.io/blog/p/sqlite3-rsync-enables-remote-sqlite-database-copies-over-ssh/</link><pubDate>Thu, 26 Nov 2026 22:08:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/sqlite3-rsync-enables-remote-sqlite-database-copies-over-ssh/</guid><description>&lt;h1 id="sqlite3_rsync-enables-remote-sqlite-database-copies-over-ssh"&gt;sqlite3_rsync Enables Remote SQLite Database Copies Over SSH
+&lt;/h1&gt;&lt;p&gt;sqlite3_rsync is a database remote-copy tool for SQLite that was added as experimental in SQLite 3.47.0 in October 2024 and later enhanced in SQLite 3.50.0 in May 2025. This tool allows copying a snapshot of a SQLite database over an SSH connection without first creating a full local copy, making it useful for systems with limited disk space.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Normally, grabbing a snapshot copy of a SQLite database requires either the backup API or VACUUM INTO, both of which need enough disk space for a duplicate copy. If you&amp;rsquo;re on a small instance using more than half the available disk, these methods fail. sqlite3_rsync avoids this limitation by transferring data directly over SSH.&lt;/p&gt;
+&lt;p&gt;It also supports synchronizing an existing database replica without re-transmitting the entire content, reducing network usage.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The protocol relies on cryptographic hashes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The replica sends hashes for pages or groups of pages to the origin.&lt;/li&gt;
+&lt;li&gt;The origin responds with differing page content or requests finer-grained hashes if needed.&lt;/li&gt;
+&lt;li&gt;If the databases differ significantly, network bandwidth may temporarily exceed the database size due to hash exchange overhead — typically only a few percent more.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Added as experimental in SQLite 3.47.0 (October 2024)&lt;/li&gt;
+&lt;li&gt;Enhanced in SQLite 3.50.0 (May 2025)&lt;/li&gt;
+&lt;li&gt;Works over SSH&lt;/li&gt;
+&lt;li&gt;Avoids local copy requirement&lt;/li&gt;
+&lt;li&gt;Efficient for resynchronization&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Available in:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Version&lt;/th&gt;
+&lt;th&gt;Date&lt;/th&gt;
+&lt;th&gt;Status&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;SQLite 3.47.0&lt;/td&gt;
+&lt;td&gt;October 2024&lt;/td&gt;
+&lt;td&gt;Experimental&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;SQLite 3.50.0&lt;/td&gt;
+&lt;td&gt;May 2025&lt;/td&gt;
+&lt;td&gt;Enhanced&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;For developers working with constrained environments, sqlite3_rsync offers a practical way to back up or sync SQLite databases without exhausting local storage or bandwidth unnecessarily. While initial hash exchanges can add minor overhead, the benefits become clear when managing large or frequently updated databases remotely.&lt;/p&gt;
+&lt;p&gt;#SQLite #Database #rsync #SSH #Backup&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/26/sqlite3-rsync/" target="_blank" rel="noopener"
+&gt;sqlite3_rsync: Database Remote-Copy Tool For SQLite&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Neon Releases New Examples, Starter Projects, and AI Integrations</title><link>https://shoubhikbanerjee.github.io/blog/p/neon-releases-new-examples-starter-projects-and-ai-integrations/</link><pubDate>Mon, 23 Nov 2026 22:18:20 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/neon-releases-new-examples-starter-projects-and-ai-integrations/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/77690634?v=4" alt="Featured image of post Neon Releases New Examples, Starter Projects, and AI Integrations" /&gt;&lt;h1 id="neon-releases-new-examples-starter-projects-and-ai-integrations"&gt;Neon Releases New Examples, Starter Projects, and AI Integrations
+&lt;/h1&gt;&lt;p&gt;Neon has introduced a collection of new examples, starter projects, and code snippets demonstrating how to integrate Neon with various frameworks and languages.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Each subdirectory is a self-contained example that can be cloned, configured with a &lt;code&gt;DATABASE_URL&lt;/code&gt;, and run. The available starter projects and integrations include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;neon-getting-started/&lt;/code&gt;: A Next.js + Drizzle + Neon scaffold built for use with coding agents.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ai/&lt;/code&gt;: RAG, semantic search, hybrid search, and chatbot starters using pgvector on Neon.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;bots/&lt;/code&gt;: Discord, Telegram, and WhatsApp bots hosted on Neon Functions, featuring commands, interactive UI, user profiles, and usage tracking in Lakebase Postgres.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;with-hybrid-search-api/&lt;/code&gt;: Document CRUD and hybrid retrieval combining vector search with BM25-ranked full-text search on Neon Functions.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;registry/&lt;/code&gt;: The templates that &lt;code&gt;neon functions new&lt;/code&gt; scaffolds from.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Neon provides a complete set of cloud backend primitives built around Lakebase Postgres for developers, startups, and agent platforms, from Databricks.&lt;/li&gt;
+&lt;li&gt;Lakebase Postgres runs on the lakebase architecture, which is OLTP built directly on cloud object storage. It separates storage from compute, scales to zero when idle, autoscales under load, and supports instant database branching for development, preview environments, and CI.&lt;/li&gt;
+&lt;li&gt;The Neon serverless driver allows querying Postgres from edge runtimes over HTTP and WebSockets.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Example applications and starter projects are available for Neon.&lt;/li&gt;
+&lt;li&gt;Templates can be added to the registry by following &lt;code&gt;CONTRIBUTING.md&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Additional examples can be found in the Neon documentation.&lt;/li&gt;
+&lt;li&gt;Users can join the Discord community to ask questions, share projects, and follow updates.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Neon #Postgres #Serverless #AI #Databases&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/neondatabase/examples" target="_blank" rel="noopener"
+&gt;neondatabase/examples&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>ArrowDB Adds ACID Semantics and Multi-Cloud Storage Support for Vector Databases</title><link>https://shoubhikbanerjee.github.io/blog/p/arrowdb-adds-acid-semantics-and-multi-cloud-storage-support-for-vector-databases/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/arrowdb-adds-acid-semantics-and-multi-cloud-storage-support-for-vector-databases/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/51735404?v=4" alt="Featured image of post ArrowDB Adds ACID Semantics and Multi-Cloud Storage Support for Vector Databases" /&gt;&lt;h1 id="arrowdb-adds-acid-semantics-and-multi-cloud-storage-support-for-vector-databases"&gt;ArrowDB Adds ACID Semantics and Multi-Cloud Storage Support for Vector Databases
+&lt;/h1&gt;&lt;p&gt;A new update to a high-performance columnar storage engine built on Apache Arrow introduces ACID-like semantics and expanded cloud storage support, targeting vector databases and analytical workloads.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The update enhances the storage engine with manifest versioning and conflict resolution to provide ACID-like semantics. It is designed specifically for vector databases and analytical workloads, with a core implementation in C++ and bindings available for multiple languages.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The engine organizes columns into groups to optimize I/O and compression. It supports data-at-rest encryption and configurable compression. The primary format is Parquet, with additional support for Vortex and Lance formats.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Core Implementation:&lt;/strong&gt; C++20 compiler required (GCC 10+, Clang 10+, Apple Clang 12+); CMake &amp;gt;= 3.20.0; Conan &amp;gt;= 2.0.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Language Bindings:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Python: FFI bindings with PyArrow integration.&lt;/li&gt;
+&lt;li&gt;Java/Scala: JNI bindings.&lt;/li&gt;
+&lt;li&gt;Rust: DataFusion TableProvider integration.&lt;/li&gt;
+&lt;li&gt;C++: Primary core.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Integrity:&lt;/strong&gt; ACID-like semantics using manifest versioning and conflict resolution.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The engine supports major cloud storage providers, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AWS S3 (including S3-compatible storage such as MinIO, Cloudflare R2, and RustFS)&lt;/li&gt;
+&lt;li&gt;Google Cloud Storage&lt;/li&gt;
+&lt;li&gt;Azure Blob Storage&lt;/li&gt;
+&lt;li&gt;Aliyun OSS&lt;/li&gt;
+&lt;li&gt;Tencent COS&lt;/li&gt;
+&lt;li&gt;Huawei Cloud OBS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#ApacheArrow #VectorDatabases #CloudStorage #CPlusPlus #DataEngineering&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/milvus-io/milvus-storage" target="_blank" rel="noopener"
+&gt;milvus-io/milvus-storage&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Goose database migration tool supports Go functions and out-of-order changes</title><link>https://shoubhikbanerjee.github.io/blog/p/goose-database-migration-tool-supports-go-functions-and-out-of-order-changes/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/goose-database-migration-tool-supports-go-functions-and-out-of-order-changes/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/18835?v=4" alt="Featured image of post Goose database migration tool supports Go functions and out-of-order changes" /&gt;&lt;h1 id="goose-database-migration-tool-supports-go-functions-and-out-of-order-changes"&gt;Goose database migration tool supports Go functions and out-of-order changes
+&lt;/h1&gt;&lt;p&gt;Goose is a database migration tool available as both a CLI and a library. It allows developers to manage database schemas by creating incremental SQL changes or Go functions.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The tool supports migrations for multiple database systems. It works against Postgres, MySQL, MariaDB, Spanner, SQLite, YDB, ClickHouse, MSSQL, and Vertica.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Goose supports specific migration formats and operational features:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Go migrations written as plain functions.&lt;/li&gt;
+&lt;li&gt;Embedded migrations.&lt;/li&gt;
+&lt;li&gt;Out-of-order migrations.&lt;/li&gt;
+&lt;li&gt;Seeding data.&lt;/li&gt;
+&lt;li&gt;Environment variable substitution in SQL migrations.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The CLI includes flags for configuring migration behavior. The following table details specific flags and their functions:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Flag&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-allow-missing&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Applies missing (out-of-order) migrations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-certfile&lt;/td&gt;
+&lt;td style="text-align: left"&gt;File path to root CA&amp;rsquo;s certificates in pem format (only supported on MySQL)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-dir&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Directory with migration files (default &amp;ldquo;.&amp;rdquo;, can be set via GOOSE_MIGRATION_DIR)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-env&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Load environment variables from file (default .env)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-no-color&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Disable color output (NO_COLOR env variable supported)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-no-versioning&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Apply migration commands with no versioning, in file order&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-s&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Use sequential numbering for new migrations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-ssl-cert&lt;/td&gt;
+&lt;td style="text-align: left"&gt;File path to SSL certificates in pem format (only supported on MySQL)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-ssl-key&lt;/td&gt;
+&lt;td style="text-align: left"&gt;File path to SSL key in pem format (only supported on MySQL)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-table&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Migrations table name (default &amp;ldquo;goose_db_version&amp;rdquo;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;-timeout&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Maximum allowed duration for queries to run&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Goose is available via several installation methods:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Go Install:&lt;/strong&gt; &lt;code&gt;go install github.com/pressly/goose/v3/cmd/goose@latest&lt;/code&gt; installs the binary to your &lt;code&gt;$GOPATH/bin&lt;/code&gt; directory.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Homebrew:&lt;/strong&gt; Available for macOS users.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Docker:&lt;/strong&gt; A container image is available for &lt;code&gt;linux/amd64&lt;/code&gt; and &lt;code&gt;linux/arm64&lt;/code&gt;.
+&lt;ul&gt;
+&lt;li&gt;The container image has no shell and supports &lt;code&gt;.sql&lt;/code&gt; migrations only.&lt;/li&gt;
+&lt;li&gt;The working directory is &lt;code&gt;/migrations&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Tags include &lt;code&gt;vX.Y.Z&lt;/code&gt;, &lt;code&gt;vX.Y&lt;/code&gt;, &lt;code&gt;vX&lt;/code&gt;, and &lt;code&gt;latest&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Dockerfiles can copy the binary using: &lt;code&gt;COPY --from=ghcr.io/pressly/goose:v3.30.1 /usr/local/bin/goose /usr/local/bin/goose&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Goose #Database #Go #CLI #Migrations&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/pressly/goose" target="_blank" rel="noopener"
+&gt;pressly/goose&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>PostgreSQL 19 Released with New Read-Your-Writes Consistency Feature</title><link>https://shoubhikbanerjee.github.io/blog/p/postgresql-19-released-with-new-read-your-writes-consistency-feature/</link><pubDate>Fri, 20 Nov 2026 22:08:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/postgresql-19-released-with-new-read-your-writes-consistency-feature/</guid><description>&lt;h1 id="postgresql-19-released-with-new-read-your-writes-consistency-feature"&gt;PostgreSQL 19 Released with New Read-Your-Writes Consistency Feature
+&lt;/h1&gt;&lt;p&gt;PostgreSQL 19 has been released, arriving two months later than the typical September schedule due to a flurry of issues related to AI-reported vulnerabilities.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The release was delayed from September by two months.&lt;/li&gt;
+&lt;li&gt;The delay was attributed to addressing ongoing AI-reported vulnerability issues.&lt;/li&gt;
+&lt;li&gt;The author considers the release &amp;ldquo;definitely worth the wait.&amp;rdquo;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The release introduces a &amp;ldquo;read-your-writes&amp;rdquo; consistency feature for applications sending reads to standbys using the new &lt;code&gt;WAIT FOR LSN&lt;/code&gt; command. This allows a session on a standby to wait until it has replayed the write-ahead log (WAL) up to a specific log sequence number (LSN) before running a query. This ensures the application can read data it just wrote on the primary.&lt;/p&gt;
+&lt;h3 id="example-workflow"&gt;Example Workflow
+&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;Update a record on the primary: &lt;code&gt;UPDATE movie SET genre = 'Dramatic' WHERE genre = 'Drama';&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Get the current LSN: &lt;code&gt;SELECT pg_current_wal_insert_lsn();&lt;/code&gt; (returns a value like &lt;code&gt;0/0306EE20&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Store the LSN value (e.g., in a signed cookie).&lt;/li&gt;
+&lt;li&gt;On a subsequent request, use the stored LSN on a standby: &lt;code&gt;WAIT FOR LSN '0/0306EE20' WITH (TIMEOUT '0.1s');&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Run the query: &lt;code&gt;SELECT * FROM movie WHERE genre = 'Drama';&lt;/code&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The timeout parameter is optional. If provided, the system returns an error if the replica does not catch up within the specified time.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This pattern ensures users see events in chronological order and maintain a consistent view across subsequent requests. Similar patterns have previously been implemented in hand-rolled solutions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wikipedia/MediaWiki&lt;/strong&gt;: Uses a hand-rolled version against MySQL replication, saving the primary binlog position in the session and waiting for replicas to catch up before reads. MediaWiki now uses MySQL&amp;rsquo;s &lt;code&gt;WAIT_FOR_EXECUTED_GTID_SET()&lt;/code&gt; function and falls back to &lt;code&gt;SOURCE_POS_WAIT()&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#PostgreSQL #Database #SQL #DataConsistency #WaitForLSN&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/19/postgresql-19/" target="_blank" rel="noopener"
+&gt;PostgreSQL 19 Released&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>NornicDB combines graph and vector search with sub-millisecond latency</title><link>https://shoubhikbanerjee.github.io/blog/p/nornicdb-combines-graph-and-vector-search-with-sub-millisecond-latency/</link><pubDate>Wed, 18 Nov 2026 22:09:17 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nornicdb-combines-graph-and-vector-search-with-sub-millisecond-latency/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/1736223?v=4" alt="Featured image of post NornicDB combines graph and vector search with sub-millisecond latency" /&gt;&lt;h1 id="nornicdb-combines-graph-and-vector-search-with-sub-millisecond-latency"&gt;NornicDB combines graph and vector search with sub-millisecond latency
+&lt;/h1&gt;&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;NornicDB is a distributed, low-latency database that integrates Graph and Vector capabilities with Temporal MVCC. It is designed to provide sub-millisecond performance for HNSW search, graph traversal, and writes.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system allows users to query connected data using Cypher with compatible Bolt drivers. It supports combining graph traversal with vector and full-text retrieval. Historical state can be modeled using MVCC and retained history.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Interfaces: Supports Neo4j Bolt/Cypher and qdrant&amp;rsquo;s gRPC, allowing switching without changes.&lt;/li&gt;
+&lt;li&gt;Features: Includes schemas, managed embeddings, reranking, LLM integration, GPU acceleration, Auto-TLP, Policy-based Memory Decay, and an MCP server.&lt;/li&gt;
+&lt;li&gt;Architecture: Multi-arch support includes CPU, CUDA, Metal, and Vulkan.&lt;/li&gt;
+&lt;li&gt;Integration: Can be embedded in Go applications and supports HTTP interfaces.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;NornicDB is available via Docker images and native installers.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Platform&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Instructions&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;NVIDIA CUDA&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Use image &lt;code&gt;timothyswt/nornicdb-amd64-cuda-bge:latest&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Vulkan&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Use image &lt;code&gt;timothyswt/nornicdb-amd64-vulkan-bge:latest&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;macOS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Docker does not expose Metal acceleration; native install or local build required for GPU acceleration. Download &lt;code&gt;.pkg&lt;/code&gt; installer (arm64 for Apple Silicon, amd64 for Intel) or use Homebrew.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Run &lt;code&gt;.\bin\nornicdb.exe serve&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Users can access the admin UI at &lt;code&gt;http://localhost:7474&lt;/code&gt;. Benchmark results depend on workload and hardware.&lt;/p&gt;
+&lt;p&gt;#GraphDatabase #VectorSearch #Cypher #NornicDB #GoLang&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/orneryd/NornicDB" target="_blank" rel="noopener"
+&gt;orneryd/NornicDB&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Datasette Lite runs full Python web app in browser via WebAssembly</title><link>https://shoubhikbanerjee.github.io/blog/p/datasette-lite-runs-full-python-web-app-in-browser-via-webassembly/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/datasette-lite-runs-full-python-web-app-in-browser-via-webassembly/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/9599?v=4" alt="Featured image of post Datasette Lite runs full Python web app in browser via WebAssembly" /&gt;&lt;h1 id="datasette-lite-runs-full-python-web-app-in-browser-via-webassembly"&gt;Datasette Lite runs full Python web app in browser via WebAssembly
+&lt;/h1&gt;&lt;p&gt;Datasette Lite allows the full server-side Datasette Python web application to run directly inside a user&amp;rsquo;s browser using WebAssembly and Pyodide.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;When the demo is launched, the browser downloads and executes a full Python interpreter, installs the &lt;code&gt;datasette&lt;/code&gt; package and its dependencies, and starts the application in a Web Worker.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Datasette pages are displayed in a full-window &lt;code&gt;&amp;lt;iframe&amp;gt;&lt;/code&gt; pointing to URLs under &lt;code&gt;/app/&amp;lt;session&amp;gt;/&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;A service worker (&lt;code&gt;sw.js&lt;/code&gt;) intercepts requests (link clicks, form submissions, fetch calls, static assets) and relays them to the Datasette ASGI application running in Pyodide.&lt;/li&gt;
+&lt;li&gt;This architecture supports Datasette&amp;rsquo;s own JavaScript, plugin assets, POST forms, CSRF protection, sign-in cookies, and file uploads/downloads.&lt;/li&gt;
+&lt;li&gt;Streaming responses, such as server-sent events or CSV exports, are processed as they are produced.&lt;/li&gt;
+&lt;li&gt;If a client disconnects or aborts a fetch, the Datasette application is notified that the client has disconnected.&lt;/li&gt;
+&lt;li&gt;Cookies are stored in a cookie jar inside the Python ASGI bridge, lasting until the tab is closed or reloaded.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Browser Requirements&lt;/strong&gt;: Requires a browser with service worker support. Private browsing modes that disable service workers are not compatible.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Web Worker Support&lt;/strong&gt;: Requires module workers (Chrome 80, Safari 15, Firefox 114 or later).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Python Version&lt;/strong&gt;: Uses Python 3.14 from Pyodide 314.0.8.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Error Handling&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;503&lt;/code&gt; returned if the tab has already been closed or reloaded.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;504&lt;/code&gt; returned if the tab stops answering partway through a request (after four minutes).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;500&lt;/code&gt; returned if the Pyodide worker itself fails.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;409&lt;/code&gt; returned if a tab was opened before an incompatible update.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Session Management&lt;/strong&gt;: Each tab receives a random session identifier, allowing multiple instances with different data to run simultaneously.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Navigation&lt;/strong&gt;: The page mirrors the iframe&amp;rsquo;s location into its fragment to ensure the back button works and URLs are bookmarkable.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security&lt;/strong&gt;: Links to external sites open in a new window with &lt;code&gt;noopener&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability-and-versioning"&gt;🚀 Availability and Versioning
+&lt;/h2&gt;&lt;p&gt;Datasette Lite uses the most recent Datasette release from PyPI by default, including alpha and beta previews.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Stable Release&lt;/strong&gt;: Append &lt;code&gt;?ref=stable&lt;/code&gt; to the URL.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Specific Release&lt;/strong&gt;: Pass a version number as &lt;code&gt;?ref=&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preview Release&lt;/strong&gt;: &lt;code&gt;?ref=pre&lt;/code&gt; is equivalent to leaving &lt;code&gt;?ref&lt;/code&gt; out.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Source Code&lt;/strong&gt;: Other &lt;code&gt;?ref&lt;/code&gt; values are treated as branches, tags, or commits in the &lt;code&gt;simonw/datasette&lt;/code&gt; GitHub repository.
+&lt;ul&gt;
+&lt;li&gt;Example: &lt;code&gt;https://lite.datasette.io/?ref=main&lt;/code&gt; runs the latest development code.&lt;/li&gt;
+&lt;li&gt;Short SHAs made up only of digits are read as version numbers; full 40-character SHAs are required for specific commits.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;?ref&lt;/code&gt; values that look like version numbers are always installed from PyPI.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Plugin Installation&lt;/strong&gt;: &lt;code&gt;?install=&lt;/code&gt; works for plugins, requiring a commit with a &lt;code&gt;pyproject.toml&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CORS Handling&lt;/strong&gt;: GitHub source zip files are downloaded through a Cloudflare Worker to add necessary CORS headers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Datasette #WebAssembly #Pyodide #SQLite #Python&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/simonw/datasette-lite" target="_blank" rel="noopener"
+&gt;simonw/datasette-lite&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

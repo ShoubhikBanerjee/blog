@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Unit42 on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/unit42/</link><description>Recent content in Unit42 on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 22:12:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/unit42/index.xml" rel="self" type="application/rss+xml"/><item><title>Unit 42 Finds Trojanized Apps on Microsoft Store</title><link>https://shoubhikbanerjee.github.io/blog/p/unit-42-finds-trojanized-apps-on-microsoft-store/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/unit-42-finds-trojanized-apps-on-microsoft-store/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/12/01/windows.jpg" alt="Featured image of post Unit 42 Finds Trojanized Apps on Microsoft Store" /&gt;&lt;h1 id="unit-42-finds-trojanized-apps-on-microsoft-store"&gt;Unit 42 Finds Trojanized Apps on Microsoft Store
+&lt;/h1&gt;&lt;p&gt;Researchers at Palo Alto Networks Unit 42 discovered four trojanized applications disguised as two-factor authentication (2FA) tools and an AI image upscaler on the Microsoft Store. The malicious apps, which had hundreds of downloads between September and November, were identified as bypassing sandboxing and deploying persistent Trojans before being removed from the store at Microsoft&amp;rsquo;s request.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The campaign involved four specific apps distributed through the Microsoft Store, identified by Unit 42 in a detailed report:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;2FA Code Engine&lt;/strong&gt;: An authenticator that provides local 2FA.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ascalora&lt;/strong&gt;: A local AI image upscaler for Windows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Velora Auth&lt;/strong&gt;: An authenticator that provides local 2FA.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vespera Auth&lt;/strong&gt;: An authenticator that provides local 2FA.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The main distribution channel was malvertising and SEO poisoning that ranked high for malicious Microsoft Store URL results when searching for an ‘authenticator.’&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The malicious campaign ran in two waves. The first wave featured the Win32-based &lt;strong&gt;2FA Code Engine&lt;/strong&gt;. After its removal, the second wave introduced MSIX-packaged Electron-based apps: &lt;strong&gt;Ascalora&lt;/strong&gt;, &lt;strong&gt;Velora Auth&lt;/strong&gt;, and &lt;strong&gt;Vespera Auth&lt;/strong&gt;. These second-wave apps performed their advertised functions while running malicious code in the background.&lt;/p&gt;
+&lt;p&gt;Key technical details include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sandbox Bypass&lt;/strong&gt;: The apps used the &lt;code&gt;runFullTrust&lt;/code&gt; capability to run outside the Windows AppContainer sandbox.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Payload Hiding&lt;/strong&gt;: Malicious code was tucked inside the Electron app’s &lt;code&gt;resources\app.asar&lt;/code&gt; archive, within an 182MB Electron wrapper intended to hinder automated analysis.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;C2 Communication&lt;/strong&gt;: The apps fingerprinted the computer and used Telegram XOR markers to discover command-and-control (C2) servers. In the second-wave authenticator apps, generating a 2FA code could trigger a check-in with the C2.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Antivirus Evasion&lt;/strong&gt;: The malware withheld further actions when it detected third-party antivirus. On systems protected by Microsoft Defender, it requested administrator privileges through a UAC prompt and attempted to exclude the C: drive from scanning.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Persistence&lt;/strong&gt;: A PowerShell script fetched additional payloads from GitHub or attacker-controlled servers. The malware used scheduled tasks and Windows Registry entries to make backdoors appear as &amp;ldquo;Boost Note&amp;rdquo; or &amp;ldquo;GitHub Desktop&amp;rdquo; running across logins.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Three of the malicious apps used Microsoft-signed installers.&lt;/li&gt;
+&lt;li&gt;The 2FA Code Engine app relied on an installer signed by FILIP KOZJAK and Caphyon SRL.&lt;/li&gt;
+&lt;li&gt;Unit 42 observed a backup implant posing as &amp;ldquo;Fileside.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;The backdoors were capable of executing commands and running additional files.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Users of any of the three authenticator apps should treat any accounts they enrolled there as potentially compromised. Recommended actions include rotating credentials and re-enrolling multi-factor authentication (MFA) using a trusted authenticator.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/u/1220909/2026/December/apps.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#MicrosoftStore #Malware #Unit42 #Cybersecurity #Trojan&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/" target="_blank" rel="noopener"
+&gt;Fake 2FA and AI apps on Microsoft Store hide backdoors&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Unit 42 Reports Surge in AI-Driven Cyber Incidents Amid 'Black October'</title><link>https://shoubhikbanerjee.github.io/blog/p/unit-42-reports-surge-in-ai-driven-cyber-incidents-amid-black-october/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/unit-42-reports-surge-in-ai-driven-cyber-incidents-amid-black-october/</guid><description>&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/03_Interview_Category_1505x922-1.jpg" alt="Featured image of post Unit 42 Reports Surge in AI-Driven Cyber Incidents Amid 'Black October'" /&gt;&lt;h1 id="unit-42-reports-surge-in-ai-driven-cyber-incidents-amid-black-october"&gt;Unit 42 Reports Surge in AI-Driven Cyber Incidents Amid &amp;lsquo;Black October&amp;rsquo;
+&lt;/h1&gt;&lt;p&gt;In 2026, the security landscape has seen an accelerated tempo, characterized by a series of high-profile events dubbed “Black October.” Global telemetry indicates this increased pace is now the new normal, with incident response (IR) cases and complexity rising significantly.&lt;/p&gt;
+&lt;h2 id="-overview-of-the-surge"&gt;🔍 Overview of the Surge
+&lt;/h2&gt;&lt;p&gt;Unit 42 is on pace to increase total incident response cases by more than 30% in 2026 compared to 2025. October and November almost singlehandedly accounted for this annual surge. The complexity of these cases has also escalated, with a 63% increase in hours dedicated to cases, driven largely by the use of AI by adversaries. Approximately two-thirds of these extra hours are attributable to cases involving attacker use of AI.&lt;/p&gt;
+&lt;h2 id="-key-threat-details"&gt;⚙️ Key Threat Details
+&lt;/h2&gt;&lt;p&gt;The rise in AI-assisted threats has lowered the skill barrier for attackers, enabling those with middling to low skill sets to wield advanced capabilities. Key statistics and threat vectors include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Case Complexity:&lt;/strong&gt; A 190% projected increase in threat hunt findings and customer notifications in 2026.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Theft:&lt;/strong&gt; A three-to-five times increase in data theft without encryption cases in 2026.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Top Vectors:&lt;/strong&gt; Command and Control (C&amp;amp;C)-associated groups and help desk vishing account for over 50% of data-theft related engagement hours this year.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Offensive AI Tools:&lt;/strong&gt; Attackers utilize frameworks such as Cairn, ARTEX, and CyberStrike AI.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agentic Attacks:&lt;/strong&gt; Agentic offensive frameworks generate significantly more events through trial-and-error approaches to system intrusion, privilege escalation, and lateral movement.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Notable security events and vulnerabilities in 2026 include:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Vulnerability / Event&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Details&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;PHP2Shell&lt;/td&gt;
+&lt;td style="text-align: left"&gt;High-profile security event&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Citrix NetScaler Zero Days&lt;/td&gt;
+&lt;td style="text-align: left"&gt;CVE-2026-88771 and CVE-2026-88772&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;BeyondTrust&lt;/td&gt;
+&lt;td style="text-align: left"&gt;CVE-2026-1731&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Agentic e-commerce fraud&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Notable threat category&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-project-glasswing-and-industry-response"&gt;🛡️ Project Glasswing and Industry Response
+&lt;/h2&gt;&lt;p&gt;In April 2026, Anthropic announced Project Glasswing, an initiative to bring together security and software vendors to secure critical software for the AI era. As of a November 9, 2026 analysis by VulnCheck, project partners identified just under 38,000 findings in seven months. Only two of these findings are linked to known exploitation in the wild to date.&lt;/p&gt;
+&lt;h2 id="-recommended-defenses"&gt;💡 Recommended Defenses
+&lt;/h2&gt;&lt;p&gt;To combat the growing complexity of AI-driven attacks, the following defensive measures are recommended:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Eliminate static patching cadences for edge infrastructure and applications.&lt;/li&gt;
+&lt;li&gt;Patch by default as soon as possible (ASAP) or remove assets from the internet by placing them behind a firewall or Prisma SASE.&lt;/li&gt;
+&lt;li&gt;Leverage Unit 42 Continuous Frontier AI Defense to assess first-party code for vulnerabilities.&lt;/li&gt;
+&lt;li&gt;Assume identity compromise by enforcing FIDO2 and phishing-resistant MFA.&lt;/li&gt;
+&lt;li&gt;Establish conditional access and hardware-backed authentication as the corporate standard.&lt;/li&gt;
+&lt;li&gt;Enforce Just-In-Time (JIT) Authorization.&lt;/li&gt;
+&lt;li&gt;Require another device-bound MFA approval for all lateral or vertical movement.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Unit42 #Cybersecurity #AIthreats #IncidentResponse #ProjectGlasswing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://unit42.paloaltonetworks.com/black-october/" target="_blank" rel="noopener"
+&gt;Black October and This Moment in Cybersecurity&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Attackers Weaponize Autonomous AI Agents in 10 Global Campaigns</title><link>https://shoubhikbanerjee.github.io/blog/p/attackers-weaponize-autonomous-ai-agents-in-10-global-campaigns/</link><pubDate>Tue, 24 Nov 2026 22:08:41 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/attackers-weaponize-autonomous-ai-agents-in-10-global-campaigns/</guid><description>&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/AdobeStock_260323351-2.jpeg" alt="Featured image of post Attackers Weaponize Autonomous AI Agents in 10 Global Campaigns" /&gt;&lt;h1 id="attackers-weaponize-autonomous-ai-agents-in-10-global-campaigns"&gt;Attackers Weaponize Autonomous AI Agents in 10 Global Campaigns
+&lt;/h1&gt;&lt;p&gt;Attackers are weaponizing autonomous AI agents in real-world campaigns, creating a risk that until recently has only been theoretical. Between July and September 2026, more than 10 global campaigns were identified and tracked in which different attackers deployed autonomous AI agents to enhance their attacks.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;These agentic AI attackers operated at machine speed, compressing the attack lifecycle from weeks or days into mere hours. The campaigns targeted diverse sectors, including government, logistics, hospitality, manufacturing, agriculture, and education.&lt;/p&gt;
+&lt;p&gt;In every observed campaign, attackers gained their initial foothold through web shells that were deployed via vulnerable web applications. The novelty of these agentic campaigns was not in their techniques, but in their speed and efficiency. The AI-driven operators matched the tradecraft of proficient human attackers while operating at machine scale, at times executing hundreds of unique commands in just minutes.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;An agentic AI attacker is an autonomous AI system—usually a large language model (LLM) with tool-calling capabilities—that independently plans, executes, and adapts attack sequences without continuous human guidance. Unlike chatbots that respond to individual prompts, agentic AI systems operate in a loop: they observe their environment, reason about what to do next, take action, and then observe the results to inform their next step.&lt;/p&gt;
+&lt;p&gt;The typical operational flow includes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Human sets the objective:&lt;/strong&gt; The human operator identifies a target and provides initial access, typically a web shell on a vulnerable web application.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI agent takes over:&lt;/strong&gt; The AI agent autonomously performs further reconnaissance, credential harvesting, privilege escalation, and lateral movement.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI agent reports back:&lt;/strong&gt; The AI agent structures its findings using machine-readable output formatting and periodically checks in with orchestration APIs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Human makes strategic decisions:&lt;/strong&gt; The human operator reviews the AI agent’s findings and directs high-level strategy, such as instructing the agent to target the payment system or establish persistence.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI agent executes:&lt;/strong&gt; The AI agent carries out the human’s strategic directives with tactical autonomy.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Speed and scale:&lt;/strong&gt; An agentic AI attacker operates at machine speed. In the observed campaigns, AI agents executed hundreds of unique commands within minutes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lowered barrier to entry:&lt;/strong&gt; Attackers can provide high-level guidance while the AI agent automates intricate technical phases, including compiling kernel exploits, navigating cross-platform lateral movement, and systematically compromising cloud infrastructure.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Adaptive reasoning:&lt;/strong&gt; Unlike script-based attacks that fail when they encounter unexpected conditions, agentic AI attackers employ reasoning to try alternative approaches when failures occur. Agents were observed attempting five different privilege escalation techniques in sequence when earlier ones failed, and compiling custom exploit code on-target when pre-built binaries didn’t work.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cross-domain fluency:&lt;/strong&gt; A single agentic AI attacker can operate across Linux, Windows, various cloud platforms, web applications, databases, and network infrastructures.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Behavioral fingerprints:&lt;/strong&gt; Using AI agents came at the expense of operational stealth. The agents left unmistakable behavioral fingerprints that revealed the involvement of non-human operators, including:
+&lt;ul&gt;
+&lt;li&gt;Structured machine-readable output formats.&lt;/li&gt;
+&lt;li&gt;Adaptive exploit selection.&lt;/li&gt;
+&lt;li&gt;Iterative refinement.&lt;/li&gt;
+&lt;li&gt;Chain-of-thought reasoning comments that appeared in shell commands.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;New challenges in threat attribution have emerged because AI agents generate unique, dynamic payloads on the fly without distinct behavioral fingerprints, making it increasingly difficult to attribute attacks to specific threat actors.&lt;/p&gt;
+&lt;p&gt;Unit 42 AI Security Assessment service can help identify and mitigate complex AI-enabled risks. Unit 42 Continuous Frontier AI Defense is an offensive security service designed to assist organizations with continuously discovering hidden and unknown exposures in dynamic environments, validate real-world exploitability across attack paths through agentic testing and expert analysis, and provide prioritized remediation and virtual patching guidance to accelerate risk mitigation.&lt;/p&gt;
+&lt;p&gt;#Cybersecurity #AIAgents #ThreatIntelligence #PaloAltoNetworks #Unit42&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/" target="_blank" rel="noopener"
+&gt;Recent Trends and Tactics of Agentic AI Attacks&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Unit 42 tracks Com-affiliated vishing and data extortion campaigns</title><link>https://shoubhikbanerjee.github.io/blog/p/unit-42-tracks-com-affiliated-vishing-and-data-extortion-campaigns/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/unit-42-tracks-com-affiliated-vishing-and-data-extortion-campaigns/</guid><description>&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/12_Cybercrime_Category_1920x900.jpg" alt="Featured image of post Unit 42 tracks Com-affiliated vishing and data extortion campaigns" /&gt;&lt;h1 id="unit-42-tracks-com-affiliated-vishing-and-data-extortion-campaigns"&gt;Unit 42 tracks Com-affiliated vishing and data extortion campaigns
+&lt;/h1&gt;&lt;p&gt;Unit 42 has tracked and responded to numerous waves of vishing attacks conducted by Com-affiliated threat actors in recent months, leading to data theft and extortion attempts. Since early 2026, the team has attributed multiple data theft and extortion attempts to Bling Libra and other Com-affiliated threat actors.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The attacks have targeted data-rich industries, such as financial services, healthcare, and legal services.&lt;/li&gt;
+&lt;li&gt;Targeted organizations were primarily located in the U.S., UK, and Australia.&lt;/li&gt;
+&lt;li&gt;Attackers use the threat group and activity cluster naming conventions tracked by Unit 42.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Initial Access:&lt;/strong&gt; Attackers establish access through vishing, where they pose as internal IT support and direct employees to servers using subdomains tailored to each targeted organization.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MFA Bypass:&lt;/strong&gt; These servers act as adversary-in-the-middle (AiTM) proxies that pass user credentials and multi-factor authentication (MFA) approvals to the attackers in real time.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Persistence:&lt;/strong&gt; In multiple instances, attackers have enrolled an unauthorized MFA device within minutes of authenticating to establish persistence.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Exfiltration:&lt;/strong&gt; Attackers have automated data exfiltration using Python scripts to target Microsoft 365 mailbox, OneDrive, and SharePoint content.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Extortion:&lt;/strong&gt; Following exfiltration, attackers have sent Microsoft Teams messages directly to employees, claiming data theft and directing recipients to a Tor-hosted negotiation site.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CL-CRI-1264:&lt;/strong&gt; Identified in September 2026, this activity cluster primarily targets healthcare, pharmaceutical, and other medical organizations. Attackers targeted employees on both corporate workstations and personal mobile devices, reusing a single device named &amp;ldquo;Pixel 10a&amp;rdquo; across compromised accounts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CL-CRI-1274:&lt;/strong&gt; Also identified in September 2026, this cluster avoided re-prompting for Duo MFA by replaying a persistent “keep me signed in” session token. They then used scripted access through &lt;code&gt;python-requests&lt;/code&gt; and the Microsoft Graph SDK to collect and exfiltrate data from SharePoint and OneDrive environments. Extortion messages were sent internally via email and Microsoft Teams.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CL-CRI-1192:&lt;/strong&gt; During an investigation attributed to this cluster (which Google tracks under UNC6671), a malicious browser extension named &amp;ldquo;Google Chrome&amp;rdquo; (manifest version 1.6.111) was identified. The extension was not on the Chrome Web Store and was downloaded from an attacker-controlled server at &lt;code&gt;oskeysetup[.]com&lt;/code&gt;, requiring manual sideloading using Developer Mode.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Organizations can access tailored adversary intelligence, direct analyst consultations, and specialized exposure tracking through Unit 42 Threat Intel Services and its Deep and Dark Web Service.&lt;/li&gt;
+&lt;li&gt;If an organization thinks it might have been compromised or has an urgent matter, it should contact the Unit 42 Incident Response team.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Unit42 #ThreatIntel #Vishing #Com-affiliated #Cybersecurity&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://unit42.paloaltonetworks.com/com-affiliate-vishing-attacks/" target="_blank" rel="noopener"
+&gt;Dialing for Data: Inside the Com’s High-Profile Heists&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

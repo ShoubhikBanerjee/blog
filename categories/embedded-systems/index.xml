@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Embedded Systems on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/embedded-systems/</link><description>Recent content in Embedded Systems on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 22:07:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/embedded-systems/index.xml" rel="self" type="application/rss+xml"/><item><title>agentOS: Capability-Secured I/O Platform on seL4 Microkernel</title><link>https://shoubhikbanerjee.github.io/blog/p/agentos-capability-secured-i-o-platform-on-sel4-microkernel/</link><pubDate>Sat, 05 Dec 2026 22:07:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/agentos-capability-secured-i-o-platform-on-sel4-microkernel/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/5066252?v=4" alt="Featured image of post agentOS: Capability-Secured I/O Platform on seL4 Microkernel" /&gt;&lt;h1 id="agentos-capability-secured-io-platform-on-sel4-microkernel"&gt;agentOS: Capability-Secured I/O Platform on seL4 Microkernel
+&lt;/h1&gt;&lt;p&gt;agentOS is a bootable, capability-secured I/O and isolation platform built on the seL4 microkernel. It owns devices in user mode and hosts Linux and FreeBSD as virtio guests. QEMU serves as the hardware emulator for prototyping, with the same driver protection domains (PDs) that own QEMU&amp;rsquo;s virtio devices intended to own real devices on a board.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;seL4&lt;/strong&gt; is the only kernel-mode code (EL2 on AArch64) and is never modified.&lt;/li&gt;
+&lt;li&gt;The platform uses a &lt;strong&gt;root task&lt;/strong&gt; that distributes untyped memory, CSpaces, VSpaces, and initial capabilities to a fixed set of PDs before parking; it enforces no policy after spawn.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Driver PDs&lt;/strong&gt; own exactly one device class each (a device frame plus its IRQ).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Virtualizer PDs&lt;/strong&gt; own no device; they are the only multiplexer for a class, moving data between clients over sDDF-shaped shared-memory queues with seL4 notifications.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;VMM PDs&lt;/strong&gt; run a vCPU and vGIC and emulate virtio-mmio net, block, and console devices for a guest using &lt;code&gt;libvmm&lt;/code&gt;. Guests run unmodified in-tree virtio drivers and never see host MMIO.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Native agents&lt;/strong&gt; are clients of the virtualizers and are not in the trusted computing base.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The default AArch64 image boots 15 PDs. The list of these PDs is checked in two places that must agree: &lt;code&gt;kernel/agentos-root-task/src/system_desc_aarch64.c&lt;/code&gt; (what the root task spawns) and &lt;code&gt;kernel/agentos-root-task/agentos.toml&lt;/code&gt; (what is bundled into the image).&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Name&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;nameserver&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Service name registry; spawned first&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;log_drain&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Log ring drain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;serial_pd&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Owns the PL011 UART frame + IRQ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;virtio_blk&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Owns QEMU virtio-blk (bus.8) and the bounded DMA window&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;block_pd&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Block service&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;net_pd&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Owns QEMU virtio-net (bus.16)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;net_virt&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Network virtualizer; no device, no IRQ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;blk_virt&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Block virtualizer; no device, no IRQ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;serial_virt&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Serial queue virtualizer; no device, no IRQ&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;operator_session&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Read-only native serial client&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;guest_vmm_primary&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;vCPU, vGIC, emulated virtio for the primary guest&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;vm_manager&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Guest lifecycle control (create, bind, status)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;cc_pd&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Owns QEMU virtio-serial (bus.2); prints &lt;code&gt;agentOS boot complete&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;fault_handler&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Fault endpoint for the other PDs&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Additional PDs including &lt;code&gt;guest_vmm_secondary&lt;/code&gt;, &lt;code&gt;fault_inject&lt;/code&gt;, &lt;code&gt;test_runner&lt;/code&gt;, and &lt;code&gt;event_bus&lt;/code&gt; are added only to the image variants that use them (dual-guest, fault-injection, and TAP test images).&lt;/p&gt;
+&lt;p&gt;#agentOS #seL4 #Microkernel #Virtualization #SystemSecurity&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/jordanhubbard/agentos" target="_blank" rel="noopener"
+&gt;jordanhubbard/agentos&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>esptool-js brings browser-based serial flashing to Espressif chips</title><link>https://shoubhikbanerjee.github.io/blog/p/esptool-js-brings-browser-based-serial-flashing-to-espressif-chips/</link><pubDate>Fri, 20 Nov 2026 22:08:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/esptool-js-brings-browser-based-serial-flashing-to-espressif-chips/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/9460735?v=4" alt="Featured image of post esptool-js brings browser-based serial flashing to Espressif chips" /&gt;&lt;h1 id="esptool-js-brings-browser-based-serial-flashing-to-espressif-chips"&gt;esptool-js brings browser-based serial flashing to Espressif chips
+&lt;/h1&gt;&lt;p&gt;esptool-js is a new Javascript implementation of esptool, a serial flasher utility for Espressif chips, that runs directly in supported web browsers using the Web Serial API.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The repository provides a tool for flashing firmware to ESP devices without requiring a local Python environment. It is designed to work with Google Chrome and Microsoft Edge version 89 or later, as well as Google Chrome on Android version 61 or later via the web-serial-polyfill compatibility layer.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The library operates through the following workflow:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Request access to a serial port using the Web Serial API, optionally filtering by USB vendor or product IDs.&lt;/li&gt;
+&lt;li&gt;Configure loader options and create an &lt;code&gt;ESPLoader&lt;/code&gt; instance.&lt;/li&gt;
+&lt;li&gt;Connect to the ESP device and detect the chip, a process that resets the device.&lt;/li&gt;
+&lt;li&gt;Flash firmware images to the device.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Users can read firmware files from a &lt;code&gt;File&lt;/code&gt; input or &lt;code&gt;fetch&lt;/code&gt; request. Key configuration parameters include the starting address in flash, flash mode (e.g., &amp;ldquo;dio&amp;rdquo;), flash frequency (e.g., &amp;ldquo;40m&amp;rdquo;), and flash size (e.g., &amp;ldquo;4MB&amp;rdquo;). Users can also set options to erase the entire flash before writing, compress data during transfer, or reset the device after flashing.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Unlike the Python-based esptool, esptool-js does not implement generation of binary images out of ELF files and does not include companion tools similar to &lt;code&gt;espefuse.py&lt;/code&gt; and &lt;code&gt;espsecure.py&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Handling Flash Images&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Merged .bin files:&lt;/strong&gt; These are contiguous images where bytes between partitions are 0xFF. Using &lt;code&gt;writeFlash&lt;/code&gt; erases every sector from the start of the image through its end, which also erases NVS and factory partitions within that span.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sparse Intel HEX files:&lt;/strong&gt; These leave gaps out. The &lt;code&gt;parseIntelHex&lt;/code&gt; function splits the file into one &lt;code&gt;{ data, address }&lt;/code&gt; entry per contiguous region. If two regions share a 4 KiB flash sector, &lt;code&gt;parseIntelHex&lt;/code&gt; throws an error. To ensure only covered sectors are erased, users should keep &lt;code&gt;eraseAll: false&lt;/code&gt; and &lt;code&gt;compress: true&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Developers can integrate esptool-js into web applications using the following endpoints:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Use &lt;code&gt;https://unpkg.com/esptool-js/bundle.js&lt;/code&gt; for a single-file browser load. Dependencies such as &lt;code&gt;pako&lt;/code&gt; are inlined, so no import map is required.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;https://unpkg.com/esptool-js/lib/index.js&lt;/code&gt; for Node and bundlers. An API documentation reference is available for detailed class and method information.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Espressif #WebAssembly #JavaScript #IoT #EmbeddedSystems&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/espressif/esptool-js" target="_blank" rel="noopener"
+&gt;espressif/esptool-js&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

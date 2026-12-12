@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>IT Operations on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/it-operations/</link><description>Recent content in IT Operations on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/it-operations/index.xml" rel="self" type="application/rss+xml"/><item><title>IIS2Bleed Flaw Allows Unauthenticated Memory Theft in Windows Servers</title><link>https://shoubhikbanerjee.github.io/blog/p/iis2bleed-flaw-allows-unauthenticated-memory-theft-in-windows-servers/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/iis2bleed-flaw-allows-unauthenticated-memory-theft-in-windows-servers/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/12/09/IIS.jpg" alt="Featured image of post IIS2Bleed Flaw Allows Unauthenticated Memory Theft in Windows Servers" /&gt;&lt;h1 id="iis2bleed-flaw-allows-unauthenticated-memory-theft-in-windows-servers"&gt;IIS2Bleed Flaw Allows Unauthenticated Memory Theft in Windows Servers
+&lt;/h1&gt;&lt;p&gt;A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations. The flaw was discovered by security researcher Pietro Foroni of HWG Sababa and addressed in Microsoft&amp;rsquo;s recent Patch Tuesday security updates.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;IIS2Bleed affects the HTTP kernel driver (&lt;code&gt;http.sys&lt;/code&gt;), which the Microsoft Internet Information Services (IIS) web server uses to receive requests. The vulnerability allows exploitation over the network via improper handling of HTTP range requests over HTTP/2 and HTTP/3. While no exploitation in the wild has been reported, system administrators are advised to install Microsoft&amp;rsquo;s December 2026 security updates immediately. If patching is not possible, disabling both HTTP/2 and HTTP/3 in &lt;code&gt;http.sys&lt;/code&gt; is recommended.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The flaw stems from a stale range count in &lt;code&gt;http.sys&lt;/code&gt;. When the driver discards an unsatisfiable range, it retains the original range count, resulting in an out-of-bounds memory read. As explained by Foroni, “A stale range count in http.sys lets an unauthenticated HTTP/2 or HTTP/3 request read past the end of a cached file.”&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data Leakage:&lt;/strong&gt; On IIS servers, attackers can manipulate file placement in the server&amp;rsquo;s memory cache to retrieve sensitive files, including &lt;code&gt;web.config&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Key Theft:&lt;/strong&gt; The &lt;code&gt;web.config&lt;/code&gt; file may contain the ASP.NET &lt;code&gt;machineKey&lt;/code&gt;, a cryptographic key used to protect ViewState integrity.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Remote Code Execution:&lt;/strong&gt; Attackers can use the stolen &lt;code&gt;machineKey&lt;/code&gt; to cryptographically sign malicious ViewState data, making it appear legitimate to the server. This allows the server to trust and deserialize the data, leading to RCE.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Protocol Specificity:&lt;/strong&gt; HTTP/1.1 is not affected because it processes range adjustments in the correct order.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;In lab tests, the researchers demonstrated rapid exploitation capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Against DNN 10.4.1, the researchers obtained the &lt;code&gt;machineKey&lt;/code&gt; after 36 requests in 0.3 seconds.&lt;/li&gt;
+&lt;li&gt;Remote code execution was achieved in 39 requests and approximately one second.&lt;/li&gt;
+&lt;li&gt;Against a standard ASP.NET website, the entire &lt;code&gt;web.config&lt;/code&gt; file, including SQL database passwords, was retrieved in 45 requests.&lt;/li&gt;
+&lt;li&gt;A single unauthenticated request could trigger a Windows blue screen of death.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Affected System&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Specifics&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows Server 2022&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Updated Oct. 25&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows Server 2025&lt;/td&gt;
+&lt;td style="text-align: left"&gt;OS build 20348.5870&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows 11 24H2&lt;/td&gt;
+&lt;td style="text-align: left"&gt;KB5132061&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows 11 Insider Preview&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Canary release channel&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Additional notes include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The vulnerability is not exclusive to IIS; other applications using &lt;code&gt;http.sys&lt;/code&gt; for range processing over HTTP/2 or HTTP/3 may also expose their process memory.&lt;/li&gt;
+&lt;li&gt;Patching does not invalidate previously stolen &lt;code&gt;machineKey&lt;/code&gt;s, so rotating them is prudent if exposure occurred.&lt;/li&gt;
+&lt;li&gt;Exploitation attempts can be identified in IIS logs by looking for HTTP 404 responses to short filenames followed by HTTP 206 (Partial Content) responses to the same client.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/u/1220909/2026/December/leakoverview.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#IIS2Bleed #Cybersecurity #Microsoft #Vulnerability #PatchTuesday&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/" target="_blank" rel="noopener"
+&gt;Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Ivanti patches critical ITSM vulnerability and three high-severity SQL flaws</title><link>https://shoubhikbanerjee.github.io/blog/p/ivanti-patches-critical-itsm-vulnerability-and-three-high-severity-sql-flaws/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/ivanti-patches-critical-itsm-vulnerability-and-three-high-severity-sql-flaws/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/10/14/Ivanti.jpg" alt="Featured image of post Ivanti patches critical ITSM vulnerability and three high-severity SQL flaws" /&gt;&lt;h1 id="ivanti-patches-critical-itsm-vulnerability-and-three-high-severity-sql-flaws"&gt;Ivanti patches critical ITSM vulnerability and three high-severity SQL flaws
+&lt;/h1&gt;&lt;p&gt;Ivanti has released security updates for its IT Service Management platform, addressing a critical remote code execution flaw and three high-severity SQL injection vulnerabilities. The company stated that it has not detected evidence that these specific flaws were exploited in the wild prior to patching.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🛡️ Overview
+&lt;/h2&gt;&lt;p&gt;Ivanti Neurons for ITSM is an enterprise cloud and on-premises platform used to manage service delivery, IT support, and internal operations. The newly addressed vulnerabilities include one critical severity and three high severity issues. Ivanti confirmed that cloud ITSM instances were already updated as of November 8, 2026, meaning no action is required for customers using the cloud service. For on-premises deployments, organizations must apply the latest updates to mitigate the risks.&lt;/p&gt;
+&lt;h2 id="-technical-details"&gt;🧩 Technical Details
+&lt;/h2&gt;&lt;p&gt;The primary critical vulnerability, tracked as CVE-2026-126124, stems from a deserialization of untrusted data weakness. This flaw allows unauthenticated threat actors to gain remote code execution on unpatched systems through low-complexity attacks. In addition to the critical issue, Ivanti addressed three high-severity SQL injection issues that enable remote attackers with low privileges to execute arbitrary SQL statements. The specific CVEs and their corresponding weaknesses are listed below:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;CVE ID&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Severity&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Weakness&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CVE-2026-126124&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Critical&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Deserialization of untrusted data&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CVE-2026-126125&lt;/td&gt;
+&lt;td style="text-align: left"&gt;High&lt;/td&gt;
+&lt;td style="text-align: left"&gt;SQL injection&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CVE-2026-126126&lt;/td&gt;
+&lt;td style="text-align: left"&gt;High&lt;/td&gt;
+&lt;td style="text-align: left"&gt;SQL injection&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CVE-2026-126127&lt;/td&gt;
+&lt;td style="text-align: left"&gt;High&lt;/td&gt;
+&lt;td style="text-align: left"&gt;SQL injection&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-context-and-precedent"&gt;💡 Context and Precedent
+&lt;/h2&gt;&lt;p&gt;While these ITSM vulnerabilities have not yet been abused in the wild, Ivanti has a history of addressing actively exploited flaws. The US Cybersecurity and Infrastructure Security Agency (CISA) has flagged 38 Ivanti vulnerabilities as actively exploited since November 2021, including 12 that have been used in ransomware attacks. The company recently patched several Connect Secure zero-days exploited in the wild, including two remote access gateway flaws (CVE-2026-111357 and CVE-2026-118527) that were chained in zero-day attacks since at least October. With over 3,000 employees and more than 40,000 customers using its IT asset management solutions worldwide, these security updates are significant for enterprise infrastructure security.&lt;/p&gt;
+&lt;p&gt;#Ivanti #Cybersecurity #Vulnerability #ITSM #CVE&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/" target="_blank" rel="noopener"
+&gt;Ivanti warns of max-severity ITSM remote code execution flaw&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Attackers Chain Exploits to Target Exposed Palo Alto Networks Devices</title><link>https://shoubhikbanerjee.github.io/blog/p/attackers-chain-exploits-to-target-exposed-palo-alto-networks-devices/</link><pubDate>Thu, 26 Nov 2026 22:08:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/attackers-chain-exploits-to-target-exposed-palo-alto-networks-devices/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/11/25/paloalto.jpg" alt="Featured image of post Attackers Chain Exploits to Target Exposed Palo Alto Networks Devices" /&gt;&lt;h1 id="attackers-chain-exploits-to-target-exposed-palo-alto-networks-devices"&gt;Attackers Chain Exploits to Target Exposed Palo Alto Networks Devices
+&lt;/h1&gt;&lt;p&gt;Threat actors are chaining exploits for the PHP2Shell and Fragnesia vulnerabilities to target Palo Alto Networks devices with management interfaces exposed to the internet.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The attacks combine two distinct security issues:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PHP2Shell&lt;/strong&gt;: Two critical PHP vulnerabilities tracked as CVE-2026-109618 and CVE-2026-109619. These allow unauthenticated attackers to run code remotely with the privileges of the PHP web worker.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fragnesia&lt;/strong&gt;: A Linux kernel vulnerability in the XFRM ESP-in-TCP subsystem (CVE-2026-46300) that lets a local attacker with low privileges escalate permissions to root level.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A November 28 alert from CISA warned that these issues were being chained to deploy PHP webshells on vulnerable systems and execute commands as root. Dream Security researchers reported observing a campaign using this specific chain, targeting servers in the United States, Japan, Taiwan, and South Korea, including a U.S. government affiliate.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Exploitation vector&lt;/strong&gt;: Palo Alto Networks confirmed in an advisory that attacks target firewalls running PAN-OS with their management interface exposed to the public internet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Exposure&lt;/strong&gt;: The company stated that all observed exploitation activity involved devices that exposed their management interface to the public internet, contrary to recommended best practices.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chaining specifics&lt;/strong&gt;: While technical details of the chaining were not provided, Palo Alto Networks noted that the observed method is the only known way to exploit the Fragnesia flaw.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-mitigation"&gt;🛡️ Mitigation
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PHP2Shell update&lt;/strong&gt;: Administrators who already applied updates addressing the PHP2Shell flaw are considered safe from these specific chained attacks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fragnesia fixes&lt;/strong&gt;: Fixes have been released for PAN-OS 10.2, 11.1, 11.2, 12.1, and 12.2, with the exact patch-carrying build varying by release.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network configuration&lt;/strong&gt;: For those requiring a remote management interface, Palo Alto Networks recommends restricting access to trusted internal IP addresses.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Cybersecurity #PaloAltoNetworks #CVE #ZeroDay #SecurityVulnerability&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/palo-alto-networks-warns-of-fragnesia-flaw-exploited-in-pan-os-attacks/" target="_blank" rel="noopener"
+&gt;Palo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>ShipStation Deploys Deckhand AI Agent for Slack Help Desk on Amazon Bedrock</title><link>https://shoubhikbanerjee.github.io/blog/p/shipstation-deploys-deckhand-ai-agent-for-slack-help-desk-on-amazon-bedrock/</link><pubDate>Tue, 13 Oct 2026 22:07:53 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/shipstation-deploys-deckhand-ai-agent-for-slack-help-desk-on-amazon-bedrock/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/10/08/ML-21795-featured-image.png" alt="Featured image of post ShipStation Deploys Deckhand AI Agent for Slack Help Desk on Amazon Bedrock" /&gt;&lt;h1 id="shipstation-deploys-deckhand-ai-agent-for-slack-help-desk-on-amazon-bedrock"&gt;ShipStation Deploys Deckhand AI Agent for Slack Help Desk on Amazon Bedrock
+&lt;/h1&gt;&lt;p&gt;ShipStation Global Engineering launched Deckhand, an AI‑powered IT help‑desk agent that lives in Slack and runs on Amazon Bedrock AgentCore.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Repetitive IT questions, error‑message screenshots, and off‑hours tickets consumed time that could be spent elsewhere.&lt;/li&gt;
+&lt;li&gt;Knowledge was scattered across Confluence articles, intranet pages, PDFs, IT‑maintained guides, and the Slack channel history.&lt;/li&gt;
+&lt;li&gt;In the 12 months before launch employees posted more than 1,500 threads, with over a fifth of questions arriving outside US business hours.&lt;/li&gt;
+&lt;li&gt;Deckhand resolves 97.5 % of incoming channel queries and earned a 96 % positive‑feedback rating (Figure 1).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;When an employee posts in a channel where Deckhand is present, the Slack service assembles the full thread history and user context (name, email, time zone, manager).&lt;/li&gt;
+&lt;li&gt;The request is sent to the AgentCore runtime API.&lt;/li&gt;
+&lt;li&gt;The agent searches an Amazon Bedrock knowledge base (indexed content from Confluence, the intranet, Slack, and marketing pages stored in Amazon S3) and calls tools as needed.&lt;/li&gt;
+&lt;li&gt;If the answer is not found, the agent asks a clarifying question or offers to create a Jira Service Management ticket.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Component&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Slack service&lt;/td&gt;
+&lt;td&gt;FastAPI + Slack Bolt app hosted on AWS App Runner; receives Slack events, builds user‑context payload&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Agent service&lt;/td&gt;
+&lt;td&gt;Strands agent deployed as a container on Amazon Bedrock AgentCore runtime; uses Anthropic Claude via Bedrock&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Tools &amp;amp; knowledge&lt;/td&gt;
+&lt;td&gt;Single AWS Lambda exposed as Model Context Protocol tools; classifies requests, creates/updates Jira tickets, analyzes images&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Knowledge base&lt;/td&gt;
+&lt;td&gt;Amazon S3‑backed index of Confluence, intranet, Slack, and marketing content&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Operations&lt;/td&gt;
+&lt;td&gt;Amazon DynamoDB stores feedback; AWS X‑Ray traces request paths; Amazon CloudWatch logs&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Runs on Amazon Bedrock AgentCore runtime, which hosts the agent in isolated sessions—no servers or containers to manage.&lt;/li&gt;
+&lt;li&gt;Integrates with Jira Service Management to create fully contextualized tickets with one click.&lt;/li&gt;
+&lt;li&gt;Can read error‑message screenshots and respond directly in the Slack conversation.&lt;/li&gt;
+&lt;li&gt;Operates like a teammate: joins channels, reads conversation history, and draws context from Slack profiles.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-impact"&gt;🚀 Impact
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Repetitive questions that previously required manual lookup are now answered on the spot.&lt;/li&gt;
+&lt;li&gt;Employees receive help by simply asking a question in Slack, eliminating the need to fill out ticket forms.&lt;/li&gt;
+&lt;li&gt;The IT team is freed from repeatedly saying “please file a ticket,” reducing operational friction.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Shows that AI agents can consolidate fragmented knowledge sources and provide instant support for globally distributed teams.&lt;/li&gt;
+&lt;li&gt;Improves employee experience and operational efficiency for a leading intelligent shipping and logistics platform.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#ShipStation #AIAgents #Slack #AmazonBedrock #ITAutomation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/how-shipstation-global-built-an-ai-it-help-desk-on-amazon-bedrock-agentcore/" target="_blank" rel="noopener"
+&gt;How ShipStation Global built an AI IT help desk on Amazon Bedrock AgentCore | Amazon Web Services&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/build-long-horizon-agents-with-grok-4-7-on-amazon-bedrock/" target="_blank" rel="noopener"
+&gt;Build long-horizon agents with Grok 4.7 on Amazon Bedrock | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

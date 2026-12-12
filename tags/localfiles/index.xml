@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LocalFiles on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/localfiles/</link><description>Recent content in LocalFiles on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 30 Nov 2026 22:10:31 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/localfiles/index.xml" rel="self" type="application/rss+xml"/><item><title>Co-do: Browser-based AI file manager with local execution</title><link>https://shoubhikbanerjee.github.io/blog/p/co-do-browser-based-ai-file-manager-with-local-execution/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/co-do-browser-based-ai-file-manager-with-local-execution/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/45510?v=4" alt="Featured image of post Co-do: Browser-based AI file manager with local execution" /&gt;&lt;h1 id="co-do-browser-based-ai-file-manager-with-local-execution"&gt;Co-do: Browser-based AI file manager with local execution
+&lt;/h1&gt;&lt;p&gt;Co-do is a new AI file manager that runs entirely within the browser, allowing agents to read, search, edit, and transform local files while keeping data private and under user control. The tool is hosted on Cloudflare Workers and functions as an installable Progressive Web App with offline support.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The application connects directly to a user’s local folder and a selected AI provider. It supports a &amp;ldquo;bring your own model&amp;rdquo; approach, compatible with:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Anthropic&lt;/li&gt;
+&lt;li&gt;OpenAI&lt;/li&gt;
+&lt;li&gt;Google&lt;/li&gt;
+&lt;li&gt;OpenRouter&lt;/li&gt;
+&lt;li&gt;Local endpoints (Ollama, LM Studio)&lt;/li&gt;
+&lt;li&gt;Cloudflare AI Gateway&lt;/li&gt;
+&lt;li&gt;Self-hosted proxies or any OpenAI-compatible endpoint&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Users can configure multiple providers and switch between them seamlessly, including using custom API base URLs and model IDs. AI responses stream in real-time as they are generated.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;p&gt;Co-do operates via the File System Access API, allowing native browser integration with the local file system. Key operational features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Granular Permissions:&lt;/strong&gt; Users control which operations the AI can perform, setting permissions to &amp;ldquo;always allow,&amp;rdquo; &amp;ldquo;ask,&amp;rdquo; or &amp;ldquo;never allow.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inline Diff Approval:&lt;/strong&gt; Actions such as &lt;code&gt;write_file&lt;/code&gt;, &lt;code&gt;create_file&lt;/code&gt;, and &lt;code&gt;edit_file&lt;/code&gt; display a unified before/after diff within an &amp;ldquo;Ask Before Execute&amp;rdquo; dialog. This includes line numbers, addition/subtraction stats, and new-file badges. The diffs are rendered using DOM/&lt;code&gt;textContent&lt;/code&gt; only (no &lt;code&gt;innerHTML&lt;/code&gt;) and adhere to WCAG-AA color standards in both light and dark modes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Local Folder Search:&lt;/strong&gt; An opt-in, 100% client-side semantic and keyword index of the opened folder is stored in IndexedDB. This is accessible via a Ctrl/⌘+K quick panel or as the permission-gated &lt;code&gt;search_folder_semantic&lt;/code&gt; agent tool. The indexing uses deterministic hashed term frequency and trigram embeddings behind a pluggable provider, requiring zero uploads and no model downloads.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;The platform utilizes several technical components to ensure security and functionality:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;WebAssembly Tools&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;41 sandboxed tools (text, data, crypto, code, compression, SQLite, media) running in isolated Web Workers. These can be chained using a Unix-style &lt;code&gt;pipe&lt;/code&gt; tool.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Custom WASI Tools&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Users can upload their own WASI tools as ZIP files.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Media Processing&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;A WebCodecs fast path handles common &lt;code&gt;ffmpeg&lt;/code&gt; jobs (trim, remux, transcode, scale) for MP4, MOV, WebM, and MKV using hardware acceleration via &lt;code&gt;mediabunny&lt;/code&gt;. Complex tasks fall back to the FFmpeg WASM core automatically.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Security Model&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Files and API keys remain in the browser. The Content Security Policy (CSP) is locked to the active provider, and provider SDKs are code-split. A dynamic per-request CSP acts as a visual firewall, ensuring only the chosen AI provider is reachable.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Conversations&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Supports multiple concurrent conversations with persistent history stored in IndexedDB.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Co-do is currently live at co-do.xyz. To get started, users open the application in Chrome or Edge, add an API key or local endpoint, and select a folder to grant access. As an installable PWA, it supports offline capabilities.&lt;/p&gt;
+&lt;p&gt;#AIagents #WebAssembly #LocalFiles #BrowserTools #Privacy&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/PaulKinlan/Co-do" target="_blank" rel="noopener"
+&gt;PaulKinlan/Co-do&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

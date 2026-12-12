@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>PatchTuesday on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/patchtuesday/</link><description>Recent content in PatchTuesday on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/patchtuesday/index.xml" rel="self" type="application/rss+xml"/><item><title>IIS2Bleed Flaw Allows Unauthenticated Memory Theft in Windows Servers</title><link>https://shoubhikbanerjee.github.io/blog/p/iis2bleed-flaw-allows-unauthenticated-memory-theft-in-windows-servers/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/iis2bleed-flaw-allows-unauthenticated-memory-theft-in-windows-servers/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/12/09/IIS.jpg" alt="Featured image of post IIS2Bleed Flaw Allows Unauthenticated Memory Theft in Windows Servers" /&gt;&lt;h1 id="iis2bleed-flaw-allows-unauthenticated-memory-theft-in-windows-servers"&gt;IIS2Bleed Flaw Allows Unauthenticated Memory Theft in Windows Servers
+&lt;/h1&gt;&lt;p&gt;A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations. The flaw was discovered by security researcher Pietro Foroni of HWG Sababa and addressed in Microsoft&amp;rsquo;s recent Patch Tuesday security updates.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;IIS2Bleed affects the HTTP kernel driver (&lt;code&gt;http.sys&lt;/code&gt;), which the Microsoft Internet Information Services (IIS) web server uses to receive requests. The vulnerability allows exploitation over the network via improper handling of HTTP range requests over HTTP/2 and HTTP/3. While no exploitation in the wild has been reported, system administrators are advised to install Microsoft&amp;rsquo;s December 2026 security updates immediately. If patching is not possible, disabling both HTTP/2 and HTTP/3 in &lt;code&gt;http.sys&lt;/code&gt; is recommended.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The flaw stems from a stale range count in &lt;code&gt;http.sys&lt;/code&gt;. When the driver discards an unsatisfiable range, it retains the original range count, resulting in an out-of-bounds memory read. As explained by Foroni, “A stale range count in http.sys lets an unauthenticated HTTP/2 or HTTP/3 request read past the end of a cached file.”&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data Leakage:&lt;/strong&gt; On IIS servers, attackers can manipulate file placement in the server&amp;rsquo;s memory cache to retrieve sensitive files, including &lt;code&gt;web.config&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Key Theft:&lt;/strong&gt; The &lt;code&gt;web.config&lt;/code&gt; file may contain the ASP.NET &lt;code&gt;machineKey&lt;/code&gt;, a cryptographic key used to protect ViewState integrity.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Remote Code Execution:&lt;/strong&gt; Attackers can use the stolen &lt;code&gt;machineKey&lt;/code&gt; to cryptographically sign malicious ViewState data, making it appear legitimate to the server. This allows the server to trust and deserialize the data, leading to RCE.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Protocol Specificity:&lt;/strong&gt; HTTP/1.1 is not affected because it processes range adjustments in the correct order.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;In lab tests, the researchers demonstrated rapid exploitation capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Against DNN 10.4.1, the researchers obtained the &lt;code&gt;machineKey&lt;/code&gt; after 36 requests in 0.3 seconds.&lt;/li&gt;
+&lt;li&gt;Remote code execution was achieved in 39 requests and approximately one second.&lt;/li&gt;
+&lt;li&gt;Against a standard ASP.NET website, the entire &lt;code&gt;web.config&lt;/code&gt; file, including SQL database passwords, was retrieved in 45 requests.&lt;/li&gt;
+&lt;li&gt;A single unauthenticated request could trigger a Windows blue screen of death.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Affected System&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Specifics&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows Server 2022&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Updated Oct. 25&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows Server 2025&lt;/td&gt;
+&lt;td style="text-align: left"&gt;OS build 20348.5870&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows 11 24H2&lt;/td&gt;
+&lt;td style="text-align: left"&gt;KB5132061&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows 11 Insider Preview&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Canary release channel&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Additional notes include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The vulnerability is not exclusive to IIS; other applications using &lt;code&gt;http.sys&lt;/code&gt; for range processing over HTTP/2 or HTTP/3 may also expose their process memory.&lt;/li&gt;
+&lt;li&gt;Patching does not invalidate previously stolen &lt;code&gt;machineKey&lt;/code&gt;s, so rotating them is prudent if exposure occurred.&lt;/li&gt;
+&lt;li&gt;Exploitation attempts can be identified in IIS logs by looking for HTTP 404 responses to short filenames followed by HTTP 206 (Partial Content) responses to the same client.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/u/1220909/2026/December/leakoverview.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#IIS2Bleed #Cybersecurity #Microsoft #Vulnerability #PatchTuesday&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/" target="_blank" rel="noopener"
+&gt;Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Microsoft patches 1,326 flaws amid active Exchange OWA exploitation</title><link>https://shoubhikbanerjee.github.io/blog/p/microsoft-patches-1-326-flaws-amid-active-exchange-owa-exploitation/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/microsoft-patches-1-326-flaws-amid-active-exchange-owa-exploitation/</guid><description>&lt;h1 id="microsoft-patches-1326-flaws-amid-active-exchange-owa-exploitation"&gt;Microsoft patches 1,326 flaws amid active Exchange OWA exploitation
+&lt;/h1&gt;&lt;p&gt;Microsoft released its closing Patch Tuesday update for 2026, addressing 1,326 vulnerabilities in Windows and related software. The update was the second-largest in the company&amp;rsquo;s history, driven by an increasing volume of security fixes.&lt;/p&gt;
+&lt;h2 id="-actively-exploited-exchange-flaw"&gt;🧩 Actively Exploited Exchange Flaw
+&lt;/h2&gt;&lt;p&gt;Microsoft warned that attackers are actively exploiting a critical, unpatched cross-site scripting bug in Outlook Web Access (CVE-2026-145693).&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vulnerability:&lt;/strong&gt; The bug allows attackers to read or send email from vulnerable Exchange Server mailboxes.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attack Vector:&lt;/strong&gt; An attacker sends an email containing a malicious script to an Exchange Server, hoping the user will view it via Outlook on the Web.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Impact:&lt;/strong&gt; Once the email is viewed, the attacker can read or send mail as the victim.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-mitigation-details-and-side-effects"&gt;⚙️ Mitigation Details and Side Effects
+&lt;/h2&gt;&lt;p&gt;Microsoft has re-enabled a temporary mitigation previously used for a July zero-day (CVE-2026-42897) but has not provided a date for a permanent fix. Admins must manually check mitigation status on each server, as the mitigation does not re-enable automatically after being blocked.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Side Effect&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Impact&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Printing calendars&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stops working from Outlook Web Access&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Inline images&lt;/td&gt;
+&lt;td style="text-align: left"&gt;May not display&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Published calendars&lt;/td&gt;
+&lt;td style="text-align: left"&gt;May return an HTTP 500 error&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OWACalendar.Proxy&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Health check may show as unhealthy&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Exchange Server 2016 and 2019 will not receive a fix, and Microsoft advised treating them as permanently vulnerable.&lt;/p&gt;
+&lt;h2 id="-other-notable-vulnerabilities"&gt;📈 Other Notable Vulnerabilities
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-139934:&lt;/strong&gt; An actively exploited Azure API Management vulnerability with a 9.8 CVSS score. A fix has been issued, but stolen API credentials require rotation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CVE-2026-145705:&lt;/strong&gt; A patch for the &amp;ldquo;iisbleed&amp;rdquo; vulnerability, which allows simple extraction of secrets like web.config from Microsoft IIS servers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scale:&lt;/strong&gt; The update included 105 Microsoft-rated &amp;ldquo;critical&amp;rdquo; vulnerabilities, which allow remote control of systems with little user interaction.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-ai-influence-on-patch-volume"&gt;💡 AI Influence on Patch Volume
+&lt;/h2&gt;&lt;p&gt;Microsoft credits advancements in artificial intelligence for a recent increase in the volume of security patches. Tenable noted that while the monthly average of roughly 1,269 CVEs is high, the number of vulnerabilities actually impacting most organizations remains comparatively smaller. Projections suggest that if recent rates continue, 2027 could see between 12,000 and 15,000 CVEs patched.&lt;/p&gt;
+&lt;p&gt;#Microsoft #PatchTuesday #Exchange #Security #Vulnerability #CVE&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" target="_blank" rel="noopener"
+&gt;Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Microsoft Releases Final 2026 Patch Tuesday Updates for Windows 11</title><link>https://shoubhikbanerjee.github.io/blog/p/microsoft-releases-final-2026-patch-tuesday-updates-for-windows-11/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/microsoft-releases-final-2026-patch-tuesday-updates-for-windows-11/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2023/02/13/0_Windows_11.jpg" alt="Featured image of post Microsoft Releases Final 2026 Patch Tuesday Updates for Windows 11" /&gt;&lt;h1 id="microsoft-releases-final-2026-patch-tuesday-updates-for-windows-11"&gt;Microsoft Releases Final 2026 Patch Tuesday Updates for Windows 11
+&lt;/h1&gt;&lt;p&gt;Microsoft has released the Patch Tuesday Windows 11 KB535566 and KB5135564 cumulative updates for versions 26H2, 25H2, 24H2, and 26H1. This release addresses security vulnerabilities and bugs, while introducing several new features and usability enhancements.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;These mandatory updates contain the December 2026 Patch Tuesday security patches, which resolve hundreds of vulnerabilities discovered in previous months. As the last Patch Tuesday release in 2026, it is based on version 24H2, meaning versions 25H2 and 26H2 receive the identical update.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;This release delivers improvements to search, accessibility, gaming, and system settings. The table below details some of the most prominent component updates:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature / Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Updates and Improvements&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Windows Search&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Offers a streamlined design, faster performance, and a single simplified list of results. Tasks can be completed directly from search without opening Settings (initially available in English).&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Windows Run&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Updated with a modern design and improved usability. It must be turned on from Settings &amp;gt; Advanced.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Windows Hello&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Facial recognition can now temporarily brighten the screen to assist with signing in when in dark or dimly lit rooms.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;File Explorer&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Search from &amp;ldquo;This PC&amp;rdquo; is now indexer-based, making it faster and consistent with search from File Explorer Home.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Gaming Task View&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Quick settings are added to the Gaming Task View navigation bar in XBOX mode, providing full Quick settings access without leaving XBOX mode.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Screen Capture&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Changes the active capture border from yellow to red and improves mouse pointer performance to reduce visible cursor latency during streaming or captures.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Narrator&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Adds math reading support for Greek, Hungarian, Indonesian, Norwegian (Bokmål), Polish, Russian, Swedish, and Vietnamese.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Magnifier&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Introduces a keyboard shortcut toggle (configured via Settings &amp;gt; Accessibility &amp;gt; Magnifier) and a new help menu to access support resources.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Additional updates include a new Pointer indicator for users with low vision, a new notification when a widget becomes available after installing an app, and a shortcut to find compatible Microsoft Store apps when pressing an unassigned Copilot key. For accessibility, users can now turn off Sticky Keys, Filter Keys, or Toggle Keys directly from the prompt if accidentally triggered, and the reliability of voice typing settings is improved.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Users can install today&amp;rsquo;s update by navigating to &lt;strong&gt;Start &amp;gt; Settings &amp;gt; Windows Update&lt;/strong&gt; and clicking on &lt;strong&gt;Check for Updates&lt;/strong&gt;. Alternatively, the update can be manually downloaded and installed directly from the Microsoft Update Catalog.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/content/hl-images/2024/07/18/Windows11.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Windows11 #Microsoft #PatchTuesday #SoftwareUpdate&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/microsoft/windows-11-kb5135566-and-kb5131087-cumulative-updates-released/" target="_blank" rel="noopener"
+&gt;Windows 11 KB5135566 &amp;amp; KB5131087 cumulative updates released&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Microsoft Releases Windows 10 Extended Security Update KB5134642</title><link>https://shoubhikbanerjee.github.io/blog/p/microsoft-releases-windows-10-extended-security-update-kb5134642/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/microsoft-releases-windows-10-extended-security-update-kb5134642/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2024/09/10/windows-10-gradient.jpg" alt="Featured image of post Microsoft Releases Windows 10 Extended Security Update KB5134642" /&gt;&lt;h1 id="microsoft-releases-windows-10-extended-security-update-kb5134642"&gt;Microsoft Releases Windows 10 Extended Security Update KB5134642
+&lt;/h1&gt;&lt;p&gt;Microsoft has released the Windows 10 KB5134642 extended security update, which incorporates the December 2026 Patch Tuesday fixes along with specific bug fixes and security enhancements.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;This update brings Windows 10 to build 19045.7940 and Windows 10 Enterprise LTSC 2021 to build 19044.7940. The release includes the following fixes:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Issue Addressed&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Manufacturer Information&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Fixes identification issues for Secure Boot updates on some devices.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Printing Failures&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Addresses errors when printing documents containing images with zero height or width.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;PowerShell Remoting&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Improves security for constrained endpoints, including JEA and WDAC endpoints.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Regarding the PowerShell remoting improvements, some command sequences reusing the same remote session may now return the error, &amp;ldquo;Creation of nested pipelines is not supported.&amp;rdquo;&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Users running Windows 10 Enterprise LTSC or those enrolled in the ESU program can obtain this update by navigating to Settings, selecting Windows Update, and selecting &amp;lsquo;Check for Updates.&amp;rsquo;&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The update includes the December 2026 Patch Tuesday fixes, which address 1,541 vulnerabilities across Microsoft products, including four zero-day flaws. Microsoft has stated that it is not aware of any issues with this update and noted that it does not contain new features for Windows 10.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/Microsoft/Windows-10/KB5126657.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Windows10 #Microsoft #Cybersecurity #PatchTuesday #SoftwareUpdates&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/" target="_blank" rel="noopener"
+&gt;Microsoft releases Windows 10 KB5134642 extended security update&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

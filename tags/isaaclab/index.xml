@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>IsaacLab on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/isaaclab/</link><description>Recent content in IsaacLab on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 07 Dec 2026 22:12:04 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/isaaclab/index.xml" rel="self" type="application/rss+xml"/><item><title>Recurrent World Model Policy Optimization Released for Isaac Lab 3.1</title><link>https://shoubhikbanerjee.github.io/blog/p/recurrent-world-model-policy-optimization-released-for-isaac-lab-3-1/</link><pubDate>Mon, 07 Dec 2026 22:12:04 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/recurrent-world-model-policy-optimization-released-for-isaac-lab-3-1/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/20533298?v=4" alt="Featured image of post Recurrent World Model Policy Optimization Released for Isaac Lab 3.1" /&gt;&lt;h1 id="recurrent-world-model-policy-optimization-released-for-isaac-lab-31"&gt;Recurrent World Model Policy Optimization Released for Isaac Lab 3.1
+&lt;/h1&gt;&lt;p&gt;A new version of the Recurrent World Model project, &lt;code&gt;rsl_rl_rwm&lt;/code&gt;, was released as v2.0 for Isaac Lab 3.1 and RSL-RL 6. This update introduces a two-phase training methodology where a recurrent world model learns robot dynamics, and the policy is optimized using both simulated and imagined rollouts.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;v2.0 Release&lt;/strong&gt;: Released on 2026-12-07 for Isaac Lab 3.1 and RSL-RL 6.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Legacy Support&lt;/strong&gt;: The version for Isaac Lab 2.2 is tagged v1.0 and remains available on the &lt;code&gt;legacy&lt;/code&gt; branch.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Core Components&lt;/strong&gt;: The learning algorithm (&lt;code&gt;MBPOPPO&lt;/code&gt; and &lt;code&gt;RecurrentDynamics&lt;/code&gt;) is maintained in &lt;code&gt;rsl_rl_rwm&lt;/code&gt;, a fork of RSL-RL.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Robot Support&lt;/strong&gt;: The project registers three tasks per robot, specifically for ANYmal D (&lt;code&gt;AnymalD&lt;/code&gt;) and Unitree G1 (&lt;code&gt;G1&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The methodology is divided into two distinct phases, transitioning from simulator-dependent training to imagination-based optimization.&lt;/p&gt;
+&lt;h3 id="phase-1-world-model"&gt;Phase 1: World Model
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Scale&lt;/strong&gt;: 4096 simulated robots run on flat terrain.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Training&lt;/strong&gt;: The policy is trained with plain PPO on simulator rollouts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Model Fitting&lt;/strong&gt;: The world model is fitted to the experience gathered during this phase.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Baseline&lt;/strong&gt;: This phase corresponds to the &lt;code&gt;MBPO-PPO&lt;/code&gt; variant where the policy is optimized on a mix of real and imagined rollouts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="phase-2-imagination"&gt;Phase 2: Imagination
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Scale&lt;/strong&gt;: Only 10 simulated robots are used (&lt;code&gt;scene.num_envs = 10&lt;/code&gt; in &lt;code&gt;AnymalDFlatImaginationEnvCfg&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Training&lt;/strong&gt;: The policy is trained from scratch on rollouts imagined by the world model.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Source&lt;/strong&gt;: The world model keeps being updated on the experience of these few simulated robots, while the replay buffer retains all simulator experience from the run.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Uncertainty Penalty&lt;/strong&gt;: In the &lt;code&gt;MOPO-PPO&lt;/code&gt; variant, imagined rewards are penalized using the epistemic uncertainty of a world model ensemble, allowing the policy to be optimized from a fixed dataset without further interaction.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Continuation&lt;/strong&gt;: Phase 2 takes the world model from a Phase 1 checkpoint, such as the provided &lt;code&gt;world_model.pt&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Backend&lt;/strong&gt;: The default environment uses the Newton backend and does not install Isaac Sim.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Isaac Lab Tasks&lt;/strong&gt;: The tasks utilize the robot, rewards, commands, and events from Isaac Lab&amp;rsquo;s &lt;code&gt;Isaac-Velocity-Flat-AnymalD&lt;/code&gt; unchanged.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Optional Extras&lt;/strong&gt;: The project forwards every optional extra of Isaac Lab (e.g., &lt;code&gt;uv run --extra isaacsim ...&lt;/code&gt; for PhysX).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Storage&lt;/strong&gt;: Datasets and provided checkpoints are stored with Git LFS and can be fetched using &lt;code&gt;git lfs pull&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration&lt;/strong&gt;: Commands for Unitree G1 require replacing &lt;code&gt;AnymalD&lt;/code&gt; with &lt;code&gt;G1&lt;/code&gt; and &lt;code&gt;anymal_d&lt;/code&gt; with &lt;code&gt;g1&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The project is available for use with specific robot configurations, where users can select between ANYmal D and Unitree G1 environments. The default command structure uses the ANYmal D robot unless explicitly modified.&lt;/p&gt;
+&lt;p&gt;#Robotics #ReinforcementLearning #IsaacLab #WorldModels #PPO&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/leggedrobotics/robotic_world_model" target="_blank" rel="noopener"
+&gt;leggedrobotics/robotic_world_model&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

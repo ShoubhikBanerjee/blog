@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>System Architecture on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/system-architecture/</link><description>Recent content in System Architecture on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 22:09:02 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/system-architecture/index.xml" rel="self" type="application/rss+xml"/><item><title>NCCL 2.32 Introduces Active and RAS Runtime Diagnostics</title><link>https://shoubhikbanerjee.github.io/blog/p/nccl-2-32-introduces-active-and-ras-runtime-diagnostics/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nccl-2-32-introduces-active-and-ras-runtime-diagnostics/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nccl-runtime-diagnostics-660x370.png" alt="Featured image of post NCCL 2.32 Introduces Active and RAS Runtime Diagnostics" /&gt;&lt;h1 id="nccl-232-introduces-active-and-ras-runtime-diagnostics"&gt;NCCL 2.32 Introduces Active and RAS Runtime Diagnostics
+&lt;/h1&gt;&lt;p&gt;The NVIDIA Collective Communication Library (NCCL) 2.32 release introduces new runtime diagnostics capabilities, including Active Diagnostics and RAS Diagnostics. These tools are designed to identify underlying hardware or configuration issues in multi-GPU and multi-node environments that typically cause hangs, data corruption, or failed collectives.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;NCCL implements multi-GPU and multi-node communication primitives optimized for NVIDIA GPUs and networking. As a high layer of the communication stack, it connects every NVIDIA GPU and stresses the entire compute fabric. While fixing errors originating below NCCL (such as a down NVLink, network issues, or missing Fabric Manager service) or above it (such as data loader bottlenecks, container startup issues, or application bugs) is often straightforward, identifying which nodes have an issue and the exact cause has rarely been the easy part.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;p&gt;The new diagnostics framework was shipped in the NCCL 2.31 release. In NCCL 2.32, two categories of diagnostics are available:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Active Diagnostics:&lt;/strong&gt; These run synchronously during communicator initialization when &lt;code&gt;NCCL_RUN_DIAGNOSTICS=1&lt;/code&gt; is set. Because they occur before any NCCL traffic, a reported failure typically points to the system itself (GPU, interconnect, driver, or configuration) rather than the application.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RAS Diagnostics:&lt;/strong&gt; These run asynchronously inside the RAS subsystem, which is present by default in every NCCL process. Enabled with &lt;code&gt;NCCL_RUN_RAS_DIAGNOSTICS=1&lt;/code&gt; or queried on-demand via &lt;code&gt;ncclras -D&lt;/code&gt;, they compare inventory and configuration across ranks without touching the job’s data path.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Both categories are built-in, require no dependencies, and are informational only. A flagged condition never aborts communicator creation. Results are tagged &lt;code&gt;[OK]&lt;/code&gt; when no issues are found and &lt;code&gt;[INFO]&lt;/code&gt; when something warrants inspection.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;The diagnostic checks cover several areas of the system configuration and hardware state:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Bandwidth validation:&lt;/strong&gt; Uses &lt;code&gt;ib_write_bw&lt;/code&gt; to cover same-NIC and cross-NIC paths, utilizing main and GPU memory where supported.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PCIe configuration:&lt;/strong&gt; Checks Access Control Services (ACS), Address Translation Services (ATS), and I/O Memory Management Unit (IOMMU) settings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Error collection:&lt;/strong&gt; Collects GPU Xid and NVSwitch SXid errors with host attribution and predefined remediation categories (requires privileged access to the kernel log).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Driver consistency:&lt;/strong&gt; Verifies NVIDIA driver version consistency across ranks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NVLink status:&lt;/strong&gt; Checks NVLink link-count and link-speed consistency, extending the operational-state check from version 2.31.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Transport path detection:&lt;/strong&gt; Reports which kinds of paths NCCL uses between GPUs (NVLink, PCIe, chip-to-chip, or network) and which ranks use each, helping to spot silent fallbacks from NVLink to PCIe.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Diagnostic Type&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Execution&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Enablement Method&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Data Path Impact&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Active&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Synchronous during initialization&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;NCCL_RUN_DIAGNOSTICS=1&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Occurs before traffic&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;RAS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Asynchronous in subsystem&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;NCCL_RUN_RAS_DIAGNOSTICS=1&lt;/code&gt; or &lt;code&gt;ncclras -D&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;None&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it Matters
+&lt;/h2&gt;&lt;p&gt;Choosing between the two depends on the troubleshooting scenario. Active diagnostics are suitable when you suspect a specific node and are willing to spend a few seconds during initialization to prove or disprove an issue. RAS diagnostics are better when the job is already running or when the question is identifying which of many nodes is different; they add no cost to the data path and answer job-scale consistency questions in one command. Both are documented in the NCCL user guide under Troubleshooting &amp;gt; Diagnostics and Troubleshooting &amp;gt; RAS Diagnostics.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nccl-runtime-diagnostics-1024x576-png.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2025/07/NVIDIA-NCCL-technical-blog-png.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NCCL #NVIDIA #MultiGPU #Diagnostics #HighPerformanceComputing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/" target="_blank" rel="noopener"
+&gt;Solve NCCL Communication Issues Faster with Runtime Diagnostics | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GPUs on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/gpus/</link><description>Recent content in GPUs on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/gpus/index.xml" rel="self" type="application/rss+xml"/><item><title>Odyssey-2 Max Achieves 16 FPS on NVIDIA B200 After AWS Optimization</title><link>https://shoubhikbanerjee.github.io/blog/p/odyssey-2-max-achieves-16-fps-on-nvidia-b200-after-aws-optimization/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/odyssey-2-max-achieves-16-fps-on-nvidia-b200-after-aws-optimization/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-featured-image.png" alt="Featured image of post Odyssey-2 Max Achieves 16 FPS on NVIDIA B200 After AWS Optimization" /&gt;&lt;h1 id="odyssey-2-max-achieves-16-fps-on-nvidia-b200-after-aws-optimization"&gt;Odyssey-2 Max Achieves 16 FPS on NVIDIA B200 After AWS Optimization
+&lt;/h1&gt;&lt;p&gt;Odyssey, an AI lab building foundation world models, partnered with AWS Forward Deployed Engineering to optimize its Odyssey-2 Max model for NVIDIA B200 GPUs. This effort bridged the performance gap between the hardware&amp;rsquo;s theoretical capabilities and the lab&amp;rsquo;s real-time service level agreement (SLA) targets.&lt;/p&gt;
+&lt;h2 id="-background"&gt;🏁 Background
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Odyssey-2 Max&lt;/strong&gt;: A higher-fidelity iteration of the Odyssey-2 Pro model, requiring 6x more floating-point operations (FLOPs) per generation step.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hardware Baseline&lt;/strong&gt;: The previous Odyssey-2 Pro model ran efficiently on NVIDIA H100 GPUs. However, Odyssey-2 Max achieved only 6.3 frames per second (FPS) on the same H100 hardware, falling well below the 16 FPS target.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Migration Goal&lt;/strong&gt;: Shifting to NVIDIA B200 GPUs (available as Amazon EC2 P6-B200 instances) was intended as a fast path to the 16 FPS target, based on the B200 delivering 2.3x more half-precision dense compute than the H100.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-initial-migration-results"&gt;📉 Initial Migration Results
+&lt;/h2&gt;&lt;p&gt;A straight lift-and-shift migration to P6-B200 instances yielded only a 1.6x speedup over the H100 baseline.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;H100 Baseline&lt;/th&gt;
+&lt;th style="text-align: left"&gt;P6-B200 Lift-and-Shift&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Theoretical B200 Potential&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;FPS&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;6.3 FPS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;10.0 FPS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;~2.3x Speedup&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;This result was well short of the 2.3x increase suggested by the B200 specifications. To address this, Odyssey and AWS framed the engagement as a two-phase project: Phase 1 aimed to close the native-precision efficiency gap, while Phase 2 reserved exploration of quality-performance trade-offs or added complexity if the target SLA remained unmet.&lt;/p&gt;
+&lt;h2 id="-optimization-techniques"&gt;⚙️ Optimization Techniques
+&lt;/h2&gt;&lt;p&gt;The team used AWS Deep Learning AMIs (DLAMI) to pre-configure the CUDA toolkit and GPU-optimized frameworks, allowing them to skip environment setup. They profiled the Odyssey-2 Max diffusion model denoiser using PyTorch 2.9.1, Torch Compile, and system-level tools like PyTorch’s profiler.&lt;/p&gt;
+&lt;p&gt;Key findings and optimizations included:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GPU Idle Time&lt;/strong&gt;: Initial profiling showed the GPU was idle for 18% of the time. This occurred because the B200 executes kernels so quickly that there were fewer opportunities to hide kernel-launch overhead behind preceding kernels.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kernel Fusions&lt;/strong&gt;: Analysis revealed that Torch Compile missed several fusion opportunities for operations such as layer normalization.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profiling Artifacts&lt;/strong&gt;: PyTorch Perfetto traces showed small overlaps in same-stream kernel slices, which caused the UI’s data-preprocessing pipeline to drop them and distort analysis. The team suspected these were Kineto or CUPTI timestamp artifacts and wrote a custom script using a sweep-line algorithm to correctly handle overlapping slices.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CUDA Graphs&lt;/strong&gt;: To eliminate launch overhead, the team adapted the code to meet CUDA Graphs constraints (static shapes and memory buffer addresses) and enabled the feature via Torch Compile’s “reduce-overhead” mode. This reduced GPU idle time to 0.4%.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attention Kernels&lt;/strong&gt;: While resource-intensive operations like GEMMs and attention were confirmed to dispatch to cuDNN Blackwell (SM100) kernels, the team evaluated recently released alternatives such as FlashAttention-4 (FA4).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-final-outcome"&gt;🚀 Final Outcome
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Phase 1 Result&lt;/strong&gt;: Optimizations improved performance from 10.0 FPS to 13.3 FPS, representing a 2.1x improvement over the H100 baseline and approaching the theoretical 2.3x increase.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Phase 2 Result&lt;/strong&gt;: Odyssey’s team implemented optimized MXFP8 kernels to bridge the remaining FPS gap, achieving the 16 FPS target with minimal quality impact.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-2.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-3.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #AWS #AI #GPUs #Odyssey #Performance&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/" target="_blank" rel="noopener"
+&gt;Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200 | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Situational Awareness LP Growth and Anthropic IPO Performance Update</title><link>https://shoubhikbanerjee.github.io/blog/p/situational-awareness-lp-growth-and-anthropic-ipo-performance-update/</link><pubDate>Tue, 01 Dec 2026 22:12:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/situational-awareness-lp-growth-and-anthropic-ipo-performance-update/</guid><description>&lt;img src="https://latent.space/og/card/post/ainews-situational-awareness-2-years-in-to-the-decade-ahead/9f335fbbd6c0aad7349eaf447aeda50d9e914ac4e0c4787c4352ae66c6565a89.png" alt="Featured image of post Situational Awareness LP Growth and Anthropic IPO Performance Update" /&gt;&lt;h1 id="situational-awareness-lp-growth-and-anthropic-ipo-performance-update"&gt;Situational Awareness LP Growth and Anthropic IPO Performance Update
+&lt;/h1&gt;&lt;p&gt;Leopold Aschenbrenner’s Situational Awareness LP (“SALP”) launched on Nov. 1, 2024 with just over $100M, following his June 2024 essay Situational Awareness: The Decade Ahead. By November 2026, it ended with &amp;gt;$10B after running up to over $45B and experiencing a very public blowup. SALP is now focusing on 2027 and beyond.&lt;/p&gt;
+&lt;h2 id="-financial-and-market-updates"&gt;📈 Financial and Market Updates
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Alphabet spent $51.4B in Q3 2026, almost what it spent in all of 2024, and kept its full-year guidance at $195–205B.&lt;/li&gt;
+&lt;li&gt;Anthropic’s IPO finished its first month as a public company at $105.64, up 8.7% from its Nov. 19 debut close and 27.3% from its $83 offer price.&lt;/li&gt;
+&lt;li&gt;Alphabet’s Google, Nvidia, Broadcom, and AMD all bought Anthropic shares alongside the IPO.&lt;/li&gt;
+&lt;li&gt;Performance over the close-to-close window showed Alphabet up 7.7%, CoreWeave 6.9%, Nvidia 4.7%, Broadcom down 6.5%, AMD down 12.6%, and the Nasdaq-100 ETF (QQQ) up 2.0%.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-infrastructure-and-capabilities"&gt;⚙️ Infrastructure and Capabilities
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Agents can already write far more research code than labs have compute to test.&lt;/li&gt;
+&lt;li&gt;By May 2025, Anthropic had made Claude Code generally available, and OpenAI had released the Codex research preview, with both able to work in a repo and run tests.&lt;/li&gt;
+&lt;li&gt;METR’s independent assessment estimated that by October 2026 Anthropic was improving on well-specified tasks roughly twice as fast as it had between March 2024 and October 2025 (with a wide range around that estimate).&lt;/li&gt;
+&lt;li&gt;SALP thinks that scarcity favors frontier labs, memory suppliers, and companies with powered GPUs they can rent at spot prices.&lt;/li&gt;
+&lt;li&gt;Supply can be scarce as far upstream as memory, foundries, and advanced packaging.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-perspectives-and-research"&gt;💡 Perspectives and Research
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Dennis Hong points to budgets, regulation, and workflow changes as reasons the money for a $1T lab revenue run rate will take longer to arrive.&lt;/li&gt;
+&lt;li&gt;Gavin Baker sees Gemini 4 Neon as a check on the frontier labs’ pricing power.&lt;/li&gt;
+&lt;li&gt;High Cagr&amp;rsquo;s reading of SALP&amp;rsquo;s numbers indicates only about a quarter of Anthropic’s incremental monthly compute spend from the first half to Q3 went to serving customers.&lt;/li&gt;
+&lt;li&gt;Reuters cites three sources regarding post-quantum encryption security, independently recomputed to match &amp;ldquo;Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings&amp;rdquo; (@kimmonismus).&lt;/li&gt;
+&lt;li&gt;Kobeissi reports having a copy, calling it &amp;ldquo;very significant,&amp;rdquo; and stating it appears to have been found entirely by prompting Claude (@kimmonismus).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://latent.space/brand/labs/anthropic.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#ArtificialIntelligence #Anthropic #Investments #GPUs #AIResearch&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/" target="_blank" rel="noopener"
+&gt;Situational Awareness: 2 years in to &amp;ldquo;The Decade Ahead&amp;rdquo; — Latent Space&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>LLMKube Unifies LLM Inference Across GPU Fleets</title><link>https://shoubhikbanerjee.github.io/blog/p/llmkube-unifies-llm-inference-across-gpu-fleets/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/llmkube-unifies-llm-inference-across-gpu-fleets/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/69058620?v=4" alt="Featured image of post LLMKube Unifies LLM Inference Across GPU Fleets" /&gt;&lt;h1 id="llmkube-unifies-llm-inference-across-gpu-fleets"&gt;LLMKube Unifies LLM Inference Across GPU Fleets
+&lt;/h1&gt;&lt;p&gt;LLMKube is a Kubernetes operator that manages LLM inference across heterogeneous GPU fleets, including NVIDIA, AMD, Intel, and Apple Silicon hosts. It turns deployment into a two-resource YAML setup and can expose models through an OpenAI-compatible API.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Define a &lt;code&gt;Model&lt;/code&gt; and an &lt;code&gt;InferenceService&lt;/code&gt;; the operator handles model downloading and caching, GPU scheduling, health checks, scaling, and API exposure. Linux GPU pods and Apple Silicon hosts both appear as &lt;code&gt;InferenceService&lt;/code&gt; objects to &lt;code&gt;kubectl&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system has two cooperating processes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;An in-cluster controller manages Kubernetes-side desired state.&lt;/li&gt;
+&lt;li&gt;An optional out-of-cluster metal-agent is used for Apple Silicon hosts. It supervises OS-level processes and registers authenticated ingress with the cluster. An in-cluster relay fronts that ingress, so Metal &lt;code&gt;InferenceService&lt;/code&gt; objects are ordinary Services.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;On Apple Silicon, inference runs as native macOS processes rather than containers, allowing full Metal GPU access.&lt;/p&gt;
+&lt;h2 id="-supported-hardware-and-runtimes"&gt;⚙️ Supported hardware and runtimes
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Hardware or runtime&lt;/th&gt;
+&lt;th&gt;Details in the evidence&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;NVIDIA&lt;/td&gt;
+&lt;td&gt;CUDA support&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AMD&lt;/td&gt;
+&lt;td&gt;Vulkan support&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Intel&lt;/td&gt;
+&lt;td&gt;Listed among supported heterogeneous fleet hosts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Apple Silicon&lt;/td&gt;
+&lt;td&gt;Metal support; native macOS inference processes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Runtimes&lt;/td&gt;
+&lt;td&gt;llama.cpp, vLLM, TGI, and mlx-server&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Apple Silicon processes&lt;/td&gt;
+&lt;td&gt;The Metal Agent runs llama-server, mlx-server, and vllm-swift&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Other capabilities include multi-GPU sharding, model caching, and running models across NVIDIA, Apple Silicon, and AMD from one spec.&lt;/p&gt;
+&lt;h2 id="-routing-and-policy"&gt;🔐 Routing and policy
+&lt;/h2&gt;&lt;p&gt;Adding a &lt;code&gt;ModelRouter&lt;/code&gt; enables policy-aware routing between local models and external providers, including Anthropic, OpenAI, and LiteLLM. A rule matching requests labeled &lt;code&gt;pii/phi&lt;/code&gt; by header can route only to local-tier backends. Content detection is planned (#441).&lt;/p&gt;
+&lt;h2 id="-availability-and-maturity"&gt;🚀 Availability and maturity
+&lt;/h2&gt;&lt;p&gt;LLMKube is Apache-2.0 licensed, actively developed, and intended to run across homelab and on-prem fleets. It is pre-1.0: every CRD is &lt;code&gt;v1alpha1&lt;/code&gt;, and fields can change between minor releases. For running one model on one laptop, Ollama is simpler.&lt;/p&gt;
+&lt;p&gt;#Kubernetes #LLM #Inference #GPUs #OpenAIAPI&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/defilantech/LLMKube" target="_blank" rel="noopener"
+&gt;defilantech/LLMKube&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

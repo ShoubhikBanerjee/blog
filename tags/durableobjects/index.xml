@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DurableObjects on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/durableobjects/</link><description>Recent content in DurableObjects on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 22:09:02 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/durableobjects/index.xml" rel="self" type="application/rss+xml"/><item><title>Cloudflare Artifacts Reaches 40 Million Repositories and General Availability</title><link>https://shoubhikbanerjee.github.io/blog/p/cloudflare-artifacts-reaches-40-million-repositories-and-general-availability/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/cloudflare-artifacts-reaches-40-million-repositories-and-general-availability/</guid><description>&lt;img src="https://blog.cloudflare.com/_emdash/api/media/file/01M9G45WW6AWW56079SED65BX9.01M9G45XFPASRBAWM1V9Q9PE3X.png" alt="Featured image of post Cloudflare Artifacts Reaches 40 Million Repositories and General Availability" /&gt;&lt;h1 id="cloudflare-artifacts-reaches-40-million-repositories-and-general-availability"&gt;Cloudflare Artifacts Reaches 40 Million Repositories and General Availability
+&lt;/h1&gt;&lt;p&gt;Cloudflare has announced that Artifacts is now Generally Available (GA) to all Cloudflare customers, including those on the free tier. Over the last 90 days, the service has grown roughly 5x, surpassing 40 million repositories with more than 500,000 created daily and serving about 1.5 billion operations per month.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Instead of working inside one giant codebase, platforms and agents spin up repositories on demand for every project, agent session, and task. To support this scale, Cloudflare built Artifacts on Durable Objects, ensuring every repository is backed by its own Durable Object.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Durable Objects are lightweight, single-threaded servers with their own private embedded SQLite database.&lt;/li&gt;
+&lt;li&gt;They are addressable by name from anywhere on Cloudflare&amp;rsquo;s global network.&lt;/li&gt;
+&lt;li&gt;They cost nothing when inactive and run close to users rather than sitting in a single data center.&lt;/li&gt;
+&lt;li&gt;Each repository has isolated compute and an embedded SQLite database, preventing a heavy push to one repo from slowing down others.&lt;/li&gt;
+&lt;li&gt;Writes are handled one at a time on a single thread, ensuring every push finishes in order before the next starts.&lt;/li&gt;
+&lt;li&gt;If two agents update the same branch simultaneously, one succeeds and the other is cleanly rejected, eliminating the need for a separate lock service.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The shift to millions of smaller, shorter-lived repositories required optimization for near-instant creation, strict isolation, and zero idle overhead. Most of these repos have a median size of about 120 KB.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Detail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Repository Creation&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Peaked at up to 750,000 new repositories in a single day&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Forking&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Platforms fork repositories more than 60,000 times a day&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Direct API Reads&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Grew over 200x since early September to more than 30 million operations a day at 42 ms p50&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Security&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Hundreds of millions of repo-scoped tokens minted monthly&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Direct API and Workers binding reads (readFile, readTree, readCommit) are now used by more accounts than git pull. These operations query structured SQL tables for commits, directory trees, and history directly, returning results in around 42 ms at p50 without unpacking raw Git blobs. Every sandbox requires a short-lived token locked to one repository, which is now the second busiest operation behind reads.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Artifacts is GA to all Cloudflare customers, including the free tier. Users can pin a namespace to the EU or U.S., ensuring every repository created in that namespace lives and processes data within that specific jurisdiction.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Spinning up dedicated containers or keeping warm replicas on shared fileservers is too slow and expensive for tens of millions of repos. By using Durable Objects and embedded SQLite for storage, Cloudflare enables fast local reads backed by an in-memory cache and durable writes. Standard Git clients can still clone and push against raw objects like any normal Git remote, while programmatic access remains fast without the need to spin up a sandbox for every task.&lt;/p&gt;
+&lt;p&gt;#Cloudflare #Artifacts #DurableObjects #AIInfrastructure #Git&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/" target="_blank" rel="noopener"
+&gt;What we learned from scaling Git to 40 million repos in 3 months&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>
