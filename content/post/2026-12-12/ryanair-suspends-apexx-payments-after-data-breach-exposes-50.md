@@ -2,7 +2,7 @@
 title: "Ryanair suspends APEXX payments after data breach exposes 500,000 passengers"
 slug: "ryanair-suspends-apexx-payments-after-data-breach-exposes-500-000-passengers"
 description: "Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. In response, the airline suspended..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [DataBreach, Cybersecurity, Ryanair, PaymentProcessor, IncidentResponse]
 categories: ["AI", "Data Breach", "Cybersecurity", "Incident Response", "Travel Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/ryanair-header.jpg"

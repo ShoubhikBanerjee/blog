@@ -2,7 +2,7 @@
 title: "Autonomous Agents Boost Code Output but Face Reliability and Oversight Challenges"
 slug: "autonomous-agents-boost-code-output-but-face-reliability-and-oversight-challenges"
 description: "Autonomous AI agents are transforming software development but face critical hurdles in reliability and human oversight. Recent studies highlight their productivity gains alongside significant..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [AIagents, SoftwareDevelopment, Automation, AIoversight]
 categories: ["AI", "Artificial Intelligence", "Software Engineering", "Automation", "AI Safety"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?resize=1200,600"

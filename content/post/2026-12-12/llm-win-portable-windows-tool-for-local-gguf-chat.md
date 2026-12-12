@@ -2,7 +2,7 @@
 title: "LLM-win: Portable Windows Tool for Local GGUF Chat"
 slug: "llm-win-portable-windows-tool-for-local-gguf-chat"
 description: "LLM-win is a new portable Windows application that allows users to run GGUF language models locally and interact with them via a standard web browser. The tool operates as a single executable file,..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [LocalAI, Windows, GGUF, LLM, OpenSource]
 categories: ["AI", "Local AI", "Developer Tools", "LLM Infrastructure"]
 image: "https://avatars.githubusercontent.com/u/349232287?v=4"

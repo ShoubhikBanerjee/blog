@@ -2,7 +2,7 @@
 title: "GPT-6.3 Astra outperforms rivals at one-tenth the cost"
 slug: "gpt-6-3-astra-outperforms-rivals-at-one-tenth-the-cost"
 description: "OpenAI has rolled out GPT-6.3 Astra, a frontier model that scores higher than Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 while operating at one-tenth of Fable’s cost per task. The..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [OpenAI, GPT63, API, Multimodal, AIAgents]
 categories: ["AI", "Artificial Intelligence", "Model Evaluation", "API Development", "Multimodal Learning"]
 author: "Shoubhik Banerjee"

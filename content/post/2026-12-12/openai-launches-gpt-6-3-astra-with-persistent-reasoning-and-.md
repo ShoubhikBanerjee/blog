@@ -2,7 +2,7 @@
 title: "OpenAI Launches GPT-6.3 Astra with Persistent Reasoning and Native Audio/Video Processing"
 slug: "openai-launches-gpt-6-3-astra-with-persistent-reasoning-and-native-audio-video-processing"
 description: "OpenAI shipped GPT-6.3 Astra on its 11th anniversary, on December 11 at 11:11, just weeks after a poorly received GPT-6.2 Astra. This update combines near-frontier benchmarks with lower costs per..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [OpenAI, GPT6, Astra, AIModel]
 categories: ["AI", "Artificial Intelligence", "Generative AI", "Machine Learning"]
 image: "https://latent.space/og/card/post/ainews-template-substack-style-c0d3c3f9f64c1b07/5ef603a7cb5e7243b36be3e2a10139fab8d8978be15c287d8287093d29fb2b49.png"

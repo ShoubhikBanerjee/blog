@@ -2,7 +2,7 @@
 title: "Congress Introduces Bipartisan Bills to Regulate Open-Weights AI and Platform Downloads"
 slug: "congress-introduces-bipartisan-bills-to-regulate-open-weights-ai-and-platform-downloads"
 description: "Multiple bipartisan legislative proposals have been introduced in the US Congress aimed at regulating the distribution and downloading of open-weights AI models. These developments reflect growing..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [AIGovernance, OpenSourceAI, AICongress, TRACEAct]
 categories: ["AI", "AI Regulation", "Government Policy", "AI Security"]
 image: "https://latent.space/og/card/post/ainews-template-substack-style-02ee96225573512b/4be979b83a4bb33ce0fb0b38e98322574dd889644aef5b621cca163aea089d4e.png"

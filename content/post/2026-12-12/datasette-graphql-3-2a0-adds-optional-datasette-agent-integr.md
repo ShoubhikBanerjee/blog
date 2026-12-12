@@ -2,7 +2,7 @@
 title: "Datasette GraphQL 3.2a0 adds optional Datasette Agent integration"
 slug: "datasette-graphql-3-2a0-adds-optional-datasette-agent-integration"
 description: "The datasette-graphql plugin, version 3.2a0, now supports an optional integration with Datasette Agent. This update allows the agent to gain tools for composing and testing GraphQL queries when..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [Datasette, GraphQL, SQLite, DatasetteAgent, AIIntegration]
 categories: ["AI", "Data Engineering", "AI Agents", "Database APIs"]
 author: "Shoubhik Banerjee"

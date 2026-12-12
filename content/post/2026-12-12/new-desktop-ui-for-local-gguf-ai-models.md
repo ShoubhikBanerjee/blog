@@ -2,7 +2,7 @@
 title: "New Desktop UI for Local GGUF AI Models"
 slug: "new-desktop-ui-for-local-gguf-ai-models"
 description: "A new desktop UI has been released, allowing users to run local GGUF AI models on NVIDIA, AMD, and Intel GPUs. The software is free to use and offers a 7-day trial period with the key:..."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [GGUF, AIModels, LocalAI, DesktopUI, GPU]
 categories: ["AI", "Artificial Intelligence", "Software", "Computer Hardware"]
 image: "https://avatars.githubusercontent.com/u/342895935?v=4"

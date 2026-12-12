@@ -2,7 +2,7 @@
 title: "Czechia and Greece take government IT systems offline after cyberattacks"
 slug: "czechia-and-greece-take-government-it-systems-offline-after-cyberattacks"
 description: "Government digital services in Czechia and Greece are experiencing outages following recent cyberattacks that prompted precautionary system shutdowns and infrastructure hardening."
-date: 2026-12-12T12:07:58+05:30
+date: 2026-12-12T18:07:32+05:30
 tags: [Cybersecurity, GovernmentIT, Czechia, Greece, DataBreach, MinistryOfInterior]
 categories: ["AI", "Cybersecurity", "Government Technology", "Incident Response", "Digital Identity"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/11/czech.jpg"
