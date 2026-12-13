@@ -2,7 +2,7 @@
 title: "OpenAI discloses per-query energy and water usage for ChatGPT"
 slug: "openai-discloses-per-query-energy-and-water-usage-for-chatgpt"
 description: "OpenAI released a technical report and blog post revealing the median energy and water consumption for a single ChatGPT query. The company reports that one query uses a median of 0.33 watt-hours of..."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [OpenAI, DataCenters, Sustainability, EnergyConsumption, AIInfrastructure]
 categories: ["AI", "AI Infrastructure", "Sustainability", "Energy Systems", "Corporate Reporting"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

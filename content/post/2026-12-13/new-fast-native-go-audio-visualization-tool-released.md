@@ -2,7 +2,7 @@
 title: "New Fast Native Go Audio Visualization Tool Released"
 slug: "new-fast-native-go-audio-visualization-tool-released"
 description: "A new tool built by @steipete provides fast audio visualization using native Go with no Python dependencies, including a bundled `ffmpeg` to support batch and server runs without host audio tooling."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [Go, Audio, Visualization, FFmpeg]
 categories: ["AI", "Software Development", "Audio Processing", "Tools"]
 image: "https://avatars.githubusercontent.com/u/252820863?v=4"

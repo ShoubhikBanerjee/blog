@@ -2,7 +2,7 @@
 title: "New Datasette Plugin Enables Sign-In with Bluesky AT Protocol"
 slug: "new-datasette-plugin-enables-sign-in-with-bluesky-at-protocol"
 description: "A new authentication plugin for Datasette lets users sign in with a Bluesky or other AT Protocol identifier."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [Datasette, Bluesky, ATProtocol, Auth]
 categories: ["AI"]
 author: "Shoubhik Banerjee"

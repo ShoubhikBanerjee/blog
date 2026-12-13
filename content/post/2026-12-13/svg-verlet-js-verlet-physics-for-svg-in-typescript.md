@@ -2,7 +2,7 @@
 title: "svg-verlet.js: Verlet Physics for SVG in TypeScript"
 slug: "svg-verlet-js-verlet-physics-for-svg-in-typescript"
 description: "A new physics library for SVG files has been released, written in TypeScript. This library implements portions of the SVG specification and uses a Verlet integration method, though the author notes..."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [TypeScript, SVG, Physics, Verlet, WebDev]
 categories: ["AI", "Web Development", "Graphics", "Physics Simulation", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/138614?v=4"

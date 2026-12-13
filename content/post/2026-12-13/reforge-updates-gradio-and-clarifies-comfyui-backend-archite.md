@@ -2,7 +2,7 @@
 title: "reForge Updates Gradio and Clarifies ComfyUI Backend Architecture"
 slug: "reforge-updates-gradio-and-clarifies-comfyui-backend-architecture"
 description: "reForge, a Stable Diffusion Web UI alternative inspired by Minecraft Forge, has introduced updates to its backend and user interface infrastructure. The project has transitioned its `main` and `dev`..."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [reForge, Gradio6, ComfyUI, StableDiffusion, Backend, Python]
 categories: ["AI"]
 image: "https://avatars.githubusercontent.com/u/19153797?v=4"

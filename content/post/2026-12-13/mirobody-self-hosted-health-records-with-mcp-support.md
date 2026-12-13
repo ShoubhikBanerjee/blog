@@ -2,7 +2,7 @@
 title: "MiroBody: Self-Hosted Health Records with MCP Support"
 slug: "mirobody-self-hosted-health-records-with-mcp-support"
 description: "MiroBody is a new open-source, self-hosted health record that aggregates lab reports, wearables, and genetic data. It is designed to create a complete picture of a user's health by tracing every..."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [MiroBody, MCP, SelfHostedAI, HealthTech, OpenSource]
 categories: ["AI"]
 image: "https://avatars.githubusercontent.com/u/232740533?v=4"

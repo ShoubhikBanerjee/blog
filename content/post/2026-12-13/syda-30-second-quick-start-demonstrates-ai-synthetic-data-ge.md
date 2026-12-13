@@ -2,7 +2,7 @@
 title: "SYDA 30-Second Quick Start Demonstrates AI Synthetic Data Generation"
 slug: "syda-30-second-quick-start-demonstrates-ai-synthetic-data-generation"
 description: "SYDA is an AI-powered tool that generates high-quality synthetic test data while preserving referential integrity. The update highlights a '30-Second Quick Start' example that demonstrates the tool's..."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [SYDA, SyntheticData, LLM, DataPrivacy, SQLAlchemy]
 categories: ["AI", "Data Engineering", "Artificial Intelligence", "Developer Tools", "Privacy & Security"]
 image: "https://avatars.githubusercontent.com/u/211752300?v=4"

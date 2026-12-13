@@ -2,7 +2,7 @@
 title: "MiniPdf Moves to Luovell, Enabling .NET Office-to-PDF Conversion"
 slug: "minipdf-moves-to-luovell-enabling-net-office-to-pdf-conversion"
 description: "The MiniPdf library has been moved to the Luovell organization, where it continues to provide .NET developers with a lightweight, runtime‑free solution for converting Office documents to PDF."
-date: 2026-12-13T18:07:54+05:30
+date: 2026-12-13T22:07:43+05:30
 tags: [MiniPdf, NET, PDFConversion, OpenSource]
 categories: ["AI", "Software Development", "Document Processing", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/112800149?v=4"
