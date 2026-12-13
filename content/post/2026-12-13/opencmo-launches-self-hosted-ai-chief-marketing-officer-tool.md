@@ -2,7 +2,7 @@
 title: "OpenCMO Launches Self-Hosted AI Chief Marketing Officer Tool"
 slug: "opencmo-launches-self-hosted-ai-chief-marketing-officer-tool"
 description: "OpenCMO has been released as a self-hosted AI Chief Marketing Officer designed for founders, open-source maintainers, and small product teams to manage marketing strategies through a centralized..."
-date: 2026-12-13T06:07:41+05:30
+date: 2026-12-13T18:07:54+05:30
 tags: [OpenCMO, AIAgents, OpenSource, MarketingTech]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Marketing Technology"]
 image: "https://avatars.githubusercontent.com/u/263957495?v=4"

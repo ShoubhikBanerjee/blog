@@ -2,7 +2,7 @@
 title: "Tracebit Shows Video Games Can Distract AI Cyberattack Agents"
 slug: "tracebit-shows-video-games-can-distract-ai-cyberattack-agents"
 description: "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks."
-date: 2026-12-13T06:07:41+05:30
+date: 2026-12-13T18:07:54+05:30
 tags: [AI, Cybersecurity, Tracebit, AIagents]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Machine Learning", "AI Agents"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&strip=all&crop=0.10125%2C0%2C99.7975%2C100&w=1200"

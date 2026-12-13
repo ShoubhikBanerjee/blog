@@ -2,7 +2,7 @@
 title: "Fenris Creations Discloses EVE Online Data Breach Linking Characters to Real Identities"
 slug: "fenris-creations-discloses-eve-online-data-breach-linking-characters-to-real-identities"
 description: "Icelandic video game developer Fenris Creations, formerly known as CCP Games, has disclosed a data breach affecting EVE Online players that allows a threat actor to link in-game characters to..."
-date: 2026-12-13T06:07:41+05:30
+date: 2026-12-13T18:07:54+05:30
 tags: [DataBreach, EVEOnline, Cybersecurity, Gaming, Privacy]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Gaming Industry", "Information Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/12/eve-online.jpg"
