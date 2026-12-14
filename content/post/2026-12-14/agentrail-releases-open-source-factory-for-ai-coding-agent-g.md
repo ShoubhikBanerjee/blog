@@ -2,7 +2,7 @@
 title: "AgentRail releases open-source factory for AI coding agent governance"
 slug: "agentrail-releases-open-source-factory-for-ai-coding-agent-governance"
 description: "AgentRail has released an open-source, local-first software factory designed to manage AI coding agents. The system enables teams to run agents in sandboxed environments with strict security..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [AIagents, OpenSource, DevOps, SoftwareEngineering]
 categories: ["AI", "AI Agents", "Developer Tools", "Open Source", "Infrastructure"]
 image: "https://avatars.githubusercontent.com/u/224778176?v=4"

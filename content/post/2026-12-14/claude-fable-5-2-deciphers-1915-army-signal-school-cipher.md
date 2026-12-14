@@ -2,7 +2,7 @@
 title: "Claude Fable 5.2 Deciphers 1915 Army Signal School Cipher"
 slug: "claude-fable-5-2-deciphers-1915-army-signal-school-cipher"
 description: "A historical cipher from 1915 was solved using AI. Claude Fable 5.2, developed by Anthropic, identified the key text and plaintext of a challenge cipher sent by First Lieutenant J. O. Mauborgne."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [Cryptography, AI, History, Decryption, Anthropic]
 categories: ["AI", "Natural Language Processing", "Historical Cryptography", "AI Research", "Data Analysis"]
 author: "Shoubhik Banerjee"

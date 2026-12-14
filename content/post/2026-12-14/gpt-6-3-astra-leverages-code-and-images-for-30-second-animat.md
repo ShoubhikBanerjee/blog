@@ -2,7 +2,7 @@
 title: "GPT-6.3 Astra leverages code and images for 30-second animations"
 slug: "gpt-6-3-astra-leverages-code-and-images-for-30-second-animations"
 description: "OpenAI’s GPT-6.3 Astra, which has been generally available for about 48 hours, is gaining attention for its capabilities in 2D and 3D animation and modeling. The model has demonstrated an ability to..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [OpenAI, GPT63, AIAnimation, GenerativeAI, Coding]
 categories: ["AI", "Machine Learning", "Generative AI", "Software Development", "Computer Graphics"]
 image: "https://static.simonwillison.net/static/2026/triptych.jpg"

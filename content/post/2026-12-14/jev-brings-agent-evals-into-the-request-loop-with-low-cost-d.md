@@ -2,7 +2,7 @@
 title: "Jev brings agent evals into the request loop with low-cost decision models"
 slug: "jev-brings-agent-evals-into-the-request-loop-with-low-cost-decision-models"
 description: "Agent evals and guardrails are now available as Jev decisions, enabling a request per trace at a fraction of a cent and fast enough to run inside the agent loop."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [Jev, AIEvals, AgentGuardrails, LLMInfrastructure]
 categories: ["AI", "AI Agents", "Model Evaluation", "Developer Tools", "Large Language Models"]
 image: "https://avatars.githubusercontent.com/u/78678711?v=4"

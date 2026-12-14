@@ -2,7 +2,7 @@
 title: "Startups Pay Doctors to Train AI Clones for Pharma Market Research"
 slug: "startups-pay-doctors-to-train-ai-clones-for-pharma-market-research"
 description: "A new industry is emerging where startups pay doctors to create AI clones of themselves, which pharmaceutical companies then use for market research instead of conducting interviews with the..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [AIClones, MarketResearch, Pharma, DigitalTwins, HealthcareAI]
 categories: ["AI", "Artificial Intelligence", "Healthcare", "Business", "Data Simulation"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_DoctorsTrainingClones.jpg?resize=1200,600"

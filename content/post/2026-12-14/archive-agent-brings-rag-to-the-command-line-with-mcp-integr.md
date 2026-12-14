@@ -2,7 +2,7 @@
 title: "Archive Agent brings RAG to the command line with MCP integration"
 slug: "archive-agent-brings-rag-to-the-command-line-with-mcp-integration"
 description: "Archive Agent has been introduced as a tool that brings Retrieval-Augmented Generation (RAG) to the command line. It connects to user tools via the Model Context Protocol (MCP) and is designed to..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [RAG, MCP, CommandLineTools, VectorDatabase, AI]
 categories: ["AI", "AI Agents", "Retrieval-Augmented Generation", "Command Line Tools", "Data Processing"]
 image: "https://avatars.githubusercontent.com/u/39415391?v=4"

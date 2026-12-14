@@ -2,7 +2,7 @@
 title: "OpenWorldLib Lays Out Task Roadmap for World Model Research"
 slug: "openworldlib-lays-out-task-roadmap-for-world-model-research"
 description: "A repository called OpenWorldLib defines a set of tasks for world models and sets the direction for future work in the field. Downstream projects are already following that lead: 3AGameFactory and..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [OpenWorldLib, WorldModels, OpenSource, AIResearch, MultimodalAI]
 categories: ["AI", "World Models", "Open Source", "AI Research", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/177615276?v=4"

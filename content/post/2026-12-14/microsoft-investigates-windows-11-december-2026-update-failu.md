@@ -2,7 +2,7 @@
 title: "Microsoft Investigates Windows 11 December 2026 Update Failure"
 slug: "microsoft-investigates-windows-11-december-2026-update-failure"
 description: "Microsoft is investigating installation failures for the December 2026 Windows 11 security update, affecting systems that have installed updates released since October. The issue causes the KB5135566..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [Microsoft, Windows11, SecurityUpdate, ErrorCodes, ITSecurity]
 categories: ["AI", "Operating Systems", "Software Updates", "IT Security", "System Administration"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/14/Windows-Update-error.jpg"

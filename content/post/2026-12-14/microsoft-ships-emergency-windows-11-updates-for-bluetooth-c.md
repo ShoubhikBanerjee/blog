@@ -2,7 +2,7 @@
 title: "Microsoft Ships Emergency Windows 11 Updates for Bluetooth Calling Bug"
 slug: "microsoft-ships-emergency-windows-11-updates-for-bluetooth-calling-bug"
 description: "Microsoft has released emergency, non-security out-of-band updates for Windows 11 to resolve a Bluetooth Hands-Free Profile (HFP) issue introduced by the December 2026 cumulative security update..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [Windows, Bluetooth, Microsoft, PhoneLink, HFP, SecurityUpdates]
 categories: ["AI", "Operating Systems", "Security Updates", "Connectivity", "Enterprise IT"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/09/Windows-11.jpg"

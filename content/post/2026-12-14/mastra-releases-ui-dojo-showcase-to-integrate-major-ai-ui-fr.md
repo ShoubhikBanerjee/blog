@@ -2,7 +2,7 @@
 title: "Mastra Releases UI-Dojo Showcase to Integrate Major AI UI Frameworks"
 slug: "mastra-releases-ui-dojo-showcase-to-integrate-major-ai-ui-frameworks"
 description: "Mastra has released a showcase project demonstrating how to integrate Mastra with popular AI UI frameworks. The project, named ui-dojo, provides working examples of Mastra integrated with three major..."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [Mastra, AISDK, AssistantUI, CopilotKit, WebDev]
 categories: ["AI", "AI Agents", "Web Development", "Generative AI"]
 image: "https://avatars.githubusercontent.com/u/149120496?v=4"

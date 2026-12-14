@@ -2,7 +2,7 @@
 title: "Deloitte Discloses Payroll Data Breach Affecting US Employees"
 slug: "deloitte-discloses-payroll-data-breach-affecting-us-employees"
 description: "Accounting and consulting firm Deloitte has notified employees that unauthorized third-party access occurred on September 21, 2026, compromising internal data related to personnel payroll records...."
-date: 2026-12-14T18:11:30+05:30
+date: 2026-12-14T22:09:14+05:30
 tags: [Deloitte, DataBreach, Cybersecurity, Payroll, UnauthorizedAccess]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Corporate Security", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/14/deloitte__headpic.jpg"
