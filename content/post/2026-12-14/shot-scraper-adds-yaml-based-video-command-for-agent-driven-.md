@@ -2,7 +2,7 @@
 title: "shot-scraper Adds YAML-Based Video Command for Agent-Driven Web Recording"
 slug: "shot-scraper-adds-yaml-based-video-command-for-agent-driven-web-recording"
 description: "Earlier this year, a new **video** command was added to shot-scraper, a CLI tool for taking screenshots and interacting with web pages from the terminal. The command records a video while performing..."
-date: 2026-12-14T12:10:38+05:30
+date: 2026-12-14T18:11:30+05:30
 tags: [shotscraper, CLI, YAML, AIAgents, WebAutomation]
 categories: ["AI", "Developer Tools", "AI Agents", "Web Automation", "Terminal Applications"]
 image: "https://img.youtube.com/vi/jvSoHC_Phfg/maxresdefault.jpg"
