@@ -2,7 +2,7 @@
 title: "New Morphe Patch Source for TikTok Adds Expanded Metra Features and Color Themes"
 slug: "new-morphe-patch-source-for-tiktok-adds-expanded-metra-features-and-color-themes"
 description: "A new Morphe patch source for TikTok has been developed, continuing work from earlier community patch sets, including ReVanced. This update adapts existing features and tests them against newer..."
-date: 2026-12-14T06:10:39+05:30
+date: 2026-12-14T12:10:38+05:30
 tags: [MorphePatcher, TikTokModding, ReVanced, Metra]
 categories: ["AI", "Software Development", "Mobile Applications", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/131003867?v=4"
