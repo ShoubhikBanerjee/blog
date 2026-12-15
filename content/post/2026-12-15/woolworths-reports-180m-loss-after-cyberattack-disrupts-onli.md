@@ -2,7 +2,7 @@
 title: "Woolworths reports $180M loss after cyberattack disrupts online operations"
 slug: "woolworths-reports-180m-loss-after-cyberattack-disrupts-online-operations"
 description: "Woolworths, Australia’s largest supermarket chain, reported approximately $180 million (US$115 million) in sales losses following a cyberattack that forced the suspension of its online shopping..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [cybersecurity, Woolworths, databreach, retailsecurity, ransomware]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Retail Industry", "IT Operations"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/15/Woolworths.jpg"

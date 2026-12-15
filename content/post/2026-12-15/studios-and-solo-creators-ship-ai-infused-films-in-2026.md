@@ -2,7 +2,7 @@
 title: "Studios and Solo Creators Ship AI-Infused Films in 2026"
 slug: "studios-and-solo-creators-ship-ai-infused-films-in-2026"
 description: "Last year, discussion about generative AI transforming Hollywood far outpaced the number of actual films or series created with the technology. In 2026, that gap closed: a number of different studios..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [GenerativeAI, FilmProduction, AIAnimation, Microdramas, Hollywood]
 categories: ["AI", "AI in Entertainment", "Generative Media", "Film Production", "Creative Tools"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-ENTERTAINMENT.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

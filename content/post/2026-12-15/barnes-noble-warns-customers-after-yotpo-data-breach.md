@@ -2,7 +2,7 @@
 title: "Barnes & Noble Warns Customers After Yotpo Data Breach"
 slug: "barnes-noble-warns-customers-after-yotpo-data-breach"
 description: "US retail bookstore chain Barnes & Noble has warned customers that hackers exposed their data after breaching one of its service providers. The incident involved Yotpo, the e-commerce marketing..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [BarnesNoble, DataBreach, Yotpo, Cybersecurity, Retail]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Incident Response", "Retail Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/15/BarnesandNoble.jpg"

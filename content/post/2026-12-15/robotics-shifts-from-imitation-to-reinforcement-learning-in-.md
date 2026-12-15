@@ -2,7 +2,7 @@
 title: "Robotics Shifts From Imitation to Reinforcement Learning in Simulation"
 slug: "robotics-shifts-from-imitation-to-reinforcement-learning-in-simulation"
 description: "Frontier models now handle robot planning well, but executing those plans on a physical body remains the bottleneck. The evidence points to a shift: imitation learning has hit a ceiling for reliable,..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [robotics, reinforcementlearning, simulation, EkaRobotics, Gemini4Argon, robotcontrol]
 categories: ["AI", "Robotics", "Machine Learning", "Simulation", "AI Agents"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/11/261124_robotmovement2.jpg?resize=1200,600"

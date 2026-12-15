@@ -2,7 +2,7 @@
 title: "AWS Quick Enterprise Scaling and Amazon Bedrock Governance Updates"
 slug: "aws-quick-enterprise-scaling-and-amazon-bedrock-governance-updates"
 description: "AWS Quick, an AI workspace connecting to existing tools and data, is moving from limited pilots to enterprise-scale production deployments, with new governance and cost-control features available in..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [AWS, AmazonBedrock, AIgovernance, AgenticAI, EnterpriseAI]
 categories: ["AI", "Machine Learning", "Cloud Computing", "AI Agents", "Security"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/10/ML-22548-featured-image-1121x630.png"

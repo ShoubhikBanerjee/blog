@@ -2,7 +2,7 @@
 title: "Ailoy warns of unaffiliated token amid agent SDK launch"
 slug: "ailoy-warns-of-unaffiliated-token-amid-agent-sdk-launch"
 description: "Ailoy has clarified that neither Ailoy nor Brekkylab have launched any token. The organization stated that the 'AILOY' token currently on Base is not affiliated with them and uses their name and..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [Ailoy, OpenSource, AIAgents, Rust, Python, NodeJS]
 categories: ["AI", "AI Agents", "Software Development", "Open Source", "Virtualization"]
 image: "https://avatars.githubusercontent.com/u/130592615?v=4"

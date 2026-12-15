@@ -2,7 +2,7 @@
 title: "OpenAI Ships Skydive: A Real-Time Computer Operating Mode for Mac"
 slug: "openai-ships-skydive-a-real-time-computer-operating-mode-for-mac"
 description: "On December 14, OpenAI launched Skydive, a new ChatGPT/Codex mode that operates the Mac in real time while users talk or type. The official launch post described the concept as 'You speak. Skydive..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [OpenAI, Skydive, AIAgents, ComputerVision, MacOS]
 categories: ["AI", "AI Agents", "Computer Vision", "Natural Language Processing"]
 image: "https://latent.space/og/card/post/ainews-template-substack-style-6ccd999f58f86e89/11881c3d9ce1a3fe8d1413daa3d11c39b3861f589a37af9472d3c80180f95590.png"

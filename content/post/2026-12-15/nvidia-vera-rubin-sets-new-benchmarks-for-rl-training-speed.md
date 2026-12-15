@@ -2,7 +2,7 @@
 title: "NVIDIA Vera Rubin Sets New Benchmarks for RL Training Speed"
 slug: "nvidia-vera-rubin-sets-new-benchmarks-for-rl-training-speed"
 description: "MLCommons added the Qwen3.5 397B GRPO benchmark to the MLPerf Training v6.1 suite to measure large-scale reinforcement learning performance on an agentic AI workload. Submissions using NVIDIA..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [NVIDIA, TensorRT, ReinforcementLearning, MLPerf, VeraRubin]
 categories: ["AI", "Machine Learning", "Reinforcement Learning", "High-Performance Computing", "AI Agents"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/11/techblog_featured2_1520x855-660x370.jpg"

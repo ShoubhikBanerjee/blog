@@ -2,7 +2,7 @@
 title: "OpenAI and NORAD Collaborate on New ChatGPT Holiday Experience"
 slug: "openai-and-norad-collaborate-on-new-chatgpt-holiday-experience"
 description: "OpenAI and the North American Aerospace Defense Command (NORAD) are continuing their collaboration to bring a new holiday experience powered by ChatGPT to families."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [OpenAI, NORAD, ChatGPT, Holiday]
 categories: ["AI", "Artificial Intelligence", "Partnerships", "Consumer Applications"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/3qAK7ydYzWLqLz2V7SA735/25c75cfd76c2c2ea4ace4556296e4e97/norad-tracks-santa-2026-social.jpg?w=1600&h=900&fit=fill"

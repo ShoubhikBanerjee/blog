@@ -2,7 +2,7 @@
 title: "New ComfyUI Node Collection Adds Seed Control, Reroute, and Bookmark Features"
 slug: "new-comfyui-node-collection-adds-seed-control-reroute-and-bookmark-features"
 description: "A collection of nodes and improvements has been created for ComfyUI, designed to streamline workflow management and image processing tasks. These additions are part of the `rgthree-comfy` project and..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [ComfyUI, rgthreecomfy, WorkflowNodes, StableDiffusion, AIWorkflows]
 categories: ["AI", "Generative AI", "Workflow Automation", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/476360?v=4"

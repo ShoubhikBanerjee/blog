@@ -2,7 +2,7 @@
 title: "Meta Migrates Ads Ranking Pipeline State from ZippyDB to Local RocksDB"
 slug: "meta-migrates-ads-ranking-pipeline-state-from-zippydb-to-local-rocksdb"
 description: "Meta has extended the migration methodology it previously applied to its data ingestion system to a very different kind of infrastructure: the real-time streaming pipelines that power ads ranking...."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [Meta, StreamingPipelines, RocksDB, DataInfrastructure, AdsRanking, Migration]
 categories: ["AI", "Data Engineering", "Machine Learning Infrastructure", "Cloud Architecture", "Distributed Systems"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/From-Batch-to-Streaming-Meta.png"

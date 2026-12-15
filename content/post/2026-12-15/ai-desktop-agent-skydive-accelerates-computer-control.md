@@ -2,7 +2,7 @@
 title: "AI Desktop Agent Skydive Accelerates Computer Control"
 slug: "ai-desktop-agent-skydive-accelerates-computer-control"
 description: "Skydive is a new interface for computers that turns words into actions. It is accessible through the ChatGPT desktop app for macOS and utilizes the GPT-6 model family to execute tasks over 10× faster..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [C, h, a, t, G, P, T, A, I, A, g, e, n, t, s, C, o, m, p, u, t, e, r, V, i, s, i, o, n, P, r, o, d, u, c, t, i, v, i, t, y, G, P, T, 6]
 categories: ["AI", "M", "a", "c", "h", "i", "n", "e", "L", "e", "a", "r", "n", "i", "n", "g", ",", "A", "I", "A", "g", "e", "n", "t", "s", ",", "C", "o", "m", "p", "u", "t", "e", "r", "V", "i", "s", "i", "o", "n", ",", "P", "r", "o", "d", "u", "c", "t", "i", "v", "i", "t", "y"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&h=900&fit=fill"

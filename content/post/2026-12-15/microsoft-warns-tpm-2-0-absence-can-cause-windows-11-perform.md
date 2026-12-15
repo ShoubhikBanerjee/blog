@@ -2,7 +2,7 @@
 title: "Microsoft warns TPM 2.0 absence can cause Windows 11 performance issues after November 2026 update"
 slug: "microsoft-warns-tpm-2-0-absence-can-cause-windows-11-performance-issues-after-november-2026-update"
 description: "Microsoft has issued a service alert indicating that Windows 11 devices lacking a TPM 2.0 chip may suffer performance problems after the November 2026 security updates."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [Microsoft, TPM, Windows11, SecurityUpdates]
 categories: ["AI", "Operating Systems", "Security", "System Administration"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/14/Windows11.jpg"

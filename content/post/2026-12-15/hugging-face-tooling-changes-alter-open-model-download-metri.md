@@ -2,7 +2,7 @@
 title: "Hugging Face Tooling Changes Alter Open Model Download Metrics"
 slug: "hugging-face-tooling-changes-alter-open-model-download-metrics"
 description: "Hugging Face has implemented tooling changes that have altered how model downloads are counted, resulting in a noticeable slowdown in reported download numbers for open models. Simultaneously, the..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [HuggingFace, OpenModels, AIInfrastructure, LLMs, ModelDownloads]
 categories: ["AI", "Machine Learning", "Software Tools", "AI Development", "Open Source"]
 image: "https://substackcdn.com/image/fetch/$s_!JuP8!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F62d27714-28aa-4685-899e-65a5daf8e439_3240x1634.png"

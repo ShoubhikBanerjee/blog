@@ -2,7 +2,7 @@
 title: "Microsoft Deploys Emergency Hotpatches to Fix Windows Enterprise Startup Failures"
 slug: "microsoft-deploys-emergency-hotpatches-to-fix-windows-enterprise-startup-failures"
 description: "Microsoft is rolling out out-of-band emergency hotpatch updates to resolve Windows startup failures affecting a limited number of enterprise devices that received December 2026 hotpatch updates..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [Microsoft, Windows, Hotpatch, Enterprise, SecurityPatching]
 categories: ["AI", "Operating Systems", "Security Patching", "Enterprise IT", "Windows"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/09/Windows-headpic.jpg"

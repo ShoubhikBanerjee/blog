@@ -2,7 +2,7 @@
 title: "Cloudflare Updates Terms and Defines Network Data for AI Threats"
 slug: "cloudflare-updates-terms-and-defines-network-data-for-ai-threats"
 description: "Cloudflare is updating its Enterprise Subscription Agreement (ESA), Self-Serve Subscription Agreement (SSA), and Privacy Policy. These changes are intended to clearly describe how data is handled,..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [Cloudflare, Security, ThreatIntel, DataPrivacy, AI]
 categories: ["AI", "Artificial Intelligence", "Network Security", "Data Protection", "Cloud Infrastructure"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01M9KZBY18DHAB9J6ZXHA84035.png"

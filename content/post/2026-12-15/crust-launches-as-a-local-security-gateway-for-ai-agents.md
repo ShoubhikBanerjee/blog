@@ -2,7 +2,7 @@
 title: "Crust Launches as a Local Security Gateway for AI Agents"
 slug: "crust-launches-as-a-local-security-gateway-for-ai-agents"
 description: "Crust is a transparent, local gateway positioned between AI agents and LLM providers. It functions as a security layer that intercepts tool calls and blocks dangerous actions before they execute,..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [AISecurity, LocalAI, LLM, DevTools, MCP]
 categories: ["AI", "AI Security", "LLM Infrastructure", "Developer Tools", "Privacy"]
 image: "https://avatars.githubusercontent.com/u/258549140?v=4"

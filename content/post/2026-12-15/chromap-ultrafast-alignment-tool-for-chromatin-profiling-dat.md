@@ -2,7 +2,7 @@
 title: "Chromap: Ultrafast Alignment Tool for Chromatin Profiling Data"
 slug: "chromap-ultrafast-alignment-tool-for-chromatin-profiling-data"
 description: "Chromap is an ultrafast method for aligning and preprocessing high throughput chromatin profiles. It is 10–20 times faster than comparable approaches while maintaining accuracy across its supported..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [Chromap, ChIPseq, ATACseq, HiC, Genomics, Bioinformatics]
 categories: ["AI", "Bioinformatics", "Genomics", "Sequencing Analysis", "Computational Tools"]
 image: "https://avatars.githubusercontent.com/u/7692599?v=4"

@@ -2,7 +2,7 @@
 title: "GPT Astra 6.3 Makes Audio-Based Typing Recovery Easy for All"
 slug: "gpt-astra-6-3-makes-audio-based-typing-recovery-easy-for-all"
 description: "GPT Astra 6.3 has made it possible to recover typing actions from audio recordings within videos. While the underlying capability of deriving keystrokes from sound is not new, this development marks..."
-date: 2026-12-15T18:07:40+05:30
+date: 2026-12-15T22:12:05+05:30
 tags: [GPTAstra63, AudioProcessing, TypingRecovery, Accessibility]
 categories: ["AI", "Natural Language Processing", "Audio AI", "Accessibility", "Model Capabilities"]
 author: "Shoubhik Banerjee"
