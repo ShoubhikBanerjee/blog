@@ -2,7 +2,7 @@
 title: "Google Revamps Gemini to Compete With AI Agents"
 slug: "google-revamps-gemini-to-compete-with-ai-agents"
 description: "Google is giving Gemini a significant upgrade to align its appearance and functionality with buzzy AI agents like Meta’s Muse. The update positions the assistant as a tool capable of delivering..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [AIAgents, GoogleGemini, MetaMuse, Productivity, AIRevamp]
 categories: ["AI", "Machine Learning", "AI Agents", "Software Development", "Google Workspace"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-14-at-8.31.28-AM.png?quality=90&strip=all&crop=0%2C2.8868126464378%2C100%2C94.226374707124&w=1200"

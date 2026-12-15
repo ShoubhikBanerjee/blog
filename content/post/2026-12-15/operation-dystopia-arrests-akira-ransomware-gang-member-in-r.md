@@ -2,7 +2,7 @@
 title: "Operation Dystopia arrests Akira ransomware gang member in Romania"
 slug: "operation-dystopia-arrests-akira-ransomware-gang-member-in-romania"
 description: "An international law enforcement operation dubbed 'Operation Dystopia' has led to the arrest of a suspected member of the Akira ransomware gang in Romania, the seizure of over €3 million in currency..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [Ransomware, Cybersecurity, LawEnforcement, Europol, Akira, OperationDystopia]
 categories: ["AI", "Cybersecurity", "Law Enforcement", "Ransomware", "Digital Forensics"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/14/akira.jpg"

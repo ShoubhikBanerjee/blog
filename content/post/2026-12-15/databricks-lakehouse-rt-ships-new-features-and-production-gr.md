@@ -2,7 +2,7 @@
 title: "Databricks Lakehouse//RT Ships New Features and Production-Grade Performance Gains"
 slug: "databricks-lakehouse-rt-ships-new-features-and-production-grade-performance-gains"
 description: "Since launching Lakehouse//RT at Data + AI Summit 2026, Databricks has shipped new features, performance improvements, expanded workload compatibility, and hardened the system for production-scale..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [Databricks, Lakehouse, RealTimeAnalytics, DataEngineering, UnityCatalog]
 categories: ["AI", "Data Engineering", "Real-Time Analytics", "Cloud Infrastructure", "Data Governance"]
 image: "https://www.databricks.com/sites/default/files/2026-12/og-whatsnew-C2-logo-checklist-2x_0.png"

@@ -2,7 +2,7 @@
 title: "AT&T and Databricks Launch OTel 2.5 Foundation Models for Telco"
 slug: "at-t-and-databricks-launch-otel-2-5-foundation-models-for-telco"
 description: "Most telecommunications companies hit the same walls when they try to move AI from pilot to production. Together they stall the industry: a model that doesn’t understand the telecom can’t be trusted..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [O, p, e, n, T, e, l, c, o, A, I, D, a, t, a, b, r, i, c, k, s, F, o, u, n, d, a, t, i, o, n, M, o, d, e, l, s, A, T, a, n, d, T, O, r, g, a, n, i, c, A, I, G, o, v, e, r, n, a, n, c, e]
 categories: ["AI", "M", "a", "c", "h", "i", "n", "e", "L", "e", "a", "r", "n", "i", "n", "g", ",", "A", "r", "t", "i", "f", "i", "c", "i", "a", "l", "I", "n", "t", "e", "l", "l", "i", "g", "e", "n", "c", "e", ",", "O", "p", "e", "n", "S", "o", "u", "r", "c", "e", ",", "T", "e", "l", "e", "c", "o", "m", "m", "u", "n", "i", "c", "a", "t", "i", "o", "n", "s"]
 image: "https://www.databricks.com/sites/default/files/2023-11/databricks-og-universal.png"

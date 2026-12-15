@@ -2,7 +2,7 @@
 title: "Brox sells AI clones of doctors for pharma market research"
 slug: "brox-sells-ai-clones-of-doctors-for-pharma-market-research"
 description: "A startup called Brox is charging pharmaceutical companies to interview AI clones of physicians for market research. The company has brought on more than a thousand doctors, including a semi-retired..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [AIClones, MarketResearch, Pharmaceuticals, DigitalTwins, Brox]
 categories: ["AI", "Generative AI", "Digital Twins", "Business Applications", "Healthcare AI"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/medical-care2a.jpg?resize=1200,600"

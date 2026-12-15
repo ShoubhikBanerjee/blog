@@ -2,7 +2,7 @@
 title: "NVIDIA Introduces Skill for Agents to Discover MIP Algorithms"
 slug: "nvidia-introduces-skill-for-agents-to-discover-mip-algorithms"
 description: "NVIDIA has introduced the cuopt-mip-algorithm-discovery skill, a framework that guides coding agents to develop algorithms using NVIDIA cuOpt for mixed-integer programming (MIP) problems. These..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [NVIDIA, cuOpt, MIP, CodingAgents, Optimization]
 categories: ["AI", "AI Agents", "Mathematical Optimization", "High-Performance Computing", "Industrial AI"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/agentic-ai-cuopt.gif"

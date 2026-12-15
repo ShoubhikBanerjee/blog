@@ -2,7 +2,7 @@
 title: "DPSDA Python Library Adds CPU-Only Tabular DP Data Generation"
 slug: "dpsda-python-library-adds-cpu-only-tabular-dp-data-generation"
 description: "As of July 1, 2026, the DPSDA Python library has released tabular data generation support based on the Tab-PE paper, extending its Private Evolution (PE) framework to a fourth data type without..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [differentialprivacy, syntheticdata, DP, AIprivacy, foundationmodels]
 categories: ["AI", "Differential Privacy", "Synthetic Data", "AI Security", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/6154722?v=4"

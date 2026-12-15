@@ -2,7 +2,7 @@
 title: "Datasette introduces UI for column extraction and table refactoring"
 slug: "datasette-introduces-ui-for-column-extraction-and-table-refactoring"
 description: "A new feature has been added to Datasette that provides a user interface for refactoring denormalized tables by extracting columns into separate foreign key relationship tables. This development is..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [Datasette, SQLite, DataEngineering, DatabaseRefactoring]
 categories: ["AI", "Data Management", "Software Development", "Database Tools"]
 image: "https://img.youtube.com/vi/Dp9qQLwf_u8/maxresdefault.jpg"

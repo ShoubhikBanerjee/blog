@@ -2,7 +2,7 @@
 title: "Speaker to Present at Capricon 47, Chicago"
 slug: "speaker-to-present-at-capricon-47-chicago"
 description: "A speaker has announced a presentation at Capricon 47 in Chicago, Illinois, USA."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [Capricon, Chicago, 2027, AI]
 categories: ["AI", "Conferences", "Tech Events"]
 author: "Shoubhik Banerjee"

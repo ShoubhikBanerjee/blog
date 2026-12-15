@@ -2,7 +2,7 @@
 title: "AI development reduces friction for WebAssembly-based sandboxing"
 slug: "ai-development-reduces-friction-for-webassembly-based-sandboxing"
 description: "AI has shifted the landscape for WebAssembly (WASM) development by absorbing toolchain and foreign function interface (FFI) binding friction that previously deterred teams. Simultaneously, it has..."
-date: 2026-12-15T12:09:59+05:30
+date: 2026-12-15T18:07:40+05:30
 tags: [WebAssembly, AISandboxing, EdgeCompute, DeveloperTools]
 categories: ["AI", "WebAssembly", "AI Infrastructure", "Developer Tools"]
 author: "Shoubhik Banerjee"
