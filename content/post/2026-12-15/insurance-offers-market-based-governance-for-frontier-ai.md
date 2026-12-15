@@ -2,7 +2,7 @@
 title: "Insurance Offers Market-Based Governance for Frontier AI"
 slug: "insurance-offers-market-based-governance-for-frontier-ai"
 description: "Over the past year, the idea of independent third‑party technical assessment has moved from fringe to a consensus bedrock for frontier AI governance. A new proposal uses insurance as a mechanism to..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [Insurance, AIGovernance, FrontierAI]
 categories: ["AI", "Insurance", "Artificial Intelligence", "Risk Management"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/2Mgkb9Q7cC8HCLQEnRuBu4/65a5d38010ff739865088900e33b24dc/is-insurance-the-answer-social.png?w=1600&h=900&fit=fill"

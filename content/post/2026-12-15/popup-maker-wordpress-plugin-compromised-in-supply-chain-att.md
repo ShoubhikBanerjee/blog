@@ -2,7 +2,7 @@
 title: "Popup Maker WordPress plugin compromised in supply-chain attack"
 slug: "popup-maker-wordpress-plugin-compromised-in-supply-chain-attack"
 description: "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. According to researchers at Wordfence, the incident..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [WordPress, SupplyChainAttack, Cybersecurity, PluginVulnerability]
 categories: ["AI", "Cybersecurity", "Web Security", "Supply Chain Attacks"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/06/18/WordPress.jpg"

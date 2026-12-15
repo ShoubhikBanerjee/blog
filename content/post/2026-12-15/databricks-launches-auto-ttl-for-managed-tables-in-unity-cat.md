@@ -2,7 +2,7 @@
 title: "Databricks Launches Auto-TTL for Managed Tables in Unity Catalog"
 slug: "databricks-launches-auto-ttl-for-managed-tables-in-unity-catalog"
 description: "Databricks has announced the general availability of Auto-TTL, a capability that automatically deletes rows from Unity Catalog managed tables a set number of days after the value in a date or..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [Databricks, DataGovernance, DataRetention, DeltaLake]
 categories: ["AI", "Data Engineering", "Data Governance", "Cloud Infrastructure"]
 image: "https://www.databricks.com/sites/default/files/blog_images/how-to-implement-data-retention-policies-with-blog-img-og.png"

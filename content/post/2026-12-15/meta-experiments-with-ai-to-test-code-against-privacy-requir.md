@@ -2,7 +2,7 @@
 title: "Meta Experiments with AI to Test Code Against Privacy Requirements"
 slug: "meta-experiments-with-ai-to-test-code-against-privacy-requirements"
 description: "Meta is experimenting with an AI-assisted pipeline that processes a large library of privacy requirements, refines them for testability, and checks them against the company's codebase. This..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [Meta, AI, Privacy, LLMs, CodeAnalysis, Security]
 categories: ["AI", "AI & Machine Learning", "Cybersecurity", "Software Engineering", "Data Privacy"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/Exploring-AI-Assisted-Privacy-Vulnerability-Discovery.png"

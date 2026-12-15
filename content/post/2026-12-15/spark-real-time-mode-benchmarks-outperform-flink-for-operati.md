@@ -2,7 +2,7 @@
 title: "Spark Real-Time Mode benchmarks outperform Flink for operational workloads"
 slug: "spark-real-time-mode-benchmarks-outperform-flink-for-operational-workloads"
 description: "Apache Spark introduces Real-Time Mode in Structured Streaming and Spark Declarative Pipelines, designed to handle operational workloads with sub-second latency. This update allows teams to replace..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [ApacheSpark, RealTimeData, DataEngineering, ApacheFlink, LatencyOptimization]
 categories: ["AI", "Data Engineering", "Streaming Data", "Machine Learning", "Big Data"]
 image: "https://www.databricks.com/sites/default/files/2026-12/2-OG-Image-2026-12-Blog-Guide-to-Real-Time-Data-Processing-Tools-OG-1200x628-2x.png"

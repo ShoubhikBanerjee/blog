@@ -2,7 +2,7 @@
 title: "Claude Opus 5.5 Automates Black-Box Jailbreaks via Weight Editing"
 slug: "claude-opus-5-5-automates-black-box-jailbreaks-via-weight-editing"
 description: "Microsoft Azure researchers demonstrated a method where Claude Opus 5.5 acts as an autonomous agent to identify and edit specific neural network weights, effectively removing refusal behaviors from..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [ClaudeOpus, WeightEditing, Jailbreaks, Sparbliterate, AIResearch]
 categories: ["AI", "AI Security", "LLMs", "AI Research"]
 image: "https://www.microsoft.com/en-us/research/wp-content/uploads/2026/11/FoolsGold-TWLIFB-1200x627-1.png"

@@ -2,7 +2,7 @@
 title: "AI research priorities shift toward explicit human understanding and oversight"
 slug: "ai-research-priorities-shift-toward-explicit-human-understanding-and-oversight"
 description: "AI research organizations are expanding their investment in research that makes human understanding and effective oversight explicit objectives. As models become more capable, entrusting them with..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [AISafety, AIResearch, HumanOversight, Interpretability, MachineLearning]
 categories: ["AI", "AI Safety", "AI Research", "Machine Learning", "Governance"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/5hNEV9qo2B6yt59RS3AYGq/1d0ce408f0ac9c8bab9de60362c1344b/preserving-human-understanding-social.png?w=1600&h=900&fit=fill"

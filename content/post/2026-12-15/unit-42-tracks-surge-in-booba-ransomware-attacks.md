@@ -2,7 +2,7 @@
 title: "Unit 42 Tracks Surge in Booba Ransomware Attacks"
 slug: "unit-42-tracks-surge-in-booba-ransomware-attacks"
 description: "Unit 42 is tracking an emerging cybercriminal cluster designated CL-CRI-1316, operating publicly under the aliases Booba Project, Booba Team, or Booba. This financially motivated group specializes in..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [Ransomware, CyberSecurity, Healthcare, Unit42, BoobaProject]
 categories: ["AI", "Cybersecurity", "Ransomware", "Threat Intelligence", "Healthcare Security"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/05_General_Category_1505x922.jpg"

@@ -2,7 +2,7 @@
 title: "IBM Research launches Programmatic Inference for Granite models"
 slug: "ibm-research-launches-programmatic-inference-for-granite-models"
 description: "IBM Research introduced Programmatic Inference (ProgInf), a training and inference recipe that combines model calls, generated checks, and local repair into a request‑specific Python program."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [ProgrammaticInference, Granite, AIResearch, ModelVerification]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Safety", "Model Engineering"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/607a8623921db717010c7cae/e-Fg8AtOzE899JCL8V6EK.gif"

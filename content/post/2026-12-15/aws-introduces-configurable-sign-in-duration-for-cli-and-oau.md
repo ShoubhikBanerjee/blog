@@ -2,7 +2,7 @@
 title: "AWS Introduces Configurable Sign-In Duration for CLI and OAuth Applications"
 slug: "aws-introduces-configurable-sign-in-duration-for-cli-and-oauth-applications"
 description: "AWS has introduced a new capability allowing users to maintain authenticated sessions for up to 90 days for the AWS Command Line Interface (AWS CLI) and OAuth-enabled applications, such as the AWS..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [AWS, IAM, CloudSecurity, Authentication, DeveloperTools]
 categories: ["AI", "Cloud Computing", "Identity Management", "Software Development"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2025/09/15/businessman-unlocking-lock-touch-screen-1260x630.jpg"

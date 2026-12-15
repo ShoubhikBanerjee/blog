@@ -2,7 +2,7 @@
 title: "Mailbird Email Client Compromised in Supply-Chain Attack Delivering Malware"
 slug: "mailbird-email-client-compromised-in-supply-chain-attack-delivering-malware"
 description: "An official installer and update package for the Mailbird email client was modified in a supply-chain attack to deliver malware that gave attackers a means to access Windows systems. The incident..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [supplychain, malware, emailsecurity, incidentresponse, Windows]
 categories: ["AI", "Supply Chain Security", "Malware", "Incident Response", "Software Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/14/mailbird.jpg"

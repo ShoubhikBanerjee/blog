@@ -2,7 +2,7 @@
 title: "Apple Ships iOS 27.3 with Expanded Siri AI Task Execution"
 slug: "apple-ships-ios-27-3-with-expanded-siri-ai-task-execution"
 description: "Apple has released iOS 27.3, introducing expanded capabilities for Siri AI alongside additional updates to the Safari, Health, and Apple TV apps on iPhones. The update marks a notable step in Siri's..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [Apple, SiriAI, iOS273, iPhoneDuo, AgenticAI, AppleEcosystem]
 categories: ["AI", "AI Agents", "Operating Systems", "Voice Assistants", "Consumer Hardware"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Siri-AI-Being-invoked-3.jpg?quality=90&strip=all&crop=0%2C10.727837220746%2C100%2C78.544325558509&w=1200"

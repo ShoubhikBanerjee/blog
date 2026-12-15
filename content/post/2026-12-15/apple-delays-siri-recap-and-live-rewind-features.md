@@ -2,7 +2,7 @@
 title: "Apple delays Siri Recap and Live Rewind features"
 slug: "apple-delays-siri-recap-and-live-rewind-features"
 description: "Apple has announced it is delaying the public release of Siri Recap and Live Rewind, two features that would have allowed Apple Watch Series 12 and Ultra 4 users to enable always-listening..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [Apple, Siri, AppleWatch, Privacy, AI]
 categories: ["AI", "Consumer Electronics", "Artificial Intelligence", "Privacy", "Smart Hardware"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268874_siri_recaps_AKrales_0070.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

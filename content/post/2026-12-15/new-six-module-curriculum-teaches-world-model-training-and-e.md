@@ -2,7 +2,7 @@
 title: "New Six-Module Curriculum Teaches World Model Training and Evaluation"
 slug: "new-six-module-curriculum-teaches-world-model-training-and-evaluation"
 description: "A new educational curriculum has been released consisting of six lectures and six projects designed to take learners from the intuition behind world models to the practical stages of training,..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [WorldModels, AI, MachineLearning, Robotics, Curriculum]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Robotics", "Education"]
 image: "https://avatars.githubusercontent.com/u/46047812?v=4"

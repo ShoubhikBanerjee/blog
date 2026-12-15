@@ -2,7 +2,7 @@
 title: "Apple CEO Ternus defends AI strategy amid launch delays"
 slug: "apple-ceo-ternus-defends-ai-strategy-amid-launch-delays"
 description: "Apple CEO John Ternus recently pushed back against claims that Apple is taking a passive role in the AI race. While the company has faced criticism for its sluggish roll-out of AI features and..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [Apple, AI, Siri, JohnTernus, Privacy]
 categories: ["AI", "Artificial Intelligence", "Corporate Strategy", "Consumer Electronics", "Privacy and Security"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2301906289.jpg?quality=90&strip=all&crop=0%2C5.2063996553462%2C100%2C78.524215886627&w=1200"

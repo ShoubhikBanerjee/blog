@@ -2,7 +2,7 @@
 title: "OpenAI rolls out Skydive computer-control feature for ChatGPT"
 slug: "openai-rolls-out-skydive-computer-control-feature-for-chatgpt"
 description: "OpenAI is rolling out a major upgrade to the ChatGPT macOS desktop app called Skydive, a feature that allows the AI to control the user's computer to perform tasks significantly faster than a human..."
-date: 2026-12-15T06:15:01+05:30
+date: 2026-12-15T12:09:59+05:30
 tags: [OpenAI, AIagents, ChatGPT, macOS, GPT6]
 categories: ["AI", "AI Agents", "Large Language Models", "Product Development", "Computer Use"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Titlecard.png?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"
