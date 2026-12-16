@@ -2,7 +2,7 @@
 title: "Claude Code memory system adds multi-path retrieval and cross-agent support"
 slug: "claude-code-memory-system-adds-multi-path-retrieval-and-cross-agent-support"
 description: "A new development for Claude Code introduces a unified memory system that allows facts to be stored locally on a laptop and recalled by autonomous agents on servers. The system supports cross-session..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Claude, AIagents, LongMemEval, Postgres, AItools]
 categories: ["AI", "AI Agents", "Machine Learning", "Developer Tools", "Data Management"]
 image: "https://avatars.githubusercontent.com/u/267124943?v=4"

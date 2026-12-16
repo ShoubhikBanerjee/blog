@@ -2,7 +2,7 @@
 title: "Meta Launches Desktop App for Muse AI Agent on Windows"
 slug: "meta-launches-desktop-app-for-muse-ai-agent-on-windows"
 description: "Meta is rolling out a Windows application for Muse, its AI agent, available for download via the Microsoft Store. This follows the company's October announcement that the Windows version was upcoming..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Meta, Muse, Windows, AIAgents, DesktopApp]
 categories: ["AI", "AI Agents", "Software Development", "Meta", "Operating Systems"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/apps.13769.14325599819234386.7ff47740-58c6-4e2e-b03b-aee3db111d92.ee4f1b8e-8e09-41d8-9e3e-f888dec85289.jpeg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200"

@@ -2,7 +2,7 @@
 title: "Former Microsoft Exec Launches Galileo Chat Organizer App in Beta"
 slug: "former-microsoft-exec-launches-galileo-chat-organizer-app-in-beta"
 description: "Former Microsoft executive Joe Belfiore and his son Alexander have launched Galileo, an experimental app designed to connect chats scattered across multiple AI platforms and create an organized..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: []
 categories: ["AI"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Galileo_03_Knowledge-Pages.png?quality=90&strip=all&crop=0%2C0%2C100%2C93.077370564282&w=1200"

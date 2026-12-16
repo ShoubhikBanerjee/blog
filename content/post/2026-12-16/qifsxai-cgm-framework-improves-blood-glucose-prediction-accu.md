@@ -2,7 +2,7 @@
 title: "QIFSXAI-CGM Framework Improves Blood Glucose Prediction Accuracy"
 slug: "qifsxai-cgm-framework-improves-blood-glucose-prediction-accuracy"
 description: "Researchers have introduced QIFSXAI-CGM, a reliability-aware, quantum-inspired feature-selection framework designed to integrate global and worst-range regression errors, feature redundancy, selector..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [QuantumComputing, FeatureSelection, BloodGlucose, MachineLearning]
 categories: ["AI", "Machine Learning", "Healthcare AI", "Quantum Computing", "Statistical Modeling"]
 author: "Shoubhik Banerjee"

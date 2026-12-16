@@ -2,7 +2,7 @@
 title: "Datasette adds column extraction and improved permission debugging"
 slug: "datasette-adds-column-extraction-and-improved-permission-debugging"
 description: "A recent release of Datasette introduced column extraction for tables and a new system for tracking and debugging permission checks."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Datasette, Database, Plugin, API, SQLite]
 categories: ["AI", "Databases", "Developer Tools", "Open Source"]
 author: "Shoubhik Banerjee"

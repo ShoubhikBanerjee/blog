@@ -2,7 +2,7 @@
 title: "Formal Proofs Used to Identify Loopholes in Global Tax Law"
 slug: "formal-proofs-used-to-identify-loopholes-in-global-tax-law"
 description: "Recent developments in AI have expanded the application of LEAN proofs to identify potential vulnerabilities within legal frameworks. By formalizing tax codes into machine-readable logic, these..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AI, LEAN, TaxLaw, FormalMethods, LegalTech]
 categories: ["AI", "Artificial Intelligence", "Legal Technology", "Software Development"]
 author: "Shoubhik Banerjee"

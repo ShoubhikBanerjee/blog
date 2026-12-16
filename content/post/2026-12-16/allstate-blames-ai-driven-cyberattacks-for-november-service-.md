@@ -2,7 +2,7 @@
 title: "Allstate Blames AI-Driven Cyberattacks for November Service Disruptions"
 slug: "allstate-blames-ai-driven-cyberattacks-for-november-service-disruptions"
 description: "Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on 'artificial intelligence-driven cyberattacks.'"
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AIcyberattacks, Allstate, cybersecurity, insurance, databreach]
 categories: ["AI", "Cybersecurity", "AI Security", "Insurance Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/16/Allstate.jpg"

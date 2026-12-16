@@ -2,7 +2,7 @@
 title: "New approach uses metareasoning to guide multi-strategy AI troubleshooting"
 slug: "new-approach-uses-metareasoning-to-guide-multi-strategy-ai-troubleshooting"
 description: "An approach to multi-strategy troubleshooting has been presented that integrates multiple strategies within a cognitive architecture to handle novel faults."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AIAgents, Metareasoning, CognitiveArchitecture, Troubleshooting]
 categories: ["AI", "AI Agents", "Cognitive Science", "Intelligent Systems"]
 author: "Shoubhik Banerjee"

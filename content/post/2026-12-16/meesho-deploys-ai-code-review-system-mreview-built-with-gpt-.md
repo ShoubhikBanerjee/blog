@@ -2,7 +2,7 @@
 title: "Meesho Deploys AI Code Review System mReview Built With GPT-6.1 Sol"
 slug: "meesho-deploys-ai-code-review-system-mreview-built-with-gpt-6-1-sol"
 description: "Meesho, an Indian e-commerce marketplace, has built an automated code review system called mReview using GPT‑6.1 Sol and the Codex SDK. The system checks for proven bugs during development and flags..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Meesho, AICodeReview, GPT6, CodexSDK, DeveloperTools, SoftwareEngineering]
 categories: ["AI", "AI Agents", "Software Development", "E-commerce", "Code Review"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/1ZxLeBjivfDXeYCjecRiM5/97480570d4b4c9a6afa77ecb7b76e762/meesho-vellum-seo-layout-proof.png?w=1600&h=900&fit=fill"

@@ -2,7 +2,7 @@
 title: "Datasette Agent plugin adds sandboxed code execution via Sprites 2.0"
 slug: "datasette-agent-plugin-adds-sandboxed-code-execution-via-sprites-2-0"
 description: "Fly.io released Sprites 2.0, an upgraded version of their sandboxing product previously introduced in January. Concurrently, a new plugin for Datasette Agent was released, enabling agent sessions to..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Flyio, Sprites, Datasette, CodeExecution, AIagents]
 categories: ["AI", "Software Development", "AI Agents", "Data Engineering", "Cloud Computing"]
 image: "https://img.youtube.com/vi/qYDOK5alwy8/maxresdefault.jpg"

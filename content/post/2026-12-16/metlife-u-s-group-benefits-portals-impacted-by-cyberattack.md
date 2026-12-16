@@ -2,7 +2,7 @@
 title: "MetLife U.S. Group Benefits Portals Impacted by Cyberattack"
 slug: "metlife-u-s-group-benefits-portals-impacted-by-cyberattack"
 description: "MetLife, a global financial services provider, confirmed a security event impacting its U.S. Group Benefits portals on November 18, 2026, leading the company to temporarily take systems offline."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [MetLife, Cybersecurity, DataBreach, Insurance, InfoSec]
 categories: ["AI", "Cybersecurity", "Financial Services", "Data Privacy"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/16/MetLife-HQ.jpg"

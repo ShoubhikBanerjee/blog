@@ -2,7 +2,7 @@
 title: "AWS Launches Online Model Monitoring for SageMaker and Bedrock"
 slug: "aws-launches-online-model-monitoring-for-sagemaker-and-bedrock"
 description: "AWS has introduced online model monitoring for Amazon SageMaker AI and Amazon Bedrock, enabling continuous evaluation of production LLM responses against defined quality criteria."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AWS, SageMaker, LLM, ModelMonitoring, Bedrock]
 categories: ["AI", "Machine Learning", "Cloud Computing", "AI Agents", "Observability"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22421-featured-image-1121x630.png"

@@ -2,7 +2,7 @@
 title: "Native Local Search for Constrained Asymmetric Routing"
 slug: "native-local-search-for-constrained-asymmetric-routing"
 description: "A new method has been developed to address the limitation that most learning-guided local search research is restricted to symmetric Euclidean routing problems due to the absence of a native..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AsymmetricRouting, LocalSearch, MachineLearning, Optimization, ConstraintAware]
 categories: ["AI", "Operations Research", "Machine Learning", "Routing Algorithms", "Optimization"]
 author: "Shoubhik Banerjee"

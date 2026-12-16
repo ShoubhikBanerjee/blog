@@ -2,7 +2,7 @@
 title: "Amazon FinTech builds multi-agent workflow on Bedrock to accelerate bank account opening"
 slug: "amazon-fintech-builds-multi-agent-workflow-on-bedrock-to-accelerate-bank-account-opening"
 description: "Amazon Finance Technology (FinTech) designed and built a multi-agent workflow on Amazon Bedrock AgentCore to manage the lifecycle of bank accounts for its global legal entities. By deploying..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Amazon, AIagents, BedrockAgentCore, FinTech, Banking]
 categories: ["AI", "AI Agents", "Cloud Computing", "Financial Technology", "Workflow Automation"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22480-featured-image-1121x630.png"

@@ -2,7 +2,7 @@
 title: "AI Shopping Agents Face Retaliation as Amazon Blocks Bot Access"
 slug: "ai-shopping-agents-face-retaliation-as-amazon-blocks-bot-access"
 description: "The era of autonomous AI shopping agents, anticipated to transform e-commerce in 2026, has encountered significant friction from major retailers. While agentic AI systems promise to streamline..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AIAgents, Ecommerce, Amazon, OpenAI, RetailTech]
 categories: ["AI", "AI Agents", "Ecommerce", "Technology Business", "Consumer Tech"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-SHOPPING.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

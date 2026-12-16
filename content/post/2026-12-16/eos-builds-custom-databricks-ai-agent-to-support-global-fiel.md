@@ -2,7 +2,7 @@
 title: "EOS Builds Custom Databricks AI Agent to Support Global Field Service Teams"
 slug: "eos-builds-custom-databricks-ai-agent-to-support-global-field-service-teams"
 description: "EOS GmbH has developed a custom AI agent on Databricks to support its field service teams. The new assistant integrates technical documents, 130,000 past service cases, spare parts data, and training..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Databricks, AIAgents, FieldService, EnterpriseAI]
 categories: ["AI", "AI Agents", "Data Engineering", "Enterprise AI", "Manufacturing"]
 image: "https://www.databricks.com/sites/default/files/blog_images/how-eos-built-an-ai-agent-for-blog-img-og.png"

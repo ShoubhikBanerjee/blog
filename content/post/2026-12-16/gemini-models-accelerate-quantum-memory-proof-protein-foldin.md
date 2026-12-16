@@ -2,7 +2,7 @@
 title: "Gemini models accelerate quantum memory proof, protein folding, and enzyme design"
 slug: "gemini-models-accelerate-quantum-memory-proof-protein-folding-and-enzyme-design"
 description: "A series of new case studies shows Gemini models in the Antigravity program being used by scientists worldwide to advance quantum memory theory, protein structure prediction, and enzyme engineering."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Gemini, QuantumComputing, ProteinFolding, EnzymeDesign]
 categories: ["AI", "Artificial Intelligence", "Quantum Computing", "Computational Biology", "Protein Engineering"]
 image: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/accelerating-science__header__16x9.width-1300.png"

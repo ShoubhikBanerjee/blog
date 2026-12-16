@@ -2,7 +2,7 @@
 title: "Amazon Bedrock AgentCore runtime supports production agentic workloads"
 slug: "amazon-bedrock-agentcore-runtime-supports-production-agentic-workloads"
 description: "The evolution of AI agents from proof-of-concept stages to production environments has required specialized infrastructure to handle concurrency, state management, and access control. Amazon Bedrock..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AmazonBedrock, AIAgents, CloudInfrastructure, MLOps]
 categories: ["AI", "AI Agents", "Cloud Computing", "Developer Tools", "Infrastructure"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21083-featured-image-1-1121x630.png"

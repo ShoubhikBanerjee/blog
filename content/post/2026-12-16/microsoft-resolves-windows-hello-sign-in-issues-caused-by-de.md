@@ -2,7 +2,7 @@
 title: "Microsoft resolves Windows Hello sign-in issues caused by December 2026 updates"
 slug: "microsoft-resolves-windows-hello-sign-in-issues-caused-by-december-2026-updates"
 description: "Microsoft has resolved a known issue that caused Windows Hello sign-in problems following the installation of the December 2026 Windows security updates. The issue affected Windows 11 Intune-managed..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Windows, Microsoft, Cybersecurity, SystemUpdates, WindowsHello]
 categories: ["AI", "Operating Systems", "Information Security", "Software Updates", "Authentication"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/16/Microsoft.jpg"

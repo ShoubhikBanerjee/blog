@@ -2,7 +2,7 @@
 title: "GPT-6 Cyber Achieves Code Execution via Dynamic Weird Machine Programming"
 slug: "gpt-6-cyber-achieves-code-execution-via-dynamic-weird-machine-programming"
 description: "Researchers have detailed a new exploitation technique called dynamic weird machine programming, where an AI model dynamically customizes its payload and exploit techniques for a live target based on..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Cybersecurity, GPT6Cyber, AIExtrapolations, VulnerabilityResearch]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "Vulnerability Research"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill"

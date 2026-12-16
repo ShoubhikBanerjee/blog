@@ -2,7 +2,7 @@
 title: "AI superadvisor concept defines the ‘judgement bubble’ for human decision‑making"
 slug: "ai-superadvisor-concept-defines-the-judgement-bubble-for-human-decisionmaking"
 description: "We believe these limits apply even to a superintelligence."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AIAdvice, JudgementBubble, Superadvisor]
 categories: ["AI", "Artificial Intelligence", "Human-Computer Interaction", "Decision Support"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/rQkvxp3xCHgrPE6rHmw1t/b87ef2638b8f0555ae8b85c12577f2ca/judgement-bubble-01.png?w=1600&h=900&fit=fill"

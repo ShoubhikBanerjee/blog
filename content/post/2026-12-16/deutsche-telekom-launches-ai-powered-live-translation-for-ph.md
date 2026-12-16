@@ -2,7 +2,7 @@
 title: "Deutsche Telekom launches AI-powered live translation for phone calls"
 slug: "deutsche-telekom-launches-ai-powered-live-translation-for-phone-calls"
 description: "Deutsche Telekom has launched a live translation service integrated directly into mobile phone calls, eliminating the need for additional apps or special devices. The service, which went live in..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [DeutscheTelekom, OpenAI, LiveTranslation, Telecommunications, RealTimeAI]
 categories: ["AI", "Natural Language Processing", "Telecommunications", "AI Integration"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/7a167cvwcnjPwXHAPjX8h3/8af485d502f7687f26be2e80ff4f416f/Deutsche-Telekom-Option-A-SEO-review-v3.png?w=1600&h=900&fit=fill"

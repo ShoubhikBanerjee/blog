@@ -2,7 +2,7 @@
 title: "Manifest Announces $60M Seed Round and Opens Harbor Hub"
 slug: "manifest-announces-60m-seed-round-and-opens-harbor-hub"
 description: "Manifest, the company behind Harbor, has announced a $60M seed round and opened Harbor Hub to everyone following a period where a February Harbor meetup saw standing room only."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [Harbor, AI, Manifest, Benchmarks, Agents]
 categories: ["AI", "AI Agents", "Machine Learning", "Software Engineering"]
 image: "https://latent.space/og/card/post/harbor/6602bd3f984ab9f864bf1c0c4c5e9a77fe3d443f014d41e483b9afbcbc9a50c7.png"

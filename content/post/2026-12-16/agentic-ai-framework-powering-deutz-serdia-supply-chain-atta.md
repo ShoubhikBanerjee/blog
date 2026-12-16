@@ -2,7 +2,7 @@
 title: "Agentic AI Framework Powering DEUTZ SerDia Supply-Chain Attack"
 slug: "agentic-ai-framework-powering-deutz-serdia-supply-chain-attack"
 description: "Microsoft Threat Intelligence has uncovered a major supply-chain attack that compromised the update infrastructure of DEUTZ AG's official diagnostic software, SerDia. The threat actors deployed an..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AIagents, Cybersecurity, Malware, SupplyChainAttack]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/15/deutz.jpg"

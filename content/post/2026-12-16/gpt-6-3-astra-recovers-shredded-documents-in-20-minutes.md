@@ -2,7 +2,7 @@
 title: "GPT-6.3 Astra Recovers Shredded Documents in 20 Minutes"
 slug: "gpt-6-3-astra-recovers-shredded-documents-in-20-minutes"
 description: "Fifteen years after DARPA's Shredder Challenge, Thijs Simonian demonstrated that GPT-6.3 Astra can reconstruct cross-cut documents from a single overhead scan in 20 minutes, without knowing the..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [GPT63Astra, ComputerVision, DocumentReconstruction, DARPA, ShredderChallenge]
 categories: ["AI", "Computer Vision", "Multimodal AI", "Document Processing"]
 image: "https://latent.space/og/card/post/ainews-template-substack-style-bd107cc9b44bc123/5bad35fa05860a34526bfdc067eef2c8d4c512513bba81283835bc69c04a77bc.png"

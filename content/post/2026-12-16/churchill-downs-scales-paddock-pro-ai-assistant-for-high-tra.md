@@ -2,7 +2,7 @@
 title: "Churchill Downs Scales Paddock PRO AI Assistant for High-Traffic Derby Launch"
 slug: "churchill-downs-scales-paddock-pro-ai-assistant-for-high-traffic-derby-launch"
 description: "Churchill Downs, working alongside scientists and architects from the AWS Generative AI Innovation Center, has prepared Paddock PRO, its agentic AI assistant built on Amazon Bedrock, to handle..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [AWS, AmazonBedrock, AIAgents, GenerativeAI]
 categories: ["AI", "Machine Learning", "AI Agents", "Cloud Architecture"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/11/ML-22525-featured-image-1121x630.png"

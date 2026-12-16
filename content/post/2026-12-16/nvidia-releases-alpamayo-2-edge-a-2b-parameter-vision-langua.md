@@ -2,7 +2,7 @@
 title: "NVIDIA Releases Alpamayo 2 Edge: A 2B-Parameter Vision-Language-Action Model for In-Vehicle Reasoning"
 slug: "nvidia-releases-alpamayo-2-edge-a-2b-parameter-vision-language-action-model-for-in-vehicle-reasoning"
 description: "NVIDIA has introduced Alpamayo 2 Edge, a new 2-billion-parameter vision-language-action model designed for in-vehicle reasoning and autonomous driving applications. Built on the Nemotron-based..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: []
 categories: ["AI"]
 image: "https://avatars.githubusercontent.com/u/2695301?v=4"

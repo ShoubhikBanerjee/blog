@@ -2,7 +2,7 @@
 title: "Hebbian Updates Enable LLMs to Learn New Facts and Math at Inference"
 slug: "hebbian-updates-enable-llms-to-learn-new-facts-and-math-at-inference"
 description: "Recent research introduces the Hebbian Update, a method for inference-time training on Large Language Models (LLMs). This approach updates the MLP's incoming weights as activations are computed,..."
-date: 2026-12-16T18:08:19+05:30
+date: 2026-12-16T22:11:09+05:30
 tags: [LLM, InferenceTimeTraining, HebbianLearning, MachineLearning, Qwen25]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Research"]
 author: "Shoubhik Banerjee"
