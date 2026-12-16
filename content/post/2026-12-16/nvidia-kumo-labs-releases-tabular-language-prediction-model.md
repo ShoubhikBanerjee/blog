@@ -2,7 +2,7 @@
 title: "NVIDIA Kumo-Labs Releases Tabular Language Prediction Model"
 slug: "nvidia-kumo-labs-releases-tabular-language-prediction-model"
 description: "NVIDIA Kumo-Labs has released the Tabular Language Prediction (TLP) model, a multimodal large language model designed to perform predictions on tabular data."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [NVIDIA, AI, MachineLearning, TabularData]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Data Science"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/6a3a5406ee74945e9f5fa547/u9vCeCzVpPfYz-xp9lgbe.png"

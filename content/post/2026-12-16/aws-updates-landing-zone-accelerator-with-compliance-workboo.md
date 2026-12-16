@@ -2,7 +2,7 @@
 title: "AWS Updates Landing Zone Accelerator with Compliance Workbook and CATS Testing Suite"
 slug: "aws-updates-landing-zone-accelerator-with-compliance-workbook-and-cats-testing-suite"
 description: "AWS has updated the Landing Zone Accelerator on AWS (LZA) Universal Configuration, introducing the new Controls Acceptance Testing Suite (CATS) and the latest version of the LZA Compliance Workbook..."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [AWS, LZA, CloudSecurity, Compliance]
 categories: ["AI", "Cloud Security", "Compliance", "Cloud Computing"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2025/11/20/LZA-Logo-Black.jpg"

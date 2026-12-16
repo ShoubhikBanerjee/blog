@@ -2,7 +2,7 @@
 title: "AgentSilex adds reinforcement learning training via Tunix integration"
 slug: "agentsilex-adds-reinforcement-learning-training-via-tunix-integration"
 description: "AgentSilex, a transparent and minimal agent framework, now supports training agent policies with reinforcement learning using Tunix, Google's JAX-based LLM post-training library."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [AIagents, AgentSilex, ReinforcementLearning, Tunix, LLM]
 categories: ["AI", "AI Agents", "Machine Learning", "LLM", "Development Tools"]
 image: "https://avatars.githubusercontent.com/u/1263428?v=4"

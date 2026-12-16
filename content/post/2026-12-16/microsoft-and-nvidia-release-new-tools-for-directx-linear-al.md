@@ -2,7 +2,7 @@
 title: "Microsoft and NVIDIA Release New Tools for DirectX Linear Algebra and Open Source WaveWorks"
 slug: "microsoft-and-nvidia-release-new-tools-for-directx-linear-algebra-and-open-source-waveworks"
 description: "Microsoft’s DirectX Agility SDK 1.621 brings DirectX Linear Algebra (LinAlg) to Shader Model 6.10, enabling neural network operations in HLSL shaders on NVIDIA RTX GPUs. NVIDIA also released an..."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [DirectX, RealTimeRendering, GameDev, Graphics, MachineLearning, CUDA]
 categories: ["AI", "Computer Graphics", "Game Development", "Game Engines", "AI and Machine Learning"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/game-dev-dec-2026-gears-featured-660x370.jpg"

@@ -2,7 +2,7 @@
 title: "New York Times signs AI content licensing deal with Google"
 slug: "new-york-times-signs-ai-content-licensing-deal-with-google"
 description: "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday. Under the multiyear agreement, Google can train its AI models on the NYT’s articles, as..."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [NewYorkTimes, Google, AILicensing, Content, Copyright, Publishers]
 categories: ["AI", "AI Licensing", "Publishing", "Legal", "Generative AI"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2257008161.jpg?quality=90&strip=all&crop=0%2C10.735416741667%2C100%2C78.529166516666&w=1200"

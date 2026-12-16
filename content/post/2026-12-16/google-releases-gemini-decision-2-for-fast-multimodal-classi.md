@@ -2,7 +2,7 @@
 title: "Google Releases Gemini Decision 2 for Fast, Multimodal Classification"
 slug: "google-releases-gemini-decision-2-for-fast-multimodal-classification"
 description: "Today, Google released Gemini Decision 2, its latest decision model. This update improves native multimodal and long-context accuracy while running faster than the previous Gemini Decision 1. Since..."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [Gemini, AI, Classification, Multimodal, API]
 categories: ["AI", "Machine Learning", "AI Models", "Natural Language Processing"]
 image: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png"

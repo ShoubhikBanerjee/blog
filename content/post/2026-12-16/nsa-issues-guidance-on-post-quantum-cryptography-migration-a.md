@@ -2,7 +2,7 @@
 title: "NSA Issues Guidance on Post-Quantum Cryptography Migration and Snyk Integrates Support"
 slug: "nsa-issues-guidance-on-post-quantum-cryptography-migration-and-snyk-integrates-support"
 description: "On 2 December, the NSA published guidance titled Immediate Actions Push Toward PQC and a press release urging organizations to accelerate their move to post-quantum cryptography (PQC), meaning..."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [postquantum, cryptography, NSA, Snyk, PQC, security]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "Technology Policy", "Software Development"]
 image: "https://res.cloudinary.com/snyk/image/upload/v1671633728/wordpress-sync/feature-5FoCS.jpg"

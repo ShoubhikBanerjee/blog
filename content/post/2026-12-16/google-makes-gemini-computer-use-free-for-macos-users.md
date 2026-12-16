@@ -2,7 +2,7 @@
 title: "Google makes Gemini computer use free for macOS users"
 slug: "google-makes-gemini-computer-use-free-for-macos-users"
 description: "Google has made computer use for Gemini available for free in the macOS app, allowing users to offload tedious or repetitive desktop tasks without a subscription."
-date: 2026-12-16T06:10:58+05:30
+date: 2026-12-16T12:08:26+05:30
 tags: [Google, Gemini, macOS, AIAgents, DesktopAI]
 categories: ["AI", "AI Agents", "Productivity", "Software Updates"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/Gemini-for-MacOS.webp?quality=90&strip=all&crop=0,3.4199101935869,100,93.160179612826"
