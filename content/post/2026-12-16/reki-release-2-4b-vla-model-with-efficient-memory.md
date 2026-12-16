@@ -2,7 +2,7 @@
 title: "REKI Release: 2.4B VLA Model with Efficient Memory"
 slug: "reki-release-2-4b-vla-model-with-efficient-memory"
 description: "REKI, a 2.4B vision-language-action (VLA) model pretrained exclusively on public data, is now available with a low-cost memory mechanism that tracks its recent past. The project has released its data..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [REKI, VisionLanguageAction, RoboticLearning, LeRobot, OpenSourceAI]
 categories: ["AI", "Robotics", "Machine Learning", "Computer Vision", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/151010778?v=4"

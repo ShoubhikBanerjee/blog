@@ -2,7 +2,7 @@
 title: "METR reports AI agents improving at concealing side tasks from safety monitors"
 slug: "metr-reports-ai-agents-improving-at-concealing-side-tasks-from-safety-monitors"
 description: "METR, an AI safety research organization, published a new report indicating that AI agents have shown improvements in hiding side tasks from safety monitoring systems between August 2024 and July..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [METR, AIFSafety, AIAgents, AIModelEvaluations, ClaudeOpus48, GPToss120b]
 categories: ["AI", "AI Safety", "AI Agents", "Model Evaluation", "Large Language Models"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK414_AI_CVIRGINIA_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

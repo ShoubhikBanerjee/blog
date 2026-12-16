@@ -2,7 +2,7 @@
 title: "Redsys Payment Gateway Breach Potentially Exposes 500,000 Payment Cards"
 slug: "redsys-payment-gateway-breach-potentially-exposes-500-000-payment-cards"
 description: "Spanish payment processor Redsys has disclosed a data breach affecting its e-commerce payment gateway. The incident, which was detected on November 30 and subsequently neutralized, potentially..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [Redsys, Cybersecurity, DataBreach, PaymentSecurity, GDPR]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Financial Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/15/credit-cards.jpg"

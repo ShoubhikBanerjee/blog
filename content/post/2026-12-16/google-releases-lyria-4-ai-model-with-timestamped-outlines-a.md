@@ -2,7 +2,7 @@
 title: "Google Releases Lyria 4 AI Model with Timestamped Outlines and Stem Editing"
 slug: "google-releases-lyria-4-ai-model-with-timestamped-outlines-and-stem-editing"
 description: "Google has introduced Lyria 4, its newest music model designed to work like a collaborator in the studio. Unlike previous models that were limited to text prompts, this latest release maps out a..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [Google, Lyria4, GenerativeAI, MusicAI]
 categories: ["AI", "Artificial Intelligence", "Generative AI", "Audio Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/google-lyria-4-editing.jpg?quality=90&strip=all&crop=0.3474609375%2C0%2C99.305078125%2C100&w=1200"

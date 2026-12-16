@@ -2,7 +2,7 @@
 title: "Aperture releases post-quantum agentic security observability platform"
 slug: "aperture-releases-post-quantum-agentic-security-observability-platform"
 description: "Aperture has introduced a new agentic security observability platform consisting of a lightweight cross-platform sensor and a central server designed to answer security questions regarding AI agents..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [AgenticSecurity, PostQuantumCryptography, AIobservability, DevSecOps, Cybersecurity]
 categories: ["AI", "Cybersecurity", "AI Agents", "Post-Quantum Computing", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/8452945?v=4"

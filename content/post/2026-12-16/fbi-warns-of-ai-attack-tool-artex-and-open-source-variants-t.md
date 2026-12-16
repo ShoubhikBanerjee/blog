@@ -2,7 +2,7 @@
 title: "FBI warns of AI attack tool ARTEX and open-source variants targeting security gaps"
 slug: "fbi-warns-of-ai-attack-tool-artex-and-open-source-variants-targeting-security-gaps"
 description: "The FBI has joined security firms in warning about a spike in automated attacks from ARTEX, an AI-based autonomous penetration testing tool first released on GitHub in July 2026. While the developer..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [AISecurity, ARTEX, FBIWarning, Cybersecurity, AutomatedAttacks]
 categories: ["AI", "Cybersecurity", "AI Agents", "Information Security", "Threat Intelligence"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "APIMBang releases standalone Go-based LLM authenticity detection tool"
 slug: "apimbang-releases-standalone-go-based-llm-authenticity-detection-tool"
 description: "APIMBang, a platform for AI model relay rankings and authenticity checks, has released a standalone, self-hostable tool for verifying LLM model authenticity. The project is written in Go and serves..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [LLM, APIMBang, Go, Security, Middleware]
 categories: ["AI", "API Infrastructure", "Model Validation", "Developer Tools", "AI Security"]
 image: "https://avatars.githubusercontent.com/u/136057869?v=4"

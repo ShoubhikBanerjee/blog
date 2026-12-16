@@ -2,7 +2,7 @@
 title: "Wikimedia Foundation Reports Tripled Hardware Costs Due to AI Bot Traffic"
 slug: "wikimedia-foundation-reports-tripled-hardware-costs-due-to-ai-bot-traffic"
 description: "The Wikimedia Foundation, which hosts Wikipedia, has reported that its annual hardware expenditures have tripled over the past year, rising from $4–5 million to $13 million. This increase is..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [Wikimedia, Wikipedia, AI, Infrastructure, OpenAI]
 categories: ["AI", "Artificial Intelligence", "Technology Policy", "Infrastructure"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/04/acastro_STK013_02.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

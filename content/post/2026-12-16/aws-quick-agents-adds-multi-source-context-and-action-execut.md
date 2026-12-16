@@ -2,7 +2,7 @@
 title: "AWS Quick Agents Adds Multi-Source Context and Action Execution to Enterprise AI"
 slug: "aws-quick-agents-adds-multi-source-context-and-action-execution-to-enterprise-ai"
 description: "AWS Quick Agents expands the capabilities of enterprise AI beyond standard knowledge-base Q&A, introducing chat agents that retain conversation context and execute actions across multiple systems...."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [AWSQuick, AIagents, EnterpriseAI, AmazonWebServices, Automation]
 categories: ["AI", "AI Agents", "Enterprise AI", "Cloud Infrastructure", "Automation"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21483-featured-image-1-1121x630.png"

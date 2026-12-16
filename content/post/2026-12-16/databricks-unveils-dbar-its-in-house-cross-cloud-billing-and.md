@@ -2,7 +2,7 @@
 title: "Databricks Unveils DBAR, Its In-House Cross-Cloud Billing and Rating Engine"
 slug: "databricks-unveils-dbar-its-in-house-cross-cloud-billing-and-rating-engine"
 description: "Databricks has built an in-house billing and rating engine called Databricks Billing and Rating (DBAR) to accurately meter, rate, and bill usage across AWS, Azure, and Google Cloud. The system was..."
-date: 2026-12-16T12:08:26+05:30
+date: 2026-12-16T18:08:19+05:30
 tags: [Databricks, Billing, CloudComputing, DataEngineering, FinOps]
 categories: ["AI", "Cloud Computing", "Data Infrastructure", "Software Engineering", "FinTech"]
 image: "https://www.databricks.com/sites/default/files/2026-12/blog-og-Building-Databricks-cross-cloud-billing-and-rating-engine.jpg"
