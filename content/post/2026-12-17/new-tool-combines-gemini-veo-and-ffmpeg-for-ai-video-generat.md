@@ -2,7 +2,7 @@
 title: "New tool combines Gemini, Veo, and ffmpeg for AI video generation"
 slug: "new-tool-combines-gemini-veo-and-ffmpeg-for-ai-video-generation"
 description: "A new AI-assisted storyboard and video generation tool has been identified. It integrates Gemini for text and frame generation, Vertex AI Veo for transition clips, and ffmpeg for final video assembly."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [Gemini, VideoGeneration, Storyboard, AIWorkflow, Veo]
 categories: ["AI", "Generative AI", "Video Production", "AI Tools", "Multimedia"]
 image: "https://avatars.githubusercontent.com/u/151105947?v=4"

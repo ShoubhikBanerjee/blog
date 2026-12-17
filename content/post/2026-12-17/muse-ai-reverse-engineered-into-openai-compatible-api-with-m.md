@@ -2,7 +2,7 @@
 title: "Muse.ai reverse‑engineered into OpenAI‑compatible API with multimodal support"
 slug: "muse-ai-reverseengineered-into-openaicompatible-api-with-multimodal-support"
 description: "Muse.ai 的网页端功能已被逆向封装为标准的 OpenAI 兼容 RESTful API，提供对话、文生图、文生视频/图生视频等多模态能力，并实现多账号池轮转与 48 h 自动续期。"
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [OpenAI, MuseAI, API, Multimodal]
 categories: ["AI", "Artificial Intelligence", "APIs", "Multimodal Models", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/245863319?v=4"

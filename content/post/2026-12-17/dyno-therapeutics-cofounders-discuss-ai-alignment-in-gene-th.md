@@ -2,7 +2,7 @@
 title: "Dyno Therapeutics cofounders discuss AI alignment in gene therapy"
 slug: "dyno-therapeutics-cofounders-discuss-ai-alignment-in-gene-therapy"
 description: "Sam Sinai and Adrian Veres, cofounders of Dyno Therapeutics, were roommates long before they became cofounders. In a new episode of AI for Science, they discuss their approach to genetic medicine,..."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [DynoTherapeutics, AIforScience, GeneTherapy, Anthropic, Biology]
 categories: ["AI", "Artificial Intelligence", "Biotechnology", "Machine Learning", "Science"]
 image: "https://latent.space/og/card/post/dyno/672602d61662c79c6c8e67cdb2dcc9dacc36dd6dfec947db891be43a639412f6.png"

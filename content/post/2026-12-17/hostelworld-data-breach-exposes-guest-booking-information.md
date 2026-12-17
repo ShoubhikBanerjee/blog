@@ -2,7 +2,7 @@
 title: "Hostelworld Data Breach Exposes Guest Booking Information"
 slug: "hostelworld-data-breach-exposes-guest-booking-information"
 description: "Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information. The breach occurred..."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [DataBreach, Hostelworld, Phishing, Cybersecurity, TravelIndustry]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Travel Technology", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/16/hostelworld.jpg"

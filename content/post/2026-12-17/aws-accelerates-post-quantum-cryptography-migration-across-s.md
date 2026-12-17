@@ -2,7 +2,7 @@
 title: "AWS Accelerates Post-Quantum Cryptography Migration Across Services"
 slug: "aws-accelerates-post-quantum-cryptography-migration-across-services"
 description: "In early December, Amazon, along with other technology providers including Anthropic and OpenAI, joined in support of the U.S. government’s guidance to accelerate the adoption of post-quantum..."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [AWS, PostQuantumCryptography, Cybersecurity, Encryption, NIST]
 categories: ["AI", "Security", "Cryptography", "Cloud Computing"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/11/18/automated-triage-hero-1260x630.jpg"

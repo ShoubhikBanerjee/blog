@@ -2,7 +2,7 @@
 title: "Langstruct: DSPy-based tool for structured data extraction from text"
 slug: "langstruct-dspy-based-tool-for-structured-data-extraction-from-text"
 description: "Langstruct is a new development that allows users to extract structured data from any text, automatically optimized for specific Large Language Models. The tool is designed to simplify the process of..."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [Langstruct, DSPy, DataExtraction, LLM, Pydantic, RAG]
 categories: ["AI", "Natural Language Processing", "Data Engineering", "LLM Applications", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/225074060?v=4"

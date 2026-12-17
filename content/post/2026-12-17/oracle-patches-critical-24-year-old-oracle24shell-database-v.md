@@ -2,7 +2,7 @@
 title: "Oracle Patches Critical 24-Year-Old Oracle24Shell Database Vulnerability"
 slug: "oracle-patches-critical-24-year-old-oracle24shell-database-vulnerability"
 description: "A critical pre-authentication remote code execution (RCE) vulnerability, tracked as CVE-2026-127507 and dubbed 'Oracle24Shell,' has been fixed by Oracle. Hidden for 24 years in the default..."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [Oracle24Shell, Cybersecurity, DatabaseSecurity, Vulnerability, RCE]
 categories: ["AI", "Cybersecurity", "Database Security", "Vulnerability Management"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/28/Oracle-headpic.jpg"

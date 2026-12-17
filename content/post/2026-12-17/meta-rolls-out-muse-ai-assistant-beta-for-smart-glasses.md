@@ -2,7 +2,7 @@
 title: "Meta rolls out Muse AI assistant beta for smart glasses"
 slug: "meta-rolls-out-muse-ai-assistant-beta-for-smart-glasses"
 description: "Meta has started rolling out its Muse AI assistant as a beta feature for its smart glasses in the US. The update allows users to activate the assistant using its name to perform various tasks..."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [Meta, MuseAI, SmartGlasses, AI, Wearables]
 categories: ["AI", "Artificial Intelligence", "Consumer Technology", "Wearable Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268640_RayBan_Meta_Gen2_AKrales_0059.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

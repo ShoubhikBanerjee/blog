@@ -2,7 +2,7 @@
 title: "Grand-V Browser-Based GTA V Port Releasing October 16 with WebGPU Support"
 slug: "grand-v-browser-based-gta-v-port-releasing-october-16-with-webgpu-support"
 description: "Grand-V, a browser-based port of GTA V built on a reverse-engineered RAGE engine, is scheduled for a major re-release on Friday, 16 October. The project converts the engine to WebAssembly memory64..."
-date: 2026-12-17T12:07:32+05:30
+date: 2026-12-17T18:15:59+05:30
 tags: [GrandV, WebGPU, GTA5, BrowserBased, WebAssembly]
 categories: ["AI", "Game Development", "Web Technologies", "Open Source", "Computer Graphics"]
 image: "https://avatars.githubusercontent.com/u/24513137?v=4"
