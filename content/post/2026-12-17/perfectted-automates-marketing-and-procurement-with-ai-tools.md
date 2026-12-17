@@ -2,7 +2,7 @@
 title: "PerfectTed Automates Marketing and Procurement With AI Tools"
 slug: "perfectted-automates-marketing-and-procurement-with-ai-tools"
 description: "PerfectTed, a matcha company that started around a kitchen table, has integrated AI agents and ChatGPT into its marketing, procurement, and events workflows. With five years of growth, the company..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [PerfectTed, OpenAI, Automation, ChatGPT, SupplyChain, MarketingTech]
 categories: ["AI", "Generative AI", "Workflow Automation", "Business Operations", "Retail Technology"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/3kRSpMssDsj2roQwcMpnCp/6398dae8b98033ed84cfaf6a7ec747de/PerfectTed-SEO.png?w=1600&h=900&fit=fill"

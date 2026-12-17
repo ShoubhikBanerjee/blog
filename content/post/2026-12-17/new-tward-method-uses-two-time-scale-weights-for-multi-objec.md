@@ -2,7 +2,7 @@
 title: "New TWARD method uses two-time-scale weights for multi-objective optimization"
 slug: "new-tward-method-uses-two-time-scale-weights-for-multi-objective-optimization"
 description: "Researchers submitted a paper on 16 Dec 2026 introducing TWARD, a gradient-based method for multi-objective optimization that combines two-time-scale weight adaptation with evolutionary genome search."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [MultiobjectiveOptimization, GradientMethods, TWARD, ParetoFront, Research]
 categories: ["AI", "Machine Learning", "Optimization", "Research"]
 author: "Shoubhik Banerjee"

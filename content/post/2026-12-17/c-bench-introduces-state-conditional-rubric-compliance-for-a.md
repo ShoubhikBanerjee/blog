@@ -2,7 +2,7 @@
 title: "C-Bench Introduces State-Conditional Rubric Compliance for AI Agent Auditing"
 slug: "c-bench-introduces-state-conditional-rubric-compliance-for-ai-agent-auditing"
 description: "On 16 December 2026, C-Bench was introduced to address limitations in how large language model judges audit agent trajectories. Current auditing methods treat rubrics as static, failing to account..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [AIAgents, LLM, ModelEvaluation, CBench]
 categories: ["AI", "Machine Learning", "AI Agents", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

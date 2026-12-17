@@ -2,7 +2,7 @@
 title: "Decomposing Language Model Likelihood into Format, Confidence, and Knowledge"
 slug: "decomposing-language-model-likelihood-into-format-confidence-and-knowledge"
 description: "Researchers have demonstrated a method to decompose the likelihood that language models assign to human responses into three distinct components: format expectations, confidence levels, and knowledge..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [LLMs, HumanBehaviour, Calibration, ModelInterpretability, CognitiveScience]
 categories: ["AI", "Machine Learning", "Cognitive Modeling", "Model Interpretability", "NLP"]
 author: "Shoubhik Banerjee"

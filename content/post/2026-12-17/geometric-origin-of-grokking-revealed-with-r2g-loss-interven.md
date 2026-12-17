@@ -2,7 +2,7 @@
 title: "Geometric Origin of Grokking Revealed with R2G Loss Intervention"
 slug: "geometric-origin-of-grokking-revealed-with-r2g-loss-intervention"
 description: "A new paper submitted on 16 December 2026 presents a mechanistic analysis of grokking — the phenomenon where neural networks suddenly generalize long after overfitting training data. The authors..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Grokking, NeuralNetworks, RepresentationLearning, Generalization, MachineLearning]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Neural Networks", "Representation Learning"]
 author: "Shoubhik Banerjee"

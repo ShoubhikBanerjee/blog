@@ -2,7 +2,7 @@
 title: "New Paper Develops Multidimensional Graph Fourier Transforms for Directed Graphs"
 slug: "new-paper-develops-multidimensional-graph-fourier-transforms-for-directed-graphs"
 description: "A new paper has been released that develops multidimensional Graph Fourier Transforms (GFTs) specifically for signals defined on the cartesian product of directed graphs."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [GraphFourierTransforms, SpectralAnalysis, DirectedGraphs, SignalProcessing, arXiv]
 categories: ["AI", "Signal Processing", "Graph Theory", "Machine Learning", "Data Analysis"]
 author: "Shoubhik Banerjee"

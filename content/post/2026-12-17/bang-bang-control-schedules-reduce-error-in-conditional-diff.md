@@ -2,7 +2,7 @@
 title: "Bang‑Bang Control Schedules Reduce Error in Conditional Diffusion Models"
 slug: "bangbang-control-schedules-reduce-error-in-conditional-diffusion-models"
 description: "A new paper investigates how error from approximate conditional guidance propagates under noise scheduling in conditional diffusion models."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [DiffusionModels, ConditionalGuidance, OptimalControl, KLmetrics]
 categories: ["AI", "Machine Learning", "Generative Models", "Optimization"]
 author: "Shoubhik Banerjee"

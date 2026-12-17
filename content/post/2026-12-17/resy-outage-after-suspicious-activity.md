@@ -2,7 +2,7 @@
 title: "Resy Outage After Suspicious Activity"
 slug: "resy-outage-after-suspicious-activity"
 description: "Resy’s reservation platform was knocked offline for more than seven hours after a suspected security incident."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Resy, Outage, Security, Reservation]
 categories: ["AI", "Internet Services", "Security", "Reservation Platforms"]
 image: "https://www.bleepstatic.com/content/posts/2026/12/16/Resy-app-outage.jpg"

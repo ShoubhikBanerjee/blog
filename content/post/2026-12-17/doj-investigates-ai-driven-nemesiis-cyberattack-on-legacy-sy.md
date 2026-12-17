@@ -2,7 +2,7 @@
 title: "DOJ investigates AI-driven NemesIIS cyberattack on legacy systems"
 slug: "doj-investigates-ai-driven-nemesiis-cyberattack-on-legacy-systems"
 description: "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Cybersecurity, AI, NemesIIS, DOJ, DataBreach]
 categories: ["AI", "Cybersecurity", "AI Agents", "Government Security", "Vulnerability Management"]
 image: "https://www.bleepstatic.com/content/hl-images/2024/01/18/doj-header.jpg"

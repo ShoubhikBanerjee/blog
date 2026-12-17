@@ -2,7 +2,7 @@
 title: "libIEC61850 Version 1.6.3 Adds TLS Support and New APIs"
 slug: "libiec61850-version-1-6-3-adds-tls-support-and-new-apis"
 description: "This file is part of the documentation of **libIEC61850** (version 1.6.3). The library is an open-source (GPLv3) implementation that provides client and server functionality for IEC 61850 protocols...."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [l, i, b, I, E, C, 6, 1, 8, 5, 0, O, p, e, n, S, o, u, r, c, e, I, n, d, u, s, t, r, i, a, l, I, o, T, M, M, S, P, r, o, t, o, c, o, l, G, O, O, S, E, T, L, S, 1, 2, 3]
 categories: ["AI", "I", "n", "d", "u", "s", "t", "r", "i", "a", "l", "A", "u", "t", "o", "m", "a", "t", "i", "o", "n", ",", "E", "m", "b", "e", "d", "d", "e", "d", "S", "y", "s", "t", "e", "m", "s", ",", "C", "o", "m", "p", "u", "t", "e", "r", "N", "e", "t", "w", "o", "r", "k", "s", ",", "N", "e", "t", "w", "o", "r", "k", "S", "e", "c", "u", "r", "i", "t", "y"]
 image: "https://avatars.githubusercontent.com/u/25686380?v=4"

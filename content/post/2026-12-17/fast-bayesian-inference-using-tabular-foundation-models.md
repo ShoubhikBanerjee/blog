@@ -2,7 +2,7 @@
 title: "Fast Bayesian Inference Using Tabular Foundation Models"
 slug: "fast-bayesian-inference-using-tabular-foundation-models"
 description: "Research introduces a method that improves Bayesian inference by using tabular foundation models (TFMs) as predictive rules, enabling faster and more robust calculation of posterior distributions for..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [BayesianInference, TabularFoundationModels, MachineLearning, StatisticalInference, TFM]
 categories: ["AI", "Machine Learning", "Bayesian Statistics", "Data Science", "Algorithmic Research"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Neyman-Orthogonal Kernel Tests for Comparing Regression Functions across Populations"
 slug: "neyman-orthogonal-kernel-tests-for-comparing-regression-functions-across-populations"
 description: "On December 16, 2026, researchers introduced a new methodology for testing the equality of regression functions across two populations with different covariate distributions. The approach uses..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [MachineLearning, CausalInference, Statistics, DataScience]
 categories: ["AI", "Machine Learning", "Statistical Inference", "Causal Inference"]
 author: "Shoubhik Banerjee"

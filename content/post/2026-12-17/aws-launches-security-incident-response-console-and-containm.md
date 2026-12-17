@@ -2,7 +2,7 @@
 title: "AWS Launches Security Incident Response Console and Containment Runbooks"
 slug: "aws-launches-security-incident-response-console-and-containment-runbooks"
 description: "Amazon Web Services (AWS) has updated its security incident response guidance, introducing a dedicated Security Incident Response console and specific containment runbooks to help users manage..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [AWS, Security, IncidentResponse, CloudSecurity]
 categories: ["AI", "Security", "Cloud Computing", "DevOps", "Incident Management"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/17/tshirtempire-ai-generated-9619160.jpg"

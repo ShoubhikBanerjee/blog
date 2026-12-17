@@ -2,7 +2,7 @@
 title: "New Universal Algorithm Achieves Near-Optimal Regret for All Proper Losses"
 slug: "new-universal-algorithm-achieves-near-optimal-regret-for-all-proper-losses"
 description: "A new algorithm has been introduced that simultaneously attains near‑optimal regret for every proper loss function, extending earlier U‑calibration results."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [UCalibration, RegretBounds, OnlineLearning]
 categories: ["AI", "Machine Learning", "Online Learning", "Theoretical Computer Science"]
 author: "Shoubhik Banerjee"

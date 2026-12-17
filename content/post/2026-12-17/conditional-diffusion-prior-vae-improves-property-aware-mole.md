@@ -2,7 +2,7 @@
 title: "Conditional Diffusion Prior VAE Improves Property‑Aware Molecular Design"
 slug: "conditional-diffusion-prior-vae-improves-propertyaware-molecular-design"
 description: "Inverse molecular design using a new conditional diffusion prior VAE shows improved performance."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [MolecularDesign, GenerativeAI, DiffusionModels, LatentLearning]
 categories: ["AI", "Machine Learning", "Computational Chemistry", "Generative Modeling"]
 author: "Shoubhik Banerjee"

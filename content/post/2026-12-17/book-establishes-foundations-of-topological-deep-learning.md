@@ -2,7 +2,7 @@
 title: "Book Establishes Foundations of Topological Deep Learning"
 slug: "book-establishes-foundations-of-topological-deep-learning"
 description: "A new book submitted on 16 December 2026 establishes the mathematical and computational foundations of topological deep learning (TDL), a framework for representation learning on domains with..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [TopologicalDeepLearning, MachineLearning, DeepLearning, Mathematics, AI]
 categories: ["AI", "Machine Learning", "Deep Learning", "Mathematics", "Computer Science"]
 author: "Shoubhik Banerjee"

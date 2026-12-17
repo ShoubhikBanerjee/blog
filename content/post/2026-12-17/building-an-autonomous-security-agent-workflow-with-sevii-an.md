@@ -2,7 +2,7 @@
 title: "Building an Autonomous Security Agent Workflow with Sevii and Amazon Bedrock"
 slug: "building-an-autonomous-security-agent-workflow-with-sevii-and-amazon-bedrock"
 description: "Sevii built an Autonomous Defense and Remediation (ADR) platform on Amazon Web Services (AWS). The platform uses Amazon Bedrock to execute autonomous agents known as Cyber Warriors, which identify..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Sevii, AWS, AmazonBedrock, CyberSecurity, AIagents]
 categories: ["AI", "Cloud Infrastructure", "Security", "AI Agents", "Generative AI"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ML-22300-featured-image-1121x630.png"

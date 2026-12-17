@@ -2,7 +2,7 @@
 title: "New research links agent context cost to prompt cache rewrites"
 slug: "new-research-links-agent-context-cost-to-prompt-cache-rewrites"
 description: "Researchers and developers have introduced three distinct advancements in AI infrastructure and applications: a new framework for managing agent context costs, an open-weight enterprise agent model,..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [LLM, AIAgents, Robotics, PromptEngineering, OpenSource]
 categories: ["AI", "Large Language Models", "AI Agents", "Robotics", "AI Infrastructure"]
 author: "Shoubhik Banerjee"

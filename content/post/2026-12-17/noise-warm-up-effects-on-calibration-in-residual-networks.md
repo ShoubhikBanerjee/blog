@@ -2,7 +2,7 @@
 title: "Noise Warm-Up Effects on Calibration in Residual Networks"
 slug: "noise-warm-up-effects-on-calibration-in-residual-networks"
 description: "Researchers studying finite residual networks trained by population gradient flow have shown that Gaussian, uniform, and Rademacher product laws with matching means and covariances produce the same..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [calibration, residualnetworks, noisewarmup, gradientflow, expectedcalibrationerror]
 categories: ["AI", "Machine Learning", "Neural Network Theory", "Calibration", "Optimization"]
 author: "Shoubhik Banerjee"

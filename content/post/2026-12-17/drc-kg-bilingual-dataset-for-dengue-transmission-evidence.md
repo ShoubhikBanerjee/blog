@@ -2,7 +2,7 @@
 title: "DRC-KG: Bilingual Dataset for Dengue Transmission Evidence"
 slug: "drc-kg-bilingual-dataset-for-dengue-transmission-evidence"
 description: "Researchers have introduced DRC-KG, a bilingual, evidence-traceable dataset designed to address the fragmentation of epidemiological, laboratory, and vector surveillance evidence in infectious..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [DRCKG, KnowledgeGraph, Epidemiology, Dengue, Ontology]
 categories: ["AI", "Biomedical NLP", "Knowledge Graphs", "Public Health", "Data Science"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Milvus Lite rebuilt as pure Python local vector database"
 slug: "milvus-lite-rebuilt-as-pure-python-local-vector-database"
 description: "Milvus Lite has been rebuilt from scratch as a lightweight, pure Python version of Milvus for local development, notebooks, tests, and small-scale AI applications. Instead of wrapping the full C++..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Milvus, VectorDatabase, Python, AIInfrastructure]
 categories: ["AI", "Data Engineering", "Machine Learning", "Developer Tools", "Artificial Intelligence"]
 image: "https://avatars.githubusercontent.com/u/51735404?v=4"

@@ -2,7 +2,7 @@
 title: "SSTL framework improves uncertainty quantification in high-dimensional transfer learning"
 slug: "sstl-framework-improves-uncertainty-quantification-in-high-dimensional-transfer-learning"
 description: "Researchers have proposed Spike-and-Slab Transfer Learning (SSTL), a likelihood-agnostic Bayesian transfer learning framework designed for high-dimensional regression. The development addresses the..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [BayesianStatistics, TransferLearning, HighDimensionalRegression, UncertaintyQuantification, RProgramming]
 categories: ["AI", "Statistical Learning", "Bayesian Inference", "Bioinformatics", "Data Science"]
 author: "Shoubhik Banerjee"

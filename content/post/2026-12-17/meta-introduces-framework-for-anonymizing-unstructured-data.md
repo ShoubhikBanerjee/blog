@@ -2,7 +2,7 @@
 title: "Meta introduces framework for anonymizing unstructured data"
 slug: "meta-introduces-framework-for-anonymizing-unstructured-data"
 description: "Meta has developed a set of data transformation techniques to reduce the identifiability rates of unstructured text, ensuring that the possibility of re-identification by external intruders or..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Meta, DataPrivacy, AI, Anonymization, MachineLearning]
 categories: ["AI", "Data Privacy", "Artificial Intelligence", "Machine Learning", "Computer Security"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/A-Framework-For-Anonymizing-Unstructured-Data-1.png"

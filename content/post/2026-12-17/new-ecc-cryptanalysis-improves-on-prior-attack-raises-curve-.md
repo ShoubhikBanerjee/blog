@@ -2,7 +2,7 @@
 title: "New ECC Cryptanalysis Improves on Prior Attack, Raises Curve Security Concerns"
 slug: "new-ecc-cryptanalysis-improves-on-prior-attack-raises-curve-security-concerns"
 description: "Academic cryptographers Eike Kiltz and Kaiya Zhang have published consecutive cryptanalytic results that tighten attacks on elliptic curve cryptography (ECC)."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [ECC, cryptanalysis, postquantum, ellipticcurves]
 categories: ["AI", "Cryptography", "Security Research", "Mathematics"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "SP-LoRA Proposes Subspace Decomposition for Balancing Continual Learning in LoRA Models"
 slug: "sp-lora-proposes-subspace-decomposition-for-balancing-continual-learning-in-lora-models"
 description: "Researchers have introduced Stable-Plastic LoRA (SP-LoRA), a subspace decomposition framework that rethinks how Low-Rank Adaptation handles continual learning by separating adaptation into stable and..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [ContinualLearning, LoRA, PEFT, SubspaceDecomposition, MachineLearning]
 categories: ["AI", "Machine Learning", "Fine-Tuning", "Continual Learning", "Deep Learning"]
 author: "Shoubhik Banerjee"

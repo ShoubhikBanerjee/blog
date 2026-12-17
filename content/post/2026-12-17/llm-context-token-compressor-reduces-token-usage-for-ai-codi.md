@@ -2,7 +2,7 @@
 title: "LLM-Context-Token-Compressor Reduces Token Usage for AI Coding Agents"
 slug: "llm-context-token-compressor-reduces-token-usage-for-ai-coding-agents"
 description: "A new tool called LLM-Context-Token-Compressor has been released. It is a local SQLite-based compression plugin designed to reduce token usage for AI coding agents."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [LLM, TokenOptimization, SQLite, AICoding, ContextManagement]
 categories: ["AI", "Large Language Models", "Developer Tools", "Data Optimization"]
 image: "https://avatars.githubusercontent.com/u/343511729?v=4"

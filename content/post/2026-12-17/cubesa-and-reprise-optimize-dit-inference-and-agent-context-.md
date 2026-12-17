@@ -2,7 +2,7 @@
 title: "CubeSA and Reprise optimize DiT inference and agent context reuse"
 slug: "cubesa-and-reprise-optimize-dit-inference-and-agent-context-reuse"
 description: "Two new frameworks address computational bottlenecks in large-scale AI systems: CubeSA accelerates video and audiovisual generation in Diffusion Transformers by improving sparse attention, while..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [SparseAttention, DiffusionTransformers, AIAgents, KVCache, InferenceOptimization]
 categories: ["AI", "Machine Learning", "AI Agents", "Computer Vision", "Generative AI"]
 author: "Shoubhik Banerjee"

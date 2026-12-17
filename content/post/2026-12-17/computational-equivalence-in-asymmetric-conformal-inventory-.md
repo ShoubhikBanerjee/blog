@@ -2,7 +2,7 @@
 title: "Computational Equivalence in Asymmetric Conformal Inventory Planning"
 slug: "computational-equivalence-in-asymmetric-conformal-inventory-planning"
 description: "Selecting an asymmetric conformal interval for inventory planning can be computationally redundant: a finite calibration pool maps many nominal tail allocations to the same residual ranks, interval..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [M, 5, I, n, v, e, n, t, o, r, y, P, l, a, n, n, i, n, g, C, o, n, f, o, r, m, a, l, P, r, e, d, i, c, t, i, o, n, M, o, d, e, l, O, p, t, i, m, i, z, a, t, i, o, n]
 categories: ["AI", "Inventory Planning", "Model Optimization", "Simulation-Based Analysis", "Computational Logic"]
 author: "Shoubhik Banerjee"

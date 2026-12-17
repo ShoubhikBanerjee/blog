@@ -2,7 +2,7 @@
 title: "Year in AI: Mathematical breakthroughs, US-China dynamics, and cyber risks"
 slug: "year-in-ai-mathematical-breakthroughs-us-china-dynamics-and-cyber-risks"
 description: "The year in artificial intelligence has been defined by AI models solving open mathematical problems, a widening gap in governance between the US and China, and AI-assisted cyberattacks targeting..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [ArtificialIntelligence, OpenAI, Anthropic, AIGovernance, Cybersecurity]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Cybersecurity", "AI Policy"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_YearInAICharts.jpg?resize=1200,600"

@@ -2,7 +2,7 @@
 title: "New Method Validates Self-Evolving Forecasting Agents with Formal Guarantees"
 slug: "new-method-validates-self-evolving-forecasting-agents-with-formal-guarantees"
 description: "A new validation method called Martingale-CEGAR has been proposed for self-evolving forecasting agents, decoupling probationary weight from formal structural commitment while providing statistical..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [MartingaleCEGAR, ForecastingAgents, SymbolicRules, FDRControl, AIValidation]
 categories: ["AI", "Machine Learning", "AI Agents", "Financial Forecasting", "Statistical Validation"]
 author: "Shoubhik Banerjee"

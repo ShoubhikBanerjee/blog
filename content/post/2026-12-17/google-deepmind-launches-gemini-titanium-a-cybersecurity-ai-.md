@@ -2,7 +2,7 @@
 title: "Google DeepMind launches Gemini Titanium, a cybersecurity AI model with Wiz"
 slug: "google-deepmind-launches-gemini-titanium-a-cybersecurity-ai-model-with-wiz"
 description: "Google DeepMind announced Gemini Titanium, a cybersecurity AI model built in collaboration with Wiz, capable of vulnerability discovery, exploitation, penetration testing, and patch remediation."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Google, Cybersecurity, AIModels]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Machine Learning"]
 image: "https://latent.space/og/card/post/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/332a3a7d5a29666ed0f7111e4669bb11280f7d3abfb2d290bb51108d4feb9ba6.png"

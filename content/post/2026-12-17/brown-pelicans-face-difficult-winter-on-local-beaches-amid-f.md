@@ -2,7 +2,7 @@
 title: "Brown Pelicans Face Difficult Winter on Local Beaches Amid Food Scarcity"
 slug: "brown-pelicans-face-difficult-winter-on-local-beaches-amid-food-scarcity"
 description: "Brown pelicans remain on local beaches at this time of year due to challenging ocean conditions that have made food scarce."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [BrownPelicans, WildlifeRescue, Seabirds, OceanConditions]
 categories: ["AI", "Wildlife Conservation", "Animal Rescue", "Environmental Science"]
 image: "https://static.inaturalist.org/photos/775173444/original.jpg"

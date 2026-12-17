@@ -2,7 +2,7 @@
 title: "NVIDIA Holoscan Finance Enables GPU-Accelerated Streaming Risk Analytics"
 slug: "nvidia-holoscan-finance-enables-gpu-accelerated-streaming-risk-analytics"
 description: "NVIDIA Holoscan Finance introduces a set of reusable Python operators that let developers stream market data and run risk analytics directly on the GPU."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [NVIDIA, Holoscan, GPUAnalytics, Finance]
 categories: ["AI", "Artificial Intelligence", "Finance Technology", "High-Performance Computing"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/holoscan-finance-market-data-cover-660x370.jpg"

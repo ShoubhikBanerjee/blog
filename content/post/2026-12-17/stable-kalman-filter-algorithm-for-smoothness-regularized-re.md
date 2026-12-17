@@ -2,7 +2,7 @@
 title: "Stable Kalman filter algorithm for smoothness-regularized regression"
 slug: "stable-kalman-filter-algorithm-for-smoothness-regularized-regression"
 description: "A new approach has been introduced for solving smoothness-regularized non-parametric regression, utilizing a modernized Kalman-filter-type algorithm to provide a stable alternative to direct linear..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [MachineLearning, Regression, SmoothingSplines, AlgorithmStability]
 categories: ["AI", "Machine Learning", "Statistical Computing", "Algorithms"]
 author: "Shoubhik Banerjee"

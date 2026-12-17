@@ -2,7 +2,7 @@
 title: "Real-Time Adaptive Deep Learning WiFi Receiver Demonstrated on SDR Platform"
 slug: "real-time-adaptive-deep-learning-wifi-receiver-demonstrated-on-sdr-platform"
 description: "Researchers have demonstrated a real-time continuously adaptive deep-learning-based wireless receiver implemented on a low-cost software-defined radio platform, using Bayesian online learning to..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [WirelessCommunications, DeepLearning, SDR, OnlineLearning, WiFi, EmbeddedAI]
 categories: ["AI", "Machine Learning", "Wireless Communications", "Embedded Systems", "Signal Processing"]
 author: "Shoubhik Banerjee"

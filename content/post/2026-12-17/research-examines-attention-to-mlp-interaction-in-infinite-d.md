@@ -2,7 +2,7 @@
 title: "Research Examines Attention-to-MLP Interaction in Infinite-Depth Transformers"
 slug: "research-examines-attention-to-mlp-interaction-in-infinite-depth-transformers"
 description: "A new research paper titled 'Beyond Stability: Attention-to-MLP Interaction in Infinite-Depth Transformers,' submitted on 16 December 2026, investigates how standard Transformer blocks handle the..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Transformers, DeepLearning, NeuralNetworks, AIResearch]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Research"]
 author: "Shoubhik Banerjee"

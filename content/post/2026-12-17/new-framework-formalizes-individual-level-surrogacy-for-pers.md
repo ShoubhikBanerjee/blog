@@ -2,7 +2,7 @@
 title: "New Framework Formalizes Individual-Level Surrogacy for Personalized Treatment Decisions"
 slug: "new-framework-formalizes-individual-level-surrogacy-for-personalized-treatment-decisions"
 description: "Researchers have proposed a new framework to formalize individual-level surrogacy, addressing limitations in existing statistical methods that rely on population-average treatment effects for..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [SurrogateOutcomes, PersonalizedMedicine, Statistics, HealthData, MachineLearning]
 categories: ["AI", "Statistical Methods", "Personalized Medicine", "Machine Learning", "Health Informatics"]
 author: "Shoubhik Banerjee"

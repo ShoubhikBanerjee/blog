@@ -2,7 +2,7 @@
 title: "Microsoft warns users may need to reinstall Windows after December update failure"
 slug: "microsoft-warns-users-may-need-to-reinstall-windows-after-december-update-failure"
 description: "Microsoft has acknowledged a known issue affecting the December 2026 security update for Windows 11, noting that some users may need to reinstall the operating system to resolve installation failures."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [Windows, Microsoft, SecurityUpdate, ITSupport, BugFix]
 categories: ["AI", "Operating Systems", "System Administration", "Software Updates"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/12/Windows-11-blue.jpg"

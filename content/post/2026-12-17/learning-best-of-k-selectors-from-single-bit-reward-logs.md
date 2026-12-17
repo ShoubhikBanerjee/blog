@@ -2,7 +2,7 @@
 title: "Learning Best-of-k Selectors from Single-Bit Reward Logs"
 slug: "learning-best-of-k-selectors-from-single-bit-reward-logs"
 description: "New research demonstrates that Best-of-$k$ inference-time selection can be learned from practical post-training logs containing only one response and one binary reward bit per prompt. This is..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [MachineLearning, ReinforcementLearning, LLMs, AIResearch]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "AI Algorithms"]
 author: "Shoubhik Banerjee"

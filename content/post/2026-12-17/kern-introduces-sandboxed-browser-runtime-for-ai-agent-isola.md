@@ -2,7 +2,7 @@
 title: "Kern introduces sandboxed browser runtime for AI agent isolation"
 slug: "kern-introduces-sandboxed-browser-runtime-for-ai-agent-isolation"
 description: "Kern has introduced a rootless, daemonless runtime for containers, AI agent sandboxes, and isolated browsers. This development includes the Kern Browser, a specialized tool that allows AI agents to..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [AIAgents, Kern, ContainerSecurity, Automation, Rootless]
 categories: ["AI", "AI Agents", "Container Technology", "Security", "Development Tools"]
 image: "https://avatars.githubusercontent.com/u/261469463?v=4"

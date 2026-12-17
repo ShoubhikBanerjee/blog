@@ -2,7 +2,7 @@
 title: "New frameworks enable AI agents to self-improve via feedback and noisy signals"
 slug: "new-frameworks-enable-ai-agents-to-self-improve-via-feedback-and-noisy-signals"
 description: "Recent developments in recursive self-improvement (RSI) for large language model agents focus on automating the improvement of agent configurations and policies without updating underlying model..."
-date: 2026-12-17T18:15:59+05:30
+date: 2026-12-17T22:13:15+05:30
 tags: [RecursiveSelfImprovement, AIAgents, LargeLanguageModels, FeedbackOptimization, AutoML]
 categories: ["AI", "AI Agents", "Machine Learning", "Automated Optimization", "LLM Engineering"]
 author: "Shoubhik Banerjee"
