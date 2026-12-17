@@ -2,7 +2,7 @@
 title: "Technical analysis of the Rust-based RandReaper data wiper"
 slug: "technical-analysis-of-the-rust-based-randreaper-data-wiper"
 description: "A Rust-based UEFI wiper known as 'RandReaper' was deployed in a destructive attack against an Israeli company. While ESET previously disclosed this March 2026 attack, the firm has now released a..."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [Cybersecurity, Malware, UEFI, ESET, DataWiper]
 categories: ["AI", "Cybersecurity", "Threat Intelligence", "Malware Analysis"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/16/malicious-checkdsk.jpg"

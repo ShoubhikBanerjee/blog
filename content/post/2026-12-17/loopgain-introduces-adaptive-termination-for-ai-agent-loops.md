@@ -2,7 +2,7 @@
 title: "LoopGain Introduces Adaptive Termination for AI Agent Loops"
 slug: "loopgain-introduces-adaptive-termination-for-ai-agent-loops"
 description: "LoopGain, an open‑source cost controller for AI agent loops, stops a loop when it has actually converged and rolls back before it degrades, replacing the traditional fixed `max_iterations` cap."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [AIagents, OpenSource, LoopGain]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Software Engineering", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/284001569?v=4"

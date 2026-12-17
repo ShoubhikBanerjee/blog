@@ -2,7 +2,7 @@
 title: "NVIDIA Launches Signed, Evaluated AI Skills and Plugins via OCI Packages"
 slug: "nvidia-launches-signed-evaluated-ai-skills-and-plugins-via-oci-packages"
 description: "NVIDIA has begun publishing signed, evaluated plugins and AI skills as versioned OCI artifacts through its NGC Catalog, enabling developers and enterprises to verify integrity and performance before..."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [NVIDIA, AIplugins, OCI, SkillEvaluator]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Software Engineering"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/08/AI-Agent-Skills-660x370.png"

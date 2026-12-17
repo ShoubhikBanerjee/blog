@@ -2,7 +2,7 @@
 title: "Google settles FTC COPPA claim with $1B payment"
 slug: "google-settles-ftc-coppa-claim-with-1b-payment"
 description: "Google has reversed its policy requiring AI overviews and other features in school-focused products as part of a $1 billion settlement with the Federal Trade Commission (FTC)."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [Google, FTC, COPPA, Education, AIPolicy]
 categories: ["AI", "AI Policy", "Regulatory Compliance", "EdTech", "Privacy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/09/STK483_EDUCATION_D.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200"

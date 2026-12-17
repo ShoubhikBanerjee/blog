@@ -2,7 +2,7 @@
 title: "Streaming Engagement Events into CustomerLake with Databricks"
 slug: "streaming-engagement-events-into-customerlake-with-databricks"
 description: "CustomerLake, the Agentic CDP built into Databricks, turns customer behavior into audiences by streaming engagement events in about a minute and syncing fresh audiences back to trigger campaigns in..."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [Databricks, CustomerLake, CDP, DataEngineering]
 categories: ["AI", "Data Engineering", "Cloud Computing", "Marketing Technology"]
 image: "https://www.databricks.com/sites/default/files/2026-12/2026-12-Blog-Just-in-Time-Audiences-with-Iterable-and-CustomerLake-OG-1200x628.png"

@@ -2,7 +2,7 @@
 title: "Chromaprint: High-Performance Audio Fingerprinting Library for the AcoustID Project"
 slug: "chromaprint-high-performance-audio-fingerprinting-library-for-the-acoustid-project"
 description: "Chromaprint is an audio fingerprint library developed for the AcoustID project, designed to identify near-identical audio by generating fingerprints that are as compact as possible. Rather than..."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [Chromaprint, AcoustID, AudioFingerprinting, FFmpeg, OpenSource]
 categories: ["AI", "Audio Processing", "Software Development", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/19508937?v=4"

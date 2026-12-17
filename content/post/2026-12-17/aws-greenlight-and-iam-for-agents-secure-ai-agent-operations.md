@@ -2,7 +2,7 @@
 title: "AWS Greenlight and IAM for agents secure AI agent operations"
 slug: "aws-greenlight-and-iam-for-agents-secure-ai-agent-operations"
 description: "AI agents can now move money, make consequential decisions, and act on a company’s behalf. As these agents work in loops—taking a step, seeing what happened, and deciding what to do next—the..."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [AWS, AIAgents, Security, Automation]
 categories: ["AI", "Cloud Computing", "AI Agents", "Security", "Automation"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ML-22601-featured-image-1121x630.png"

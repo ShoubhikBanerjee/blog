@@ -2,7 +2,7 @@
 title: "Swapper Toolkit Integrates DeFi Funding for AI Coding Agents"
 slug: "swapper-toolkit-integrates-defi-funding-for-ai-coding-agents"
 description: "Swapper has released a DeFi toolkit designed for AI agents and coding assistants, enabling them to deposit funds, execute trades, and manage crypto wallets as part of onchain workflows."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [Swapper, DeFi, AIAgents, Chainlink, Crypto, CodingAssistants]
 categories: ["AI", "AI Agents", "DeFi", "Fintech", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/175687158?v=4"

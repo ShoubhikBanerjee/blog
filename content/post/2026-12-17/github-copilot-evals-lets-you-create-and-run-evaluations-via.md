@@ -2,7 +2,7 @@
 title: "GitHub Copilot Evals Lets You Create and Run Evaluations via Chat"
 slug: "github-copilot-evals-lets-you-create-and-run-evaluations-via-chat"
 description: "GitHub Copilot Evals has been introduced, allowing users to create, run, and review evaluations by chatting with Copilot. It runs your task and compares the results to what you expect."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [GitHub, Copilot, AI, Evals, DeveloperTools]
 categories: ["AI", "AI Tools", "Developer Experience", "GitHub"]
 image: "https://blog.github.com/media/blog/how-to-use-evals-to-make-github-copilot-more-effective/header.png"

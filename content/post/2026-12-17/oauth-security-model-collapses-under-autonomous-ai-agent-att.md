@@ -2,7 +2,7 @@
 title: "OAuth Security Model Collapses Under Autonomous AI Agent Attack Vectors"
 slug: "oauth-security-model-collapses-under-autonomous-ai-agent-attack-vectors"
 description: "AI agents acting on Open Authorization (OAuth) tokens create a new attack vector where a single compromised agent token can cascade across every service in a connected identity graph. Because OAuth..."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [OAuth, AIagents, PromptInjection, Cybersecurity, Authorization]
 categories: ["AI", "AI Security", "Authorization Protocols", "AI Agents", "Identity Management"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/08_Opinion_Category_1505x922.jpg"

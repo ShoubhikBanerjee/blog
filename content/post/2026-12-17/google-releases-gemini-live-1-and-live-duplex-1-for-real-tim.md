@@ -2,7 +2,7 @@
 title: "Google Releases Gemini Live 1 and Live Duplex 1 for Real-Time Voice"
 slug: "google-releases-gemini-live-1-and-live-duplex-1-for-real-time-voice"
 description: "Google has introduced Gemini Live 1 and Gemini Live Duplex 1, two new models designed to push the frontier of natural, real-time audio and video conversation. Both models are built on an upgraded..."
-date: 2026-12-17T06:12:31+05:30
+date: 2026-12-17T12:07:32+05:30
 tags: [Gemini, RealTimeAI, VoiceAgents, FullDuplex, Multimodal]
 categories: ["AI", "Natural Language Processing", "Multimodal AI", "Voice Interfaces", "Machine Learning"]
 image: "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png"
