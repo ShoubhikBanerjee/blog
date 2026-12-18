@@ -2,7 +2,7 @@
 title: "Databricks Uses AI Coding Agents to Upgrade Thousands of MySQL Databases to 8.4"
 slug: "databricks-uses-ai-coding-agents-to-upgrade-thousands-of-mysql-databases-to-8-4"
 description: "Databricks upgraded its fleet of MySQL instances from 8.0 to 8.4 across 70+ regions using AI‑powered coding agents."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [MySQL, AIAgents, Databricks, MultiCloud]
 categories: ["AI", "Database Engineering", "Artificial Intelligence", "Cloud Computing"]
 image: "https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-og.png"

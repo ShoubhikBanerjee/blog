@@ -2,7 +2,7 @@
 title: "AWS Quick automates operational tasks and generates natural language reports"
 slug: "aws-quick-automates-operational-tasks-and-generates-natural-language-reports"
 description: "AWS Quick helps operations teams achieve operational excellence by automating multi-step work between systems, assembling scheduled reports, and answering questions from collective knowledge in..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [AWS, Automation, Operations, AI]
 categories: ["AI", "Cloud Computing", "AI Agents", "Business Operations", "Productivity"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/23/ML-21248-featured-image.png"

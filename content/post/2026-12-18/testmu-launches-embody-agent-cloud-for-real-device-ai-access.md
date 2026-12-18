@@ -2,7 +2,7 @@
 title: "TestMu Launches Embody Agent Cloud for Real Device AI Access"
 slug: "testmu-launches-embody-agent-cloud-for-real-device-ai-access"
 description: "TestMu has introduced Embody Agent Cloud, an agent sandbox that provides AI agents with access to real devices and operating systems through a single Model Context Protocol (MCP) server."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [AIAgents, TestMu, MCP, MobileTesting, Automation]
 categories: ["AI", "AI Agents", "Software Testing", "Developer Tools", "Cloud Computing"]
 image: "https://avatars.githubusercontent.com/u/27130435?v=4"

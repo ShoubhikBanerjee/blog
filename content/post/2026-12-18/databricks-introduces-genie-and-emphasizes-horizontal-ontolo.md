@@ -2,7 +2,7 @@
 title: "Databricks introduces Genie and emphasizes horizontal ontology for enterprise AI"
 slug: "databricks-introduces-genie-and-emphasizes-horizontal-ontology-for-enterprise-ai"
 description: "At Data and AI Live, Databricks introduced the next generation of Genie, an always-on autonomous AI coworker, and made the case that context is what makes it work."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [Databricks, Genie, AIagents, Ontology, EnterpriseAI]
 categories: ["AI", "AI Agents", "Data Management", "Enterprise Technology", "Generative AI"]
 image: "https://www.databricks.com/sites/default/files/2026-12/Blog-Speaker-card-executive.png"

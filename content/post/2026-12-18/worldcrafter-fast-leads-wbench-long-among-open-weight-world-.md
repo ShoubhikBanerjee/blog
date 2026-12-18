@@ -2,7 +2,7 @@
 title: "WorldCrafter-Fast Leads WBench-Long Among Open-Weight World Models"
 slug: "worldcrafter-fast-leads-wbench-long-among-open-weight-world-models"
 description: "In late 2026, WorldCrafter-Fast achieved the top rank on the WBench-Long benchmark, outperforming the runner-up by 2.75 times among 17 open-weight world models."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [WorldCrafter, 3DModels, OpenSource, Benchmarks, VideoDiffusion]
 categories: ["AI", "Machine Learning", "Computer Vision", "Open Source AI", "Generative Models"]
 image: "https://avatars.githubusercontent.com/u/83739826?v=4"

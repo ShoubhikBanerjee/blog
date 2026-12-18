@@ -2,7 +2,7 @@
 title: "Update to SQLite regular expression enrichment plugin"
 slug: "update-to-sqlite-regular-expression-enrichment-plugin"
 description: "On 17th December 2026, an update was released for the enrichment plugin designed for running regular expression transformations against data stored in SQLite."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [SQLite, Datasette, Regex, WebAssembly]
 categories: ["AI", "Database Tools", "Software Development", "Data Engineering"]
 image: "https://static.simonwillison.net/static/2026/datasette-enrichments-re2.webp"

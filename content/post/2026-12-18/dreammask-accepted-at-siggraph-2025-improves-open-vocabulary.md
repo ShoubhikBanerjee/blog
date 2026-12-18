@@ -2,7 +2,7 @@
 title: "DreamMask accepted at SIGGRAPH 2025 improves open-vocabulary segmentation"
 slug: "dreammask-accepted-at-siggraph-2025-improves-open-vocabulary-segmentation"
 description: "DreamMask, a framework for improving open-vocabulary segmentation through imagination-aided training, was accepted at ACM SIGGRAPH 2025. The method combines novel sample synthesis with feature..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [SIGGRAPH, ComputerVision, Segmentation, CLIP, OpenVocabulary]
 categories: ["AI", "Computer Vision", "Machine Learning", "Image Segmentation", "Generative AI"]
 image: "https://avatars.githubusercontent.com/u/34411318?v=4"

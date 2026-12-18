@@ -2,7 +2,7 @@
 title: "Kubernetes v1.38 graduates Workload-Aware Scheduling core to Beta"
 slug: "kubernetes-v1-38-graduates-workload-aware-scheduling-core-to-beta"
 description: "Kubernetes v1.38 marks the first time the entire core of the Workload-Aware Scheduling (WAS) feature is available in Beta. In this release, topology-aware scheduling and the CompositePodGroup API..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [Kubernetes, GangScheduling, K8s, ClusterScheduling, DevOps]
 categories: ["AI", "Kubernetes", "Scheduling", "Cluster Management", "API Development"]
 author: "Shoubhik Banerjee"

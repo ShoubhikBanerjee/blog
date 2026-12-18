@@ -2,7 +2,7 @@
 title: "LPSC approves Meta's Louisiana data center plan amid BAAJA compliance debate"
 slug: "lpsc-approves-meta-s-louisiana-data-center-plan-amid-baaja-compliance-debate"
 description: "The Louisiana Public Service Commission (LPSC) approved Entergy’s proposal to build seven new gas-fired power plants to power Meta’s planned data center in rural Louisiana. The approval occurred..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [Meta, DataCenters, Entergy, Louisiana, BAAJA]
 categories: ["AI", "Energy Infrastructure", "Data Centers", "Regulatory Affairs", "Corporate Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

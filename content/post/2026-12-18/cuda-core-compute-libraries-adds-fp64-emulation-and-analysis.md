@@ -2,7 +2,7 @@
 title: "CUDA Core Compute Libraries Adds FP64 Emulation and Analysis Tools"
 slug: "cuda-core-compute-libraries-adds-fp64-emulation-and-analysis-tools"
 description: "CUDA Core Compute Libraries (CCCL) now provides float-float, double-double, and integer-based FP64 emulation, plus analysis tools to help you assess how much precision your code needs. All of these..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [CUDA, CCCL, NVIDIA, GPUComputing, FloatingPoint]
 categories: ["AI", "Software Development", "Hardware Acceleration", "Programming"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/cccl-floating-point-featured-660x370.png"

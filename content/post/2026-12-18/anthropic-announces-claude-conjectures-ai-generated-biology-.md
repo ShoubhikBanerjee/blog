@@ -2,7 +2,7 @@
 title: "Anthropic Announces Claude Conjectures: AI-Generated Biology Leads and Research Grants"
 slug: "anthropic-announces-claude-conjectures-ai-generated-biology-leads-and-research-grants"
 description: "Anthropic has announced Claude Conjectures, a system that generated a large volume of research leads from public genomic and protein data, which are now being investigated by scientists. The..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [Anthropic, Claude, Biology, AIResearch, Genomics]
 categories: ["AI", "Artificial Intelligence", "Biotechnology", "Research", "Funding"]
 image: "https://latent.space/og/card/post/ainews-claude-conjectures/24fe7262387d91e761e586c5114485fe63058869b8c1218e937d8ed6d4d09e97.png"

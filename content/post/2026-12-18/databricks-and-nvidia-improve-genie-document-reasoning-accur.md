@@ -2,7 +2,7 @@
 title: "Databricks and NVIDIA Improve Genie Document Reasoning Accuracy"
 slug: "databricks-and-nvidia-improve-genie-document-reasoning-accuracy"
 description: "Databricks partnered with NVIDIA to improve the document reasoning capabilities of Genie One, Databricks’ AI coworker that provides teams with instant access to governed data and AI with business..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [Databricks, NVIDIA, GenieOne, AIResearch, DocumentReasoning]
 categories: ["AI", "AI Agents", "Search and Retrieval", "Data Engineering", "Benchmarking"]
 image: "https://www.databricks.com/sites/default/files/blog_images/beyond-retrieval-improving-document-reasoning-with-databricks-blog-img-og.png"

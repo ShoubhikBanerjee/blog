@@ -2,7 +2,7 @@
 title: "GPT-6.3 Astra privacy capabilities and AWS security stress-test results"
 slug: "gpt-6-3-astra-privacy-capabilities-and-aws-security-stress-test-results"
 description: "OpenAI's GPT-6.3 Astra model is generating new privacy concerns due to its ability to decode lip movements, handwriting, and shredded documents, while OpenAI and AWS have also completed a stress-test..."
-date: 2026-12-18T12:07:47+05:30
+date: 2026-12-18T18:32:31+05:30
 tags: [OpenAI, GPT63, AIprivacy, AWS, Securitytesting]
 categories: ["AI", "Machine Learning", "AI Security", "Computer Vision", "Privacy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ASTRA_LIP_READ.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
