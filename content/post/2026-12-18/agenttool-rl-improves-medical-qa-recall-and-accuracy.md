@@ -2,7 +2,7 @@
 title: "AgentTool RL Improves Medical QA Recall and Accuracy"
 slug: "agenttool-rl-improves-medical-qa-recall-and-accuracy"
 description: "A new study introduces a diagnostic framework that decomposes static medical question‑answering into Knowledge, Recall, and Inference, and shows that enhancing Recall via a specialized reinforcement..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [MedicalQA, LLM, AgentTool, RecallOptimization, MedicalNLP]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Natural Language Processing", "Healthcare AI"]
 author: "Shoubhik Banerjee"

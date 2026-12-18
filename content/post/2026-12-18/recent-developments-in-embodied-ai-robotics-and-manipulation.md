@@ -2,7 +2,7 @@
 title: "Recent Developments in Embodied AI, Robotics, and Manipulation Frameworks"
 slug: "recent-developments-in-embodied-ai-robotics-and-manipulation-frameworks"
 description: "Recent research submissions to computer science robotics outline several new frameworks, benchmarks, and training methods aimed at improving embodied navigation agents, manipulation planning,..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Robotics, EmbodiedAI, ReinforcementLearning, Simulation, ComputerVision]
 categories: ["AI", "Robotics", "Machine Learning", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

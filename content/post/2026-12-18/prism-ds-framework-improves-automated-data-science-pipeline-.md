@@ -2,7 +2,7 @@
 title: "PRISM-DS framework improves automated data science pipeline performance"
 slug: "prism-ds-framework-improves-automated-data-science-pipeline-performance"
 description: "PRISM-DS, a framework designed to close the loop between task profiling and skill retrieval, has demonstrated improved performance in automated data science benchmarks by aligning modeling choices..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [PRISMDS, DataScience, AIAgents, LLMs, Automation]
 categories: ["AI", "Data Science", "AI Agents", "Natural Language Processing", "Machine Learning"]
 author: "Shoubhik Banerjee"

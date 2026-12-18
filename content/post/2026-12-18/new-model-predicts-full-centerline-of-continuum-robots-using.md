@@ -2,7 +2,7 @@
 title: "New Model Predicts Full Centerline of Continuum Robots Using Structured Actuation Memory"
 slug: "new-model-predicts-full-centerline-of-continuum-robots-using-structured-actuation-memory"
 description: "Researchers have developed a compact model that predicts the full centerline of tendon-driven continuum robots while accounting for history-dependent effects like friction, slack, and hysteresis...."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [robotics, continuumrobots, trajectoryprediction, actuationmemory, shapemodeling]
 categories: ["AI", "Robotics", "Artificial Intelligence", "Control Systems", "Computer Vision"]
 author: "Shoubhik Banerjee"

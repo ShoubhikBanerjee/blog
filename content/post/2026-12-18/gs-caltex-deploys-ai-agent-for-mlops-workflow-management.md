@@ -2,7 +2,7 @@
 title: "GS Caltex deploys AI agent for MLOps workflow management"
 slug: "gs-caltex-deploys-ai-agent-for-mlops-workflow-management"
 description: "GS Caltex, a Korean energy and petrochemical company, runs machine learning models on Amazon SageMaker AI to predict product quality and yield. Working with GS Neotek, the company implemented a..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [MLOps, AmazonBedrock, AWS, AIAgents, GS_Caltex, Automation]
 categories: ["AI", "Machine Learning", "AI Agents", "Cloud Computing", "Automation"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22392-featured-image-1121x630.png"

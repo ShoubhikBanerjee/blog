@@ -2,7 +2,7 @@
 title: "NVIDIA Auto-Ontology Helps AI Agents Use Consistent Business Definitions"
 slug: "nvidia-auto-ontology-helps-ai-agents-use-consistent-business-definitions"
 description: "NVIDIA has introduced Auto-Ontology, a component of the NVIDIA Agent Knowledge Foundation, designed to provide AI agents with reusable business context. By defining business concepts and mapping them..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [NVIDIA, AIAgents, DataOntology, SQL, KnowledgeGraphs]
 categories: ["AI", "AI Agents", "Data Management", "Enterprise Software", "Natural Language Processing"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/Auto-Ontology.gif"

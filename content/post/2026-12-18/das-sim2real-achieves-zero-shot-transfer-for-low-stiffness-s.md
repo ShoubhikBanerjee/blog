@@ -2,7 +2,7 @@
 title: "DAS-Sim2Real Achieves Zero-Shot Transfer for Low-Stiffness SEA Robots"
 slug: "das-sim2real-achieves-zero-shot-transfer-for-low-stiffness-sea-robots"
 description: "Reinforcement learning has significantly improved the locomotion capability of legged robots, but Sim2Real transfer remains challenging for robots equipped with low-stiffness series elastic actuators..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Robotics, ReinforcementLearning, Sim2Real, LeggedRobots, Actuators]
 categories: ["AI", "Robotics", "Reinforcement Learning", "Control Systems", "Simulation"]
 author: "Shoubhik Banerjee"

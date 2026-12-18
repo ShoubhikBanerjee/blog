@@ -2,7 +2,7 @@
 title: "DreamTeam4D models collaborative motion using self-supervised forecasting"
 slug: "dreamteam4d-models-collaborative-motion-using-self-supervised-forecasting"
 description: "Researchers have introduced DreamTeam4D, a framework designed to understand collaborative group behavior by forecasting multi-person motion. The work addresses the need for AI agents to anticipate..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AIResearch, MotionForecasting, CollaborativeAI, MachineLearning, ComputerVision]
 categories: ["AI", "Machine Learning", "Computer Vision", "AI Agents", "Motion Capture"]
 author: "Shoubhik Banerjee"

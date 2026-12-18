@@ -2,7 +2,7 @@
 title: "DA-PHNO improves quadrotor wind disturbance modeling"
 slug: "da-phno-improves-quadrotor-wind-disturbance-modeling"
 description: "Researchers proposed DA-PHNO, a disturbance-aware port-Hamiltonian neural ordinary differential equation (ODE) designed for quadrotor dynamics modeling under wind. The method was submitted on 17 Dec..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Robotics, MachineLearning, Quadrotor, NeuralODE, ControlTheory]
 categories: ["AI", "Robotics", "Machine Learning", "Computer Science", "Control Systems"]
 author: "Shoubhik Banerjee"

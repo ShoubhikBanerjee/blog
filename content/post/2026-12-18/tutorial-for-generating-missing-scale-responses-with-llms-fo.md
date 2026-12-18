@@ -2,7 +2,7 @@
 title: "Tutorial for generating missing scale responses with LLMs for SEM"
 slug: "tutorial-for-generating-missing-scale-responses-with-llms-for-sem"
 description: "A new tutorial outlines a procedure for generating missing scale responses using Large Language Models (LLMs) and provides guidance on analyzing these generated responses within structural equation..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LLM, StructuralEquationModeling, SurveyResearch, DataImputation, Psychometrics]
 categories: ["AI", "Machine Learning", "Statistical Modeling", "Survey Methodology", "Data Analysis"]
 author: "Shoubhik Banerjee"

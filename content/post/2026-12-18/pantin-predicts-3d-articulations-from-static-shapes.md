@@ -2,7 +2,7 @@
 title: "Pantin predicts 3D articulations from static shapes"
 slug: "pantin-predicts-3d-articulations-from-static-shapes"
 description: "Pantin is a new encoder that predicts the kinematic properties of objects from a single static shape, without relying on semantic knowledge from Vision-Language Models (VLMs)."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Pantin, 3DArticulations, ComputerVision, AI, MachineLearning]
 categories: ["AI", "Computer Vision", "Machine Learning", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

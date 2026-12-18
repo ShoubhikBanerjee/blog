@@ -2,7 +2,7 @@
 title: "Path-wise Velocity Distillation Improves Flow-Matching Policy Distillation"
 slug: "path-wise-velocity-distillation-improves-flow-matching-policy-distillation"
 description: "A study introduces Path-wise Velocity Distillation (PVD) for flow-matching vision-language-action policies, showing that distilling the teacher's velocity field along the student's solver trajectory..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [PVD, flowmatching, policydistillation, robotics, VLA, imitationlearning]
 categories: ["AI", "Machine Learning", "Robotics", "Vision-Language Models", "Imitation Learning"]
 author: "Shoubhik Banerjee"

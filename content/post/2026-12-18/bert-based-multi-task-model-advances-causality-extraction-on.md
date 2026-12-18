@@ -2,7 +2,7 @@
 title: "BERT-based multi-task model advances causality extraction on PDTB-3.0 corpus"
 slug: "bert-based-multi-task-model-advances-causality-extraction-on-pdtb-3-0-corpus"
 description: "Researchers have proposed and evaluated two BERT-based transfer learning models for causality extraction using the PDTB-3.0 corpus, finding that a multi-task approach outperforms a two-step pipeline..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [NLP, BERT, causalityextraction, transferlearning, PDTB]
 categories: ["AI", "Natural Language Processing", "Machine Learning", "Information Extraction"]
 author: "Shoubhik Banerjee"

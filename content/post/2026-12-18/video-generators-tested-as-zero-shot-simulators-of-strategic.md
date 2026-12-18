@@ -2,7 +2,7 @@
 title: "Video Generators Tested as Zero-Shot Simulators of Strategic Behavior in Sports"
 slug: "video-generators-tested-as-zero-shot-simulators-of-strategic-behavior-in-sports"
 description: "Researchers are exploring whether pretrained video generation models can simulate strategic behavior in multi-agent environments without task-specific training. The study focuses on team..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [VideoGeneration, StrategicSimulation, AIResearch, MultiAgentSystems]
 categories: ["AI", "Artificial Intelligence", "Computer Vision", "Game AI", "Machine Learning"]
 author: "Shoubhik Banerjee"

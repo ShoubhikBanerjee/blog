@@ -2,7 +2,7 @@
 title: "TerriFi Partitioning Framework Enhances Location Encoders"
 slug: "terrifi-partitioning-framework-enhances-location-encoders"
 description: "A new location encoding framework called TerriFi partitions the Earth into semantically coherent territories that can be fitted and updated independently. Location encoders map geographic coordinates..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [MachineLearning, Geospatial, LocationEncoder, AI]
 categories: ["AI", "Machine Learning", "Geospatial AI", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

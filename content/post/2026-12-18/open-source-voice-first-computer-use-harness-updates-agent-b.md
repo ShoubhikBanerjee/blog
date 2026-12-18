@@ -2,7 +2,7 @@
 title: "Open-Source Voice-First Computer-Use Harness Updates Agent Benchmark Results"
 slug: "open-source-voice-first-computer-use-harness-updates-agent-benchmark-results"
 description: "An open-source, local-first computer-use harness and agent development environment has detailed performance benchmarks and harness updates across multiple coding agents and realtime models."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [OpenSource, AIAgents, CodingAgents, VoiceAI, Benchmarks]
 categories: ["AI", "AI Agents", "Developer Tools", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/341013090?v=4"

@@ -2,7 +2,7 @@
 title: "PixelPrism Decouples High-Resolution Pixel Diffusion Generation into Coarse and Fine Branches"
 slug: "pixelprism-decouples-high-resolution-pixel-diffusion-generation-into-coarse-and-fine-branches"
 description: "PixelPrism is a unified denoising framework that addresses the inefficiency of high-resolution pixel diffusion generation by decoupling the process into two branches. While pixel diffusion models..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [PixelDiffusion, HighResolution, TextToImage, PixelPrism, ComputerVision]
 categories: ["AI", "Computer Vision", "Generative AI", "Image Processing", "Deep Learning"]
 author: "Shoubhik Banerjee"

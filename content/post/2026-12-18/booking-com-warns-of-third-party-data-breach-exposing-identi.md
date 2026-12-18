@@ -2,7 +2,7 @@
 title: "Booking.com Warns of Third-Party Data Breach Exposing Identification Data"
 slug: "booking-com-warns-of-third-party-data-breach-exposing-identification-data"
 description: "Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data. The..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [DataBreach, Bookingcom, Cybersecurity, IdentityVerification, SecurityUpdate]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Travel Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/04/13/Booking.jpg"

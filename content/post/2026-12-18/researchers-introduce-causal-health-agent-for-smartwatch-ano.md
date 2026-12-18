@@ -2,7 +2,7 @@
 title: "Researchers Introduce Causal Health Agent for Smartwatch Anomaly Explanations"
 slug: "researchers-introduce-causal-health-agent-for-smartwatch-anomaly-explanations"
 description: "Researchers have introduced Causal Health Agent, a framework designed to translate anomalous smartwatch data patterns into interpretable, evidence-grounded health narratives. Submitted by Farnaz..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [CausalHealthAgent, Smartwatches, HealthMonitoring, ArtificialIntelligence]
 categories: ["AI", "Artificial Intelligence", "Health Technology", "Machine Learning"]
 author: "Shoubhik Banerjee"

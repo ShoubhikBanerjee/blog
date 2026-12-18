@@ -2,7 +2,7 @@
 title: "NebulaGuard and ageval: New Developments in GUI Agent Safety and Evaluation"
 slug: "nebulaguard-and-ageval-new-developments-in-gui-agent-safety-and-evaluation"
 description: "Mobile GUI agents capable of authorizing payments and publishing content introduce significant action risks and content-safety concerns. Two recent developments address these challenges: NebulaGuard,..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AIAgents, ModelSafety, EvaluationFramework, MobileComputing]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Software Engineering"]
 author: "Shoubhik Banerjee"

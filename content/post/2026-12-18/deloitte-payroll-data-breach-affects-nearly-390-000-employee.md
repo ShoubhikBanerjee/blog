@@ -2,7 +2,7 @@
 title: "Deloitte payroll data breach affects nearly 390,000 employees"
 slug: "deloitte-payroll-data-breach-affects-nearly-390-000-employees"
 description: "Deloitte, one of the world's largest accounting firms, disclosed a breach where attackers stole payroll data of nearly 390,000 employees."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [DataBreach, Cybersecurity, Deloitte, PayrollData, Privacy]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Corporate Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/18/Deloitte.jpg"

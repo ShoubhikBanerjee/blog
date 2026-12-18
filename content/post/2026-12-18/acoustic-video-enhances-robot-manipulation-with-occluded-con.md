@@ -2,7 +2,7 @@
 title: "Acoustic Video Enhances Robot Manipulation with Occluded Contacts"
 slug: "acoustic-video-enhances-robot-manipulation-with-occluded-contacts"
 description: "A new approach using Acoustic Video improves robot manipulation by perceiving occluded contact dynamics."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Robotics, AcousticVideo, Manipulation, AI, ComputerVision]
 categories: ["AI", "Robotics", "Computer Vision", "Artificial Intelligence", "Machine Learning"]
 author: "Shoubhik Banerjee"

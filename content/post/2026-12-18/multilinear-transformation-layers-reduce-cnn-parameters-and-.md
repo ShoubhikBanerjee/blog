@@ -2,7 +2,7 @@
 title: "Multilinear Transformation Layers Reduce CNN Parameters and Compute"
 slug: "multilinear-transformation-layers-reduce-cnn-parameters-and-compute"
 description: "Multilinear Transformation Layers (MTLs) have been presented as a simple and effective alternative to convolutional layers in deep neural networks. This approach addresses the issue that deeper..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [ComputerVision, DeepLearning, CNN, ModelCompression, Efficiency]
 categories: ["AI", "Machine Learning", "Computer Vision", "Deep Learning", "AI Efficiency"]
 author: "Shoubhik Banerjee"

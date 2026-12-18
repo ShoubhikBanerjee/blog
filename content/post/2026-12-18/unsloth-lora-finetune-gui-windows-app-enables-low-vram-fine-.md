@@ -2,7 +2,7 @@
 title: "Unsloth-LoRA-FineTune-GUI: Windows App Enables Low‑VRAM Fine‑Tuning"
 slug: "unsloth-lora-finetune-gui-windows-app-enables-lowvram-finetuning"
 description: "Unsloth-LoRA‑FineTune‑GUI, a user‑friendly Windows desktop application, has been released to streamline the fine‑tuning process of modern Large Language Models (LLMs)."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [WindowsAI, FineTuning, LLM, LoRA, Unsloth]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Software Tools", "Data Science"]
 image: "https://avatars.githubusercontent.com/u/343512159?v=4"

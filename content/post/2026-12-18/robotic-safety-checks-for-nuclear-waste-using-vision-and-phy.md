@@ -2,7 +2,7 @@
 title: "Robotic safety checks for nuclear waste using vision and physical probes"
 slug: "robotic-safety-checks-for-nuclear-waste-using-vision-and-physical-probes"
 description: "Researchers developed a robotic system designed to safely manage containers in nuclear gloveboxes by verifying vision-language model (VLM) outputs with physical testing. The system addresses the..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [robotics, nuclear, safety, AI, sensors]
 categories: ["AI", "Robotics", "Safety", "Machine Learning", "Nuclear"]
 author: "Shoubhik Banerjee"

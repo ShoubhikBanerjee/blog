@@ -2,7 +2,7 @@
 title: "CircuPlan improves multi-storey building floor plan generation"
 slug: "circuplan-improves-multi-storey-building-floor-plan-generation"
 description: "CircuPlan is a new language-driven method for generating floor plans of multi-storey public buildings, focusing on room access and vertical circulation. It ensures that rooms are accessible and..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [CircuPlan, AI, Architecture, FloorPlanGeneration, MultiStoreyBuildings]
 categories: ["AI", "Artificial Intelligence", "Computer Science", "Architecture"]
 author: "Shoubhik Banerjee"

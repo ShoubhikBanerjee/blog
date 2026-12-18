@@ -2,7 +2,7 @@
 title: "Databricks Announces General Availability of Search Optimization for Unity Catalog"
 slug: "databricks-announces-general-availability-of-search-optimization-for-unity-catalog"
 description: "Databricks has announced the general availability of Search Optimization, a feature that speeds up searches for specific words and substrings in text columns of Unity Catalog managed tables."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Databricks, DataEngineering, SQL, UnityCatalog, Performance]
 categories: ["AI", "Data Management", "Big Data", "Database Engineering", "Cloud Computing"]
 image: "https://www.databricks.com/sites/default/files/2026-12/blog-og-search-optimization_0.png"

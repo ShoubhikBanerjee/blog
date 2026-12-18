@@ -2,7 +2,7 @@
 title: "AI Reassembles Shredded Documents from Overhead Scans"
 slug: "ai-reassembles-shredded-documents-from-overhead-scans"
 description: "An AI system successfully reconstructed shredded documents from a simple overhead scan."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AI, DocumentRecovery, ComputerVision]
 categories: ["AI", "Artificial Intelligence", "Computer Vision", "Security"]
 author: "Shoubhik Banerjee"

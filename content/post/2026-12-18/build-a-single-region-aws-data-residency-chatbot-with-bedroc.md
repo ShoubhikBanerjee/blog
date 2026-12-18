@@ -2,7 +2,7 @@
 title: "Build a single-region AWS data residency chatbot with Bedrock"
 slug: "build-a-single-region-aws-data-residency-chatbot-with-bedrock"
 description: "AWS published a walkthrough for building a natural language assistant that answers questions from a database while ensuring that prompt processing, model inference, and query execution remain within..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AWS, AmazonBedrock, DataResidency, AIAgents, StrandsSDK]
 categories: ["AI", "AI Agents", "Cloud Architecture", "Data Compliance", "Amazon Web Services"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/17/aws-security-blog-hero-1600x800-1-1260x630.jpg"

@@ -2,7 +2,7 @@
 title: "Memory‑saving lifecycle management for Claude Code sessions"
 slug: "memorysaving-lifecycle-management-for-claude-code-sessions"
 description: "A developer‑driven coding agent (Claude Code) running dozens of long‑lived JavaScript‑runtime sessions now uses a lifecycle layer that can freeze, compress, and hibernate idle sessions, dramatically..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AIagents, MemoryManagement, CodingAgents]
 categories: ["AI", "Artificial Intelligence", "AI Agents", "Systems Engineering"]
 author: "Shoubhik Banerjee"

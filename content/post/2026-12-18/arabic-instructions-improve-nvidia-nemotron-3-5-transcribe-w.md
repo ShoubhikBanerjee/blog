@@ -2,7 +2,7 @@
 title: "Arabic Instructions Improve NVIDIA Nemotron 3.5 Transcribe WER"
 slug: "arabic-instructions-improve-nvidia-nemotron-3-5-transcribe-wer"
 description: "NVIDIA Nemotron 3.5 Transcribe, an instruction-following speech model, demonstrated significantly lower word error rates (WER) when prompted with Arabic instructions compared to English instructions..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [NVIDIA, SpeechRecognition, ArabicNLP, MachineLearning]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Speech Recognition"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/69d3b8f1ff3dcb003329920a/b7s-be0ljn8ThuMAeMc-f.jpeg"

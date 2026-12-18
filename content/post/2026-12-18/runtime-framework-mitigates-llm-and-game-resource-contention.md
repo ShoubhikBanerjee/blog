@@ -2,7 +2,7 @@
 title: "Runtime Framework Mitigates LLM and Game Resource Contention on Smartphones"
 slug: "runtime-framework-mitigates-llm-and-game-resource-contention-on-smartphones"
 description: "A new runtime framework has been introduced that dynamically adjusts LLM GPU and KV cache usage to reduce contention with other GPU-using applications on smartphones.\n\n## 🔍 Overview\n- LLM..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AI, MobileML, LLM, Runtime, GPU]
 categories: ["AI", "Machine Learning", "AI on Mobile", "Runtime Systems", "Computer Architecture"]
 author: "Shoubhik Banerjee"

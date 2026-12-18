@@ -2,7 +2,7 @@
 title: "GitHub Copilot Updates Introduce GPT-6.3 Astra and Copilot Fusion Capabilities"
 slug: "github-copilot-updates-introduce-gpt-6-3-astra-and-copilot-fusion-capabilities"
 description: "Following the GitHub Copilot Day stream on December 15, 2026, several new features, model integrations, and efficiency improvements have been announced for the GitHub Copilot platform."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [GitHub, Copilot, AI, Programming, SoftwareDevelopment]
 categories: ["AI", "Artificial Intelligence", "Software Engineering", "Developer Tools"]
 image: "https://blog.github.com/media/blog/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/header.png"

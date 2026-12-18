@@ -2,7 +2,7 @@
 title: "Redis Discloses Security Incident Involving Stolen Backups and Credential Exposure"
 slug: "redis-discloses-security-incident-involving-stolen-backups-and-credential-exposure"
 description: "Redis has disclosed a security incident in which attackers gained unauthorized access to its development and software release infrastructure, resulting in the exposure of credentials and the theft of..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Redis, SecurityBreach, SupplyChainSecurity, DataLeak, StepSecurity]
 categories: ["AI", "Cybersecurity", "Software Supply Chain", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/16/redis.jpg"

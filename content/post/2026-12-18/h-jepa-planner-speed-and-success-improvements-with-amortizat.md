@@ -2,7 +2,7 @@
 title: "H-JEPA Planner Speed and Success Improvements with Amortization"
 slug: "h-jepa-planner-speed-and-success-improvements-with-amortization"
 description: "Two-level H-JEPA, a hierarchical amortization model, learns a separate latent space per level but relies on slow iterative gradient search for planning (25 s/task on an H200 GPU for Push-T s42, with..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [HJEPA, ReinforcementLearning, Robotics, MachineLearning]
 categories: ["AI", "Reinforcement Learning", "Robotics", "AI Planning", "Machine Learning"]
 author: "Shoubhik Banerjee"

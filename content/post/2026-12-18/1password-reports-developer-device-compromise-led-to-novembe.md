@@ -2,7 +2,7 @@
 title: "1Password reports developer device compromise led to November data breach"
 slug: "1password-reports-developer-device-compromise-led-to-november-data-breach"
 description: "Attackers who stole customer data in a November breach first infected a 1Password developer's personal computer with malware through a fake job interview process."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [1Password, DataBreach, CyberSecurity, IncidentResponse, Phishing]
 categories: ["AI", "Cybersecurity", "Data Security", "Incident Response", "Identity and Access Management"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/18/1Password.jpg"

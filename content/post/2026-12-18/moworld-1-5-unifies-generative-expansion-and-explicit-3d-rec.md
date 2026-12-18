@@ -2,7 +2,7 @@
 title: "MoWorld-1.5 Unifies Generative Expansion and Explicit 3D Reconstruction"
 slug: "moworld-1-5-unifies-generative-expansion-and-explicit-3d-reconstruction"
 description: "MoWorld-1.5 has been introduced as a reconstruction-native world model designed to build interactive, simulation-ready 3D environments from limited observations. Rather than generating transient..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [MoWorld, WorldModels, 3DReconstruction, GaussianSplatting, ComputerVision]
 categories: ["AI", "Computer Vision", "3D Reconstruction", "Machine Learning", "Artificial Intelligence"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "New Study Examines Impact of Representation Regularization on BERTScore-Based Text Evaluation"
 slug: "new-study-examines-impact-of-representation-regularization-on-bertscore-based-text-evaluation"
 description: "A new study has investigated how representation regularization can improve the human alignment of embedding-based text evaluation metrics, particularly focusing on variants of BERTScore."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [NLP, BERT, TextEvaluation, Regularization, HumanAlignment]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Artificial Intelligence", "Computational Linguistics"]
 author: "Shoubhik Banerjee"

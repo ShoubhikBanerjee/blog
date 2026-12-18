@@ -2,7 +2,7 @@
 title: "Study Finds LiDAR Beam Elevation Errors in Six Public Datasets"
 slug: "study-finds-lidar-beam-elevation-errors-in-six-public-datasets"
 description: "A new preprint submitted on 17 December 2026 reports that published LiDAR point clouds from six public datasets exhibit systematic beam elevation errors. The research, titled 'The Bend Is in the..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LiDAR, Odometry, SensorCalibration, ComputerVision, arXiv]
 categories: ["AI", "Computer Vision", "Sensors", "Robotics", "Data Integrity"]
 author: "Shoubhik Banerjee"

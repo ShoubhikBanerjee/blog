@@ -2,7 +2,7 @@
 title: "Resolution-Calibrated Recall Test Measures LLM Financial Forecasting Bias"
 slug: "resolution-calibrated-recall-test-measures-llm-financial-forecasting-bias"
 description: "Researchers proposed the Resolution-Calibrated Recall Test (RCRT) to address look-ahead bias in large language models (LLMs) used for financial forecasting. While LLMs may contain outcomes from..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LLM, FinancialForecasting, EvaluationMetrics, LookAheadBias]
 categories: ["AI", "Machine Learning", "Evaluations", "Finance", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

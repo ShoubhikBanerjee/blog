@@ -2,7 +2,7 @@
 title: "Red Giant Keying Suite 2026.2 Update Adds Matte Refine Panel and Performance Enhancements"
 slug: "red-giant-keying-suite-2026-2-update-adds-matte-refine-panel-and-performance-enhancements"
 description: "The Red Giant Keying Suite for Windows desktop compositing hosts has been updated to version 2026.2. The release introduces new matte refinement features, fixes color pipeline and spill suppression..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [RedGiant, KeyingSuite, VisualEffects, VFX, OFX]
 categories: ["AI", "Visual Effects", "Software Updates", "Video Production"]
 image: "https://avatars.githubusercontent.com/u/369389134?v=4"

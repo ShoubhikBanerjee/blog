@@ -2,7 +2,7 @@
 title: "Three New Research Papers on LLM Steering and Layer Pruning"
 slug: "three-new-research-papers-on-llm-steering-and-layer-pruning"
 description: "Three new research papers have been submitted, exploring difficulty-aware inference-time steering, the impact of layer pruning on model behavior, and a new metric for semantic content difficulty."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LargeLanguageModels, InferenceTimeSteering, LayerPruning, SemanticContent, LLMResearch]
 categories: ["AI", "Natural Language Processing", "Model Optimization", "Evaluation Metrics", "Machine Learning"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "ODFuse Framework Introduces Observation-Dependency-Guided Step Fusion for Efficient Tool-Use Agents"
 slug: "odfuse-framework-introduces-observation-dependency-guided-step-fusion-for-efficient-tool-use-agents"
 description: "A multi-step tool-use LLM agent must end a step before any operation with an observation dependency, as it cannot determine how it uses an intermediate result until it observes that result."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LLM, AIAgents, ToolUse, CodeAct]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Natural Language Processing"]
 author: "Shoubhik Banerjee"

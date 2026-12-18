@@ -2,7 +2,7 @@
 title: "Two AI studies: coding agent rule evaluation and COHERE robot self-improvement system"
 slug: "two-ai-studies-coding-agent-rule-evaluation-and-cohere-robot-self-improvement-system"
 description: "Researchers reported results from two preregistered studies evaluating post-incident rules for coding agents, and separately presented COHERE, a system enabling robot-use agents to self-improve..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AIagents, CodingAgents, Robotics, SelfImprovement, Evaluation, COHERE]
 categories: ["AI", "Machine Learning", "AI Agents", "Robotics", "Software Engineering"]
 author: "Shoubhik Banerjee"

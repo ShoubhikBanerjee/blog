@@ -2,7 +2,7 @@
 title: "Controlled Evaluation Report Details Enterprise AI Agent Methodology and SKV-01 Results"
 slug: "controlled-evaluation-report-details-enterprise-ai-agent-methodology-and-skv-01-results"
 description: "A new report submitted on 16 December 2026 describes a 13-stage, protocol-driven methodology applying systems-engineering, verification-and-validation, and experimental controls to AI-built systems..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AIagents, ArtificialIntelligence, Evaluation, EnterpriseAI]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Enterprise Tech"]
 author: "Shoubhik Banerjee"

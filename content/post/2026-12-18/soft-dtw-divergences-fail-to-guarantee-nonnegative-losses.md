@@ -2,7 +2,7 @@
 title: "Soft‑DTW Divergences Fail to Guarantee Nonnegative Losses"
 slug: "softdtw-divergences-fail-to-guarantee-nonnegative-losses"
 description: "Soft‑DTW divergences were introduced to tolerate temporal misalignment while ensuring that exact matches receive the lowest loss."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [SoftDTW, AlignmentLoss, MachineLearning, DeepLearning, TimeSeries]
 categories: ["AI", "Machine Learning", "Deep Learning", "Time Series", "Neural Networks"]
 author: "Shoubhik Banerjee"

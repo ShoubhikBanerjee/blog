@@ -2,7 +2,7 @@
 title: "Molmo 3 Introduces Advanced Attention-Based Grounding and Segmentation Architecture"
 slug: "molmo-3-introduces-advanced-attention-based-grounding-and-segmentation-architecture"
 description: "Molmo 3 introduces a new architectural approach to grounding, utilizing attention-based pointing and segmentation heads to create points and masks within a standard Vision Language Model (VLM)..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [Molmo3, ComputerVision, VLM, MachineLearning]
 categories: ["AI", "Machine Learning", "Computer Vision", "Artificial Intelligence"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/u2YP8FnS0RgYVvNUfoFPG.png"

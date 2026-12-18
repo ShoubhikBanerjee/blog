@@ -2,7 +2,7 @@
 title: "AnchorNav and LoopNav Advance Long‑Horizon and Lifelong Navigation"
 slug: "anchornav-and-loopnav-advance-longhorizon-and-lifelong-navigation"
 description: "Long‑horizon navigation in photorealistic 3D games and lifelong object navigation in persistent environments have each seen a new development."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AINavigation, VisionLanguage, LifelongLearning]
 categories: ["AI", "Artificial Intelligence", "Embodied AI", "Computer Vision", "Robotics"]
 author: "Shoubhik Banerjee"

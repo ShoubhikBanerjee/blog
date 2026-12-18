@@ -2,7 +2,7 @@
 title: "AI‑Driven Materials Discovery Faces Benchmark and Data Gaps"
 slug: "aidriven-materials-discovery-faces-benchmark-and-data-gaps"
 description: "Artificial intelligence can now design crystals, plan syntheses, and run robotic experiments, but a new review shows that progress in AI‑driven materials discovery is still measured by accuracy and..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [MaterialsAI, AIBenchmarks, DataScience]
 categories: ["AI", "Materials Science", "Artificial Intelligence", "Data Management"]
 author: "Shoubhik Banerjee"

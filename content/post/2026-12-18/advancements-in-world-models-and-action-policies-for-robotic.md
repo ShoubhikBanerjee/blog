@@ -2,7 +2,7 @@
 title: "Advancements in World Models and Action Policies for Robotics and Vision"
 slug: "advancements-in-world-models-and-action-policies-for-robotics-and-vision"
 description: "Recent developments in artificial intelligence feature multiple new frameworks and methodologies addressing challenges in latent world models, robotic manipulation, and video-based activity..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [WorldModels, Robotics, ComputerVision, ReinforcementLearning]
 categories: ["AI", "Machine Learning", "Robotics", "Computer Vision"]
 author: "Shoubhik Banerjee"

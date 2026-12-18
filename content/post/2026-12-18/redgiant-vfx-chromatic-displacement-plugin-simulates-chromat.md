@@ -2,7 +2,7 @@
 title: "Redgiant Vfx Chromatic Displacement Plugin Simulates Chromatic Aberration and Lens Dispersion"
 slug: "redgiant-vfx-chromatic-displacement-plugin-simulates-chromatic-aberration-and-lens-dispersion"
 description: "Redgiant Vfx Chromatic Displacement is a plugin designed to bend pixels along displacement maps to simulate chromatic aberration and lens dispersion."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [VFX, RedGiant, ChromaticDisplacement, VideoEditing]
 categories: ["AI", "Visual Effects", "Video Editing", "Software Tools"]
 image: "https://avatars.githubusercontent.com/u/366173371?v=4"

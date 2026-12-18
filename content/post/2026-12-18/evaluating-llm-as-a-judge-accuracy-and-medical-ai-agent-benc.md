@@ -2,7 +2,7 @@
 title: "Evaluating LLM-as-a-Judge Accuracy and Medical AI Agent Benchmarks"
 slug: "evaluating-llm-as-a-judge-accuracy-and-medical-ai-agent-benchmarks"
 description: "Recent updates in computer science computation and language research address the evaluation of language-model coders and LLM judges. An audit of medical AI agent benchmarks explores whether agreement..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LLM, MachineLearning, Benchmarks, ArtificialIntelligence]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Computer Science"]
 author: "Shoubhik Banerjee"

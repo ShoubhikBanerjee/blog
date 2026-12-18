@@ -2,7 +2,7 @@
 title: "Research reveals low-rank factorization harms LLM agent performance"
 slug: "research-reveals-low-rank-factorization-harms-llm-agent-performance"
 description: "Recent research introduces LACE to evaluate how low-rank factorization affects the capabilities of Large Language Model (LLM) agents. Experiments indicate that while low-rank factorization reduces..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LLM, AIagents, Quantization, Deeplearning, Efficiency]
 categories: ["AI", "Machine Learning", "AI Agents", "Model Compression"]
 author: "Shoubhik Banerjee"

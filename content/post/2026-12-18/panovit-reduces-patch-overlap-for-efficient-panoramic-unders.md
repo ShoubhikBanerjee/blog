@@ -2,7 +2,7 @@
 title: "PanoViT reduces patch overlap for efficient panoramic understanding"
 slug: "panovit-reduces-patch-overlap-for-efficient-panoramic-understanding"
 description: "PanoViT is a new approach that applies spherical geometry to Vision Transformers to address spatial distortion and horizontal boundary discontinuity in panoramic images. The method is designed to..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [PanoViT, VisionTransformer, ComputerVision, PanoramicImaging, AI]
 categories: ["AI", "Computer Vision", "Machine Learning", "AI Research", "Computer Graphics"]
 author: "Shoubhik Banerjee"

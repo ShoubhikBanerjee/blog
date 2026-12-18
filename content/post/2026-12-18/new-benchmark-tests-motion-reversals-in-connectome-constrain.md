@@ -2,7 +2,7 @@
 title: "New Benchmark Tests Motion Reversals in Connectome-Constrained FlyVis Networks"
 slug: "new-benchmark-tests-motion-reversals-in-connectome-constrained-flyvis-networks"
 description: "A new development in AI research focuses on the behavior of motion detectors in connectome-constrained neural networks, specifically examining how contrast waveforms and internal signals affect..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [ComputerVision, NeuralNetworks, Benchmark, MotionDetection]
 categories: ["AI", "Computer Vision", "Machine Learning", "Neuroscience", "Evaluation"]
 author: "Shoubhik Banerjee"

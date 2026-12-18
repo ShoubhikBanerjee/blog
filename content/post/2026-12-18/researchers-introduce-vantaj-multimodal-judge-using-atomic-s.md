@@ -2,7 +2,7 @@
 title: "Researchers Introduce VANTAJ Multimodal Judge Using Atomic Supervision"
 slug: "researchers-introduce-vantaj-multimodal-judge-using-atomic-supervision"
 description: "A new research paper introduces VANTAJ (Versatile Atomic Nuance Training for Answer Judging), a 0.8B multimodal judge designed to evaluate free-form answers by detecting changes in meaning while..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [MultimodalAI, ComputerVision, MachineLearning, ModelEvaluation]
 categories: ["AI", "Artificial Intelligence", "Computer Vision", "Machine Learning"]
 author: "Shoubhik Banerjee"

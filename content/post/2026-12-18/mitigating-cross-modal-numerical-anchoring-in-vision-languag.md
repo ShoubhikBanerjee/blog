@@ -2,7 +2,7 @@
 title: "Mitigating Cross-Modal Numerical Anchoring in Vision‑Language Models"
 slug: "mitigating-cross-modal-numerical-anchoring-in-visionlanguage-models"
 description: "When a vision‑language model (VLM) is shown an irrelevant image containing a digit alongside a numeric question, the model’s numeric answer shifts toward that digit."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [AI, VLM, ComputerVision, MachineLearning]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Computer Vision"]
 author: "Shoubhik Banerjee"

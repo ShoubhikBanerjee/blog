@@ -2,7 +2,7 @@
 title: "New Framework LUD-IMMD Tackles Unpaired Image Denoising Challenges"
 slug: "new-framework-lud-immd-tackles-unpaired-image-denoising-challenges"
 description: "A new paper titled 'Unpaired Image Denoising via Iterative Multi-Mask Distillation' was submitted to the arXiv Computer Science archive on 17 Dec 2026. The work addresses the challenge of image..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [ImageDenoising, ComputerVision, CryoEM, SelfSupervisedLearning, LUDIMMD]
 categories: ["AI", "Computer Vision", "Image Processing", "Machine Learning", "Scientific Imaging"]
 author: "Shoubhik Banerjee"

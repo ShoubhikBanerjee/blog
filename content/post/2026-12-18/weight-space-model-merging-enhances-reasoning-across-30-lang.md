@@ -2,7 +2,7 @@
 title: "Weight‑Space Model Merging Enhances Reasoning Across 30 Languages"
 slug: "weightspace-model-merging-enhances-reasoning-across-30-languages"
 description: "A new weight‑space model merging technique transfers reasoning from English into under‑represented languages without joint retraining, succeeding unevenly across languages and architectures."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [MultilingualAI, WeightSpaceMerging, CrossLingual, NLP, LanguageTechnology]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Multilingual Models"]
 author: "Shoubhik Banerjee"

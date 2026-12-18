@@ -2,7 +2,7 @@
 title: "NVIDIA Releases Nemotron 3.5 Decision Model for Single Pass Outcome Scoring"
 slug: "nvidia-releases-nemotron-3-5-decision-model-for-single-pass-outcome-scoring"
 description: "NVIDIA has released NVIDIA Nemotron 3.5 Decision, a new open, post-trainable 8-billion-parameter model designed to score candidate outcomes in a single forward pass. Fine-tuning on labeled examples..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [NVIDIA, Nemotron, MachineLearning, FineTuning, LLMs]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Artificial Intelligence"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nemotron-decision-featured-660x370.jpg"

@@ -2,7 +2,7 @@
 title: "Advances in LLM4AD Paradigms and Closed-Loop Training for Autonomous Driving"
 slug: "advances-in-llm4ad-paradigms-and-closed-loop-training-for-autonomous-driving"
 description: "Ongoing research into Large Language Models for Autonomous Driving (LLM4AD) is establishing a unified paradigm that integrates Vision-Language Models (VLM4AD) and Vision-Language-Action models..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [LLM4AD, AutonomousDriving, VLM, VLA, MachineLearning]
 categories: ["AI", "Autonomous Vehicles", "Machine Learning", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/55233859?v=4"

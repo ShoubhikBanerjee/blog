@@ -2,7 +2,7 @@
 title: "Researchers Define Jacobian Energy to Quantify Generative Model Stretch"
 slug: "researchers-define-jacobian-energy-to-quantify-generative-model-stretch"
 description: "Researchers have introduced Jacobian Energy (JE) as a single quantity to analyze and improve generative modeling. By measuring how much the noise-to-image map stretches, JE connects the typicality of..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [generativeAI, machineLearning, research, neuralNetworks]
 categories: ["AI", "Artificial Intelligence", "Generative Models", "Neural Networks", "Machine Learning"]
 author: "Shoubhik Banerjee"

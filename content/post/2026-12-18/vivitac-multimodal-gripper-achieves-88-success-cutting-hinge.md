@@ -2,7 +2,7 @@
 title: "ViViTac Multimodal Gripper Achieves 88% Success Cutting Hinged Tools"
 slug: "vivitac-multimodal-gripper-achieves-88-success-cutting-hinged-tools"
 description: "Researchers have introduced ViViTac, a linear-drive multimodal gripper designed to operate unfixtured hinged tools like scissors and pliers by driving rotating handles while tracking tool geometry..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [RoboticGrippers, MultimodalSensing, HapticFeedback, Automation, ToolManipulation]
 categories: ["AI", "Robotics", "Computer Vision", "Sensors", "Automation"]
 author: "Shoubhik Banerjee"

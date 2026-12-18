@@ -2,7 +2,7 @@
 title: "Granite Switch 4.1.2 Introduces Improved Decision Adapters and Agentic Routing"
 slug: "granite-switch-4-1-2-introduces-improved-decision-adapters-and-agentic-routing"
 description: "In October, IBM released Granite Switch 4.1.0 and 4.1.1, demonstrating how decision, guardian, and speech capabilities can be combined without retraining the base model. The latest release, Granite..."
-date: 2026-12-18T18:32:31+05:30
+date: 2026-12-18T22:09:11+05:30
 tags: [GraniteSwitch, AIAdapters, IBM, ModelRouting, LLMOptimization]
 categories: ["AI", "Generative AI", "Model Optimization", "AI Agents", "Natural Language Processing"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/NJ8ktkGyLA3eZ5bAJjnkQ.png"
