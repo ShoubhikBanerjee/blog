@@ -2,7 +2,7 @@
 title: "NVIDIA Reduces Coding Agent API Costs with Switchyard Model Handoffs"
 slug: "nvidia-reduces-coding-agent-api-costs-with-switchyard-model-handoffs"
 description: "NVIDIA has updated its approach to optimizing coding agents by fine-tuning Nemotron 3.5 Decision to predict when execution should be handed off to a different model. This technique, integrated into..."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [NVIDIA, AIAgents, CodingAgents, ModelOptimization, CostEfficiency]
 categories: ["AI", "AI Agents", "Large Language Models", "Developer Tools", "Machine Learning"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/6675fe702b487c2e01abd27d/noq1nh9ezP-i4qwnpkt2u.png"

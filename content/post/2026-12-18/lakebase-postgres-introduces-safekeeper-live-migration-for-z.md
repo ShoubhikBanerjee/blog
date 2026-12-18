@@ -2,7 +2,7 @@
 title: "Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy"
 slug: "lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy"
 description: "Lakebase Postgres has introduced a live migration system for its safekeepers, allowing the system to replace missing storage nodes while the database continues to serve writes. This feature ensures..."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [Lakebase, ServerlessPostgres, DatabaseStorage, PaxosProtocol, WAL, HighAvailability]
 categories: ["AI", "Databases", "Cloud Computing", "Storage Architecture"]
 image: "https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png"

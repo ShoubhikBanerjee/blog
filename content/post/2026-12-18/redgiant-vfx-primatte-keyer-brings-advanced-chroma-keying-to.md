@@ -2,7 +2,7 @@
 title: "Redgiant Vfx Primatte Keyer Brings Advanced Chroma Keying to Windows Compositing"
 slug: "redgiant-vfx-primatte-keyer-brings-advanced-chroma-keying-to-windows-compositing"
 description: "Redgiant Vfx Primatte Keyer is a chroma keying plugin designed for Windows compositing workflows. The tool supports multi-layer key extraction, spill suppression, and edge refinement to help users..."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [VFX, ChromaKeying, Compositing, PrimatteKeyer]
 categories: ["AI", "Visual Effects", "Compositing", "Software Tools"]
 image: "https://avatars.githubusercontent.com/u/366185572?v=4"

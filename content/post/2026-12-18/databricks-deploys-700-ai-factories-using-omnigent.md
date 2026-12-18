@@ -2,7 +2,7 @@
 title: "Databricks Deploys 700 AI Factories Using Omnigent"
 slug: "databricks-deploys-700-ai-factories-using-omnigent"
 description: "Databricks has built over 700 AI factories that merged 46000 pull requests in the last month to tune service performance, migrate legacy codebases, smooth customer UX friction and run code reviews."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [AIFactories, Omnigent, Automation, SoftwareEngineering]
 categories: ["AI", "Artificial Intelligence", "Software Engineering", "Data Engineering", "Automation"]
 image: "https://www.databricks.com/sites/default/files/blog_images/how-databricks-runs-700-software-factories-on-blog-img-og.png"

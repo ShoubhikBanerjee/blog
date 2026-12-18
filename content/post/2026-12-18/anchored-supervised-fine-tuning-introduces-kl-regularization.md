@@ -2,7 +2,7 @@
 title: "Anchored Supervised Fine-Tuning Introduces KL Regularization for Stable Model Training"
 slug: "anchored-supervised-fine-tuning-introduces-kl-regularization-for-stable-model-training"
 description: "Anchored Supervised Fine-Tuning (ASFT) has been introduced as a principled, efficient post-training method for large language models, addressing limitations in existing fine-tuning techniques."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [LLM, MachineLearning, FineTuning, ArtificialIntelligence]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/75229525?v=4"

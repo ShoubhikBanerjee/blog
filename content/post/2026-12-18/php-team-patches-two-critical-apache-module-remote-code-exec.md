@@ -2,7 +2,7 @@
 title: "PHP team patches two critical Apache module remote code execution flaws"
 slug: "php-team-patches-two-critical-apache-module-remote-code-execution-flaws"
 description: "The PHP development team has released security updates for multiple vulnerabilities, including two critical flaws that allow unauthenticated attackers to remotely execute code on Apache web servers...."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [PHP, Apache, Security, Vulnerabilities, CVE]
 categories: ["AI", "Web Security", "Programming Languages", "Server Administration"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/19/php-logo-cyber.jpg"

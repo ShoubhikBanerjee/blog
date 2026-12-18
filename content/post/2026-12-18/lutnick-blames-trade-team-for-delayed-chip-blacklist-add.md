@@ -2,7 +2,7 @@
 title: "Lutnick Blames Trade Team for Delayed Chip Blacklist Add"
 slug: "lutnick-blames-trade-team-for-delayed-chip-blacklist-add"
 description: "Commerce Secretary Howard Lutnick testified before lawmakers regarding the delay in adding Megaspeed, a company linked to Nvidia CEO Jensen Huang’s partner Alice Huang, to the government’s export..."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [ChipSmuggling, Nvidia, ExportControls, DepartmentOfCommerce, AliceHuang, Megaspeed]
 categories: ["AI", "Export Controls", "National Security", "Semiconductors", "Government Policy"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309648226.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200"

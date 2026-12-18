@@ -2,7 +2,7 @@
 title: "AWS Quick Adds Multi‑Sheet Analysis Generation via Chat"
 slug: "aws-quick-adds-multisheet-analysis-generation-via-chat"
 description: "In May 2026, AWS Quick added the ability to generate a multi‑sheet analysis from a natural‑language prompt.\n\n## 🔍 Overview\n- AWS Quick lets users build and refine dashboards through..."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [AWSQuick, BusinessIntelligence, ChatGPT, DataAnalytics]
 categories: ["AI", "Business Intelligence", "Data Analytics", "Cloud Computing"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ML-22443-featured-image-1121x630.png"

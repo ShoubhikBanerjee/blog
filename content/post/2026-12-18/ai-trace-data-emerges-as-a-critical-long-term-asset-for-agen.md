@@ -2,7 +2,7 @@
 title: "AI Trace Data Emerges as a Critical Long-Term Asset for Agentic Applications"
 slug: "ai-trace-data-emerges-as-a-critical-long-term-asset-for-agentic-applications"
 description: "As AI agents increasingly act on behalf of users, development teams are recognizing that trace data—the detailed record of model calls, data retrievals, and tool use—is a critical long-term asset...."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [AIObservability, AIAgents, LLMOps, DataGovernance]
 categories: ["AI", "Machine Learning", "AI Agents", "Data Infrastructure"]
 image: "https://www.databricks.com/sites/default/files/2026-12/og-image.png"

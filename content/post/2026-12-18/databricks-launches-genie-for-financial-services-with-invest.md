@@ -2,7 +2,7 @@
 title: "Databricks Launches Genie for Financial Services with Investment Research Engine"
 slug: "databricks-launches-genie-for-financial-services-with-investment-research-engine"
 description: "Databricks has launched Genie for Financial Services, introducing the Investment Research Intelligence Context Engine to provide asset managers, Heads of Research, CIOs, and portfolio managers with..."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [Databricks, Genie, FinTech, InvestmentResearch, AIagents]
 categories: ["AI", "AI Agents", "Data Management", "Financial Technology"]
 image: "https://www.databricks.com/sites/default/files/2026-12/2026-12-Blog-AI-for-investment-research-built-on-your-own-data-OG-1200x628.png"

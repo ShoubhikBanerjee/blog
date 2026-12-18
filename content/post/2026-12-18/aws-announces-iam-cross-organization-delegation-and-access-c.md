@@ -2,7 +2,7 @@
 title: "AWS Announces IAM Cross‑Organization Delegation and Access (CODA)"
 slug: "aws-announces-iam-crossorganization-delegation-and-access-coda"
 description: "Today AWS announced IAM Cross Organization Delegation and Access (CODA), a new capability in AWS Identity and Access Management (IAM)."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [AWS, IAM, Security, Cloud]
 categories: ["AI", "Cloud Computing", "Security", "Identity and Access Management"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/05/04/lock1-pixabay-1260x630.jpg"

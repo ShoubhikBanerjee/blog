@@ -2,7 +2,7 @@
 title: "Datasette Paper introduces collaborative markdown document editing for Datasette"
 slug: "datasette-paper-introduces-collaborative-markdown-document-editing-for-datasette"
 description: "On December 17, 2026, the Datasette Advent series highlighted the release of Datasette Paper, a new plugin that enables collaborative markdown document editing directly within Datasette."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [Datasette, Markdown, Collaboration, SQLite]
 categories: ["AI", "Data Tools", "Software Development", "Web Applications"]
 image: "https://img.youtube.com/vi/tebWPfpDiNA/maxresdefault.jpg"

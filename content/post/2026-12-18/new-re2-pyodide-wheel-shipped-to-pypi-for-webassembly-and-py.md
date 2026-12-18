@@ -2,7 +2,7 @@
 title: "New re2-pyodide Wheel Shipped to PyPI for WebAssembly and Pyodide Support"
 slug: "new-re2-pyodide-wheel-shipped-to-pypi-for-webassembly-and-pyodide-support"
 description: "A new wheel has been shipped to PyPI under the name `re2-pyodide` to provide an Emscripten, Pyodide, and WebAssembly build for Google's re2 library."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [Python, WebAssembly, Pyodide, Regex]
 categories: ["AI", "Software Development", "Python Programming", "WebAssembly"]
 author: "Shoubhik Banerjee"

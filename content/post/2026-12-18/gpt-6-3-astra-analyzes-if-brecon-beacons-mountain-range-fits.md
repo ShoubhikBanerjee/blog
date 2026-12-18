@@ -2,7 +2,7 @@
 title: "GPT-6.3 Astra Analyzes If Brecon Beacons Mountain Range Fits in Grand Canyon"
 slug: "gpt-6-3-astra-analyzes-if-brecon-beacons-mountain-range-fits-in-grand-canyon"
 description: "A user has utilized GPT-6.3 Astra to determine whether the Brecon Beacons mountain range in Wales can fit inside the South Rim of the Grand Canyon in Arizona."
-date: 2026-12-18T06:20:06+05:30
+date: 2026-12-18T12:07:47+05:30
 tags: [GPT6, Astra, 3DModeling, AI, Geography]
 categories: ["AI", "Artificial Intelligence", "3D Modeling", "Geospatial Analysis"]
 image: "https://static.simonwillison.net/static/cors-allow/2026/fits-in-grand-canyon.webp"
