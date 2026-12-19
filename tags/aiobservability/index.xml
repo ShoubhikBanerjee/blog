@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AIObservability on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/aiobservability/</link><description>Recent content in AIObservability on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/aiobservability/index.xml" rel="self" type="application/rss+xml"/><item><title>AI Trace Data Emerges as a Critical Long-Term Asset for Agentic Applications</title><link>https://shoubhikbanerjee.github.io/blog/p/ai-trace-data-emerges-as-a-critical-long-term-asset-for-agentic-applications/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/ai-trace-data-emerges-as-a-critical-long-term-asset-for-agentic-applications/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-12/og-image.png" alt="Featured image of post AI Trace Data Emerges as a Critical Long-Term Asset for Agentic Applications" /&gt;&lt;h1 id="ai-trace-data-emerges-as-a-critical-long-term-asset-for-agentic-applications"&gt;AI Trace Data Emerges as a Critical Long-Term Asset for Agentic Applications
+&lt;/h1&gt;&lt;p&gt;As AI agents increasingly act on behalf of users, development teams are recognizing that trace data—the detailed record of model calls, data retrievals, and tool use—is a critical long-term asset. While traditional observability tools are built for short-term operations and retain data for only about two weeks, the need to build evaluation sets over weeks and months means that long-term trace retention and governance are becoming essential for the AI lifecycle.&lt;/p&gt;
+&lt;h2 id="-how-trace-data-works"&gt;🧩 How Trace Data Works
+&lt;/h2&gt;&lt;p&gt;Each request handled by an AI agent produces a trace that records the actual path to the outcome rather than just the final transaction. Traces are structured as follows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Spans:&lt;/strong&gt; A typical agentic request generates dozens of individual records called spans, each capturing inputs, outputs, timing, resource consumption, execution status, and quality assessments.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Detailed Contents:&lt;/strong&gt; Each span is typed (such as a model call, retrieval, or tool call) and often holds the full prompt, retrieved documents, the complete model answer, token counts, and execution costs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Session Tracking:&lt;/strong&gt; Session and user IDs tie related traces together, allowing multi-turn conversations to read as a single story.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Post-Hoc Judgments:&lt;/strong&gt; Quality scores, whether from a customer&amp;rsquo;s thumbs-down or an automated judge running on production traffic, can be attached to traces after the fact. A trace flagged as incorrect, paired with the correct answer, becomes a test case that the next version of the agent must pass before shipping.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-the-three-iteration-loops"&gt;⚙️ The Three Iteration Loops
+&lt;/h2&gt;&lt;p&gt;AI application refinement relies on trace data across three distinct loops operating on different time horizons:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Loop&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Timescale&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Execution loop&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Milliseconds&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Checks and retries the agent&amp;rsquo;s steps within a single request.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Operational loop&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Seconds to days&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Uses trace metadata (latency, tokens, cost, errors) to tune routing, caching, and capacity.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Learning loop&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Weeks to months&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Turns flagged traces into evaluations and into better prompts, context, and models.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it Matters
+&lt;/h2&gt;&lt;p&gt;While traditional transaction systems only record final outcomes (such as a ticket closed or a refund issued), traces show exactly how the agent worked, showing which policies it retrieved, which records it checked, and where it handed off to a person. Over thousands of runs, this reveals where processes still need human intervention and where policy and practice have drifted.&lt;/p&gt;
+&lt;p&gt;However, storing this data introduces significant scale and retention challenges:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data Volume:&lt;/strong&gt; A support agent handling a million conversations a month generates about 1 TB of trace data (assuming roughly 10 requests per conversation, 10 spans per request, and 10 KB per span). This is about 1,000 times more data than the tickets themselves. A year of full-content traces at this scale reaches roughly 12 TB.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Retention Limits:&lt;/strong&gt; Popular tools keep traces for only about two weeks (such as 15 days in Datadog APM and 14 in LangSmith), which suits the operational loop but causes the critical record needed for the learning loop to expire.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Governance:&lt;/strong&gt; Because traces contain customer prompts, retrieved documents, and model answers, much of this trace volume is personal or confidential, requiring them to be governed securely like any other critical data asset.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIObservability #AIAgents #LLMOps #DataGovernance&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/most-underestimated-dataset-your-data-estate" target="_blank" rel="noopener"
+&gt;The Most Underestimated Dataset In Your Data Estate&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Aperture releases post-quantum agentic security observability platform</title><link>https://shoubhikbanerjee.github.io/blog/p/aperture-releases-post-quantum-agentic-security-observability-platform/</link><pubDate>Wed, 16 Dec 2026 22:11:09 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/aperture-releases-post-quantum-agentic-security-observability-platform/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/8452945?v=4" alt="Featured image of post Aperture releases post-quantum agentic security observability platform" /&gt;&lt;h1 id="aperture-releases-post-quantum-agentic-security-observability-platform"&gt;Aperture releases post-quantum agentic security observability platform
+&lt;/h1&gt;&lt;p&gt;Aperture has introduced a new agentic security observability platform consisting of a lightweight cross-platform sensor and a central server designed to answer security questions regarding AI agents on corporate fleets. The system is currently at version v0.11.x, described as feature-complete with detection, enforcement, governance, coverage, interop, and dashboard surfaces shipped.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The platform is built around two main components: a lightweight sensor and a central server.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sensor:&lt;/strong&gt; A static binary of approximately 10 MB supporting macOS, Linux, and Windows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Server:&lt;/strong&gt; A central component handling sealed ingest, persistence, and governance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;**Post-Quantum Cryptography
+Aperture utilizes a post-quantum-only, end-to-end encryption strategy:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ML-KEM-1024 sealing.&lt;/li&gt;
+&lt;li&gt;ML-DSA-65/87 signatures.&lt;/li&gt;
+&lt;li&gt;AES-256-GCM.&lt;/li&gt;
+&lt;li&gt;No RSA, ECDH, or X25519 are present in controlled code paths; a CI audit fails the build if classical asymmetric primitives are detected.&lt;/li&gt;
+&lt;li&gt;Releases carry an ML-DSA-87 root signature for offline verification.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;**Policy and Data Handling&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Policy Engine:&lt;/strong&gt; First records decisions and publishes projection reports. Enforcement (allow, hold, block, redact) is opt-in, class-by-class, and fail-closed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Privacy:&lt;/strong&gt; Raw secrets never leave the device due to on-device redaction. Prompt text is not stored in the database. Transcripts are opt-in and sealed in ciphertext-only format. Findings are leads for human review, not automated conclusions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Auditability:&lt;/strong&gt; Holds, approvals, access reviews, revocations, and retrievals are audit-logged. Deterministic IDs ensure re-pushes merge rather than double-count, and findings recur on a single row to prevent flooding.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;The system is composed of several distinct modules, each implemented in specific languages:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Language&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Key Features&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;sensor/&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Go&lt;/td&gt;
+&lt;td style="text-align: left"&gt;21 source surfaces (including Claude Code, Codex, Cursor, Gemini CLI, Copilot, VS Code, and others). Features include MCP/credential discovery, prompt-secret detection, on-device redaction, lossless sealed push, and self-healing collectors.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;server/&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;TypeScript&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Sealed ingest with dedup, Postgres persistence, identity graph, findings engine, observe-mode policy, governance, tamper-evident audit chain, RBAC, OIDC, and OTLP ingest.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;web/&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;React&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Token-gated SPA at &lt;code&gt;/app&lt;/code&gt; with overview, session browsers, findings, and governance dashboards.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;client/&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;TypeScript&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Zero-dependency SDK with OpenAPI 3.1 support and read-only MCP tools.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;contract/&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Shared&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Event fixtures and cross-language PQC vectors tested by both pipelines.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The &lt;code&gt;sensor/&lt;/code&gt; component supports 21 source surfaces, including Claude Code, Codex, Cursor IDE + CLI, OpenCode, Gemini CLI, Copilot CLI, VS Code/Copilot Chat, Roo/Cline family, Goose, Aider, Warp, Zed, Continue, Amp, LM Studio, Qwen Code, Kiro, OpenHands, and Claude Desktop/Cowork. It also captures browser/OS-assistant usage metadata and performs vault migration, preferring Bitwarden MCP.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Releases are cut automatically every 5 commits to main, including signed checksums and six prebuilt sensor binaries.&lt;/li&gt;
+&lt;li&gt;Deployment requires Docker with Compose v2.&lt;/li&gt;
+&lt;li&gt;The system can be initialized by generating an ML-KEM-1024 ingest keypair into &lt;code&gt;.env&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;For real deployments, &lt;code&gt;APERTURE_DEMO=0&lt;/code&gt; must be set with unique secrets, and &lt;code&gt;APERTURE_TLS_TERMINATED=1&lt;/code&gt; should be configured behind a trusted TLS proxy. The server refuses demo credentials and plaintext non-loopback startup outside of demo mode.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AgenticSecurity #PostQuantumCryptography #AIobservability #DevSecOps #Cybersecurity&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/therandomsecurityguy/aperture" target="_blank" rel="noopener"
+&gt;therandomsecurityguy/aperture&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>OpenInference Traces AI Agents Using OpenTelemetry Standard</title><link>https://shoubhikbanerjee.github.io/blog/p/openinference-traces-ai-agents-using-opentelemetry-standard/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/openinference-traces-ai-agents-using-opentelemetry-standard/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/59858760?v=4" alt="Featured image of post OpenInference Traces AI Agents Using OpenTelemetry Standard" /&gt;&lt;h1 id="openinference-traces-ai-agents-using-opentelemetry-standard"&gt;OpenInference Traces AI Agents Using OpenTelemetry Standard
+&lt;/h1&gt;&lt;p&gt;OpenInference is a specification that builds on OpenTelemetry to trace AI agents, including their LLM calls, tool use, retrieval, and reasoning steps. It defines how AI applications are recorded as OpenTelemetry traces, ensuring that instrumentation follows a consistent standard regardless of the framework or language used.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The specification defines which span kinds mark LLM calls, agents, tools, retrievers, and embeddings.&lt;/li&gt;
+&lt;li&gt;It specifies which attributes hold inputs, outputs, token counts, and metadata.&lt;/li&gt;
+&lt;li&gt;Instrumentation follows the specification so that traces read the same whichever framework or language produced them.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;OpenInference builds on OpenTelemetry to capture the execution flow of AI agents.&lt;/li&gt;
+&lt;li&gt;Instrumentation libraries automatically trace popular model providers and agent frameworks.&lt;/li&gt;
+&lt;li&gt;The system records specific steps such as LLM calls, tool use, retrieval, and reasoning.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Natively Supported Tools&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;Arize Phoenix&lt;/li&gt;
+&lt;li&gt;Arize AX&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Backend Compatibility&lt;/strong&gt;: Works with any OpenTelemetry-compatible backend.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Instrumentation libraries are available for the following languages:
+&lt;ul&gt;
+&lt;li&gt;Python&lt;/li&gt;
+&lt;li&gt;JavaScript&lt;/li&gt;
+&lt;li&gt;Java&lt;/li&gt;
+&lt;li&gt;Go&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#OpenInference #OpenTelemetry #AIObservability #LLM #AgentFrameworks&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Arize-ai/openinference" target="_blank" rel="noopener"
+&gt;Arize-ai/openinference&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

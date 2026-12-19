@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ScopeWeaver on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/scopeweaver/</link><description>Recent content in ScopeWeaver on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 29 Nov 2026 22:08:58 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/scopeweaver/index.xml" rel="self" type="application/rss+xml"/><item><title>ScopeWeaver Adds LLM Penetration Testing with Asset Sync and Scope Controls</title><link>https://shoubhikbanerjee.github.io/blog/p/scopeweaver-adds-llm-penetration-testing-with-asset-sync-and-scope-controls/</link><pubDate>Sun, 29 Nov 2026 22:08:58 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/scopeweaver-adds-llm-penetration-testing-with-asset-sync-and-scope-controls/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/76669236?v=4" alt="Featured image of post ScopeWeaver Adds LLM Penetration Testing with Asset Sync and Scope Controls" /&gt;&lt;h1 id="scopeweaver-adds-llm-penetration-testing-with-asset-sync-and-scope-controls"&gt;ScopeWeaver Adds LLM Penetration Testing with Asset Sync and Scope Controls
+&lt;/h1&gt;&lt;p&gt;ScopeWeaver, an LLM multi-agent autonomous penetration-testing system built with a Go backend and Next.js frontend, supports multi-language interfaces and integrates with external asset tracking tools. The system manages test scope through prompt-level guidance, asset recording, and coverage filters rather than acting as a network boundary.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The platform allows users to select from English, Korean, Simplified Chinese, Traditional Chinese, Japanese, or Spanish within the interface. Standalone penetration-testing conversations can save confirmed findings directly to the Findings page under the unassigned-task group without initiating a formal task. These conversations maintain their own finding history across multiple turns. Users can also sync asset data directly from ScopeSentry by entering the address and API key on the Asset sync page, avoiding the need to collect the same data twice.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;The application determines language through a specific hierarchy: requests prefer the &lt;code&gt;lang&lt;/code&gt; parameter, then supported &lt;code&gt;Accept-Language&lt;/code&gt; preferences, then the &lt;code&gt;scopeweaver_locale&lt;/code&gt; cookie, and finally the server default. The server&amp;rsquo;s durable default is set by the &lt;code&gt;language&lt;/code&gt; field in system settings, with the &lt;code&gt;SCOPEWEAVER_LANGUAGE&lt;/code&gt; environment variable serving as a fallback. Operating-system &lt;code&gt;LANG&lt;/code&gt; variables do not select the application language.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Language Resolution:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Bare &lt;code&gt;zh&lt;/code&gt;, &lt;code&gt;zh-CN&lt;/code&gt;, and &lt;code&gt;zh-SG&lt;/code&gt; resolve to Simplified Chinese.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;zh-TW&lt;/code&gt;, &lt;code&gt;zh-HK&lt;/code&gt;, and &lt;code&gt;zh-MO&lt;/code&gt; select Traditional Chinese.&lt;/li&gt;
+&lt;li&gt;Explicit Hans tags keep the Simplified script even with a Traditional region, and explicit Hant tags keep the Traditional script even with a Simplified region.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Task Persistence:&lt;/strong&gt; New HTTP-created tasks retain their language across queues and restarts. Older tasks without a saved language use the server default.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Content Handling:&lt;/strong&gt; Built-in agent guidance and output instructions use the run language, while user-edited templates and stored evidence remain intact. Report, CSV, and ZIP labels use the language of the export request.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fallbacks:&lt;/strong&gt; Missing or invalid prompts for Auto, Penetration testing, Report writer, and Finding retest roles fall back to their role defaults. Render failures appear in backend logs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;Scope management is defined by the declared test scope, which acts as prompt-level guidance and an asset-recording coverage filter. It does not serve as a network boundary. To block out-of-scope tool calls such as WebFetch or Bash, users must configure Interception rules. By default, no rules are configured beyond built-in destructive-command rules. A real network boundary requires external egress control, such as a firewall or enforced proxy.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Rule Type&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Behavior&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Precedence&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Block Rules&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Match labels anywhere (e.g., &lt;code&gt;.gov&lt;/code&gt; matches &lt;code&gt;x.gov&lt;/code&gt; and &lt;code&gt;x.gov.uk&lt;/code&gt;)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Takes precedence over allows&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Allow Rules&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Match only the domain or its subdomains (e.g., &lt;code&gt;juice-shop.internal&lt;/code&gt; allows &lt;code&gt;a.juice-shop.internal&lt;/code&gt;)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Subordinate to blocks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Asset allow/block rules gate recording operations such as &lt;code&gt;insert_assets&lt;/code&gt;, &lt;code&gt;add_intent&lt;/code&gt;, and agent scope writes, but they do not gate network calls. Agent &lt;code&gt;add_task_scope&lt;/code&gt; actions and worker automatic scope additions must pass the current asset gate; rule-read errors reject the write or skip the addition. Manual UI scope edits and pre-existing scope rows remain unchanged. Users can edit task rules in Task → Overview and global block rules in System → Intercept → Assets. Task rules apply only inside a task, while standalone chat uses global block rules only.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;Existing rules may reject asset inserts that previously passed, ensuring strict adherence to defined scopes. By separating logical scope enforcement from physical network boundaries, ScopeWeaver allows for precise control over autonomous agent actions while integrating with existing infrastructure for security enforcement.&lt;/p&gt;
+&lt;p&gt;#ScopeWeaver #PenetrationTesting #LLM #Cybersecurity #AssetManagement&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/cskwork/scopeweaver" target="_blank" rel="noopener"
+&gt;cskwork/scopeweaver&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

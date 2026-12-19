@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Wazuh on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/wazuh/</link><description>Recent content in Wazuh on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 11 Dec 2026 22:18:39 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/wazuh/index.xml" rel="self" type="application/rss+xml"/><item><title>Wazuh's Open-Source Threat Hunting Covers eBPF, AWS Keys, and Windows Persistence</title><link>https://shoubhikbanerjee.github.io/blog/p/wazuh-s-open-source-threat-hunting-covers-ebpf-aws-keys-and-windows-persistence/</link><pubDate>Fri, 11 Dec 2026 22:18:39 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/wazuh-s-open-source-threat-hunting-covers-ebpf-aws-keys-and-windows-persistence/</guid><description>&lt;img src="https://www.bleepstatic.com/content/posts/2026/12/09/threat-hunting-with-wazuh.jpg" alt="Featured image of post Wazuh's Open-Source Threat Hunting Covers eBPF, AWS Keys, and Windows Persistence" /&gt;&lt;h1 id="wazuhs-open-source-threat-hunting-covers-ebpf-aws-keys-and-windows-persistence"&gt;Wazuh&amp;rsquo;s Open-Source Threat Hunting Covers eBPF, AWS Keys, and Windows Persistence
+&lt;/h1&gt;&lt;p&gt;Threat hunting is the proactive search for threats that are already inside an environment. Wazuh, a free and open-source security platform that unifies XDR and SIEM capabilities across endpoints and cloud workloads, has use cases and modules aimed squarely at that hunt. Because attackers rely on built-in tools such as PowerShell, cURL, and package managers, there is often no malicious file to scan, which pushes defenders toward log analysis and behavioral detection.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Wazuh positions itself as a unified platform for threat detection across both on-premises and cloud environments. Its threat hunting approach combines several detection layers so analysts can search all their telemetry in one place rather than stitching together separate tools.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Wazuh bundles several modules that work together for a threat hunter:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Log data analysis&lt;/strong&gt; – Collects and analyzes logs from endpoints, cloud services, network devices, and applications, so hunters can search all their telemetry in one place.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Threat Hunting module&lt;/strong&gt; – Lets analysts search, filter, and visualize security events on the Wazuh dashboard, including precise searches with the Dashboards Query Language (DQL).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MITRE ATT&amp;amp;CK mapping&lt;/strong&gt; – Maps alerts to MITRE ATT&amp;amp;CK tactics and techniques, which helps hunters follow an attack across its stages.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;File integrity monitoring (FIM)&lt;/strong&gt; – Records changes to critical files, permissions, and registry keys, which can reveal persistence or tampering.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Threat intelligence integration&lt;/strong&gt; – Checks files, IP addresses, and domains against threat intelligence sources and custom IoC lists to confirm suspicious findings.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;System inventory&lt;/strong&gt; – Keeps a current record of installed packages, running processes, open ports, and users on each endpoint, which helps hunters spot what does not belong.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Capability&lt;/th&gt;
+&lt;th&gt;What it does&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Log data analysis&lt;/td&gt;
+&lt;td&gt;Collects and analyzes logs from endpoints, cloud services, network devices, and applications&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Threat Hunting module&lt;/td&gt;
+&lt;td&gt;Search, filter, and visualize events on the dashboard using DQL&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MITRE ATT&amp;amp;CK mapping&lt;/td&gt;
+&lt;td&gt;Maps alerts to tactics and techniques to track an attack across stages&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;File integrity monitoring&lt;/td&gt;
+&lt;td&gt;Records changes to critical files, permissions, and registry keys&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Threat intelligence integration&lt;/td&gt;
+&lt;td&gt;Checks files, IPs, and domains against threat-intel sources and custom IoC lists&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;System inventory&lt;/td&gt;
+&lt;td&gt;Tracks installed packages, running processes, open ports, and users per endpoint&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-use-cases"&gt;⚙️ Use cases
+&lt;/h2&gt;&lt;p&gt;The evidence quotes walk through three concrete detection scenarios:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;AWS access-key compromise.&lt;/strong&gt; A leaked AWS access key lets an attacker call AWS APIs as a legitimate user, often from an unfamiliar IP address. Wazuh collects AWS CloudTrail and Amazon GuardDuty logs and correlates them into a compromise chain, flagging key validation from unrecognized IPs, repeated access-denied errors, and attempts to create new access keys.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;eBPF-based attacks on Linux.&lt;/strong&gt; eBPF lets programs run inside the Linux kernel. Some attackers now abuse eBPF to run code inside the kernel, where it can hide activity or capture credentials. Wazuh collects eBPF program activity and alerts on programs that are not on an approved list. One alert example shows an unapproved program attached to the PAM authentication library, a sign of possible credential interception.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Windows persistence techniques.&lt;/strong&gt; Common persistence methods include creating scheduled tasks, adding local user accounts, installing services, and adding registry run keys. Wazuh detects these actions using Windows event logs, Sysmon events, and file integrity monitoring, and maps each alert to its MITRE ATT&amp;amp;CK technique.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;When an attacker leans on built-in OS tools or kernel-level eBPF, there is no single malicious file on disk to hash or scan. Wazuh&amp;rsquo;s approach of correlating logs, inventory data, integrity checks, and threat-intel lookups gives defenders a way to catch those footprints. Mapping every alert to MITRE ATT&amp;amp;CK tactics and techniques also lets a hunter follow a multi-stage intrusion from initial access through persistence and credential theft in one view.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/security/w/wazuh/threat-hunting/Wazuh-eBPF-alert.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/security/w/wazuh/threat-hunting/Wazuh-Windows-persistence.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Wazuh #ThreatHunting #SecurityOperations #LinuxSecurity #CloudSecurity #MITREATTACK&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/threat-hunting-with-wazuh-finding-threats-that-evade-detection/" target="_blank" rel="noopener"
+&gt;Threat hunting with Wazuh: Finding threats that evade detection&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Updates on Production-Grade Microservice Boilerplates and Wazuh Security Platform</title><link>https://shoubhikbanerjee.github.io/blog/p/updates-on-production-grade-microservice-boilerplates-and-wazuh-security-platform/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/updates-on-production-grade-microservice-boilerplates-and-wazuh-security-platform/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/46237406?v=4" alt="Featured image of post Updates on Production-Grade Microservice Boilerplates and Wazuh Security Platform" /&gt;&lt;h1 id="updates-on-production-grade-microservice-boilerplates-and-wazuh-security-platform"&gt;Updates on Production-Grade Microservice Boilerplates and Wazuh Security Platform
+&lt;/h1&gt;&lt;p&gt;Recent developments highlight updates regarding a production-grade microservice boilerplate and the features of the Wazuh open-source security platform.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;A production-grade microservice boilerplate has been introduced, featuring tools such as GORM, Goose, Swag, Zerolog, Validator.v10, GitOps, Kubernetes, Kustomize, ArgoCD, and Istio. Additionally, Wazuh continues to serve as a free and open-source platform used for threat prevention, detection, and response across on-premises, virtualized, containerized, and cloud-based environments.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The microservice boilerplate builds a production-ready containerized RESTful API server application using Go standard library &lt;code&gt;net/http&lt;/code&gt; and the Chi router.&lt;/li&gt;
+&lt;li&gt;Development environments use &lt;code&gt;golang:1.27-alpine&lt;/code&gt; (~1180 MB) and &lt;code&gt;postgres:19-alpine&lt;/code&gt; (~440 MB), while production uses &lt;code&gt;distroless/static-debian13:nonroot&lt;/code&gt; (~46 MB).&lt;/li&gt;
+&lt;li&gt;For high-traffic systems with large PostgreSQL tables, arranging fixed-width columns by decreasing alignment requirements can reduce tuple alignment padding and potentially minimize storage size, a technique called &amp;ldquo;Column Tetris&amp;rdquo;.&lt;/li&gt;
+&lt;li&gt;Wazuh&amp;rsquo;s architecture consists of an endpoint security agent and a management server.&lt;/li&gt;
+&lt;li&gt;Wazuh agents scan monitored systems for malware, rootkits, suspicious anomalies, hidden files, cloaked processes, and unregistered network listeners.&lt;/li&gt;
+&lt;li&gt;The Wazuh server uses a signature-based approach to intrusion detection with a regular expression engine.&lt;/li&gt;
+&lt;li&gt;Wazuh provides native integration with the Docker engine to monitor images, volumes, network settings, and running containers.&lt;/li&gt;
+&lt;li&gt;Cloud infrastructure monitoring includes integration modules for Amazon AWS, Azure, and Google Cloud.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;These tools help organizations build robust containerized RESTful APIs with automated GitOps deployment via ArgoCD, while maintaining comprehensive security, threat detection, and regulatory compliance with standards such as PCI DSS, GPG13, and GDPR using Wazuh.&lt;/p&gt;
+&lt;p&gt;#Microservices #Go #Kubernetes #Security #Wazuh&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/learning-cloud-native-go/myapp" target="_blank" rel="noopener"
+&gt;learning-cloud-native-go/myapp&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/dokku/dokku" target="_blank" rel="noopener"
+&gt;dokku/dokku&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/wazuh/wazuh" target="_blank" rel="noopener"
+&gt;wazuh/wazuh&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

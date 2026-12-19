@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>WorkloadIdentity on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/workloadidentity/</link><description>Recent content in WorkloadIdentity on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 22:07:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/workloadidentity/index.xml" rel="self" type="application/rss+xml"/><item><title>AWS Introduces IAM Agent and Workload Identity for AI Agents</title><link>https://shoubhikbanerjee.github.io/blog/p/aws-introduces-iam-agent-and-workload-identity-for-ai-agents/</link><pubDate>Sat, 05 Dec 2026 22:07:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/aws-introduces-iam-agent-and-workload-identity-for-ai-agents/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/01/ahmedalmaslamani-ai-generated-8857204_1920-1260x630.jpg" alt="Featured image of post AWS Introduces IAM Agent and Workload Identity for AI Agents" /&gt;&lt;h1 id="aws-introduces-iam-agent-and-workload-identity-for-ai-agents"&gt;AWS Introduces IAM Agent and Workload Identity for AI Agents
+&lt;/h1&gt;&lt;p&gt;This week, AWS introduced a capability to provide each workload, including each AI agent, a unique identity in AWS Identity and Access Management (IAM) with IAM agent and workload identity. This feature allows organizations to manage these identities centrally and enables AWS Security Token Service (AWS STS) to check facts about each workload before issuing short-lived credentials.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;The preview supports workloads and agents on Amazon Elastic Kubernetes Service (Amazon EKS), Amazon Bedrock AgentCore Runtime, and Amazon Bedrock AgentCore Gateway. The process begins when a workload or agent starts and sends attestation facts to AWS STS. AWS STS verifies these facts against the workload identity template in the provider. The template builds the workload identifier using a pattern such as &lt;code&gt;spiffe://corp.example.com/{PathPrefix}/{PathPattern}&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;For AWS services:&lt;/strong&gt; IAM adds the identity to the workload’s IAM role session.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;For non-AWS services:&lt;/strong&gt; The workload presents short-lived credentials as a JSON Web Token (JWT) or an X.509 certificate.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The preview supports the Secure Production Identity Framework for Everyone (SPIFFE), meaning AWS issues JWTs and X.509 certificates as corresponding SPIFFE Verifiable Identity Documents (SVIDs).&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;One provider gives your organization a single naming root, such as &lt;code&gt;spiffe://corp.example.com&lt;/code&gt;. You decide which accounts can create identities under each part of the namespace, for example &lt;code&gt;spiffe://corp.example.com/payments/&lt;/code&gt;, through templates. IAM places the workload identifier in the IAM role session, in the URI subject alternative name (SAN) of the X.509 certificate, and in the &lt;code&gt;sub&lt;/code&gt; claim of the JWT. AWS CloudTrail records the workload’s unique identifier alongside the role in the &lt;code&gt;onBehalfOf.subject&lt;/code&gt; field. AWS STS publishes the provider’s OpenID Connect (OIDC) discovery document, public JWT signing keys, and SPIFFE trust bundle, allowing a service outside AWS to verify a workload’s credentials without AWS credentials of its own.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Service&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Identifier Template Example&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Amazon EKS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;spiffe://corp.example.com/{AccountId}/{aws:RequestedRegion}/eks/{ClusterName}/ns/{Namespace}/sa/{ServiceAccount}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Amazon Bedrock AgentCore Runtime&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;spiffe://corp.example.com/{AccountId}/{aws:RequestedRegion}/agentcore-runtime/{AgentRuntimeName}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Amazon Bedrock AgentCore Gateway&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;spiffe://corp.example.com/{AccountId}/{aws:RequestedRegion}/agentcore-gateway/{GatewayName}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;For instance, a payments AI agent on Amazon EKS in account 111122223333 receives the workload identifier &lt;code&gt;spiffe://corp.example.com/111122223333/us-west-2/eks/payments-cluster/ns/payments/sa/payments-agent&lt;/code&gt;. When a workload starts, Amazon EKS supplies facts that the pod can’t change, and AWS STS evaluates them against the template’s attestation policy.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;Resource-based policies, resource control policies (RCPs), and other IAM policy types can restrict access by workload identifier. The agent and workload identity provider is the top-level resource for your workload identities, including a trust domain such as &lt;code&gt;corp.example.com&lt;/code&gt; that begins every identity name. Path prefixes help organize identities by assigning accounts or teams to their own part of the identity namespace.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The preview supports workloads and agents on Amazon EKS, Amazon Bedrock AgentCore Runtime, and Amazon Bedrock AgentCore Gateway.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/01/5-workload-identity-components.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/01/1-workload-to-aws-service-Figure-2.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/01/4-agent-to-saas-federation-Figure-3.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AWS #IAM #AIagents #WorkloadIdentity #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/" target="_blank" rel="noopener"
+&gt;AWS IAM now gives each AI agent and workload its own identity (preview) | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

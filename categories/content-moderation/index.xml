@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Content Moderation on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/content-moderation/</link><description>Recent content in Content Moderation on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 22:09:02 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/content-moderation/index.xml" rel="self" type="application/rss+xml"/><item><title>LLM-Driven Telegram Bot Merges Group Chat and Governance into One Pipeline</title><link>https://shoubhikbanerjee.github.io/blog/p/llm-driven-telegram-bot-merges-group-chat-and-governance-into-one-pipeline/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/llm-driven-telegram-bot-merges-group-chat-and-governance-into-one-pipeline/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/60058434?v=4" alt="Featured image of post LLM-Driven Telegram Bot Merges Group Chat and Governance into One Pipeline" /&gt;&lt;h1 id="llm-driven-telegram-bot-merges-group-chat-and-governance-into-one-pipeline"&gt;LLM-Driven Telegram Bot Merges Group Chat and Governance into One Pipeline
+&lt;/h1&gt;&lt;p&gt;A large-model-driven Telegram group chat bot now combines &amp;ldquo;chat companionship&amp;rdquo; and &amp;ldquo;group governance&amp;rdquo; into a single message pipeline, allowing it to participate naturally in group conversations, call skills to look up information, and simultaneously handle content moderation, entry verification, flood protection, and democratic vote-banning.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The bot runs entirely through Telegram, with all runtime configuration completed visually inside a Telegram Mini App. It integrates a Doubao TTS voice synthesis engine and supports three voice modes. Sticker behavior is learned per group and matched semantically before sending. Secrets are encrypted in a database; the &lt;code&gt;.env&lt;/code&gt; file retains only boot-level items.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;The message pipeline is split into discrete stages, each handled independently:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Update deduplication + persistent inbox&lt;/strong&gt; – webhook crashes do not lose updates.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Global ban interception&lt;/strong&gt; – outer middleware; a hit deletes the message and bans the sender.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verification gate&lt;/strong&gt; – if an incomplete verification record exists, the message is deleted immediately.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Member list maintenance&lt;/strong&gt; – feeds the daily automatic patrol.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Content moderation&lt;/strong&gt; – three-level detection (keyword / regex / LLM) with confidence scoring.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Admin intent routing&lt;/strong&gt; – routes management commands (&lt;code&gt;manage_intent&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Decision model&lt;/strong&gt; – an independent model judges whether the bot should speak: it must respond when @-mentioned or replied to, and stays silent during peer-to-peer chatter to avoid flooding.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reply flow&lt;/strong&gt; – the main model selects and calls skills via a tool-calling loop.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sticker decision module&lt;/strong&gt; – independently decides whether to send a sticker.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Output&lt;/strong&gt; – streaming edit plus category-based auto-delete or inline delete button.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Model routing (LiteLLM)&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The bot connects to OpenAI, Anthropic, Gemini, or any OpenAI-compatible gateway through LiteLLM. Six role slots—each independently selected with a fallback chain for automatic degradation—are:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Role&lt;/th&gt;
+&lt;th&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;main&lt;/td&gt;
+&lt;td&gt;General conversation and skill tool-calling&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;decision&lt;/td&gt;
+&lt;td&gt;Determines whether the bot should respond&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;moderation&lt;/td&gt;
+&lt;td&gt;Content-moderation judgments&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;vision&lt;/td&gt;
+&lt;td&gt;Image / media understanding&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;compress&lt;/td&gt;
+&lt;td&gt;Context compression&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;embed&lt;/td&gt;
+&lt;td&gt;Embedding generation for retrieval&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;Moderation rules&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Three rule types: keyword, regex, and LLM semantic.&lt;/li&gt;
+&lt;li&gt;Each rule is independently configured with a &lt;code&gt;warn&lt;/code&gt;, &lt;code&gt;delete&lt;/code&gt;, or &lt;code&gt;ban&lt;/code&gt; action, graded by confidence.&lt;/li&gt;
+&lt;li&gt;Messages from other bots also enter moderation; after 5 clean messages the sender is auto-whitelisted; violations trigger deletion and a warning count.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Entry and patrol&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;New members are muted first, then must complete Cloudflare Turnstile and/or hCaptcha (dual verification supported) in the Telegram Mini App before permissions are restored.&lt;/li&gt;
+&lt;li&gt;At entry and during daily patrols, nicknames, usernames, and bios are checked against group rules; a hit places the user on a global ban list.&lt;/li&gt;
+&lt;li&gt;A scheduled daily batch review (default 04:30, 500 members per batch) mutes violators and opens a human inquiry.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Flood protection&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A default threshold of 8 joins within 60 seconds triggers an automatic group lock, traces recent joiners for inquiry, and unlocks when the lock period expires.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vote-ban and admin tools&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Replying to a harassment message with &lt;code&gt;/voteban&lt;/code&gt; starts a vote; reaching the threshold bans the user. Admins may terminate the vote early or ban directly. All actions are written to an audit ledger.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;@admin&lt;/code&gt; sends a real @-mention to the administrator, with configurable cooldown and per-group target specification.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Per-group messaging&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Keyword-triggered replies (contains / exact / regex) and scheduled group broadcasts (daily or fixed-interval) both support custom inline buttons and auto-pin.&lt;/li&gt;
+&lt;li&gt;Full &lt;code&gt;ChatPermissions&lt;/code&gt; editing is available, with scheduled permission periods that can span midnight, target specific weekdays, and carry priority levels.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Skills and retrieval&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The main model autonomously calls 14 skills via function calling, including web search, web scraping, music, film/TV info, Bilibili/Weibo, and mihomo &amp;amp; RouterOS official documentation.&lt;/li&gt;
+&lt;li&gt;Per-group context: the most recent 500 messages form a hot window; a 7-day raw archive is indexed with SQLite FTS5/BM25 and vector recall, preserving sender, timestamp, reply chain, Telegram message ID, and media metadata.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;By unifying conversational AI and group-administration duties in one pipeline, the bot reduces the operational overhead of running a large Telegram group. The decision-model gate prevents the common problem of LLM bots flooding a channel, while the layered moderation (keyword → regex → LLM) and confidence-graded actions give administrators fine-grained control without sacrificing automation.&lt;/p&gt;
+&lt;p&gt;#Telegram #AIAgents #LLM #GroupModeration #LiteLLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Hamster-Prime/Smart_Group_Bot" target="_blank" rel="noopener"
+&gt;Hamster-Prime/Smart_Group_Bot&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>LinkedIn AI-generated post detection rises to 42 percent in July</title><link>https://shoubhikbanerjee.github.io/blog/p/linkedin-ai-generated-post-detection-rises-to-42-percent-in-july/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/linkedin-ai-generated-post-detection-rises-to-42-percent-in-july/</guid><description>&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS533_AI_AGENTS_HACKING_D_54a015.png?quality=90&amp;strip=all&amp;crop=0%2C9.9676601489831%2C100%2C80.064679702034&amp;w=1200" alt="Featured image of post LinkedIn AI-generated post detection rises to 42 percent in July" /&gt;&lt;h1 id="linkedin-ai-generated-post-detection-rises-to-42-percent-in-july"&gt;LinkedIn AI-generated post detection rises to 42 percent in July
+&lt;/h1&gt;&lt;p&gt;GPTZero data indicates that the percentage of LinkedIn posts detected as entirely written with AI increased from about 30 percent in March to 42 percent in July, according to Bloomberg reports.&lt;/p&gt;
+&lt;h2 id="-detection-trends"&gt;📈 Detection trends
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;GPTZero reports the percentage of LinkedIn posts detected as fully AI-written jumped from ~30 percent in March to 42 percent in July.&lt;/li&gt;
+&lt;li&gt;GPTZero scans of posts from people using its browser extension found 41 percent of posts were flagged as AI-generated in October.&lt;/li&gt;
+&lt;li&gt;A separate analysis by Pangram showed that between April and June, 41 percent of long-form LinkedIn posts were fully AI-generated, while 30 percent of short-form posts were fully AI-generated.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-platform-response"&gt;🛡️ Platform response
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;LinkedIn announced a policy in May to limit the visibility of AI slop posts, comments, and responses.&lt;/li&gt;
+&lt;li&gt;The platform defines AI slop as “low-effort, AI-generated content that may sound polished on the surface but lacks any real unique perspective or substance.”&lt;/li&gt;
+&lt;li&gt;In July, LinkedIn introduced a “Seems like AI slop” button for reporting AI content.&lt;/li&gt;
+&lt;li&gt;The flood of AI posts did not dip significantly after the announcement of the reporting button in July.&lt;/li&gt;
+&lt;li&gt;LinkedIn stated that its focus is not on how content is created, but whether it adds value.&lt;/li&gt;
+&lt;li&gt;AI-assisted content is welcome when it reflects a real person’s perspective, experience, or expertise.&lt;/li&gt;
+&lt;li&gt;Content that feels generic, repetitive, or lacks a clear point of view is less likely to be widely distributed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-impact-on-distribution"&gt;📊 Impact on distribution
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;LinkedIn told Bloomberg it has cut views of AI slop posts by 40 percent since April.&lt;/li&gt;
+&lt;li&gt;The company also cut views of AI slop comments by 20 percent using a new tool rolled out last month.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#LinkedIn #AIDetection #ContentModeration #GPTZero #AISlop&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.theverge.com/ai-artificial-intelligence/1049640/linkedin-ai-generated-posts-increase" target="_blank" rel="noopener"
+&gt;LinkedIn still has a ton of AI posts&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Meta expands AI labeling requirements and bans unlabeled realistic AI from recommendations</title><link>https://shoubhikbanerjee.github.io/blog/p/meta-expands-ai-labeling-requirements-and-bans-unlabeled-realistic-ai-from-recommendations/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/meta-expands-ai-labeling-requirements-and-bans-unlabeled-realistic-ai-from-recommendations/</guid><description>&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Instagram-AI-content-recommendations.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="Featured image of post Meta expands AI labeling requirements and bans unlabeled realistic AI from recommendations" /&gt;&lt;h1 id="meta-expands-ai-labeling-requirements-and-bans-unlabeled-realistic-ai-from-recommendations"&gt;Meta expands AI labeling requirements and bans unlabeled realistic AI from recommendations
+&lt;/h1&gt;&lt;p&gt;Meta is introducing new rules to help Instagram and Facebook users avoid seeing unlabeled AI fakes in their feed, expanding its requirements to include photorealistic images and making unlabeled realistic AI content ineligible for recommendations.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Instagram-AI-content-recommendations.jpg?quality=90&amp;amp;strip=all&amp;amp;crop=0%2C0%2C100%2C100&amp;amp;w=2400"
+loading="lazy"
+alt="Instagram AI content recommendations"
+&gt;&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Photorealistic images are now included in Meta&amp;rsquo;s expanded AI labeling requirements alongside existing rules for photorealistic video and realistic-sounding audio.&lt;/li&gt;
+&lt;li&gt;Content with only minor AI edits or clear stylization (such as cartoons or animation) does not require an AI label.&lt;/li&gt;
+&lt;li&gt;On Facebook, the &amp;ldquo;AI creator&amp;rdquo; label is being replaced with &amp;ldquo;AI-generated Page.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;Unlabeled Pages featuring an AI-generated person on Facebook may see limits to their reach.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Creators are required to self-label content that could reasonably be mistaken for a real photo, video, or audio recording.&lt;/li&gt;
+&lt;li&gt;If Instagram detects undisclosed AI content that requires a label, creators will be notified that their reach has been restricted.&lt;/li&gt;
+&lt;li&gt;If a creator repeatedly shares unlabeled content, their profile and all of their content can be blocked from recommendations.&lt;/li&gt;
+&lt;li&gt;To address concerns about automatically applied labels, a notice flagging detected AI signals will now be displayed in the Instagram and Edits apps before a post or reel is published.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The update tackles rising numbers of AI influencers, copycat content, and deepfaked misinformation that are increasingly difficult for users to differentiate with their own eyes.&lt;/li&gt;
+&lt;li&gt;Meta relies on industry-standard signals like C2PA and IPTC to detect AI usage, though its identification technology is currently imperfect and can both miss content and erroneously apply labels.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Instagram-AI-content-recommendations.jpg?quality=90&amp;amp;strip=all&amp;amp;crop=0%2C0%2C100%2C100&amp;amp;w=2400"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/IG_-AI-notice-during-creation-bottom-sheet_transparent.png?quality=90&amp;amp;strip=all&amp;amp;crop=0%2C0%2C100%2C100&amp;amp;w=2400"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Meta #Instagram #Facebook #ArtificialIntelligence #ContentModeration&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked" target="_blank" rel="noopener"
+&gt;Instagram bans ‘unlabeled realistic AI content’ from recommendations&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Spotify Removes 50 Million AI-Generated Tracks From User Recommendations</title><link>https://shoubhikbanerjee.github.io/blog/p/spotify-removes-50-million-ai-generated-tracks-from-user-recommendations/</link><pubDate>Tue, 20 Oct 2026 22:03:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/spotify-removes-50-million-ai-generated-tracks-from-user-recommendations/</guid><description>&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23951391/STK088_VRG_Illo_N_Barclay_4_spotify.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="Featured image of post Spotify Removes 50 Million AI-Generated Tracks From User Recommendations" /&gt;&lt;h1 id="spotify-removes-50-million-ai-generated-tracks-from-user-recommendations"&gt;Spotify Removes 50 Million AI-Generated Tracks From User Recommendations
+&lt;/h1&gt;&lt;p&gt;Spotify has announced that it removed more than 50 million songs categorized as AI-generated slop or spam from its recommendation system over the past year.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Spotify has implemented changes to its music recommendation system to prioritize songs from human artists. The company reports a &amp;ldquo;marked decrease in listener concerns&amp;rdquo; regarding the appearance of slop or spam in recommendations since these changes were made. This follows previous efforts last year where the company took down more than 75 million songs identified as spam.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;To determine if a track is AI-generated slop, Spotify utilizes a combination of the following:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Listener engagement and feedback&lt;/li&gt;
+&lt;li&gt;Upload patterns&lt;/li&gt;
+&lt;li&gt;Metadata&lt;/li&gt;
+&lt;li&gt;Third-party AI detection tools&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Additionally, Spotify editors maintain a standard where they do not program content identified as slop or spam.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Spotify has introduced specific policies for AI identities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;AI Persona Badge&lt;/strong&gt;: A label for artists using an AI identity who do not represent a real person.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Recommendation Policy&lt;/strong&gt;: Music from AI personas will not be recommended.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Spotify&amp;rsquo;s approach differs from other streaming platforms handling AI music:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Platform&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Approach to AI Music&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;YouTube Music&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Labels AI songs&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Deezer&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Provides users an option to filter out AI slop&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Bandcamp&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Bans AI music entirely&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Despite these restrictions on slop, Spotify is partnering with Believe (an independent music publisher) and Universal Music Group to launch a tool for creating AI music remixes.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23951391/STK088_VRG_Illo_N_Barclay_4_spotify.jpg?quality=90&amp;amp;strip=all&amp;amp;crop=0%2C0%2C100%2C100&amp;amp;w=2400"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Spotify #AI #MusicStreaming #GenerativeAI&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.theverge.com/entertainment/1014284/spotify-ai-slop-spam-songs-removed" target="_blank" rel="noopener"
+&gt;Spotify pulled 50 million AI slop and spam tracks from its recommendations&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AmazonErgo on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/amazonergo/</link><description>Recent content in AmazonErgo on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/amazonergo/index.xml" rel="self" type="application/rss+xml"/><item><title>Amazon Ergo open-weights model optimized for NVIDIA hardware</title><link>https://shoubhikbanerjee.github.io/blog/p/amazon-ergo-open-weights-model-optimized-for-nvidia-hardware/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/amazon-ergo-open-weights-model-optimized-for-nvidia-hardware/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/09/open-model-unbox-660x370.jpg" alt="Featured image of post Amazon Ergo open-weights model optimized for NVIDIA hardware" /&gt;&lt;h1 id="amazon-ergo-open-weights-model-optimized-for-nvidia-hardware"&gt;Amazon Ergo open-weights model optimized for NVIDIA hardware
+&lt;/h1&gt;&lt;p&gt;Amazon has released Amazon Ergo, a new open-weights model from Amazon Frontier Model Research designed specifically for software engineering and long-running agentic workflows. The release includes detailed optimization work by NVIDIA engineers to improve execution on specific GPU architectures.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Amazon Ergo utilizes a Mixture of Experts (MoE) architecture that allows for high capacity with low active compute.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The model contains 1.1 trillion total parameters, with 55 billion active parameters per token.&lt;/li&gt;
+&lt;li&gt;It features a context window of up to 1 million tokens.&lt;/li&gt;
+&lt;li&gt;The architecture consists of 64 layers.&lt;/li&gt;
+&lt;li&gt;Three out of every four layers use sliding-window attention over the most recent 512 tokens, while every fourth layer attends across the full context.&lt;/li&gt;
+&lt;li&gt;After one dense layer, each of the remaining 63 layers routes every token to 8 of 256 experts, plus one shared expert.&lt;/li&gt;
+&lt;li&gt;Only about 5% of the model’s parameters are active for any given token.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A companion draft model, Ergo DSpark, features about 3 billion parameters. It proposes several tokens at a time for the main model to verify, which can increase per-user speed at low to moderate concurrency.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;NVIDIA engineers collaborated with RadixArk and the SGLang team to reduce GPU execution overhead, improve communication across GPUs during expert execution, and reuse cached context across agent turns. Key optimization techniques include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;MegaMoE&lt;/strong&gt;: Combines token dispatch, expert computation, and output combination in a single fused GPU kernel over NVIDIA NVLink.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hierarchical KV caching&lt;/strong&gt;: Retains reusable context in GPU and host memory.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Prompt-encoding caching&lt;/strong&gt;: Avoids repeatedly tokenizing unchanged conversation history.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;On an agentic coding workload, the model migrates a legacy application to a new framework version by updating code across many tool calls until the test suite passes. This was demonstrated running on 8 NVIDIA B200 GPUs.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Platform&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Throughput per GPU&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Notes&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Vera Rubin NVL72&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Up to 89,500 tokens/sec&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Includes input, cached input, and output tokens&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;GB300 NVL72&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Up to 58,500 tokens/sec&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Uses tuned SGLang configurations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;At high per-user token rates, Vera Rubin NVL72 delivers up to 10x the throughput per GPU and 6x the tokens per dollar compared with GB300 NVL72.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Amazon Ergo is available under the Amazon Ergo Open-Weights License. It supports agentic coding and long-horizon agent tasks. Deployment support is available through various software stacks:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;SGLang&lt;/strong&gt;: Supports Ergo on platforms including NVIDIA Vera Rubin NVL72 and NVIDIA Blackwell. The SGLang Ergo cookbook generates ready-to-run launch commands for supported platforms and deployment sizes, with options for speculative decoding and caching.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;vLLM&lt;/strong&gt;: The vLLM Ergo recipe provides deployment instructions and serving configurations for NVIDIA Blackwell GPUs, facilitating integration into existing vLLM environments.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NVIDIA NIM&lt;/strong&gt;: An experimental NVIDIA SGLang Model-Free NIM container for Amazon Ergo packages the serving software to reduce setup work.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/amazon-ergo-throughput-vera-rubin-gb300.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/amazon-ergo-tokens-per-dollar-vera-rubin-gb300.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/09/open-model-unbox-1024x576.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AmazonErgo #OpenWeights #AgenticAI #NVidia #SoftwareEngineering&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/" target="_blank" rel="noopener"
+&gt;Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

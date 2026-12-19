@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Database Engineering on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/database-engineering/</link><description>Recent content in Database Engineering on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/database-engineering/index.xml" rel="self" type="application/rss+xml"/><item><title>Databricks Announces General Availability of Search Optimization for Unity Catalog</title><link>https://shoubhikbanerjee.github.io/blog/p/databricks-announces-general-availability-of-search-optimization-for-unity-catalog/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/databricks-announces-general-availability-of-search-optimization-for-unity-catalog/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-12/blog-og-search-optimization_0.png" alt="Featured image of post Databricks Announces General Availability of Search Optimization for Unity Catalog" /&gt;&lt;h1 id="databricks-announces-general-availability-of-search-optimization-for-unity-catalog"&gt;Databricks Announces General Availability of Search Optimization for Unity Catalog
+&lt;/h1&gt;&lt;p&gt;Databricks has announced the general availability of Search Optimization, a feature that speeds up searches for specific words and substrings in text columns of Unity Catalog managed tables.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Search Optimization allows users to search for an error code, a trace ID, or a phrase across billions of log lines while Databricks reads only the data that might contain a match. Partitioning and clustering help narrow queries by time or other columns but cannot determine where a word or phrase appears inside free-form text. This feature enables faster searches across the table without requiring users to maintain extra pipelines or lookup tables.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;When a user turns on Search Optimization for a text column, Predictive Optimization builds the supporting data structures in the background. The system picks which supporting data structures to build, such as search indexes, and can decide that none are needed. It can also change that choice later without any change to the user&amp;rsquo;s queries. The statement that enables Search Optimization returns right away, and queries continue to return the correct results all the time.&lt;/p&gt;
+&lt;p&gt;With Search Optimization, queries return the same results while reading significantly less data. For example, on 1 TB+ datasets, queries can run over 20x faster or up to 95% lower latency. The speedup depends on how selective the pattern is; the fewer rows that match, the more data a query can skip.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Search Optimization works on STRING columns with UTF8_BINARY collation and on searchable fields inside VARIANT, STRUCT, ARRAY, and MAP columns. The feature supports two modes for filtering:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Mode&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Requirements&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;search_substring&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Patterns need at least 5 characters&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Default option. Supports &lt;code&gt;contains&lt;/code&gt;, &lt;code&gt;startswith&lt;/code&gt;, &lt;code&gt;endswith&lt;/code&gt;, &lt;code&gt;LIKE&lt;/code&gt;, and &lt;code&gt;ILIKE&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;search_word&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Words need at least 3 characters&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Allows a column to use both modes simultaneously.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;To enable the feature, users execute SQL statements such as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION SUBSTRING;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION WORD;&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Search Optimization does not require users to learn a new query language. Filters that dashboards, alerts, and notebooks already use get faster once SUBSTRING Search Optimization is turned on on the column. Examples include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;SELECT * FROM logs WHERE contains(message, 'connection refused');&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SELECT * FROM logs WHERE startswith(message, 'connection refused');&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SELECT * FROM logs WHERE message LIKE '%timeout after%ms%;'&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;By reducing the amount of data read, Search Optimization provides faster query returns for existing workflows without structural changes to how queries are written.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/03-how-search-optimization-works_0.gif"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/04-query-latency-20x_0.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/05-fresh-data-complete-results_0.gif"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Databricks #DataEngineering #SQL #UnityCatalog #Performance&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization" target="_blank" rel="noopener"
+&gt;Accelerating Full-Text Search in the Lakehouse with Search Optimization&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Databricks Uses AI Coding Agents to Upgrade Thousands of MySQL Databases to 8.4</title><link>https://shoubhikbanerjee.github.io/blog/p/databricks-uses-ai-coding-agents-to-upgrade-thousands-of-mysql-databases-to-8-4/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/databricks-uses-ai-coding-agents-to-upgrade-thousands-of-mysql-databases-to-8-4/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-og.png" alt="Featured image of post Databricks Uses AI Coding Agents to Upgrade Thousands of MySQL Databases to 8.4" /&gt;&lt;h1 id="databricks-uses-ai-coding-agents-to-upgrade-thousands-of-mysql-databases-to-84"&gt;Databricks Uses AI Coding Agents to Upgrade Thousands of MySQL Databases to 8.4
+&lt;/h1&gt;&lt;p&gt;Databricks upgraded its fleet of MySQL instances from 8.0 to 8.4 across 70+ regions using AI‑powered coding agents.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Thousands of database instances support business‑critical OLTP services.&lt;/li&gt;
+&lt;li&gt;Majority run MySQL.&lt;/li&gt;
+&lt;li&gt;MySQL 8.0 entered Oracle Sustaining Support in April 2026; 8.4 is the next long‑term support target.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-ai-coding-agents-were-used"&gt;🧩 How AI Coding Agents Were Used
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Agents scanned the upgrade checklist (deprecated SQL, authentication changes, schema restrictions, tooling gaps).&lt;/li&gt;
+&lt;li&gt;They searched the codebase, traced affected call sites, and prepared fixes.&lt;/li&gt;
+&lt;li&gt;Fixes were run in MySQL test containers against existing service tests.&lt;/li&gt;
+&lt;li&gt;Owning teams performed final review and domain‑specific validation.&lt;/li&gt;
+&lt;li&gt;This reduced a multi‑quarter, multi‑team effort to a few weeks.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-upgrade-process-and-control-plane"&gt;⚙️ Upgrade Process and Control Plane
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Each upgrade runs as an independent, durable workflow on a Temporal‑based control plane.&lt;/li&gt;
+&lt;li&gt;Workflow history acts as a state machine, providing checkpoints and automatic resume after interruptions.&lt;/li&gt;
+&lt;li&gt;Provider‑specific steps and health gates are encapsulated in the control plane.&lt;/li&gt;
+&lt;li&gt;A provider‑agnostic monitoring layer normalizes signals, giving a unified view of engine versions, workflow progress, and database health.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-multicloud-challenges"&gt;🌐 Multi‑Cloud Challenges
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Operations span AWS, Azure, and GCP; each cloud exposes different upgrade primitives and health metrics.&lt;/li&gt;
+&lt;li&gt;Individual cloud operations can take hours or fail midway, requiring durable checkpointing.&lt;/li&gt;
+&lt;li&gt;Differences in account handling:
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Provider&lt;/th&gt;
+&lt;th&gt;Account behavior after upgrade&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;GCP&lt;/td&gt;
+&lt;td&gt;Existing plugin accounts continue; new accounts are rejected&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Azure&lt;/td&gt;
+&lt;td&gt;Legacy support retained; new accounts default to &lt;code&gt;caching_sha2_password&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AWS&lt;/td&gt;
+&lt;td&gt;Legacy support retained; new accounts default to &lt;code&gt;caching_sha2_password&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-compatibility-checklist--testing"&gt;📊 Compatibility Checklist &amp;amp; Testing
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Checklist items: deprecated SQL, authentication changes, schema restrictions, tooling gaps.&lt;/li&gt;
+&lt;li&gt;MySQL Shell Upgrade Checker ran before each upgrade to find server‑side incompatibilities.&lt;/li&gt;
+&lt;li&gt;CI and integration suites executed against both MySQL 8.0 and 8.4 throughout migration.&lt;/li&gt;
+&lt;li&gt;Notable MySQL 8.4 changes addressed:
+&lt;ul&gt;
+&lt;li&gt;Removal of &lt;code&gt;QUALIFY&lt;/code&gt; and &lt;code&gt;TABLESAMPLE&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;AUTO_INCREMENT&lt;/code&gt; no longer supported for &lt;code&gt;FLOAT&lt;/code&gt; and &lt;code&gt;DOUBLE&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;New &lt;code&gt;restrict_fk_on_non_standard_key&lt;/code&gt; rejects foreign keys referencing non‑unique or partial keys.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;innodb_change_buffering&lt;/code&gt; default changed from &lt;code&gt;all&lt;/code&gt; to &lt;code&gt;none&lt;/code&gt;; retained by explicit setting.&lt;/li&gt;
+&lt;li&gt;Removal of &lt;code&gt;SHOW BINARY LOG STATUS&lt;/code&gt; and &lt;code&gt;CHANGE REPLICATION SOURCE TO&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Replication tuned to minimize Blue/Green downtime and a failback path was validated.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-outcome"&gt;🚀 Outcome
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Coding agents helped two engineers resolve upgrade issues in weeks, a task that previously required multiple teams over several quarters.&lt;/li&gt;
+&lt;li&gt;The fleet‑wide upgrade proceeded safely across 70+ regions, with MySQL 8.0 and 8.4 running side‑by‑side during the transition.&lt;/li&gt;
+&lt;li&gt;Engineers focused on compatibility, replication, and recovery rather than low‑level orchestration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/blog_images/how-we-upgraded-thousands-of-mysql-databases-blog-img-2.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#MySQL #AIAgents #Databricks #MultiCloud&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/how-we-upgraded-thousands-databases-mysql-84-databricks" target="_blank" rel="noopener"
+&gt;How we upgraded thousands of databases to MySQL 8.4 at Databricks&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Claude Opus 5.5 Optimizes SQLite C Extension Performance Beyond Rust Implementation</title><link>https://shoubhikbanerjee.github.io/blog/p/claude-opus-5-5-optimizes-sqlite-c-extension-performance-beyond-rust-implementation/</link><pubDate>Mon, 09 Nov 2026 22:03:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/claude-opus-5-5-optimizes-sqlite-c-extension-performance-beyond-rust-implementation/</guid><description>&lt;h1 id="claude-opus-55-optimizes-sqlite-c-extension-performance-beyond-rust-implementation"&gt;Claude Opus 5.5 Optimizes SQLite C Extension Performance Beyond Rust Implementation
+&lt;/h1&gt;&lt;p&gt;On November 8th, 2026, an investigation using the Claude Opus 5.5 model demonstrated the creation and optimization of a custom SQLite extension. The project focused on developing a &lt;code&gt;parse_number()&lt;/code&gt; function to convert strings—such as currency and percentages—into numeric values that can be summed and sorted.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;parse_number(value)&lt;/code&gt; function was designed with specific parsing capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Strips symbols including &amp;lsquo;,&amp;rsquo;, &amp;lsquo;$&amp;rsquo;, &amp;lsquo;£&amp;rsquo;, and &amp;lsquo;%&amp;rsquo;.&lt;/li&gt;
+&lt;li&gt;Handles leading &amp;lsquo;-&amp;rsquo; characters.&lt;/li&gt;
+&lt;li&gt;Returns &amp;lsquo;NULL&amp;rsquo; for any values it cannot successfully parse.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The development process compared building the extension in C versus Rust, revealing significant differences in file size and execution speed:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;File Size:&lt;/strong&gt; The C extension resulted in a 14 KB file, while Rust implementations were significantly larger at 321 KB (using Rusqlite) and 298 KB (using sqlite-loadable-rs).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Performance Optimization:&lt;/strong&gt; Although the Rust version was initially faster due to its &lt;code&gt;strtod&lt;/code&gt; equivalent being twice as fast as C&amp;rsquo;s, a custom C function written by the AI achieved superior speeds.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-performance-results"&gt;📊 Performance results
+&lt;/h2&gt;&lt;p&gt;The following table displays the net cost per row measured over 2 million rows. Lower values indicate better performance.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Data Type&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Original C&lt;/th&gt;
+&lt;th style="text-align: left"&gt;New C&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Rusqlite (Rust)&lt;/th&gt;
+&lt;th style="text-align: left"&gt;sqlite-loadable (Rust)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Mixed data&lt;/td&gt;
+&lt;td style="text-align: left"&gt;67 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;19 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;46 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;41 ns&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Integers only&lt;/td&gt;
+&lt;td style="text-align: left"&gt;25 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;16 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;36 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;32 ns&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Decimals only&lt;/td&gt;
+&lt;td style="text-align: left"&gt;106 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;18 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;55 ns&lt;/td&gt;
+&lt;td style="text-align: left"&gt;47 ns&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The final prototype was formatted as a research report for the &lt;code&gt;simonw/research&lt;/code&gt; GitHub repository. The model provided the investigation as a downloadable zip file containing the necessary folder structure for the repository.&lt;/p&gt;
+&lt;p&gt;#SQLite #ClaudeAI #Programming #Rust #C&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/8/sqlite-parse-number-c-vs-rust/" target="_blank" rel="noopener"
+&gt;Research: parse_number() as a SQLite extension: C vs Rust&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

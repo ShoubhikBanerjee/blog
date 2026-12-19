@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>PowerShell on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/powershell/</link><description>Recent content in PowerShell on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 22:09:02 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/powershell/index.xml" rel="self" type="application/rss+xml"/><item><title>Malicious Use of OpenCode AI Agent in ClickFix Cryptocurrency Campaign</title><link>https://shoubhikbanerjee.github.io/blog/p/malicious-use-of-opencode-ai-agent-in-clickfix-cryptocurrency-campaign/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/malicious-use-of-opencode-ai-agent-in-clickfix-cryptocurrency-campaign/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/10/21/robot.jpg" alt="Featured image of post Malicious Use of OpenCode AI Agent in ClickFix Cryptocurrency Campaign" /&gt;&lt;h1 id="malicious-use-of-opencode-ai-agent-in-clickfix-cryptocurrency-campaign"&gt;Malicious Use of OpenCode AI Agent in ClickFix Cryptocurrency Campaign
+&lt;/h1&gt;&lt;p&gt;A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents via scripts on compromised Windows systems.&lt;/li&gt;
+&lt;li&gt;Attack begins on a cryptocurrency price website displaying a fake CAPTCHA that tricks users into running a PowerShell command via the Windows Run dialog.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-the-infection-works"&gt;🛠️ How the Infection Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The PowerShell command downloads a tool that:
+&lt;ul&gt;
+&lt;li&gt;Installs a malicious Chrome‑based extension (appears as “PDF Viewer 1.0.5”) on Chrome, Edge, Brave, Opera.&lt;/li&gt;
+&lt;li&gt;Installs the OpenCode application if it is not already present.&lt;/li&gt;
+&lt;li&gt;Creates a scheduled task named &lt;strong&gt;PDFViewerMaintenance&lt;/strong&gt; for persistence; the task can download a fresh copy every hour and restore the extension and OpenCode if removed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;OpenCode is an open‑source AI coding agent that can connect to various large language models, read/modify files, and execute commands on the host.&lt;/li&gt;
+&lt;li&gt;In this campaign the attacker configures OpenCode to use free‑tier models and supplies natural‑language prompts that tell the agent to perform malicious operations instead of hard‑coding them in the malware.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-components"&gt;⚙️ Key Components
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Component&lt;/th&gt;
+&lt;th&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ClickFix fake CAPTCHA&lt;/td&gt;
+&lt;td&gt;Triggers user‑initiated PowerShell command&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PowerShell downloader&lt;/td&gt;
+&lt;td&gt;Pulls tool that installs extension and OpenCode&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenCode AI agent&lt;/td&gt;
+&lt;td&gt;Executes attacker‑supplied prompts on the victim machine&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Malicious Chrome extension “PDF Viewer 1.0.5”&lt;/td&gt;
+&lt;td&gt;Steals cookies, browsing history, form data; takes screenshots; injects remote JavaScript; performs cross‑origin requests&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Scheduled task &lt;strong&gt;PDFViewerMaintenance&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;Provides hourly persistence and restores the extension/OpenCode&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;C2‑controlled prompts&lt;/td&gt;
+&lt;td&gt;Direct AI to collect system info, browser cookies, archive and upload them; fallback prompts retrieved from a GitHub repo if C2 unavailable&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-attack-flow"&gt;📡 Attack Flow
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;User visits crypto price site → fake CAPTCHA → runs PowerShell command.&lt;/li&gt;
+&lt;li&gt;Command downloads installer → places OpenCode and malicious extension → creates scheduled task.&lt;/li&gt;
+&lt;li&gt;Attacker sends natural‑language prompt to OpenCode (e.g., “collect system info and browser cookies”) → AI performs file access, archiving, upload.&lt;/li&gt;
+&lt;li&gt;If the C2 server cannot be reached, the task runner fetches a distinct prompt from a public GitHub repository.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-mitigation-recommendations"&gt;🛡️ Mitigation Recommendations
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Do not execute commands from CAPTCHA pages; legitimate CAPTCHAs never request such actions.&lt;/li&gt;
+&lt;li&gt;Delete the &lt;strong&gt;PDFViewerMaintenance&lt;/strong&gt; scheduled task before removing the extension or OpenCode, because the task will restore them within an hour.&lt;/li&gt;
+&lt;li&gt;Organizations should consider:
+&lt;ul&gt;
+&lt;li&gt;Restricting execution of unauthorized scripts and executables.&lt;/li&gt;
+&lt;li&gt;Enabling PowerShell script‑block logging.&lt;/li&gt;
+&lt;li&gt;Enforcing Constrained Language Mode where possible.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/c/w/CTOGuide-to-AI_970.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/u/1220909/2026/December/overview%281%29.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#OpenCode #Malware #AIagents #PowerShell #Cryptocurrency&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/" target="_blank" rel="noopener"
+&gt;ClickFix attacks install OpenCode AI agent to steal victim’s data&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Malicious GitHub repositories distribute infostealer via ClickFix attacks</title><link>https://shoubhikbanerjee.github.io/blog/p/malicious-github-repositories-distribute-infostealer-via-clickfix-attacks/</link><pubDate>Tue, 08 Dec 2026 22:07:57 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/malicious-github-repositories-distribute-infostealer-via-clickfix-attacks/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2022/09/03/data-theft.jpeg" alt="Featured image of post Malicious GitHub repositories distribute infostealer via ClickFix attacks" /&gt;&lt;h1 id="malicious-github-repositories-distribute-infostealer-via-clickfix-attacks"&gt;Malicious GitHub repositories distribute infostealer via ClickFix attacks
+&lt;/h1&gt;&lt;p&gt;Threat actors are flooding GitHub with hundreds of fake repositories impersonating popular Windows applications to distribute information-stealing malware through ClickFix attacks. The campaign uses malicious GitHub repositories with artificially inflated star counts to promote fraudulent software download sites hosted on GitHub Pages, tricking visitors into executing malicious PowerShell commands.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The attack flow begins with threat actors creating fake repositories that impersonate well-known software. These repositories contain no actual software code but feature artificially high star counts to appear legitimate. When users click the &amp;ldquo;Download&amp;rdquo; button, they are redirected to a GitHub Pages site at &lt;code&gt;github.io&lt;/code&gt; rather than an installer. This site prompts users to run a PowerShell command that downloads and executes a script hosted on &lt;code&gt;file-installer[.]cc&lt;/code&gt; or &lt;code&gt;windows-installer[.]pro&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The server uses user-agent detection: if accessed with a Chrome user agent, it returns a harmless script that displays a fake &amp;ldquo;Windows component check&amp;rdquo; message stating no issues were found. However, if accessed with a Windows PowerShell user agent, the server returns a malicious script that downloads a Base64-encoded Windows executable, decodes it, saves it as &lt;code&gt;cmmd.exe&lt;/code&gt;, and launches the malware. If running with administrative privileges, the script attempts to disable Windows SmartScreen and configure Microsoft Defender to exclude the entire C: drive from scans. It also captures a screenshot of the victim&amp;rsquo;s desktop and uploads it to the attacker&amp;rsquo;s server before displaying a fake diagnostic scan.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;📊 Key details
+&lt;/h2&gt;&lt;p&gt;BleepingComputer examined two malicious repositories impersonating ASUS Armoury Crate and OpenVPN Connect, both of which had accumulated over 300 stars despite having no forks or watchers. The malware is detected as information-stealing malware by VirusTotal and communicates with a command-and-control server hosting a Russian-language panel named &amp;ldquo;Nox.&amp;rdquo; In October, VirusTotal researchers reported on an infostealer called NOX Stealer, later rebranded as BOMBAY Stealer.&lt;/p&gt;
+&lt;h2 id="-campaign-scale"&gt;⚙️ Campaign scale
+&lt;/h2&gt;&lt;p&gt;A researcher named Armel reported that threat actors created 214 GitHub accounts in just 39 minutes on November 22. Two days later, these accounts published 215 repositories impersonating Windows applications. While GitHub took down 213 of these repositories within four days, the remaining two were confirmed as violations on December 1. However, the campaign remains active; another 270 GitHub accounts were created across two batches on November 27 and November 28, with 267 of their repositories still online at the time of the researcher&amp;rsquo;s findings.&lt;/p&gt;
+&lt;p&gt;The repositories impersonate a wide range of software and security products:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Impersonated Application&lt;/th&gt;
+&lt;th&gt;Type&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;ChatGPT&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Zoom&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;WhatsApp Business&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Adobe Premiere Pro&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AutoCAD&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;GitHub Desktop&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Docker Desktop&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;VMware Workstation&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Epic Games Launcher&lt;/td&gt;
+&lt;td&gt;Popular Software&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Bitdefender&lt;/td&gt;
+&lt;td&gt;Security Product&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Avast&lt;/td&gt;
+&lt;td&gt;Security Product&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Kaspersky&lt;/td&gt;
+&lt;td&gt;Security Product&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Proton VPN&lt;/td&gt;
+&lt;td&gt;Security Product&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Bitwarden&lt;/td&gt;
+&lt;td&gt;Security Product&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;LastPass&lt;/td&gt;
+&lt;td&gt;Security Product&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Anyone who has executed these commands should assume their device may be compromised. Recommended actions include running a full malware scan, resetting all passwords from a clean device, and revoking active login sessions.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/security/c/clickfix/github-software-downloads/fake-asus-armoury-repo.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#GitHub #ClickFix #InfoStealer #PowerShell #Malware #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/" target="_blank" rel="noopener"
+&gt;Hackers flood GitHub with fake Windows apps to spread infostealers&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>BraveDebloater: A Cross-Platform PowerShell Script for Brave Browser Customization</title><link>https://shoubhikbanerjee.github.io/blog/p/bravedebloater-a-cross-platform-powershell-script-for-brave-browser-customization/</link><pubDate>Fri, 20 Nov 2026 22:08:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/bravedebloater-a-cross-platform-powershell-script-for-brave-browser-customization/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/218491571?v=4" alt="Featured image of post BraveDebloater: A Cross-Platform PowerShell Script for Brave Browser Customization" /&gt;&lt;h1 id="bravedebloater-a-cross-platform-powershell-script-for-brave-browser-customization"&gt;BraveDebloater: A Cross-Platform PowerShell Script for Brave Browser Customization
+&lt;/h1&gt;&lt;p&gt;BraveDebloater is a new PowerShell-based tool designed to remove specific features and extras from Brave Browser using enterprise policies. The script is not affiliated with or endorsed by Brave Software. It operates on Windows, macOS, and Linux, writing native configuration files for each platform to disable chosen components while maintaining full transparency.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;The tool is built on PowerShell, which serves as the cross-platform runtime. When executed, it writes configuration files native to the operating system:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Windows:&lt;/strong&gt; Registry policies&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS:&lt;/strong&gt; Defaults or plist payloads&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Linux:&lt;/strong&gt; JSON policy files&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The script starts in preview mode, meaning no changes are made until the user explicitly adds the &lt;code&gt;-Apply&lt;/code&gt; flag. Before an apply run, the tool writes a backup unless the user specifies &lt;code&gt;-NoBackup&lt;/code&gt; for policy-only changes. This backup can be restored using the &lt;code&gt;-UndoFromBackup&lt;/code&gt; command.&lt;/p&gt;
+&lt;h2 id="-supported-features"&gt;⚙️ Supported Features
+&lt;/h2&gt;&lt;p&gt;Users can select specific features to disable via the command-line interface. The tool supports the following Brave-specific surfaces and telemetry options:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature Area&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Example Commands/Policy Names&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Rewards&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BraveRewardsDisabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Wallet&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BraveWalletDisabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;VPN&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BraveVPNDisabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Leo AI Chat&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BraveAIChatEnabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;News&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BraveNewsDisabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Talk&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BraveTalkDisabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Playlist&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BravePlaylistEnabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Email Aliases&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;EmailAliasesEnabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Telemetry&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;BraveP3AEnabled&lt;/code&gt;, &lt;code&gt;BraveStatsPingEnabled&lt;/code&gt;, &lt;code&gt;BraveWebDiscoveryEnabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Chromium Metrics&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;metrics_reports_enabled&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;An &amp;ldquo;Extreme&amp;rdquo; preset can additionally disable background mode, promotions, Browser Labs, new tab cards, shopping list, QR generator, translate prompts, autofill, and the Google search side panel. Optional profile preference cleanup can hide new tab, sponsored background, and toolbar surfaces by editing per-profile Preferences JSON; this step requires closing Brave before applying. DNS-over-HTTPS mode can also be configured via the &lt;code&gt;-DnsOverHttps&lt;/code&gt; flag.&lt;/p&gt;
+&lt;h2 id="-safety-and-limitations"&gt;🛡️ Safety and Limitations
+&lt;/h2&gt;&lt;p&gt;The tool is designed with strict safety boundaries:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;No Update Disabling:&lt;/strong&gt; It does not disable Brave updates, as update policies are on the blocklist.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Shields Protection:&lt;/strong&gt; It does not turn off Brave Shields, add allowlists, or weaken Safe Browsing. An optional &lt;code&gt;-LockShields&lt;/code&gt; add-on can only enforce stricter Shields defaults.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No Binary Patching:&lt;/strong&gt; It does not edit hosts files, remove extensions, patch binaries, or install anything into Brave.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Transparency:&lt;/strong&gt; It does not run hidden. All set policies are listed in &lt;code&gt;brave://policy&lt;/code&gt; with their values. The &lt;code&gt;-Doctor&lt;/code&gt; flag reports the current state in read-only mode.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-usage"&gt;🚀 Usage
+&lt;/h2&gt;&lt;p&gt;To use BraveDebloater, users pick features and copy the matching command from bravedebloater.tersa.tech. Each command previews first. To write the policy, the user adds &lt;code&gt;-Apply&lt;/code&gt; and then restarts Brave. To undo changes, users follow the preview and apply commands provided in the Restore section.&lt;/p&gt;
+&lt;p&gt;#BraveBrowser #PowerShell #CrossPlatform #BrowserCustomization #OpenSourceTools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/osfv/BraveDebloater" target="_blank" rel="noopener"
+&gt;osfv/BraveDebloater&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

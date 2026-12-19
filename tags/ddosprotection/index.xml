@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DDoSProtection on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/ddosprotection/</link><description>Recent content in DDoSProtection on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 14 Dec 2026 22:09:14 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/ddosprotection/index.xml" rel="self" type="application/rss+xml"/><item><title>Cloudflare Releases Programmable Flow Protection for Magic Transit Customers</title><link>https://shoubhikbanerjee.github.io/blog/p/cloudflare-releases-programmable-flow-protection-for-magic-transit-customers/</link><pubDate>Mon, 14 Dec 2026 22:09:14 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/cloudflare-releases-programmable-flow-protection-for-magic-transit-customers/</guid><description>&lt;img src="https://blog.cloudflare.com/_emdash/api/media/file/01M9KRMBNJSAP4GW2JZRCQKMBY.png" alt="Featured image of post Cloudflare Releases Programmable Flow Protection for Magic Transit Customers" /&gt;&lt;h1 id="cloudflare-releases-programmable-flow-protection-for-magic-transit-customers"&gt;Cloudflare Releases Programmable Flow Protection for Magic Transit Customers
+&lt;/h1&gt;&lt;p&gt;Cloudflare has announced the general availability (GA) of Programmable Flow Protection (PFP) for Magic Transit customers. This service allows customers to write custom C programs to decide, on a packet-by-packet basis, whether incoming UDP traffic to their network passes or drops.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Programmable Flow Protection is the first DDoS mitigation service that executes customer-written code for their own protocols directly on Cloudflare’s network. First introduced in beta earlier this year, the service is already in production protecting traffic for gaming applications. All Magic Transit customers can now add PFP to their contracts by contacting their account teams.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;⚙️ How it works
+&lt;/h2&gt;&lt;p&gt;A deployed program is written as a C function named &lt;code&gt;cf_ebpf_main&lt;/code&gt;. This function receives each incoming UDP packet starting at the IP header and returns either &lt;code&gt;CF_EBPF_PASS&lt;/code&gt; or &lt;code&gt;CF_EBPF_DROP&lt;/code&gt;. Cloudflare compiles the program to eBPF and executes it in user space on the server that receives the packet, running after existing DDoS mitigations.&lt;/p&gt;
+&lt;p&gt;On each server, a packet goes through four distinct steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Allowlisted sources pass.&lt;/li&gt;
+&lt;li&gt;If the packet does not match the expression of the rule for that data center, it passes.&lt;/li&gt;
+&lt;li&gt;If the program has blocklisted the source IP, the packet drops without executing the program.&lt;/li&gt;
+&lt;li&gt;Otherwise, the program runs, and its verdict is applied.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;If a program cannot execute for any reason, Programmable Flow Protection fails open, meaning the packet passes to avoid blocking legitimate traffic.&lt;/p&gt;
+&lt;h2 id="-security-and-verification"&gt;🛠️ Security and verification
+&lt;/h2&gt;&lt;p&gt;To ensure custom code runs safely across shared infrastructure, user-defined code executes solely in user space (never in the kernel) and interacts only with approved helper functions.&lt;/p&gt;
+&lt;p&gt;When a program is uploaded, Cloudflare compiles it in a sandbox using clang with a fixed set of flags, and then runs the &lt;code&gt;pfp-verifier&lt;/code&gt; on the compiled output. Built on PREVAIL, an open-source eBPF verifier based on abstract interpretation, the verifier will only accept the program if it can prove three conditions for every possible input:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Every memory access stays inside memory the program is allowed to touch.&lt;/li&gt;
+&lt;li&gt;Every loop terminates.&lt;/li&gt;
+&lt;li&gt;Every path returns a known verdict.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Because of these strict safety checks, programs must validate pointers against &lt;code&gt;headers.data_end&lt;/code&gt; before parsing header fields. Omitting this check causes the verifier to block the upload, returning the error &amp;ldquo;Upper bound must be at most packet_size.&amp;rdquo;&lt;/p&gt;
+&lt;h2 id="-developer-tools-and-resources"&gt;🚀 Developer tools and resources
+&lt;/h2&gt;&lt;p&gt;Cloudflare provides several tools and updates to assist developers with creating and deploying programs:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;pfp-tools Repository:&lt;/strong&gt; The &lt;code&gt;cloudflare/pfp-tools&lt;/code&gt; repository contains necessary C headers and the &lt;code&gt;pfp-verifier&lt;/code&gt;. Both are Apache 2.0 licensed and published on crates.io. It contains five complete programs with a Makefile to compile them and run the verifier.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dashboard and API:&lt;/strong&gt; The Cloudflare dashboard now covers the entire workflow: uploading programs, creating rules, and reviewing verdicts by program, rule, and custom tags in Network Analytics. Developers can also use parameter maps to let programs read per-IP values updated through the API.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Helper Functions:&lt;/strong&gt; Helper functions let programs keep state per source IP or flow, send a challenge back to the client, compute hashes and keyed hashes (supporting BLAKE2b, SHA-256, and SHA-512), and tag packets for Network Analytics.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Documentation and AI Agents:&lt;/strong&gt; Documentation is organized by task, guiding developers from their first program to a staged rollout. Additionally, a new skill is available to help coding agents write and deploy programs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Cloudflare #DDoSProtection #eBPF #CodingAgents #NetworkSecurity&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://blog.cloudflare.com/programmable-flow-protection-ga/" target="_blank" rel="noopener"
+&gt;Programmable Flow Protection is now generally available&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

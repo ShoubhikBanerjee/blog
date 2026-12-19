@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Amazon Web Services on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/amazon-web-services/</link><description>Recent content in Amazon Web Services on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/amazon-web-services/index.xml" rel="self" type="application/rss+xml"/><item><title>Build a single-region AWS data residency chatbot with Bedrock</title><link>https://shoubhikbanerjee.github.io/blog/p/build-a-single-region-aws-data-residency-chatbot-with-bedrock/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/build-a-single-region-aws-data-residency-chatbot-with-bedrock/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/17/aws-security-blog-hero-1600x800-1-1260x630.jpg" alt="Featured image of post Build a single-region AWS data residency chatbot with Bedrock" /&gt;&lt;h1 id="build-a-single-region-aws-data-residency-chatbot-with-bedrock"&gt;Build a single-region AWS data residency chatbot with Bedrock
+&lt;/h1&gt;&lt;h2 id="-overview"&gt;🏠 Overview
+&lt;/h2&gt;&lt;p&gt;AWS published a walkthrough for building a natural language assistant that answers questions from a database while ensuring that prompt processing, model inference, and query execution remain within a single AWS Region. The solution is designed for workloads where data residency requirements mandate that all processing steps occur in one specific location, such as the ap-south-1 (Mumbai) Region. The architecture relies on synthetic sample data and provides open-source code, deployment scripts, and data in a GitHub repository.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system is built around an agent constructed with the open-source Strands Agents SDK, running on AWS Lambda. It integrates with two Amazon Bedrock AgentCore services: AgentCore Gateway, which exposes database query tools, and AgentCore Memory, which stores conversation history. The data flow involves several key components:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The browser sends questions to an Amazon API Gateway REST API with a regional endpoint in ap-south-1.&lt;/li&gt;
+&lt;li&gt;The agent sends the question and tool definitions to Amazon Bedrock in ap-south-1 using a base model ID.&lt;/li&gt;
+&lt;li&gt;The agent calls the tool through AgentCore Gateway over Model Context Protocol (MCP), with requests signed using AWS Signature Version 4.&lt;/li&gt;
+&lt;li&gt;The gateway invokes a Tool Lambda function located in private subnets with no internet route.&lt;/li&gt;
+&lt;li&gt;The Tool Lambda function validates requests against an allowlist, reads read-only database credentials from AWS Secrets Manager via a VPC endpoint, and executes parameterized SELECT queries against Amazon Aurora PostgreSQL-Compatible Edition.&lt;/li&gt;
+&lt;li&gt;Finally, the agent sends the results to Bedrock to generate the answer, saves the turn to AgentCore Memory, and returns the response to the browser.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The solution implements five controls to enforce data residency. A critical aspect involves how Amazon Bedrock is invoked. While cross-Region inference profiles (identified by prefixes like &lt;code&gt;us.&lt;/code&gt;, &lt;code&gt;eu.&lt;/code&gt;, &lt;code&gt;apac.&lt;/code&gt;, or &lt;code&gt;global.&lt;/code&gt;) can route requests to other Regions, this solution uses direct model invocation with a base model ID to keep inference local.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Strands Agents SDK&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Builds the agent logic running in AWS Lambda&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AgentCore Gateway&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Exposes database query tools via MCP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AgentCore Memory&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stores conversation history for follow-up questions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AWS Amplify Hosting&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Serves static page files through Amazon CloudFront&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AWS WAF&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Inspects each request via a web ACL&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The architecture also enforces residency through IAM permissions. The IAM role for the Agent Lambda function is restricted to allow &lt;code&gt;bedrock:InvokeModel&lt;/code&gt; and &lt;code&gt;bedrock:InvokeModelWithResponseStream&lt;/code&gt; only on the configured foundation model in the target Region. It explicitly excludes permissions for any inference profile Amazon Resource Names (ARNs), preventing the agent from invoking geographic cross-Region profiles.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This approach addresses the specific need for workloads that require a single-Region data path for auditing and compliance. By using a base model ID and restricting IAM permissions to exclude inference profile ARNs, the solution ensures that model processing does not leave the designated Region. This is particularly relevant for environments in India, which has two AWS Regions (Mumbai and Hyderabad), where strict data residency may be required for certain data types. The provided repository allows developers to deploy this pattern using fully synthetic data to test the architecture before applying it to production workloads.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/17/Figure-1-architecture.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AWS #AmazonBedrock #DataResidency #AIAgents #StrandsSDK&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener"
+&gt;Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Amazon Bedrock AgentCore adds Guardrails to Dogwood Policy Authoring</title><link>https://shoubhikbanerjee.github.io/blog/p/amazon-bedrock-agentcore-adds-guardrails-to-dogwood-policy-authoring/</link><pubDate>Wed, 16 Dec 2026 22:11:09 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/amazon-bedrock-agentcore-adds-guardrails-to-dogwood-policy-authoring/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ML-22466-featured-image-1-1121x630.png" alt="Featured image of post Amazon Bedrock AgentCore adds Guardrails to Dogwood Policy Authoring" /&gt;&lt;h1 id="amazon-bedrock-agentcore-adds-guardrails-to-dogwood-policy-authoring"&gt;Amazon Bedrock AgentCore adds Guardrails to Dogwood Policy Authoring
+&lt;/h1&gt;&lt;p&gt;Amazon Bedrock AgentCore has expanded its Policy Authoring feature to integrate Amazon Bedrock Guardrails into the Dogwood governance framework. This update allows teams to express controls in natural language, translating them into Dogwood policies that inspect inputs and outputs for supported model inference APIs and tool outputs.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The new capabilities extend the existing Policy Authoring tool, which already supports tool-input restrictions, temporal constraints, and semantic content checks. With this launch, users can now leverage Amazon Bedrock Guardrails to inspect content before it is processed or returned to an agent. The system enforces these policies at runtime using the Dogwood monitor.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Policy Authoring enables users to describe policies in natural language or provide a document containing a set of rules. The service translates these descriptions into reviewable Dogwood policies. Alongside the previous &lt;em&gt;permit&lt;/em&gt; and &lt;em&gt;forbid&lt;/em&gt; effects, four new effects are now supported for handling content inspected by Amazon Bedrock Guardrails. These effects are precisely represented in the Dogwood governance language.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The four new effects determine how detected content is handled, including interrupting response streams, withholding outputs, or redacting sensitive information. The specific behaviors are outlined below:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Effect&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Behavior&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;redactInput&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Masks detected sensitive information in a request before forwarding it.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;redactOutput&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Masks detected sensitive information in a response while allowing remaining content to be returned.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;suppressOutput&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Checks the complete response before releasing any content and withholds the entire response if non-permitted content is found. Available for sensitive information, content filtering, and prompt attack detection.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;interruptOutput&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stops a response stream when non-permitted content is detected. Content already returned remains visible. Available for sensitive information, content filtering, and prompt attack detection.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This feature helps secure agentic applications by adding granular control over data flow. In a sample scenario involving a customer-servicing agent at a retail bank, the agent verifies callers, files disputes, and issues refunds using tools reached through AgentCore Gateway. The agent also uses model APIs to interpret conversations and prepare replies. By defining rules for the &lt;em&gt;BankingTools&lt;/em&gt; target and &lt;em&gt;BankingModels&lt;/em&gt; inference target, the system can manage free-text strings, identifiers, and Boolean values across various model families, such as Anthropic Claude, ensuring that sensitive data and prompt attacks are handled according to specified policies.&lt;/p&gt;
+&lt;p&gt;#AmazonBedrock #AgentCore #Dogwood #Guardrails #AIGovernance&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/" target="_blank" rel="noopener"
+&gt;Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Amazon Bedrock AgentCore Gateway Networking Requirements for Private MCP and REST APIs</title><link>https://shoubhikbanerjee.github.io/blog/p/amazon-bedrock-agentcore-gateway-networking-requirements-for-private-mcp-and-rest-apis/</link><pubDate>Thu, 19 Nov 2026 22:12:49 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/amazon-bedrock-agentcore-gateway-networking-requirements-for-private-mcp-and-rest-apis/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22132-featured-image.png" alt="Featured image of post Amazon Bedrock AgentCore Gateway Networking Requirements for Private MCP and REST APIs" /&gt;&lt;h1 id="amazon-bedrock-agentcore-gateway-networking-requirements-for-private-mcp-and-rest-apis"&gt;Amazon Bedrock AgentCore Gateway Networking Requirements for Private MCP and REST APIs
+&lt;/h1&gt;&lt;p&gt;Amazon Bedrock AgentCore Gateway now supports agents that call internal REST APIs and Model Context Protocol (MCP) servers, provided they meet specific network ownership and traffic inspection requirements.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Amazon Bedrock AgentCore is a platform to build, connect, and optimize agents at scale, with any framework or model. The Gateway connects to private targets through an Amazon VPC Lattice resource gateway. This update clarifies where to place the resource gateway, who owns each network component, and the configuration decisions required for traffic to cross a central firewall in both directions.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The AgentCore Gateway reaches private targets through two private endpoint modes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Managed mode&lt;/strong&gt;: AgentCore creates the resource gateway for you. This fits environments where the Gateway account can own the subnets it runs in.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Self-managed mode&lt;/strong&gt;: You create the resource gateway and give the target a resource configuration. As documented, this places it in subnets with direct access to the backend, fitting environments that do not require inspection between the Gateway and the tool.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In the pattern built and tested in the US East (N. Virginia) AWS Region (us-east-1), the network account owns the resource gateway and places it in subnets routed through AWS Transit Gateway. This ensures every request and reply between VPCs crosses the central firewall in an inspection VPC. The network team keeps ownership of every subnet, and traffic between the Gateway and private APIs and MCP servers crosses the central firewall in both directions.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The architecture relies on specific VPC Lattice objects and sharing mechanisms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource gateway&lt;/strong&gt;: The Amazon VPC Lattice entry point into a VPC, utilizing elastic network interfaces (ENIs) in subnets you choose.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Resource configuration&lt;/strong&gt;: A VPC Lattice object that names one backend (an internal load balancer or VPC endpoint DNS name and port) behind a resource gateway. This can be shared with other accounts through AWS Resource Access Manager (AWS RAM).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Key ownership and traffic rules include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A network account owns every VPC, subnet, and AWS Transit Gateway attachment, sharing application subnets through AWS RAM.&lt;/li&gt;
+&lt;li&gt;The Gateway account can own subnets that reach your tools.&lt;/li&gt;
+&lt;li&gt;The Gateway and application accounts build only in subnets shared to them through AWS RAM.&lt;/li&gt;
+&lt;li&gt;Tools are reachable on public endpoints if central inspection is not required for that specific flow, but in the documented pattern, every flow between VPCs crosses the central firewall.&lt;/li&gt;
+&lt;li&gt;The central firewall in the inspection VPC inspects the traffic between the Gateway and your private APIs and MCP servers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The pattern was validated in a lab with three member accounts and a management account in AWS Organizations. The AWS CloudFormation templates, test scripts, test evidence, and reference material (address plan, full validation checks, troubleshooting, quotas) are available in the companion repository.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/22132-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22132-2.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22132-3.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AmazonBedrock #AgentCore #AI #Networking #MCP&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-gateway-to-private-apis-in-a-hub-and-spoke-network-with-centralized-inspection/" target="_blank" rel="noopener"
+&gt;Connect Amazon Bedrock AgentCore Gateway to private APIs in a hub-and-spoke network with centralized inspection | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>PaxosProtocol on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/paxosprotocol/</link><description>Recent content in PaxosProtocol on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/paxosprotocol/index.xml" rel="self" type="application/rss+xml"/><item><title>Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy</title><link>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png" alt="Featured image of post Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy" /&gt;&lt;h1 id="lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy"&gt;Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy
+&lt;/h1&gt;&lt;p&gt;Lakebase Postgres has introduced a live migration system for its safekeepers, allowing the system to replace missing storage nodes while the database continues to serve writes. This feature ensures that storage redundancy is restored without interrupting active workloads or requiring compute restarts.&lt;/p&gt;
+&lt;h2 id="-architecture-overview"&gt;🏗️ Architecture Overview
+&lt;/h2&gt;&lt;p&gt;Lakebase Postgres is a serverless database built on an architecture that separates compute from storage. Key characteristics include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Compute Independence:&lt;/strong&gt; Compute nodes hold no persistent local state; all necessary data resides in long-term cloud object storage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WAL-Centric Design:&lt;/strong&gt; The core principle is that Postgres&amp;rsquo;s write-ahead log (WAL) defines the database.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scaling to Zero:&lt;/strong&gt; Because compute stateless, database instances can scale to zero.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zone Redundancy:&lt;/strong&gt; Storage is zone-redundant by default, regardless of compute high-availability settings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-the-write-path-and-safekeepers"&gt;🔄 The Write Path and Safekeepers
+&lt;/h2&gt;&lt;p&gt;Durability is achieved through a component called &amp;ldquo;safekeepers,&amp;rdquo; which are storage nodes holding the WAL. The process works as follows:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;A component within compute, the &lt;strong&gt;WAL proposer&lt;/strong&gt;, streams each new WAL record to a set of safekeepers.&lt;/li&gt;
+&lt;li&gt;The safekeepers, spread across different availability zones, persist the WAL.&lt;/li&gt;
+&lt;li&gt;A &lt;strong&gt;Paxos protocol&lt;/strong&gt; is used to agree on which records are committed.&lt;/li&gt;
+&lt;li&gt;A transaction is reported as committed only after a majority quorum (typically two out of three) has persisted the record.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This quorum mechanism ensures data durability even if one safekeeper is down, allowing the database to keep committing.&lt;/p&gt;
+&lt;h2 id="-live-migration-process"&gt;🚀 Live Migration Process
+&lt;/h2&gt;&lt;p&gt;When a safekeeper is lost, the system must replace it to restore redundancy. This is handled by the &lt;strong&gt;Storage Controller&lt;/strong&gt;, a separate service that acts as the scheduler for storage.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Coordination:&lt;/strong&gt; The Storage Controller decides which safekeepers host each timeline (a database&amp;rsquo;s WAL history) and coordinates changes to that set.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Continuous Operation:&lt;/strong&gt; A running database follows the migration along without restarting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zero-Scale State:&lt;/strong&gt; If a database has scaled to zero, it remains asleep while its WAL moves to a new set of safeackers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-consistency-mechanisms"&gt;⚙️ Consistency Mechanisms
+&lt;/h2&gt;&lt;p&gt;The system relies on strict leadership protocols to maintain integrity during migrations:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Paxos Leadership:&lt;/strong&gt; One WAL proposer is elected for a specific leadership epoch, known as a &amp;ldquo;term.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monotonic Terms:&lt;/strong&gt; These terms only increase, preventing split-brain scenarios or conflicting writes during node replacement.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Timeline Isolation:&lt;/strong&gt; Each timeline (representing a specific database branch) is assigned its own unique set of safekeepers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-migration-steps.png?v=1797545767"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-write-path.png?v=1797545767"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Lakebase #ServerlessPostgres #DatabaseStorage #PaxosProtocol #WAL #HighAvailability&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit" target="_blank" rel="noopener"
+&gt;How we swap the Paxos quorum behind every Lakebase Postgres commit&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

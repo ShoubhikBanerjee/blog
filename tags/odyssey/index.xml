@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Odyssey on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/odyssey/</link><description>Recent content in Odyssey on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/odyssey/index.xml" rel="self" type="application/rss+xml"/><item><title>Odyssey-2 Max Achieves 16 FPS on NVIDIA B200 After AWS Optimization</title><link>https://shoubhikbanerjee.github.io/blog/p/odyssey-2-max-achieves-16-fps-on-nvidia-b200-after-aws-optimization/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/odyssey-2-max-achieves-16-fps-on-nvidia-b200-after-aws-optimization/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-featured-image.png" alt="Featured image of post Odyssey-2 Max Achieves 16 FPS on NVIDIA B200 After AWS Optimization" /&gt;&lt;h1 id="odyssey-2-max-achieves-16-fps-on-nvidia-b200-after-aws-optimization"&gt;Odyssey-2 Max Achieves 16 FPS on NVIDIA B200 After AWS Optimization
+&lt;/h1&gt;&lt;p&gt;Odyssey, an AI lab building foundation world models, partnered with AWS Forward Deployed Engineering to optimize its Odyssey-2 Max model for NVIDIA B200 GPUs. This effort bridged the performance gap between the hardware&amp;rsquo;s theoretical capabilities and the lab&amp;rsquo;s real-time service level agreement (SLA) targets.&lt;/p&gt;
+&lt;h2 id="-background"&gt;🏁 Background
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Odyssey-2 Max&lt;/strong&gt;: A higher-fidelity iteration of the Odyssey-2 Pro model, requiring 6x more floating-point operations (FLOPs) per generation step.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hardware Baseline&lt;/strong&gt;: The previous Odyssey-2 Pro model ran efficiently on NVIDIA H100 GPUs. However, Odyssey-2 Max achieved only 6.3 frames per second (FPS) on the same H100 hardware, falling well below the 16 FPS target.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Migration Goal&lt;/strong&gt;: Shifting to NVIDIA B200 GPUs (available as Amazon EC2 P6-B200 instances) was intended as a fast path to the 16 FPS target, based on the B200 delivering 2.3x more half-precision dense compute than the H100.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-initial-migration-results"&gt;📉 Initial Migration Results
+&lt;/h2&gt;&lt;p&gt;A straight lift-and-shift migration to P6-B200 instances yielded only a 1.6x speedup over the H100 baseline.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;H100 Baseline&lt;/th&gt;
+&lt;th style="text-align: left"&gt;P6-B200 Lift-and-Shift&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Theoretical B200 Potential&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;FPS&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;6.3 FPS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;10.0 FPS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;~2.3x Speedup&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;This result was well short of the 2.3x increase suggested by the B200 specifications. To address this, Odyssey and AWS framed the engagement as a two-phase project: Phase 1 aimed to close the native-precision efficiency gap, while Phase 2 reserved exploration of quality-performance trade-offs or added complexity if the target SLA remained unmet.&lt;/p&gt;
+&lt;h2 id="-optimization-techniques"&gt;⚙️ Optimization Techniques
+&lt;/h2&gt;&lt;p&gt;The team used AWS Deep Learning AMIs (DLAMI) to pre-configure the CUDA toolkit and GPU-optimized frameworks, allowing them to skip environment setup. They profiled the Odyssey-2 Max diffusion model denoiser using PyTorch 2.9.1, Torch Compile, and system-level tools like PyTorch’s profiler.&lt;/p&gt;
+&lt;p&gt;Key findings and optimizations included:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GPU Idle Time&lt;/strong&gt;: Initial profiling showed the GPU was idle for 18% of the time. This occurred because the B200 executes kernels so quickly that there were fewer opportunities to hide kernel-launch overhead behind preceding kernels.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kernel Fusions&lt;/strong&gt;: Analysis revealed that Torch Compile missed several fusion opportunities for operations such as layer normalization.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Profiling Artifacts&lt;/strong&gt;: PyTorch Perfetto traces showed small overlaps in same-stream kernel slices, which caused the UI’s data-preprocessing pipeline to drop them and distort analysis. The team suspected these were Kineto or CUPTI timestamp artifacts and wrote a custom script using a sweep-line algorithm to correctly handle overlapping slices.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CUDA Graphs&lt;/strong&gt;: To eliminate launch overhead, the team adapted the code to meet CUDA Graphs constraints (static shapes and memory buffer addresses) and enabled the feature via Torch Compile’s “reduce-overhead” mode. This reduced GPU idle time to 0.4%.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Attention Kernels&lt;/strong&gt;: While resource-intensive operations like GEMMs and attention were confirmed to dispatch to cuDNN Blackwell (SM100) kernels, the team evaluated recently released alternatives such as FlashAttention-4 (FA4).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-final-outcome"&gt;🚀 Final Outcome
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Phase 1 Result&lt;/strong&gt;: Optimizations improved performance from 10.0 FPS to 13.3 FPS, representing a 2.1x improvement over the H100 baseline and approaching the theoretical 2.3x increase.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Phase 2 Result&lt;/strong&gt;: Odyssey’s team implemented optimized MXFP8 kernels to bridge the remaining FPS gap, achieving the 16 FPS target with minimal quality impact.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-2.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/27/ML-21902-3.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #AWS #AI #GPUs #Odyssey #Performance&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/" target="_blank" rel="noopener"
+&gt;Odyssey’s path to real-time world model inference on Amazon EC2 P6-B200 | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>CEO of Odyssey: World models will fix how we build robots</title><link>https://shoubhikbanerjee.github.io/blog/p/ceo-of-odyssey-world-models-will-fix-how-we-build-robots/</link><pubDate>Sat, 05 Dec 2026 22:07:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/ceo-of-odyssey-world-models-will-fix-how-we-build-robots/</guid><description>&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DCD-Odyssey_Oliver-Cameron.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.711631919237%2C100%2C78.576736161526&amp;w=1200" alt="Featured image of post CEO of Odyssey: World models will fix how we build robots" /&gt;&lt;h1 id="ceo-of-odyssey-world-models-will-fix-how-we-build-robots"&gt;CEO of Odyssey: World models will fix how we build robots
+&lt;/h1&gt;&lt;p&gt;Oliver Cameron, CEO of AI company Odyssey, appeared on The Verge’s Decoder show in a live taping at the AWS re:Invent conference. Cameron argues that the industry has built robots the wrong way, proposing instead that AI trained on vast amounts of video—known as world models—can control mechanical devices in the real world with greater robustness.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Cameron, a former self-driving executive and VP of product at Cruise, believes traditional self-driving systems are &amp;ldquo;pretty narrow.&amp;rdquo; He posits that world models trained on video will be much more robust, similar to how large language models trained on text are more flexible than traditional software. He views this as the secret to unlocking a &amp;ldquo;robotic explosion.&amp;rdquo;&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data sourcing:&lt;/strong&gt; The market for video data to train these models is described as enormous and growing. A data vendor pitched Cameron on sourcing video at a rate of $100 per hour.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safety concerns:&lt;/strong&gt; The discussion covered the &amp;ldquo;Terminator scenario&amp;rdquo; as well as prosaic safety and alignment concerns, particularly regarding robots in the home.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hardware and Geopolitics:&lt;/strong&gt; Topics included where the compute for these robots will reside, what new technologies are needed, and the impact of the current political climate on the fact that most of the world’s robots are made in China.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Timeline:&lt;/strong&gt; When asked when robots will take jobs, Cameron cited his history in driverless cars, noting that the industry got into trouble putting dates on things and that timelines are hard to predict.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Cameron drew a comparison between the trajectory of driverless cars and world models. While noting that driverless cars have reached an &amp;ldquo;inflection point&amp;rdquo; where systems are still jagged and cannot do everything, he argued that world models are on a similar pathway but that, with hindsight, driverless cars were built incorrectly. The conversation concluded with a look at what a computer might even look like in five years.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/DCD-Oliver-Kharraz.png?quality=90&amp;amp;strip=all&amp;amp;crop=0.027173913043484%2C0%2C99.945652173913%2C100&amp;amp;w=2400"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AI #Robotics #WorldModels #Odyssey #Decoder&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation" target="_blank" rel="noopener"
+&gt;How to train your robot, with Odyssey CEO Oliver Cameron&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

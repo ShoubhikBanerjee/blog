@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AsyncAttention on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/asyncattention/</link><description>Recent content in AsyncAttention on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 22:09:02 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/asyncattention/index.xml" rel="self" type="application/rss+xml"/><item><title>Asynchronous attention speeds up long-context LLM decoding</title><link>https://shoubhikbanerjee.github.io/blog/p/asynchronous-attention-speeds-up-long-context-llm-decoding/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/asynchronous-attention-speeds-up-long-context-llm-decoding/</guid><description>&lt;h1 id="asynchronous-attention-speeds-up-long-context-llm-decoding"&gt;Asynchronous attention speeds up long-context LLM decoding
+&lt;/h1&gt;&lt;p&gt;Long-context large language model (LLM) decoding is often slow and memory-intensive because layers wait for attention to process a growing Key-Value (KV) cache, which consumes scarce GPU memory. To address this, researchers have introduced asynchronous attention (async attention), a method that delays the use of attention outputs to later steps, effectively taking attention off the critical path of the inference process.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Async attention is designed to improve the efficiency of long-context LLMs, which are increasingly used to interact with large document collections such as reports, research papers, and retrieved documents. Before generating the first token, a decoder-only LLM must process the full prompt during prefill, making long inputs slow and costly. While existing input-side selectors often score chunks independently or rely on KV cache pruning that requires target-model states, async attention operates by parallelizing attention computation with subsequent layers.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;During the decode phase, async attention allows the attention mechanism to run in parallel with subsequent layers. This approach enables several optimization strategies:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Batching:&lt;/strong&gt; Attention operations can be batched across adjacent tokens to share KV-cache reads.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Offloading:&lt;/strong&gt; It can run as sparse attention or retrieval on CPU over an offloaded KV cache or vector database.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Latency Hiding:&lt;/strong&gt; By moving attention off the critical path, its latency is hidden while keeping GPU memory usage constant.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;It is important to note that while decode latency is reduced, prefill and sequence-parallel training are not sped up by this method.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Controlled ablations were conducted at a scale of approximately 12B-parameter Mixture-of-Experts (MoEs) and 3.5T training tokens. The results indicate the following trade-offs and performance gains:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Accuracy:&lt;/strong&gt; Average accuracy drops by 0.3 percentage points.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Decode Latency Reduction:&lt;/strong&gt; Across context lengths of 128k to 10M tokens, async attention reduces attention decode latency by:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;1.9x–4.9x&lt;/strong&gt; for dense attention on GPU.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;3.3x–7.5x&lt;/strong&gt; for sparse attention on GPU.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;52x–124x&lt;/strong&gt; for sparse attention on CPU.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Long-context LLMs face significant bottlenecks due to the memory demands of the KV cache and the sequential nature of attention during decoding. Async attention offers a way to maintain high performance while significantly reducing latency for long inputs. The evidence suggests that the achievable compression and speedup depend on the evidence locality of the input as well as the context length, highlighting the need for policies that adapt to specific input structures.&lt;/p&gt;
+&lt;p&gt;#LLM #Inference #LongContext #GPU #AsyncAttention&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://arxiv.org/abs/2612.13771v1" target="_blank" rel="noopener"
+&gt;Async Attention&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://arxiv.org/abs/2612.14224v1" target="_blank" rel="noopener"
+&gt;Is Bias-Free Architecture Really Free?&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://arxiv.org/abs/2612.13892v1" target="_blank" rel="noopener"
+&gt;Who Killed the Refinement Model? Revisiting the Transformer-based Architecture for Sequence Labeling&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://arxiv.org/abs/2612.14279v1" target="_blank" rel="noopener"
+&gt;AtFree: Evidence Selection Before Prefill for Long-Context LLM Inference&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

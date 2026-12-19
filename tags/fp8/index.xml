@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>FP8 on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/fp8/</link><description>Recent content in FP8 on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 17 Dec 2026 22:13:15 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/fp8/index.xml" rel="self" type="application/rss+xml"/><item><title>Run FP8 FLUX Models 3.3x Faster with TensorRT-RTX</title><link>https://shoubhikbanerjee.github.io/blog/p/run-fp8-flux-models-3-3x-faster-with-tensorrt-rtx/</link><pubDate>Thu, 17 Dec 2026 22:13:15 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/run-fp8-flux-models-3-3x-faster-with-tensorrt-rtx/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/torch-tensorrt-rtx-diffusion-featured-660x370.png" alt="Featured image of post Run FP8 FLUX Models 3.3x Faster with TensorRT-RTX" /&gt;&lt;h1 id="run-fp8-flux-models-33x-faster-with-tensorrt-rtx"&gt;Run FP8 FLUX Models 3.3x Faster with TensorRT-RTX
+&lt;/h1&gt;&lt;p&gt;NVIDIA has released an open-source workflow that accelerates FLUX diffusion models using TensorRT-RTX, achieving up to 3.30x faster image generation compared to standard PyTorch eager execution. This approach reduces peak GPU memory by approximately 25% on NVIDIA RTX PRO 6000 Blackwell Workstation Edition hardware.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The workflow is designed to accelerate diffusion models using FP8 and NVFP4 precision formats. It consists of four steps: two standard Diffusers usage steps and two TensorRT RTX-specific steps totaling about 30 lines of code.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Model Preparation&lt;/strong&gt;: Loads the FLUX 3 Image Klein modular pipeline in BF16 without its prompt upsampler, then adds a transformer built from the FP8 checkpoint.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Re-quantization and Calibration&lt;/strong&gt;: The &lt;code&gt;load()&lt;/code&gt; method re-quantizes weights per tensor. On the first run, it calibrates activation ranges by generating one image for each of eight built-in captions. This calibration takes about 38 seconds and is cached for subsequent runs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Input Matching&lt;/strong&gt;: Builds a dictionary of sample inputs matching the shapes, data types, and arguments used at generation time (e.g., 1024×1024). The demo records these by running one denoising step with a forward pre-hook on the transformer.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Export and Conversion&lt;/strong&gt;: Exports the transformer under Model Optimizer’s export mode so quantization layers lower to standard quantize operators recognized by TensorRT RTX. Prompt-length dimensions are marked as dynamic because FLUX 3 pads prompts to a multiple of 80 tokens. Additionally, &lt;code&gt;split_with_sizes&lt;/code&gt; operations are rewritten as slices to accommodate dynamic lengths that Torch-TensorRT-RTX cannot convert.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Performance and architectural differences between the two tested model variants are noted in the workflow:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;FLUX.2 Klein 4B&lt;/th&gt;
+&lt;th style="text-align: left"&gt;FLUX 3 Image Klein&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Weight Scales&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Static activation scales&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Per-channel weight scales; no static activation scales&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;License&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;-&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Gated under non-commercial FLUX Kommunity License&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Availability&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Black Forest Labs / Hugging Face&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Black Forest Labs / Hugging Face&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Precision Support&lt;/strong&gt;: TensorRT RTX runs FP8 matrix multiplies with static per-tensor scales.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hardware Limitations&lt;/strong&gt;: NVFP4 is not supported on Ada Lovelace architecture; only the FP8 tutorial is applicable on those GPUs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The complete, runnable version of this workflow ships as a Jupyter notebook in the TensorRT RTX open source demo repository, released with TensorRT-RTX 1.7 and 1.8.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;System Requirements:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Hardware&lt;/strong&gt;: NVIDIA RTX GPU with Blackwell or Ada Lovelace architecture, or NVIDIA RTX Spark or DGX Spark.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Driver&lt;/strong&gt;: Up-to-date NVIDIA driver (tested with R620 U4 / 621.47).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Software&lt;/strong&gt;: Python 3.11 or later with PyTorch 2.x built for CUDA 13, plus TensorRT-RTX 1.7+ and the Torch-TensorRT-RTX Python package.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Models&lt;/strong&gt;: Access to FLUX.2 Klein 4B or FLUX 3 Image Klein FP8 and NVFP4 checkpoints from Hugging Face.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/torch-tensorrt-rtx-diffusion-featured-1024x576-png.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/image4-4.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #TensorRT #FLUX #DiffusionModels #FP8 #PyTorch&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/" target="_blank" rel="noopener"
+&gt;Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

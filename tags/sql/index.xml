@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>SQL on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/sql/</link><description>Recent content in SQL on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/sql/index.xml" rel="self" type="application/rss+xml"/><item><title>Databricks Announces General Availability of Search Optimization for Unity Catalog</title><link>https://shoubhikbanerjee.github.io/blog/p/databricks-announces-general-availability-of-search-optimization-for-unity-catalog/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/databricks-announces-general-availability-of-search-optimization-for-unity-catalog/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-12/blog-og-search-optimization_0.png" alt="Featured image of post Databricks Announces General Availability of Search Optimization for Unity Catalog" /&gt;&lt;h1 id="databricks-announces-general-availability-of-search-optimization-for-unity-catalog"&gt;Databricks Announces General Availability of Search Optimization for Unity Catalog
+&lt;/h1&gt;&lt;p&gt;Databricks has announced the general availability of Search Optimization, a feature that speeds up searches for specific words and substrings in text columns of Unity Catalog managed tables.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Search Optimization allows users to search for an error code, a trace ID, or a phrase across billions of log lines while Databricks reads only the data that might contain a match. Partitioning and clustering help narrow queries by time or other columns but cannot determine where a word or phrase appears inside free-form text. This feature enables faster searches across the table without requiring users to maintain extra pipelines or lookup tables.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;When a user turns on Search Optimization for a text column, Predictive Optimization builds the supporting data structures in the background. The system picks which supporting data structures to build, such as search indexes, and can decide that none are needed. It can also change that choice later without any change to the user&amp;rsquo;s queries. The statement that enables Search Optimization returns right away, and queries continue to return the correct results all the time.&lt;/p&gt;
+&lt;p&gt;With Search Optimization, queries return the same results while reading significantly less data. For example, on 1 TB+ datasets, queries can run over 20x faster or up to 95% lower latency. The speedup depends on how selective the pattern is; the fewer rows that match, the more data a query can skip.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Search Optimization works on STRING columns with UTF8_BINARY collation and on searchable fields inside VARIANT, STRUCT, ARRAY, and MAP columns. The feature supports two modes for filtering:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Mode&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Requirements&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;search_substring&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Patterns need at least 5 characters&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Default option. Supports &lt;code&gt;contains&lt;/code&gt;, &lt;code&gt;startswith&lt;/code&gt;, &lt;code&gt;endswith&lt;/code&gt;, &lt;code&gt;LIKE&lt;/code&gt;, and &lt;code&gt;ILIKE&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;search_word&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Words need at least 3 characters&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Allows a column to use both modes simultaneously.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;To enable the feature, users execute SQL statements such as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION SUBSTRING;&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;ALTER TABLE logs ALTER COLUMN message ENABLE SEARCH OPTIMIZATION WORD;&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Search Optimization does not require users to learn a new query language. Filters that dashboards, alerts, and notebooks already use get faster once SUBSTRING Search Optimization is turned on on the column. Examples include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;SELECT * FROM logs WHERE contains(message, 'connection refused');&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SELECT * FROM logs WHERE startswith(message, 'connection refused');&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SELECT * FROM logs WHERE message LIKE '%timeout after%ms%;'&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;By reducing the amount of data read, Search Optimization provides faster query returns for existing workflows without structural changes to how queries are written.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/03-how-search-optimization-works_0.gif"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/04-query-latency-20x_0.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/05-fresh-data-complete-results_0.gif"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Databricks #DataEngineering #SQL #UnityCatalog #Performance&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/accelerating-full-text-search-lakehouse-search-optimization" target="_blank" rel="noopener"
+&gt;Accelerating Full-Text Search in the Lakehouse with Search Optimization&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>NVIDIA Auto-Ontology Helps AI Agents Use Consistent Business Definitions</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidia-auto-ontology-helps-ai-agents-use-consistent-business-definitions/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidia-auto-ontology-helps-ai-agents-use-consistent-business-definitions/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/Auto-Ontology.gif" alt="Featured image of post NVIDIA Auto-Ontology Helps AI Agents Use Consistent Business Definitions" /&gt;&lt;h1 id="nvidia-auto-ontology-helps-ai-agents-use-consistent-business-definitions"&gt;NVIDIA Auto-Ontology Helps AI Agents Use Consistent Business Definitions
+&lt;/h1&gt;&lt;p&gt;NVIDIA has introduced Auto-Ontology, a component of the NVIDIA Agent Knowledge Foundation, designed to provide AI agents with reusable business context. By defining business concepts and mapping them to underlying data, the tool helps agents avoid misjudging business goals caused by conflicting data definitions across finance, sales, and operations.&lt;/p&gt;
+&lt;h2 id="-the-problem-with-definitions"&gt;🔍 The Problem with Definitions
+&lt;/h2&gt;&lt;p&gt;Analytics agents often fail when they do not share the specific definitions used by human teams to measure progress. For instance, sales and finance departments may use different rules for counting customers or calculating revenue. When these definitions are ambiguous, an agent can write syntactically valid SQL that answers a different question than intended. A query might execute successfully but use the wrong location or calculate revenue at the wrong level of detail.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;Auto-Ontology uses an ontology to record business concepts, map them to specific tables and columns, and document relationships, metric calculations, data lineage, and certification status. This shared context allows agents to retrieve definitions through tools rather than inferring them each time.&lt;/p&gt;
+&lt;p&gt;In a structured-data analytics use case, an agent connected via the Model Context Protocol (MCP) can look up the same revenue definition used in a dashboard. The agent can then identify the necessary tables and joins, generate and execute SQL, inspect the results, and return the answer with the supporting SQL and execution steps. If an ontology does not cover a requested topic, such as ad spend, the agent can offer alternatives like revenue or ask whether another source tracks the metric.&lt;/p&gt;
+&lt;h2 id="-key-capabilities"&gt;⚙️ Key Capabilities
+&lt;/h2&gt;&lt;p&gt;The Auto-Ontology open toolkits are designed to be adopted independently in existing data and agent workflows. The primary capabilities include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Draft Generation:&lt;/strong&gt; Generates initial ontology drafts from database schemas, keys, metadata, and available context such as query history for expert review.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Context Provision:&lt;/strong&gt; Makes reviewed business context available to agents.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Evaluation:&lt;/strong&gt; Compares agent answers against a schema-only baseline to identify where definitions or relationships need refinement.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Exchange:&lt;/strong&gt; Facilitates the exchange of definitions across different systems.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-practical-example"&gt;💡 Practical Example
+&lt;/h2&gt;&lt;p&gt;A documented example uses Microsoft’s Wide World Importers sample database to answer a specific revenue question: &amp;ldquo;What was revenue for the USB food flash drive—sushi roll in Pennsylvania in June 2015?&amp;rdquo;&lt;/p&gt;
+&lt;p&gt;To answer this, the agent must identify the specific product, select the correct revenue calculation, and connect invoice lines to invoices, customers, cities, and states. Using the ontology, the agent returned a result of $588.80 from three invoice lines, including the SQL and steps used to produce the answer.&lt;/p&gt;
+&lt;p&gt;This approach is most useful when questions vary, definitions conflict across sources, or several agents need to apply the same definitions consistently.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/auto-ontology-figure-2-source-tables-and-business-concepts.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/figure-1-3.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #AIAgents #DataOntology #SQL #KnowledgeGraphs&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/" target="_blank" rel="noopener"
+&gt;Ground Agents in Business Context with NVIDIA Auto-Ontology | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>New Datasette Charts Plugin Visualizes All Data Rows with AI Assistance</title><link>https://shoubhikbanerjee.github.io/blog/p/new-datasette-charts-plugin-visualizes-all-data-rows-with-ai-assistance/</link><pubDate>Tue, 24 Nov 2026 22:08:41 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/new-datasette-charts-plugin-visualizes-all-data-rows-with-ai-assistance/</guid><description>&lt;img src="https://static.simonwillison.net/static/2026/datasette-charts-0.1a0.webp" alt="Featured image of post New Datasette Charts Plugin Visualizes All Data Rows with AI Assistance" /&gt;&lt;h1 id="new-datasette-charts-plugin-visualizes-all-data-rows-with-ai-assistance"&gt;New Datasette Charts Plugin Visualizes All Data Rows with AI Assistance
+&lt;/h1&gt;&lt;p&gt;I&amp;rsquo;ve been thinking about this problem for over a year now, but on Sunday I finally fired up Claude Fable 5.2 to build an initial prototype. The prototype went so well that this is now a full plugin. The new charts plugin works against any table or arbitrary SQL query in Datasette. It defines several different chart types (using vendored D3, Observable Plot, and topojson-client), each with a set of heuristics for identifying when they might be a good match for a specific set of rows. Those suggestion thumbnails at the top are actual visualizations driven by the data, and selecting one pulls up the full chart along with tools for modifying it. You can also manually construct a chart from scratch. As with other Datasette visualization plugins, the current state of your chart is persisted in a #fragment in the URL - so you can bookmark charts or share them with others. The most important feature is that the charts take all rows into account. Previous charting plugins like datasette-vega would only show charts for the current page of results, generally up to 100 rows. The new plugin compiles each chart to a SQL query that aggregates across the entire result set (potentially millions of rows) using GROUP BY, time bucketing, and window functions. Each query returns a result capped at 5,000 rows, suitable for display on the chart. The plugin uses sampling to help suggest charts for larger tables without evaluating the full result set. I&amp;rsquo;m really happy with this initial release of the plugin. It&amp;rsquo;s still very much an alpha, but it&amp;rsquo;s the closest I&amp;rsquo;ve got to the dream of Datasette helping visualize data with as little required direction from the user as possible.&lt;/p&gt;
+&lt;p&gt;#Datasette #AI #DataVisualization #SQL #Claude #AlphaRelease&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/23/datasette-charts/" target="_blank" rel="noopener"
+&gt;Release: datasette-charts 0.1a0&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>PostgreSQL 19 Released with New Read-Your-Writes Consistency Feature</title><link>https://shoubhikbanerjee.github.io/blog/p/postgresql-19-released-with-new-read-your-writes-consistency-feature/</link><pubDate>Fri, 20 Nov 2026 22:08:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/postgresql-19-released-with-new-read-your-writes-consistency-feature/</guid><description>&lt;h1 id="postgresql-19-released-with-new-read-your-writes-consistency-feature"&gt;PostgreSQL 19 Released with New Read-Your-Writes Consistency Feature
+&lt;/h1&gt;&lt;p&gt;PostgreSQL 19 has been released, arriving two months later than the typical September schedule due to a flurry of issues related to AI-reported vulnerabilities.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The release was delayed from September by two months.&lt;/li&gt;
+&lt;li&gt;The delay was attributed to addressing ongoing AI-reported vulnerability issues.&lt;/li&gt;
+&lt;li&gt;The author considers the release &amp;ldquo;definitely worth the wait.&amp;rdquo;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The release introduces a &amp;ldquo;read-your-writes&amp;rdquo; consistency feature for applications sending reads to standbys using the new &lt;code&gt;WAIT FOR LSN&lt;/code&gt; command. This allows a session on a standby to wait until it has replayed the write-ahead log (WAL) up to a specific log sequence number (LSN) before running a query. This ensures the application can read data it just wrote on the primary.&lt;/p&gt;
+&lt;h3 id="example-workflow"&gt;Example Workflow
+&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;Update a record on the primary: &lt;code&gt;UPDATE movie SET genre = 'Dramatic' WHERE genre = 'Drama';&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Get the current LSN: &lt;code&gt;SELECT pg_current_wal_insert_lsn();&lt;/code&gt; (returns a value like &lt;code&gt;0/0306EE20&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Store the LSN value (e.g., in a signed cookie).&lt;/li&gt;
+&lt;li&gt;On a subsequent request, use the stored LSN on a standby: &lt;code&gt;WAIT FOR LSN '0/0306EE20' WITH (TIMEOUT '0.1s');&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Run the query: &lt;code&gt;SELECT * FROM movie WHERE genre = 'Drama';&lt;/code&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The timeout parameter is optional. If provided, the system returns an error if the replica does not catch up within the specified time.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This pattern ensures users see events in chronological order and maintain a consistent view across subsequent requests. Similar patterns have previously been implemented in hand-rolled solutions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Wikipedia/MediaWiki&lt;/strong&gt;: Uses a hand-rolled version against MySQL replication, saving the primary binlog position in the session and waiting for replicas to catch up before reads. MediaWiki now uses MySQL&amp;rsquo;s &lt;code&gt;WAIT_FOR_EXECUTED_GTID_SET()&lt;/code&gt; function and falls back to &lt;code&gt;SOURCE_POS_WAIT()&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#PostgreSQL #Database #SQL #DataConsistency #WaitForLSN&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/19/postgresql-19/" target="_blank" rel="noopener"
+&gt;PostgreSQL 19 Released&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>AI plugin updates execute_sql output format</title><link>https://shoubhikbanerjee.github.io/blog/p/ai-plugin-updates-execute_sql-output-format/</link><pubDate>Wed, 02 Sep 2026 22:08:32 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/ai-plugin-updates-execute_sql-output-format/</guid><description>&lt;h1 id="ai-plugin-updates-execute_sql-output-format"&gt;AI plugin updates execute_sql output format
+&lt;/h1&gt;&lt;p&gt;A new version of the plugin has been released, changing the output format of &lt;code&gt;execute_sql&lt;/code&gt; from an array of arrays to an array of objects. This is the first non-alpha release.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The plugin now returns rows from &lt;code&gt;execute_sql&lt;/code&gt; as an array of objects, improving clarity for weaker models by eliminating ambiguity in positional array elements.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Output format: array of objects (previously array of arrays)&lt;/li&gt;
+&lt;li&gt;Dependency: requires &lt;code&gt;mcp&amp;gt;=2.1.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Release status: first non-alpha version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The update is ready for use, as confirmed by the developer&amp;rsquo;s own extensive testing.&lt;/p&gt;
+&lt;p&gt;#AI #plugin #SQL #outputformat #mcp&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Sep/1/datasette-mcp/" target="_blank" rel="noopener"
+&gt;Release: datasette-mcp 0.2&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>
