@@ -2,7 +2,7 @@
 title: "Awesome-CUA Catalog Grows to Over 5,000 Curated Resources for Computer-Use Agents"
 slug: "awesome-cua-catalog-grows-to-over-5-000-curated-resources-for-computer-use-agents"
 description: "The Awesome-CUA project, an open, source-backed catalog for computer-use agents, has expanded to include over 5,348 curated resources."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [ComputerUseAgents, AIShared, OpenSource, GUIModels, Benchmarks]
 categories: ["AI", "AI Agents", "Open Source", "Research Tools", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/68239571?v=4"

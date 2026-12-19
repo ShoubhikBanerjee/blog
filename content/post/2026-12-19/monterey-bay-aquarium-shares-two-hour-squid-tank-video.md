@@ -2,7 +2,7 @@
 title: "Monterey Bay Aquarium Shares Two-Hour Squid Tank Video"
 slug: "monterey-bay-aquarium-shares-two-hour-squid-tank-video"
 description: "The Monterey Bay Aquarium has released a two-hour video filmed from their squid tank. The footage is described as perfect background video for various activities."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [MontereyBayAquarium, Squid, MarineBiology, BackgroundVideo]
 categories: ["AI", "Marine Biology", "Aquariums", "Science Communication"]
 author: "Shoubhik Banerjee"

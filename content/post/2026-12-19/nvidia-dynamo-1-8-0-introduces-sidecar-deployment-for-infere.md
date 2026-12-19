@@ -2,7 +2,7 @@
 title: "NVIDIA Dynamo 1.8.0 Introduces Sidecar Deployment for Inference Engines"
 slug: "nvidia-dynamo-1-8-0-introduces-sidecar-deployment-for-inference-engines"
 description: "NVIDIA has released Dynamo 1.8.0, which introduces a sidecar deployment option that allows inference engines to run unmodified in their own containers alongside the Dynamo frontend."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [NVIDIA, Dynamo, Kubernetes, Inference, gRPC, Rust]
 categories: ["AI", "Machine Learning", "Software Engineering", "Cloud Computing"]
 image: "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/dynamo-crop-660x370.png"

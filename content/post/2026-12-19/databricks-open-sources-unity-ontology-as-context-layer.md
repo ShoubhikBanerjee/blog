@@ -2,7 +2,7 @@
 title: "Databricks Open-Sources Unity Ontology as Context Layer"
 slug: "databricks-open-sources-unity-ontology-as-context-layer"
 description: "This week, Databricks announced the open-sourcing of Unity Ontology, a context layer for data previously known as Genie Ontology. The company also revealed that it surpassed an $8 billion revenue..."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [Databricks, UnityOntology, EnterpriseAI, ContextLayers, OntoRank]
 categories: ["AI", "Data Engineering", "AI Agents", "Enterprise Software", "Funding"]
 image: "https://latent.space/og/card/post/databricks-unity-ontology/010a47a8ef35af2439194be294bb0c035499ea085c9bccd2e6140dc5882c5266.png"

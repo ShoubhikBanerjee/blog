@@ -2,7 +2,7 @@
 title: "AWS Introduces Cost Visibility and Governance for Agentic AI"
 slug: "aws-introduces-cost-visibility-and-governance-for-agentic-ai"
 description: "At AWS re:Invent 2026, AWS introduced three new capabilities designed to help organizations manage the unpredictable costs associated with autonomous agent deployments. As AI agents dynamically..."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [AWS, AmazonBedrock, AIAgents, CloudComputing, CostManagement]
 categories: ["AI", "Machine Learning", "Cloud Computing", "AI Agents"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22669-featured-image-1121x630.png"

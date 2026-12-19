@@ -2,7 +2,7 @@
 title: "FreshBooks Takes Systems Offline After Security Threat, Causing 24‑Hour Outage"
 slug: "freshbooks-takes-systems-offline-after-security-threat-causing-24hour-outage"
 description: "On December 17, 2026, cloud‑based accounting platform FreshBooks took its systems offline after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [FreshBooks, SecurityIncident, Outage]
 categories: ["AI", "Cloud Computing", "Cybersecurity", "Business Software"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/18/freshbooks-red-header.jpg"

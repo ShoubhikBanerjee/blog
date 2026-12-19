@@ -2,7 +2,7 @@
 title: "GLM 5.4 Arrives on Amazon Bedrock with Loop Transformer Architecture"
 slug: "glm-5-4-arrives-on-amazon-bedrock-with-loop-transformer-architecture"
 description: "Z.ai’s latest flagship model, GLM 5.4, is now available on Amazon Bedrock. This update introduces a new architecture and expanded multimodal capabilities, allowing developers to run inference without..."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [AmazonBedrock, GLM54, Zai, AITransformer, AWS, CodingAgents]
 categories: ["AI", "Large Language Models", "AI Infrastructure", "Software Development Tools", "Multimodal AI"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22504-featured-image-1121x630.png"

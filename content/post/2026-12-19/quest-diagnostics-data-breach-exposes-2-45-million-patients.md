@@ -2,7 +2,7 @@
 title: "Quest Diagnostics Data Breach Exposes 2.45 Million Patients"
 slug: "quest-diagnostics-data-breach-exposes-2-45-million-patients"
 description: "- The data breach disclosed in October exposed personal and medical information of approximately 2.45 million individuals."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [DataBreach, QuestDiagnostics, HealthcareSecurity, Privacy, Cybersecurity]
 categories: ["AI", "Cybersecurity", "Healthcare", "Data Protection", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/23/quest.jpg"

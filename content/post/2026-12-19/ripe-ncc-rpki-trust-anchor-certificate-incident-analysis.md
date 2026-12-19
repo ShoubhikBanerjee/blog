@@ -2,7 +2,7 @@
 title: "RIPE NCC RPKI Trust Anchor Certificate Incident Analysis"
 slug: "ripe-ncc-rpki-trust-anchor-certificate-incident-analysis"
 description: "On November 18, 2026, an issue occurred with the renewal of the RIPE Network Coordination Centre (NCC)’s Resource Public Key Infrastructure (RPKI) trust anchor (TA) certificate, causing RPKI..."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [RPKI, RIPENCC, BGP, Networking, Security]
 categories: ["AI", "Network Security", "Internet Infrastructure", "Routing Protocols"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01MA504YM7XAEJE7CPTZARF1QZ.png"

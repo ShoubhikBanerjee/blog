@@ -2,7 +2,7 @@
 title: "Forward Deployed Engineering Bootcamp Announces Cohort 2026-04"
 slug: "forward-deployed-engineering-bootcamp-announces-cohort-2026-04"
 description: "The Forward Deployed Engineering Bootcamp has opened enrollment for its next cohort, starting November 14, 2026. This training program focuses on building production-ready AI agents and systems,..."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [AIEngineering, AIAgents, SystemDesign, RAG, VoiceAI]
 categories: ["AI", "Machine Learning", "Software Engineering", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/19996959?v=4"

@@ -2,7 +2,7 @@
 title: "OpenAI Releases GPT-Live-1.2 with Full-Duplex Audio and Video Capabilities"
 slug: "openai-releases-gpt-live-1-2-with-full-duplex-audio-and-video-capabilities"
 description: "OpenAI has introduced GPT-Live-1.2, extending its full-duplex audio architecture to support integrated video processing."
-date: 2026-12-19T12:07:39+05:30
+date: 2026-12-19T18:07:37+05:30
 tags: [OpenAI, GPTLive, ArtificialIntelligence, MultimodalAI]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "AI Agents"]
 image: "https://latent.space/og/card/post/ainews-gpt-live-1-2/b6828099751af8362e907b9db563d8493a38eb2c339b7099910d29fe4caede3b.png"
