@@ -2,7 +2,7 @@
 title: "New repository curates video world models with autoregressive diffusion"
 slug: "new-repository-curates-video-world-models-with-autoregressive-diffusion"
 description: "A new open-source repository has been released, focusing specifically on video world models that utilize autoregressive (AR) diffusion. This resource is designed to serve as a comprehensive and..."
-date: 2026-12-19T06:09:00+05:30
+date: 2026-12-19T12:07:39+05:30
 tags: [VideoWorldModels, ARDiffusion, OpenSource, GenerativeAI]
 categories: ["AI", "Machine Learning", "Computer Vision", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/82632405?v=4"

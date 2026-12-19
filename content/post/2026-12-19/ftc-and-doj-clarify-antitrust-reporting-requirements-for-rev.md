@@ -2,7 +2,7 @@
 title: "FTC and DOJ clarify antitrust reporting requirements for reverse acquihires"
 slug: "ftc-and-doj-clarify-antitrust-reporting-requirements-for-reverse-acquihires"
 description: "The Federal Trade Commission (FTC) and the Department of Justice (DOJ) have issued a policy statement clarifying that “reverse acquihires,” deals where a company acquires both talent and technology..."
-date: 2026-12-19T06:09:00+05:30
+date: 2026-12-19T12:07:39+05:30
 tags: [FTC, DOJ, Antitrust, ReverseAcquihires, AI]
 categories: ["AI", "Regulatory Affairs", "Antitrust Law", "Corporate Strategy", "Artificial Intelligence"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STKS500_FTC_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

@@ -2,7 +2,7 @@
 title: "Datasette plugin treats all requests as root"
 slug: "datasette-plugin-treats-all-requests-as-root"
 description: "A new release of the `datasette-unsafe-root-for-all` plugin, version `0.1a0`, has been published. It is described as an extremely unsafe plugin for Datasette that treats every request as if it were..."
-date: 2026-12-19T06:09:00+05:30
+date: 2026-12-19T12:07:39+05:30
 tags: [Datasette, SQLite, WebDevelopment, OpenSource, Plugin]
 categories: ["AI", "Data Engineering", "Web Development", "Open Source"]
 author: "Shoubhik Banerjee"
