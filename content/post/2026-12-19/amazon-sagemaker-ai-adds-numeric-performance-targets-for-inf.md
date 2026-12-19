@@ -2,7 +2,7 @@
 title: "Amazon SageMaker AI adds numeric performance targets for inference"
 slug: "amazon-sagemaker-ai-adds-numeric-performance-targets-for-inference"
 description: "Amazon SageMaker AI inference recommendations can now include numeric performance targets. The system benchmarks candidate configurations on real GPU instances and returns deployment-ready..."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [AmazonSageMaker, AIInference, GPUBenchmarking, AWS, ModelDeployment]
 categories: ["AI", "Machine Learning", "Cloud Computing", "AI Infrastructure"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22415-featured-image-1121x630.png"

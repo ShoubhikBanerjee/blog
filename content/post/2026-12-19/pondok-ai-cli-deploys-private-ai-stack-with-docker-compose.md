@@ -2,7 +2,7 @@
 title: "pondok-ai CLI deploys private AI stack with Docker Compose"
 slug: "pondok-ai-cli-deploys-private-ai-stack-with-docker-compose"
 description: "The `pondok-ai` CLI, formerly published as `local-ai-stack`, now boots a complete, private AI environment on your own machine with a single command. It generates a Docker Compose stack tailored to..."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [Ollama, LocalLLM, Docker, OpenSource, AIInfrastructure]
 categories: ["AI", "Large Language Models", "DevOps", "Open Source Software", "Generative AI"]
 image: "https://avatars.githubusercontent.com/u/129738392?v=4"

@@ -2,7 +2,7 @@
 title: "The Rise of Agentic Offensive Frameworks in Cybersecurity"
 slug: "the-rise-of-agentic-offensive-frameworks-in-cybersecurity"
 description: "In the second half of 2026, agentic offensive frameworks transitioned from research prototypes to routine tools for state-linked and financially motivated threat actors, leading to a 91-fold increase..."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [Cybersecurity, AIAgents, ThreatIntelligence, CloudSecurity]
 categories: ["AI", "Cybersecurity", "AI Agents", "Information Technology"]
 image: "https://d2908q01vomqb2.cloudfront.net/827bfc458708f0b442009c9c9836f7e4b65557fb/2020/06/03/Blog-Post_thumbnail.png"

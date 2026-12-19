@@ -2,7 +2,7 @@
 title: "OpenAI expands Skydive voice control to Windows and more plans"
 slug: "openai-expands-skydive-voice-control-to-windows-and-more-plans"
 description: "OpenAI has announced that its Skydive voice control mode is now available on the ChatGPT desktop app for Windows, following its earlier launch on macOS. The company is also temporarily opening up..."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [OpenAI, Skydive, VoiceControl, AI, Productivity]
 categories: ["AI", "Artificial Intelligence", "Productivity Tools", "Software Updates", "Consumer Tech"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSC04475_processed.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200"

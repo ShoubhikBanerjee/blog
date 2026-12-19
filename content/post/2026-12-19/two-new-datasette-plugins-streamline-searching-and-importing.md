@@ -2,7 +2,7 @@
 title: "Two New Datasette Plugins Streamline Searching and Importing Open Data"
 slug: "two-new-datasette-plugins-streamline-searching-and-importing-open-data"
 description: "On December 18, 2026, two new plugins were released for Datasette Advent Day 18. These plugins allow users to search open data portals and import data directly into Datasette."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [Datasette, OpenData, Socrata, WebDevelopment]
 categories: ["AI", "Data Management", "Open Data", "Software Tools"]
 image: "https://img.youtube.com/vi/oFLKMW2BvLA/maxresdefault.jpg"

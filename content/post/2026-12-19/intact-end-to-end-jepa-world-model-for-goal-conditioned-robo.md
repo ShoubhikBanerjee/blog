@@ -2,7 +2,7 @@
 title: "INTACT: End-to-End JEPA World Model for Goal-Conditioned Robot Control"
 slug: "intact-end-to-end-jepa-world-model-for-goal-conditioned-robot-control"
 description: "Researchers have released INTACT (INtent-To-ACtion), an end-to-end Joint Embed Predictive Architecture (JEPA) system that transforms action-labeled, reward-free trajectories into a deployable..."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [INTACT, JEPA, WorldModels, Robotics, AI, OpenSource]
 categories: ["AI", "Machine Learning", "Robotics", "Computer Vision", "Reinforcement Learning"]
 image: "https://avatars.githubusercontent.com/u/48914724?v=4"

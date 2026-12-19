@@ -2,7 +2,7 @@
 title: "Kubernetes v1.38 introduces beta support for file user ownership"
 slug: "kubernetes-v1-38-introduces-beta-support-for-file-user-ownership"
 description: "With the recent release of Kubernetes v1.38, file user ownership (UID) fields for configMap, secret, downwardAPI, and projected volumes have been promoted to beta. This feature is enabled by default..."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [Kubernetes, FileOwnership, BetaFeature, PodSecurity, AtomicWrite]
 categories: ["AI", "Container Orchestration", "Cloud Computing", "Software Development"]
 author: "Shoubhik Banerjee"

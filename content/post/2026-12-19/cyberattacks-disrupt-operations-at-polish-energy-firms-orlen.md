@@ -2,7 +2,7 @@
 title: "Cyberattacks disrupt operations at Polish energy firms Orlen and Tauron"
 slug: "cyberattacks-disrupt-operations-at-polish-energy-firms-orlen-and-tauron"
 description: "Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [Cybersecurity, Energy, Poland, Orlen, Tauron]
 categories: ["AI", "Cybersecurity", "Energy", "Business"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/18/energy.jpg"

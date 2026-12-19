@@ -2,7 +2,7 @@
 title: "k-graph-saas launches self-hosted multi-tenant knowledge graph platform"
 slug: "k-graph-saas-launches-self-hosted-multi-tenant-knowledge-graph-platform"
 description: "A new multi-tenant knowledge graph SaaS named **k-graph-saas** has been released, designed for team collaboration with isolated knowledge bases, graphs, and permission boundaries. It supports private..."
-date: 2026-12-19T18:07:37+05:30
+date: 2026-12-19T22:07:48+05:30
 tags: [KnowledgeGraphs, GraphRAG, Docker, Neon4j, Milvus, SelfHostedAI]
 categories: ["AI", "Knowledge Graphs", "GraphRAG", "Self-Hosted AI", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/145995558?v=4"
