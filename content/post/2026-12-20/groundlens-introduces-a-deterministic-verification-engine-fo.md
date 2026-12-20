@@ -2,7 +2,7 @@
 title: "GroundLens introduces a deterministic verification engine for data accuracy"
 slug: "groundlens-introduces-a-deterministic-verification-engine-for-data-accuracy"
 description: "GroundLens is a deterministic verification engine designed to check figures, calculations, dates, and structured fields against source data without the use of an LLM. By prioritizing exact checks..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [GroundLens, Verification, DataIntegrity, Rust]
 categories: ["AI", "Artificial Intelligence", "Data Validation", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/283118079?v=4"

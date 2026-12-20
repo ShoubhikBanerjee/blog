@@ -2,7 +2,7 @@
 title: "New AI Routing Framework Standardizes Workflows for Reverse Engineering and Pentesting"
 slug: "new-ai-routing-framework-standardizes-workflows-for-reverse-engineering-and-pentesting"
 description: "A new development in AI tooling has introduced an AI-powered routing system designed to handle on-demand toolchain bootstrapping and self-evolving knowledge bases. This framework specifically..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [AIagents, ReverseEngineering, SecurityTools, DevOps, CodingAssistants]
 categories: ["AI", "AI Agents", "Security", "Developer Tools", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/147215175?v=4"

@@ -2,7 +2,7 @@
 title: "OpenAI Claims Solution to Birch and Swinnerton-Dyer Conjecture"
 slug: "openai-claims-solution-to-birch-and-swinnerton-dyer-conjecture"
 description: "OpenAI has announced a claim to have solved the Birch and Swinnerton-Dyer conjecture, a prestigious mathematics problem that has remained unsolved for roughly 60 years. This development follows..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [OpenAI, Mathematics, AI, Research]
 categories: ["AI", "Artificial Intelligence", "Mathematics", "Technology News"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

@@ -2,7 +2,7 @@
 title: "Comprehensive Open-Source Sysadmin Resources Guide Released"
 slug: "comprehensive-open-source-sysadmin-resources-guide-released"
 description: "A curated list of Free and Open-Source sysadmin resources has been compiled, offering a structured overview of available tools for system administration. The resource is available in an HTML version..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [Sysadmin, OpenSource, DevOps, BuildAutomation, ITTools]
 categories: ["AI", "System Administration", "Open Source", "DevOps", "Software Tools"]
 image: "https://avatars.githubusercontent.com/u/20512645?v=4"

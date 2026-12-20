@@ -2,7 +2,7 @@
 title: "rsc is a new MIT-licensed meta-harness for 19 AI assistants"
 slug: "rsc-is-a-new-mit-licensed-meta-harness-for-19-ai-assistants"
 description: "rsc is a new MIT-licensed meta-harness designed to provide a coherent project setup for users working with AI assistants. It supports 19 assistant targets, including Claude Code and Codex, and..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [rsc, AIharness, ClaudeCode, Codex, DevTools]
 categories: ["AI", "AI Agents", "Developer Tools", "Workflow Automation"]
 image: "https://avatars.githubusercontent.com/u/20164590?v=4"

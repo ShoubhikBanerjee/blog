@@ -2,7 +2,7 @@
 title: "VCISR: Video Compression Synthetic Data for Blind Image Super-Resolution"
 slug: "vcisr-video-compression-synthetic-data-for-blind-image-super-resolution"
 description: "VCISR is a method for blind single image super-resolution that leverages video compression synthetic data, as described in the paper titled 'VCISR: Blind Single Image Super-Resolution with Video..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [VCISR, SuperResolution, ComputerVision, PyTorch, AnimeRestoration]
 categories: ["AI", "Computer Vision", "Image Processing", "Machine Learning", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/73270324?v=4"

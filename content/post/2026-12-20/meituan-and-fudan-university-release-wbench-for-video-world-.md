@@ -2,7 +2,7 @@
 title: "Meituan and Fudan University Release WBench for Video World Models"
 slug: "meituan-and-fudan-university-release-wbench-for-video-world-models"
 description: "The Meituan LongCat Team and Fudan University released the WBench family of benchmarks in a repository to evaluate interactive video world models."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [WBench, VideoWorldModels, Benchmarks, Meituan, FudanUniversity]
 categories: ["AI", "Machine Learning", "Computer Vision", "Benchmarks", "AI Research"]
 image: "https://avatars.githubusercontent.com/u/229435942?v=4"

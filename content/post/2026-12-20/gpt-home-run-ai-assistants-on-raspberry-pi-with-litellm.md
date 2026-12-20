@@ -2,7 +2,7 @@
 title: "GPT Home: Run AI assistants on Raspberry Pi with LiteLLM"
 slug: "gpt-home-run-ai-assistants-on-raspberry-pi-with-litellm"
 description: "GPT Home is a new application built on the Raspberry Pi that leverages LiteLLM and LangGraph to enable AI interactions on local hardware."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [RaspberryPi, LiteLLM, LangGraph, EdgeAI, Homelab]
 categories: ["AI", "Edge Computing", "LLM Infrastructure", "Hardware Projects", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/23343173?v=4"

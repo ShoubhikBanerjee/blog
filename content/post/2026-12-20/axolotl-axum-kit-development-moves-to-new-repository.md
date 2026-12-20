@@ -2,7 +2,7 @@
 title: "Axolotl Axum Kit development moves to new repository"
 slug: "axolotl-axum-kit-development-moves-to-new-repository"
 description: "The Axolotl Axum Kit project has been retired from its original repository and moved to axolotl-ac/axolotl-axum-kit. The previous repository will receive no further updates, with existing source code..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [Rust, Axum, WebDevelopment, Backend]
 categories: ["AI", "Software Development", "Programming", "Web Services"]
 image: "https://avatars.githubusercontent.com/u/61821471?v=4"

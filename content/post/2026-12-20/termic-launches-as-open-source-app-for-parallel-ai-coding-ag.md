@@ -2,7 +2,7 @@
 title: "Termic launches as open-source app for parallel AI coding agents"
 slug: "termic-launches-as-open-source-app-for-parallel-ai-coding-agents"
 description: "Termic is a free, open-source desktop application that runs AI coding-agent CLIs side by side, with each agent isolated in its own git worktree and an optional per-task sandbox cage. It is an..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [Termic, OpenSource, AIAgents, Coding, Linux, macOS]
 categories: ["AI", "AI Agents", "Developer Tools", "Open Source", "Coding"]
 image: "https://avatars.githubusercontent.com/u/2630797?v=4"

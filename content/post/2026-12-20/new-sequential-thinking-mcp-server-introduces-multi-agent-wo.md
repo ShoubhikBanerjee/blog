@@ -2,7 +2,7 @@
 title: "New sequential thinking MCP server introduces multi-agent workflow for LLM clients"
 slug: "new-sequential-thinking-mcp-server-introduces-multi-agent-workflow-for-llm-clients"
 description: "A new sequential thinking process has been introduced using a Multi-Agent System (MAS) built with the Agno framework. This system functions as an MCP server designed to extend MCP-compatible LLM..."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [MCP, Agno, LLM, MultiAgentSystem, AI]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/1439628?v=4"

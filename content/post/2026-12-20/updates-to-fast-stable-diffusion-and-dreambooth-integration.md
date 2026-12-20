@@ -2,7 +2,7 @@
 title: "Updates to fast-stable-diffusion and DreamBooth integration"
 slug: "updates-to-fast-stable-diffusion-and-dreambooth-integration"
 description: "The fast-stable-diffusion project has been updated to include support for DreamBooth, enabling refined model training capabilities through various notebooks and interfaces."
-date: 2026-12-20T18:07:06+05:30
+date: 2026-12-20T22:07:03+05:30
 tags: [StableDiffusion, DreamBooth, MachineLearning, AI]
 categories: ["AI", "Machine Learning", "Generative AI", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/110583491?v=4"
