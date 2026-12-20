@@ -2,7 +2,7 @@
 title: "Datasette.io and Advent Calendar Architecture Details Revealed"
 slug: "datasette-io-and-advent-calendar-architecture-details-revealed"
 description: "Simon Willison published a post on 19th December 2026 detailing the architectural patterns behind datasette.io and the Datasette Advent calendar."
-date: 2026-12-20T12:08:27+05:30
+date: 2026-12-20T18:07:06+05:30
 tags: [Datasette, Architecture, SimonWillison, WebDevelopment]
 categories: ["AI", "Web Development", "Data Engineering", "Technical Writing", "Tooling"]
 image: "https://img.youtube.com/vi/g3VUzwIihqU/maxresdefault.jpg"

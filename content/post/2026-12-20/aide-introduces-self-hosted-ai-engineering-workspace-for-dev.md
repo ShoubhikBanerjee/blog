@@ -2,7 +2,7 @@
 title: "Aide Introduces Self-Hosted AI Engineering Workspace for Developers"
 slug: "aide-introduces-self-hosted-ai-engineering-workspace-for-developers"
 description: "Aide is a new, self-hosted AI engineering workspace designed for trusted single-user environments, providing developers and engineers with an integrated environment for project files, auxiliary..."
-date: 2026-12-20T12:08:27+05:30
+date: 2026-12-20T18:07:06+05:30
 tags: [Aide, AI, IDE, SelfHosted, DeveloperTools]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Productivity Tools"]
 image: "https://avatars.githubusercontent.com/u/87317997?v=4"
