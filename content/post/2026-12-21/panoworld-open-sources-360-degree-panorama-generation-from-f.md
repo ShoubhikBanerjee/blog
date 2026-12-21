@@ -2,7 +2,7 @@
 title: "PanoWorld Open-Sources 360-Degree Panorama Generation from Floorplans"
 slug: "panoworld-open-sources-360-degree-panorama-generation-from-floorplans"
 description: "PanoWorld has been released as an open-source project, providing a pipeline for generating consistent, whole-house 360-degree panoramas using floorplan-guided viewpoints and style references. The..."
-date: 2026-12-21T12:07:42+05:30
+date: 2026-12-21T18:07:46+05:30
 tags: [PanoWorld, ComputerVision, 3DGeneration, SIGGRAPHAsia, OpenSource]
 categories: ["AI", "Computer Vision", "3D Graphics", "Generative AI"]
 image: "https://avatars.githubusercontent.com/u/37108754?v=4"

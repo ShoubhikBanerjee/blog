@@ -2,7 +2,7 @@
 title: "Sculta releases pure-Rust headless 3D modeling engine for AI agents"
 slug: "sculta-releases-pure-rust-headless-3d-modeling-engine-for-ai-agents"
 description: "Sculta has introduced a compact, pure-Rust headless 3D polyhedral modeling engine designed for AI agents. The engine functions as a CLI tool, WASM module, and MCP server, replacing the need for..."
-date: 2026-12-21T12:07:42+05:30
+date: 2026-12-21T18:07:46+05:30
 tags: [Rust, 3DModeling, AIAgents, WASM, CAD]
 categories: ["AI", "Software Engineering", "Artificial Intelligence", "Graphics Programming"]
 image: "https://avatars.githubusercontent.com/u/263823322?v=4"

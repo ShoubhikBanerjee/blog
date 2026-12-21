@@ -2,7 +2,7 @@
 title: "Stable-pretraining framework enables custom self-supervised learning on PyTorch Lightning"
 slug: "stable-pretraining-framework-enables-custom-self-supervised-learning-on-pytorch-lightning"
 description: "stable-pretraining is a framework designed to help researchers compare and customize self-supervised learning (SSL) methods using PyTorch Lightning. It provides a modular, flexible design that..."
-date: 2026-12-21T12:07:42+05:30
+date: 2026-12-21T18:07:46+05:30
 tags: [PyTorch, SelfSupervisedLearning, MachineLearning, AIResearch]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/170779490?v=4"

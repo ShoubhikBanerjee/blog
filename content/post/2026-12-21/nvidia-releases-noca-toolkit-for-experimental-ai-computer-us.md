@@ -2,7 +2,7 @@
 title: "NVIDIA releases NOCA toolkit for experimental AI computer-use agents"
 slug: "nvidia-releases-noca-toolkit-for-experimental-ai-computer-use-agents"
 description: "NVIDIA has released the Open Computer Agent (NOCA), an experimental toolkit designed for researchers studying secure computer use by AI agents. The tool enables users to run agents across multiple..."
-date: 2026-12-21T12:07:42+05:30
+date: 2026-12-21T18:07:46+05:30
 tags: [NVIDIA, AIAgents, ComputerUse, CLI, Research]
 categories: ["AI", "AI Agents", "Developer Tools", "Machine Learning", "Cybersecurity"]
 image: "https://avatars.githubusercontent.com/u/1728152?v=4"
