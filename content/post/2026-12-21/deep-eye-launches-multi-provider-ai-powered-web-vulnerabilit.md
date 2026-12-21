@@ -2,7 +2,7 @@
 title: "Deep Eye launches multi-provider AI-powered web vulnerability scanner"
 slug: "deep-eye-launches-multi-provider-ai-powered-web-vulnerability-scanner"
 description: "Deep Eye has been introduced as a vulnerability scanning tool that orchestrates multiple AI providers to generate intelligent payloads, identify vulnerabilities, and produce compliance-mapped..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [vulnerabilityscanning, AIsecurity, websecurity, penetrationtesting, LLMorchestration]
 categories: ["AI", "Cybersecurity Tools", "Artificial Intelligence", "Security Automation"]
 image: "https://avatars.githubusercontent.com/u/61570975?v=4"

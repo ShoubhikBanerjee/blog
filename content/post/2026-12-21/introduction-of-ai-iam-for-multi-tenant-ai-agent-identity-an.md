@@ -2,7 +2,7 @@
 title: "Introduction of AI-IAM for Multi-Tenant AI Agent Identity and Security"
 slug: "introduction-of-ai-iam-for-multi-tenant-ai-agent-identity-and-security"
 description: "AI-IAM has been introduced as a self-hosted, multi-tenant identity and access management (IAM) platform specifically designed for AI agents. Built using Java 17, Spring Boot 3.5, PostgreSQL, and Vue..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [AIAgents, IAM, Cybersecurity, OAuth, MCP]
 categories: ["AI", "AI Agents", "Cybersecurity", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/362449463?v=4"

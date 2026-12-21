@@ -2,7 +2,7 @@
 title: "Eurostar Discloses Data Breach Involving Third-Party Supplier App"
 slug: "eurostar-discloses-data-breach-involving-third-party-supplier-app"
 description: "Eurostar, the operator of the high-speed rail network serving five European countries, has disclosed a data breach resulting from a compromise of an unnamed supplier application. The incident..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [Eurostar, DataBreach, CyberSecurity, Privacy, Travel]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Transportation"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/21/Eurostar-hero.jpg"

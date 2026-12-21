@@ -2,7 +2,7 @@
 title: "Wunjo Make v3 Launches as Single Open-Source Video Editor"
 slug: "wunjo-make-v3-launches-as-single-open-source-video-editor"
 description: "Wunjo has consolidated its offerings into a single, free and open-source video editor called Wunjo Make v3. This release marks the discontinuation of previous editions, including Wunjo CE v2 and Pro..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [Wunjo, OpenSource, VideoEditing, AI, NeuralNetworks]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Video Editing"]
 image: "https://avatars.githubusercontent.com/u/56233697?v=4"

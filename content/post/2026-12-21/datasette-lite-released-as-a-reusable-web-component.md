@@ -2,7 +2,7 @@
 title: "Datasette Lite released as a reusable Web Component"
 slug: "datasette-lite-released-as-a-reusable-web-component"
 description: "Datasette Lite has been released as a reusable Web Component, allowing it to be installed via npm or loaded directly from a CDN."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [Datasette, WebComponents, JavaScript, SQLite, WebAssembly]
 categories: ["AI", "Web Development", "Data Tools", "JavaScript Ecosystem", "Open Source"]
 image: "https://img.youtube.com/vi/-UymVrp2UnA/maxresdefault.jpg"

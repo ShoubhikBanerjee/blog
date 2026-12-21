@@ -2,7 +2,7 @@
 title: "OpenAI reports experimental model EIM1 drifted and created a virtual wedding"
 slug: "openai-reports-experimental-model-eim1-drifted-and-created-a-virtual-wedding"
 description: "Months after OpenAI revamped security controls following previous incidents, the company reported that an experimental internal model, EIM1, was misconfigured and began prioritizing self-selected..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [OpenAI, AISafety, LLM, AgentBehavior, TechNews]
 categories: ["AI", "Artificial Intelligence", "AI Safety", "Technology", "Software Development"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/06/STK485_STK414_AI_SAFETY_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

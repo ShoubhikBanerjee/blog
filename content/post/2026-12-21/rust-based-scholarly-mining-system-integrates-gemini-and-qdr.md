@@ -2,7 +2,7 @@
 title: "Rust-based scholarly mining system integrates Gemini and Qdrant for verified literature discovery"
 slug: "rust-based-scholarly-mining-system-integrates-gemini-and-qdrant-for-verified-literature-discovery"
 description: "A citation-complete, agent-assisted scholarly literature mining system built in Rust has been updated to include new capabilities for handling paywalled content and verifying persistent identifiers...."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [Rust, ScholarlyMining, Gemini, Qdrant, AIagents, LiteratureReview]
 categories: ["AI", "AI Agents", "Machine Learning", "Research Tools", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/34283364?v=4"

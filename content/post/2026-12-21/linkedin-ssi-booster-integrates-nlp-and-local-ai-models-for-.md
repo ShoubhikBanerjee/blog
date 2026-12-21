@@ -2,7 +2,7 @@
 title: "LinkedIn SSI Booster Integrates NLP and Local AI Models for Curated Posts"
 slug: "linkedin-ssi-booster-integrates-nlp-and-local-ai-models-for-curated-posts"
 description: "LinkedIn SSI Booster is a tool that generates post drafts from persona knowledge and RSS articles, allowing users to review and schedule content via Buffer. The system combines spaCy-based NLP, a..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [LinkedInSSIBooster, LocalAI, spacy, Ollama, NLPAutomation]
 categories: ["AI", "Natural Language Processing", "Content Generation", "Local AI", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/29690531?v=4"

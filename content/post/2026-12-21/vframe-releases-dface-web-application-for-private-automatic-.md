@@ -2,7 +2,7 @@
 title: "VFRAME releases DFACE web application for private automatic face redaction"
 slug: "vframe-releases-dface-web-application-for-private-automatic-face-redaction"
 description: "VFRAME.io has released DFACE.app, a web application designed to perform private, automatic face redaction directly within a web browser. The tool utilizes the YOLOv5 object detection architecture and..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [DFACE, ComputerVision, Privacy, YOLOv5, WebDevelopment]
 categories: ["AI", "Computer Vision", "Privacy Technology", "Web Development"]
 image: "https://avatars.githubusercontent.com/u/43744512?v=4"

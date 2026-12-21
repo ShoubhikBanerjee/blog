@@ -2,7 +2,7 @@
 title: "ComfyUI-Easy-Install launches portable ComfyUI setup with EZi Desktop"
 slug: "comfyui-easy-install-launches-portable-comfyui-setup-with-ezi-desktop"
 description: "ComfyUI-Easy-Install provides a one-click portable solution for setting up ComfyUI on Windows. The tool installs a ready-to-use environment with its own Python, nodes, and the EZi Desktop interface,..."
-date: 2026-12-21T18:07:46+05:30
+date: 2026-12-21T22:07:33+05:30
 tags: [ComfyUI, NVIDIA, Windows, AI, Portable]
 categories: ["AI", "AI Development", "Tools & Infrastructure", "Image Generation"]
 image: "https://avatars.githubusercontent.com/u/36665424?v=4"
