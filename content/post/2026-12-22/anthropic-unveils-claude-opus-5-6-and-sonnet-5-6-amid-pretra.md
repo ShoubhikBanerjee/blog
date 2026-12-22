@@ -2,7 +2,7 @@
 title: "Anthropic Unveils Claude Opus 5.6 and Sonnet 5.6 Amid Pretraining Restrictions"
 slug: "anthropic-unveils-claude-opus-5-6-and-sonnet-5-6-amid-pretraining-restrictions"
 description: "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 on December 21, following new restrictions on external LLM pretraining research and the #DeClaude backlash."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Anthropic, Claude, AI, LLM, ModelRelease]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Natural Language Processing", "Technology"]
 image: "https://latent.space/og/card/post/ainews-claude-opus-sonnet-5-6/58a9d1e2ea18e2fa20f8746309acf633261bc0b518287e43f3e78b465c5f9bac.png"

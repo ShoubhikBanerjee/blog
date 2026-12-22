@@ -2,7 +2,7 @@
 title: "Y Combinator’s codebase jumps to 4 million lines as AI tools accelerate startups"
 slug: "y-combinators-codebase-jumps-to-4-million-lines-as-ai-tools-accelerate-startups"
 description: "Y Combinator’s internal software grew from under a million lines at the end of 2025 to over 4 million lines in nine months after Claude Code improved over the Christmas break. The expanded codebase..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [YCombinator, AIAutomation, StartupGrowth, LLM]
 categories: ["AI", "Venture Capital", "Artificial Intelligence", "Software Engineering", "Startup Ecosystem"]
 image: "https://latent.space/og/card/post/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/be02f778918c1aaeb6104245fa3fe6f5d5072a550091acfb0e964b18df8ee90f.png"

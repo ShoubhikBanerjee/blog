@@ -2,7 +2,7 @@
 title: "Datasette Files Plugin Adds File Storage and Management"
 slug: "datasette-files-plugin-adds-file-storage-and-management"
 description: "Datasette Files is a new plugin that adds file storage and management capabilities to Datasette."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Datasette, SQLite, FileStorage, Plugins]
 categories: ["AI", "Databases", "Software Development", "Web Development"]
 image: "https://img.youtube.com/vi/m_CXDoCtn1Q/maxresdefault.jpg"

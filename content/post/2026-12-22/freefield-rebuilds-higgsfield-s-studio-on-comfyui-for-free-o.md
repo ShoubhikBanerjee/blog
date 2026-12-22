@@ -2,7 +2,7 @@
 title: "Freefield Rebuilds Higgsfield’s Studio on ComfyUI for Free, Open‑Weight AI Workflows"
 slug: "freefield-rebuilds-higgsfields-studio-on-comfyui-for-free-openweight-ai-workflows"
 description: "Freefield, an open‑source rebuild of Higgsfield’s creative studio, now runs on ComfyUI and lets users run image, video, VFX, and audio workflows on their own GPU or a rented GPU with no per‑app code."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [OpenSource, AIStudio, ComfyUI, GPUCompute]
 categories: ["AI", "Machine Learning", "AI Software", "Open Source", "Graphics"]
 image: "https://avatars.githubusercontent.com/u/47640766?v=4"

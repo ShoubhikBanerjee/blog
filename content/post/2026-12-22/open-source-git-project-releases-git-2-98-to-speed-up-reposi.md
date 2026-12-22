@@ -2,7 +2,7 @@
 title: "Open Source Git Project Releases Git 2.98 to Speed Up Repository Pushes"
 slug: "open-source-git-project-releases-git-2-98-to-speed-up-repository-pushes"
 description: "The open source Git project has released Git 2.98, a new feature release that speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates...."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Git, OpenSource, DevOps, SoftwareEngineering]
 categories: ["AI", "Open Source", "Developer Tools", "Software Engineering"]
 image: "https://blog.github.com/media/blog/highlights-from-git-2-98/header.png"

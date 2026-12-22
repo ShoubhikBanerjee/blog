@@ -2,7 +2,7 @@
 title: "Kubernetes v1.38 Graduates kubectl User Preferences to Stable"
 slug: "kubernetes-v1-38-graduates-kubectl-user-preferences-to-stable"
 description: "Kubernetes v1.38 marks the graduation of kubectl user preferences (kuberc) to stable, a development announced on behalf of the Kubernetes SIG CLI. This feature allows individual users to opt into..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Kubernetes, kubectl, SIGCLI, DevOps]
 categories: ["AI", "Cloud Computing", "DevOps Tools", "Container Orchestration"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "Databricks Added 70 AI Models in 2026 to Enable Multi-AI Workflows"
 slug: "databricks-added-70-ai-models-in-2026-to-enable-multi-ai-workflows"
 description: "In 2026, Databricks integrated over 70 frontier and open-weight models, significantly increasing its rate of adoption compared to the 21 models added in 2025. This development allows teams to..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Databricks, GenerativeAI, LLMs, AIInfrastructure]
 categories: ["AI", "Artificial Intelligence", "Data Engineering", "Machine Learning"]
 image: "https://www.databricks.com/sites/default/files/2026-12/2026-12-HolidAIs-Recap-Every-Model-on-Databricks-in-2026-OG-1200x628-2x-4.png"

@@ -2,7 +2,7 @@
 title: "Sebastian Raschka Launches New Podcast Series Ahead of AI to Go"
 slug: "sebastian-raschka-launches-new-podcast-series-ahead-of-ai-to-go"
 description: "Sebastian Raschka has launched the first episode of 'Ahead of AI to Go!', a new podcast series featuring short technical tales from his Ahead of AI articles."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [SebastianRaschka, Podcast, LLMResearch, Qwen, DGXSpark]
 categories: ["AI", "AI Research", "Media", "Large Language Models", "Developer Tools"]
 image: "https://substackcdn.com/image/fetch/$s_!lG8P!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb26314e6-b42e-4170-bb28-c3ef7ad81855_3000x1500.png"

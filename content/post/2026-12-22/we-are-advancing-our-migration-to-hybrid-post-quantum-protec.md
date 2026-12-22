@@ -2,7 +2,7 @@
 title: "We Are Advancing Our Migration to Hybrid Post-Quantum Protection Across WhatsApp"
 slug: "we-are-advancing-our-migration-to-hybrid-post-quantum-protection-across-whatsapp"
 description: "We are progressing our post-quantum cryptography (PQC) migration, with plans to complete planned mitigations by the end of 2027. This effort focuses on immediately securing critical systems and..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [PostQuantumCryptography, WhatsApp, InformationSecurity, DataProtection]
 categories: ["AI", "Cryptography", "Information Security", "Communications Tech"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/Acclerating-Post-Quantum-Cryptography-Migration-1.png"

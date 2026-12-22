@@ -2,7 +2,7 @@
 title: "Congress unanimously passes three AI chip export control bills after Nvidia scandal"
 slug: "congress-unanimously-passes-three-ai-chip-export-control-bills-after-nvidia-scandal"
 description: "Congress has sent three chip export control bills to President Donald Trump's desk, after legislation restricting the international sales of advanced AI chips passed unanimously in both chambers..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Nvidia, ExportControls, AIchips, Congress, AIPolicy]
 categories: ["AI", "AI Policy", "Semiconductors", "US Politics", "Export Controls"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2308110806.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

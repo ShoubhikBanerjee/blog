@@ -2,7 +2,7 @@
 title: "Yazio calorie-tracking app suffers data breach exposing information of 26 million users"
 slug: "yazio-calorie-tracking-app-suffers-data-breach-exposing-information-of-26-million-users"
 description: "Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. The German health and fitness..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Cybersecurity, DataBreach, Yazio, Privacy, HealthTech]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Health and Fitness"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/21/YAZIO.jpg"

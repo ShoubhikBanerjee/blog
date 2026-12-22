@@ -2,7 +2,7 @@
 title: "Claude Life Sciences Marketplace Adds Domain-Specific Research Skills"
 slug: "claude-life-sciences-marketplace-adds-domain-specific-research-skills"
 description: "A new repository has been established for the Claude Code Marketplace, aligned with the Claude for Life Sciences Launch. This marketplace provides domain-specific skills designed to extend Claude's..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Claude, LifeSciences, AI, Research, MCP]
 categories: ["AI", "AI Agents", "Life Sciences", "Machine Learning", "AI Tools"]
 image: "https://avatars.githubusercontent.com/u/76263028?v=4"

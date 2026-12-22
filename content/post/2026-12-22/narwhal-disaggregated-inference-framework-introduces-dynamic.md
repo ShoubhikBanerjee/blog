@@ -2,7 +2,7 @@
 title: "Narwhal Disaggregated Inference Framework Introduces Dynamic GPU Role Switching"
 slug: "narwhal-disaggregated-inference-framework-introduces-dynamic-gpu-role-switching"
 description: "Narwhal is a disaggregated inference framework for large language models that features adaptive LLM inference serving with dynamic prefill and decode disaggregation. Because long prompts need more..."
-date: 2026-12-22T12:07:54+05:30
+date: 2026-12-22T18:09:56+05:30
 tags: [Narwhal, LLM, Inference, vLLM, llamacpp]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/370535877?v=4"
