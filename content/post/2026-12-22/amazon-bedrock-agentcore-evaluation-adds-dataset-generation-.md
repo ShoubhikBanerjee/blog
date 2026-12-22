@@ -2,7 +2,7 @@
 title: "Amazon Bedrock AgentCore evaluation adds dataset generation for LLM judges"
 slug: "amazon-bedrock-agentcore-evaluation-adds-dataset-generation-for-llm-judges"
 description: "Amazon Bedrock AgentCore evaluation, now in public preview, adds dataset generation to streamline the calibration of LLM-as-a-judge (LLMaaJ) systems. This new capability allows teams to convert..."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [AmazonBedrock, AIagents, LLM, Evaluation]
 categories: ["AI", "AI Agents", "Machine Learning", "Data Engineering"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-21844-featured-image-1121x630.png"

@@ -2,7 +2,7 @@
 title: "Dopamine: A Lightweight Framework for Reinforcement Learning Prototyping"
 slug: "dopamine-a-lightweight-framework-for-reinforcement-learning-prototyping"
 description: "Dopamine is a research framework for fast prototyping of reinforcement learning algorithms."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [AI, ReinforcementLearning, OpenSource, MachineLearning, Docker]
 categories: ["AI", "Machine Learning", "AI Agents", "Software Development", "Reinforcement Learning"]
 image: "https://avatars.githubusercontent.com/u/1342004?v=4"

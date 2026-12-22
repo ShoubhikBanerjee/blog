@@ -2,7 +2,7 @@
 title: "cross-app-local-ai brings on-device AI to macOS apps via a hotkey"
 slug: "cross-app-local-ai-brings-on-device-ai-to-macos-apps-via-a-hotkey"
 description: "cross-app-local-ai is an open source native macOS application that brings text generation, speech‑to‑text (STT), and text‑to‑speech (TTS) to macOS applications that support Accessibility APIs or..."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [macOS, AI, OpenSource, LLM, TTS]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Software Development"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-21155-featured-image-1121x630.png"

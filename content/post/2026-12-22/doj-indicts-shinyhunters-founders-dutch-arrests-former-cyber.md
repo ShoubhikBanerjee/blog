@@ -2,7 +2,7 @@
 title: "DOJ Indicts ShinyHunters Founders; Dutch Arrests Former Cybercriminal in Murder‑for‑Hire Plot"
 slug: "doj-indicts-shinyhunters-founders-dutch-arrests-former-cybercriminal-in-murderforhire-plot"
 description: "The U.S. Department of Justice has unsealed an indictment against two French nationals tied to the ShinyHunters cyber‑extortion group, while Dutch authorities have arrested a former cybercriminal now..."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [Cybercrime, ShinyHunters, DOJ, Extortion, MurderForHire]
 categories: ["AI", "Cybersecurity", "Cybercrime", "Law Enforcement", "Digital Forensics"]
 author: "Shoubhik Banerjee"

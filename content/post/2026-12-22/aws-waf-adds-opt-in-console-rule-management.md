@@ -2,7 +2,7 @@
 title: "AWS WAF Adds Opt‑In Console Rule Management"
 slug: "aws-waf-adds-optin-console-rule-management"
 description: "AWS WAF now offers an opt‑in rule management experience in the AWS Management Console."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [AWS, WAF, Console, Security, API]
 categories: ["AI", "Cloud Security", "Web Application Firewall", "AWS Services"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/17/aws-waf-image.jpg"

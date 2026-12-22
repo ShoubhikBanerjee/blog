@@ -2,7 +2,7 @@
 title: "New Workflow Combines Generative AI and SQL to Automate Audit Packets"
 slug: "new-workflow-combines-generative-ai-and-sql-to-automate-audit-packets"
 description: "Businesses can now utilize a new pattern that combines generative AI with deterministic code to automate the assembly of Audit Packets for financial transactions. By utilizing generative AI to..."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [GenerativeAI, AuditCompliance, AmazonBedrock, AWS]
 categories: ["AI", "Machine Learning", "Cloud Architecture", "Generative AI"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/15/ML-21570-featured-image-1121x630.png"

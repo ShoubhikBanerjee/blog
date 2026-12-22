@@ -2,7 +2,7 @@
 title: "TrendAI and AWS FDE Improve Cybersecurity LLM Inference and Reasoning"
 slug: "trendai-and-aws-fde-improve-cybersecurity-llm-inference-and-reasoning"
 description: "TrendAI, in collaboration with the AWS Forward Deployed Engineering (FDE), has implemented customized smaller language models (SLMs) to improve cybersecurity threat detection and reduce inference..."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [Cybersecurity, LargeLanguageModels, TrendAI, AWS, ThreatDetection]
 categories: ["AI", "Machine Learning", "Cybersecurity", "Large Language Models", "DevOps"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22019-featured-image-1121x630.png"

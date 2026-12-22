@@ -2,7 +2,7 @@
 title: "Qdrant Releases JavaScript SDK with REST and gRPC Clients"
 slug: "qdrant-releases-javascript-sdk-with-rest-and-grpc-clients"
 description: "The Qdrant team has released a JavaScript SDK for its vector search engine, providing three distinct packages for SDK, REST, and gRPC integration."
-date: 2026-12-22T06:20:21+05:30
+date: 2026-12-22T12:07:54+05:30
 tags: [Qdrant, JavaScript, SDK, VectorSearch, pnpm]
 categories: ["AI", "Machine Learning", "Open Source", "Software Development", "JavaScript"]
 image: "https://avatars.githubusercontent.com/u/73504361?v=4"
