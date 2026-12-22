@@ -2,7 +2,7 @@
 title: "Microhuman.ai and Databricks Link Diagnostics for Cardiovascular Review"
 slug: "microhuman-ai-and-databricks-link-diagnostics-for-cardiovascular-review"
 description: "Microhuman.ai has built a cardiovascular micro-pilot with Databricks that connects imaging, laboratory results, blood pressure measurements, and medication records to identify clinical signals..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [Databricks, Microhuman, Healthcare, Cardiovascular, AI, DataDiagnostics]
 categories: ["AI", "Healthcare", "Data Engineering", "Artificial Intelligence", "Bioinformatics"]
 image: "https://www.databricks.com/sites/default/files/2026-12/Screenshot-2026-12-21-at-13.01.18.png"

@@ -2,7 +2,7 @@
 title: "Databricks Launches Genie for Financial Services to Power Governed Industry AI Workflows"
 slug: "databricks-launches-genie-for-financial-services-to-power-governed-industry-ai-workflows"
 description: "On December 10, Databricks launched Genie for Financial Services, marking the first offering in its Genie for Industries suite, with more industries to follow. This release brings generative..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [Databricks, Genie, Fintech, EnterpriseAI, DataGovernance]
 categories: ["AI", "Enterprise AI", "Data Platforms", "Financial Services"]
 image: "https://www.databricks.com/sites/default/files/blog_images/ai-for-insurance-underwriting-built-on-your-blog-img-og.png"

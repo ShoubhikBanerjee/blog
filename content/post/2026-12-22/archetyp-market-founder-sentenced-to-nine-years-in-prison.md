@@ -2,7 +2,7 @@
 title: "Archetyp Market founder sentenced to nine years in prison"
 slug: "archetyp-market-founder-sentenced-to-nine-years-in-prison"
 description: "The founder of Archetyp Market, which operated as the world's largest dark web drug marketplace before its shutdown in June 2025, was sentenced to nine years in prison in Germany on Thursday. The..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [Archetyp, DarkWeb, LawEnforcement, OperationDeepSentinel, Cybercrime]
 categories: ["AI", "Cybercrime", "Law Enforcement", "Dark Web", "Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/11/30/Prison-man.jpg"

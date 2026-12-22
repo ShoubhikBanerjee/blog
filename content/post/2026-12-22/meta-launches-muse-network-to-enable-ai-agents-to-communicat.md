@@ -2,7 +2,7 @@
 title: "Meta launches Muse Network to enable AI agents to communicate"
 slug: "meta-launches-muse-network-to-enable-ai-agents-to-communicate"
 description: "Meta has introduced Muse Network, a system that allows its personal AI agents, known as Muses, to communicate and collaborate with one another on shared goals."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [Meta, MuseNetwork, AIagents, ArtificialIntelligence, WhatsApp]
 categories: ["AI", "AI Agents", "Meta", "Social Networking", "Generative AI"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Meta-Muse-Network-hero.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

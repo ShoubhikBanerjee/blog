@@ -2,7 +2,7 @@
 title: "Ivanti suspends ITSM cloud environments following AI-powered cyberattack"
 slug: "ivanti-suspends-itsm-cloud-environments-following-ai-powered-cyberattack"
 description: "Ivanti suspended all IT Service Management (ITSM) cloud environments on December 21 to respond to an AI-powered cyberattack. The malicious activity, first detected on Thursday in the Washington (WAZ)..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [Ivanti, Cybersecurity, AIAttack, Storm3429, ITSM, ARTEX]
 categories: ["AI", "Cybersecurity", "AI Threats", "Incident Response", "Cloud Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/14/Ivanti.jpg"

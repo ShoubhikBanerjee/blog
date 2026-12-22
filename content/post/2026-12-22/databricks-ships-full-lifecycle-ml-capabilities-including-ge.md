@@ -2,7 +2,7 @@
 title: "Databricks ships full lifecycle ML capabilities including Genie Code and AI Runtime"
 slug: "databricks-ships-full-lifecycle-ml-capabilities-including-genie-code-and-ai-runtime"
 description: "In 2026, Databricks shipped capabilities across the entire model lifecycle, integrating coding agents, serverless GPU training, managed feature pipelines, and low-latency model serving into a single..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [Databricks, MachineLearning, AIAgents, DataOps, ModelServing]
 categories: ["AI", "Machine Learning", "Data Management", "AI Infrastructure", "Agentic AI"]
 image: "https://www.databricks.com/sites/default/files/2026-12/2026-12-HolidAIs-Year-in-ML-Recap-OG-1200x628-2x.png"

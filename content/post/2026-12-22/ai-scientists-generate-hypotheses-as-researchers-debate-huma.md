@@ -2,7 +2,7 @@
 title: "AI Scientists Generate Hypotheses as Researchers Debate Human Role"
 slug: "ai-scientists-generate-hypotheses-as-researchers-debate-human-role"
 description: "The development of AI systems capable of generating scientific hypotheses and designing experiments has prompted a reevaluation of the scientific process. In May 2026, Nature published an editorial..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [AI, ScientificDiscovery, Researchers, FutureHouse, Google]
 categories: ["AI", "Artificial Intelligence", "Scientific Research", "Automation", "Higher Education"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Full-1a.jpg?resize=1200,600"

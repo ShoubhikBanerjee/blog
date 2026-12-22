@@ -2,7 +2,7 @@
 title: "Campaign Targeting U.S. Entities Uses ARTEX Framework and AI Agents"
 slug: "campaign-targeting-u-s-entities-uses-artex-framework-and-ai-agents"
 description: "An operation believed to serve China’s interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. Okta Threat Intelligence tracks..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [Cybersecurity, AIAgents, Okta, ThreatIntelligence]
 categories: ["AI", "Cybersecurity", "AI Agents", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/21/chip-fab.jpg"

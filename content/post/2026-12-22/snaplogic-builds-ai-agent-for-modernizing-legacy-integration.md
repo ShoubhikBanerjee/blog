@@ -2,7 +2,7 @@
 title: "SnapLogic Builds AI Agent for Modernizing Legacy Integrations"
 slug: "snaplogic-builds-ai-agent-for-modernizing-legacy-integrations"
 description: "SnapLogic, an AWS Advanced Technology Partner, has built SnapLogic Intelligent Modernizer (SLIM), a tool designed to migrate legacy integration workflows using AI agents, building it on Amazon..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [AWS, AIAgents, EnterpriseIntegration, Migration, SnapLogic]
 categories: ["AI", "AI Agents", "Enterprise Integration", "Cloud Computing"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/18/ML-22297-featured-image-1121x630.png"

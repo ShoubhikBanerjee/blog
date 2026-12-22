@@ -2,7 +2,7 @@
 title: "AWS Expands 2026 C5 Compliance Scope to Two US Regions and Eight Services"
 slug: "aws-expands-2026-c5-compliance-scope-to-two-us-regions-and-eight-services"
 description: "Amazon Web Services (AWS) announced the completion of its 2026 Cloud Computing Compliance Criteria Catalogue (C5) attestation, expanding the scope to include two additional US regions and eight more..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [AWS, C5, Compliance, CloudSecurity]
 categories: ["AI", "Cloud Computing", "Security Compliance", "Enterprise IT", "Regulatory Standards"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2019/01/08/C5-for-social.jpg"

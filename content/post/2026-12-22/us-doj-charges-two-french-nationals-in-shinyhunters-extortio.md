@@ -2,7 +2,7 @@
 title: "US DOJ Charges Two French Nationals in ShinyHunters Extortion and BreachForums Operations"
 slug: "us-doj-charges-two-french-nationals-in-shinyhunters-extortion-and-breachforums-operations"
 description: "The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group and for operating the BreachForums cybercrime forum. Both..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [ShinyHunters, BreachForums, Cybercrime, USDOJ, DataTheft, Extortion]
 categories: ["AI", "Cybersecurity", "Law Enforcement", "Dark Web", "Data Privacy"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/22/Hackers.jpg"

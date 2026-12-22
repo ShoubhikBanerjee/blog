@@ -2,7 +2,7 @@
 title: "Ant AI Vision Offers Open-Source Observability for AI Agents"
 slug: "ant-ai-vision-offers-open-source-observability-for-ai-agents"
 description: "Ant AI Vision is an open-source, self-hosted platform for agent observability and diagnostics. It allows developers to trace sessions, model usage, and memory using OpenTelemetry."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [AntAIVision, OpenSource, AIAgents, Observability, OpenTelemetry]
 categories: ["AI", "AI Agents", "Developer Tools", "Observability", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/37703784?v=4"

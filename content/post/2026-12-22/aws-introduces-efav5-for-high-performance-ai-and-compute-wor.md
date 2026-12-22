@@ -2,7 +2,7 @@
 title: "AWS Introduces EFAv5 for High Performance AI and Compute Workloads"
 slug: "aws-introduces-efav5-for-high-performance-ai-and-compute-workloads"
 description: "AWS has introduced the fifth generation of the AWS Elastic Fabric Adapter (EFAv5), built on the AWS Nitro System. This new generation is designed to meet the demands of today's AI workloads by..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [AWS, CloudComputing, Networking, AIInfrastructure]
 categories: ["AI", "Cloud Computing", "Computer Networking", "Machine Learning"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-20859-featured-image-1-1121x630.png"

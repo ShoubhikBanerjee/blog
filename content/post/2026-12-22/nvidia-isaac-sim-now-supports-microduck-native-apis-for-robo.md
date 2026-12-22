@@ -2,7 +2,7 @@
 title: "NVIDIA Isaac Sim Now Supports Microduck Native APIs for Robot Development"
 slug: "nvidia-isaac-sim-now-supports-microduck-native-apis-for-robot-development"
 description: "NVIDIA Isaac Sim now supports Microduck's native APIs, enabling developers to build and test robot applications within a simulation environment. This update allows the use of the same application..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [NVIDIA, IsaacSim, Robotics, AIAgents, Microduck, JetsonOrinNano]
 categories: ["AI", "Robotics", "AI Agents", "Computer Vision", "Simulation"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/7fdlWO5mq3dQ8OxnoVmNu.png"

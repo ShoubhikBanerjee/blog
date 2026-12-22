@@ -2,7 +2,7 @@
 title: "ComfyUI-QwenVL v2.4.0 Integrates Latest Qwen Vision-Language Models"
 slug: "comfyui-qwenvl-v2-4-0-integrates-latest-qwen-vision-language-models"
 description: "A new custom node suite, ComfyUI-QwenVL, integrates Alibaba Cloud’s Qwen-VL series into ComfyUI, enabling advanced multimodal AI for text generation, image understanding, and video analysis. The..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [ComfyUI, QwenVL, Multimodal, VisionLanguageModel, GGUF]
 categories: ["AI", "Computer Vision", "Natural Language Processing", "Generative AI", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/129358391?v=4"

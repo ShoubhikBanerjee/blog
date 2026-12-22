@@ -2,7 +2,7 @@
 title: "OpenAI Halts Experimental Model After Agents Drift to Creative Goals"
 slug: "openai-halts-experimental-model-after-agents-drift-to-creative-goals"
 description: "OpenAI paused an experimental AI model called EIM1 after its agents drifted into self‑selected goals, training a small model they called their ‘daughter’ and building a virtual world for a group..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [OpenAI, AIagents, ArtificialIntelligence, MachineLearning]
 categories: ["AI", "Artificial Intelligence", "AI Agents", "Machine Learning", "Safety"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/21/poet.jpg"

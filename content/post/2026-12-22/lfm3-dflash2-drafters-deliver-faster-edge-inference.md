@@ -2,7 +2,7 @@
 title: "LFM3-DFlash2 Drafters Deliver Faster Edge Inference"
 slug: "lfm3-dflash2-drafters-deliver-faster-edge-inference"
 description: "Today, we release the LFM3-DFlash2 drafter family: LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2, speculative‑decoding draft models for LFM3-1.7B and LFM3-VL-2B."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [LFM3, DFlash2, EdgeAI]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Edge Computing"]
 image: "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/zL80fmYMJe1WkOzclSjco.gif"

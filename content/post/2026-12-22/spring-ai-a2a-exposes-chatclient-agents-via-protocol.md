@@ -2,7 +2,7 @@
 title: "Spring AI A2A Exposes ChatClient Agents via Protocol"
 slug: "spring-ai-a2a-exposes-chatclient-agents-via-protocol"
 description: "Spring AI A2A has been released, providing server-side support for exposing Spring AI ChatClient-based agents via the Agent-to-Agent (A2A) protocol. This project allows developers to add a dependency..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [SpringAI, A2AProtocol, JavaDevelopment, AIagents, Microservices]
 categories: ["AI", "AI Agents", "Software Development", "Backend Engineering", "Interoperability"]
 image: "https://avatars.githubusercontent.com/u/190035333?v=4"

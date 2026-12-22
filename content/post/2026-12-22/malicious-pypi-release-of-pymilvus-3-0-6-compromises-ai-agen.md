@@ -2,7 +2,7 @@
 title: "Malicious PyPI Release of pymilvus 3.0.6 Compromises AI Agent Credentials"
 slug: "malicious-pypi-release-of-pymilvus-3-0-6-compromises-ai-agent-credentials"
 description: "On Tuesday, December 22, a GitHub account named sre-ci-robot pushed an unsigned commit to the master branch of milvus-io/pymilvus and published a malicious release, resulting in a credential stealer..."
-date: 2026-12-22T18:09:56+05:30
+date: 2026-12-22T22:07:06+05:30
 tags: [SupplyChain, PyPI, CredentialStealer, Security, AIagents]
 categories: ["AI", "Cybersecurity", "DevSecOps", "AI Tools", "Supply Chain Security"]
 image: "https://res.cloudinary.com/snyk/image/upload/v1795082200/og-images/og-blog.png"
