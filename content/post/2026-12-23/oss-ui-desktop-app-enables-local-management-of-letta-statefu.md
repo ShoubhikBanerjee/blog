@@ -2,7 +2,7 @@
 title: "OSS-UI Desktop App Enables Local Management of Letta Stateful Agents"
 slug: "oss-ui-desktop-app-enables-local-management-of-letta-stateful-agents"
 description: "OSS-UI is a desktop application designed to manage stateful agents built on the Letta Agent SDK. The update focuses on local accessibility, allowing users to run agents and store their memory on..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [AIAgents, Letta, OSSUI, DesktopApps, LLM, DeveloperTools]
 categories: ["AI", "AI Agents", "Developer Tools", "Artificial Intelligence", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/177780362?v=4"

@@ -2,7 +2,7 @@
 title: "OpenAI Implements Mandatory Safety Cases for Frontier Research Workloads"
 slug: "openai-implements-mandatory-safety-cases-for-frontier-research-workloads"
 description: "OpenAI has introduced mandatory safety cases for all novel research workloads, enforced through a centralized Control Room system. The new process aims to ensure rigorous review before experiments..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [OpenAI, SafetyCases, AIAgents]
 categories: ["AI", "Machine Learning", "AI Safety", "Research Governance", "Artificial Intelligence"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill"

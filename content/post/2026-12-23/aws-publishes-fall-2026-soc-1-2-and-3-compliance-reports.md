@@ -2,7 +2,7 @@
 title: "AWS publishes Fall 2026 SOC 1, 2, and 3 compliance reports"
 slug: "aws-publishes-fall-2026-soc-1-2-and-3-compliance-reports"
 description: "Amazon Web Services (AWS) has announced the availability of its Fall 2026 System and Organization Controls (SOC) 1, 2, and 3 reports."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [AWS, SOCReports, CloudSecurity, Compliance, Audit]
 categories: ["AI", "Compliance", "Security", "Cloud Infrastructure", "Data Management"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2023/11/29/AICPA-SOC.png"

@@ -2,7 +2,7 @@
 title: "AWS and SAP Evaluate Domain-Specific Post-Training for Amazon Nova 2 Lite"
 slug: "aws-and-sap-evaluate-domain-specific-post-training-for-amazon-nova-2-lite"
 description: "A joint AWS and SAP engagement post-trained and evaluated Amazon Nova 2 Lite in two sparsely covered low-resource settings: ABAP, SAP's proprietary programming language, and a proprietary dialect of..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [AmazonNova, SAP, MachineLearning, CodeLLMs]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Enterprise Software"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/14/ML-22304-featured-image-1121x630.png"

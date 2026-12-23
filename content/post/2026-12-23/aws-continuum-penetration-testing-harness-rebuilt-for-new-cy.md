@@ -2,7 +2,7 @@
 title: "AWS Continuum Penetration Testing Harness Rebuilt for New Cyber Models"
 slug: "aws-continuum-penetration-testing-harness-rebuilt-for-new-cyber-models"
 description: "Amazon Web Services has updated AWS Continuum for Penetration Testing by rebuilding its multi-agent architecture around the latest cyber models. This update allows the system to plan tests..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [AWS, Cyphe, AIagents, Security, PenetrationTesting]
 categories: ["AI", "Cybersecurity", "AI Agents", "Cloud Computing", "Automated Testing"]
 image: "https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/22/arch-post-for-social.jpg"

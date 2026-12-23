@@ -2,7 +2,7 @@
 title: "Public ChromaDB Chatbot with Persistent User Profile and GPT‑4 Integration"
 slug: "public-chromadb-chatbot-with-persistent-user-profile-and-gpt4-integration"
 description: "A new public version of a ChromaDB‑based chatbot has been released, integrating OpenAI's GPT‑4 with a persistent knowledge base and user profile tracking."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [OpenAI, ChromaDB, Chatbot, AI, GPT4]
 categories: ["AI", "Machine Learning", "AI Agents", "Chatbots", "Data Management"]
 image: "https://avatars.githubusercontent.com/u/10718065?v=4"

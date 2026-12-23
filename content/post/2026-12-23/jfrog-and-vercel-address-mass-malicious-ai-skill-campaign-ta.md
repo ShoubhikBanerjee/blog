@@ -2,7 +2,7 @@
 title: "JFrog and Vercel address mass malicious AI skill campaign targeting Windows"
 slug: "jfrog-and-vercel-address-mass-malicious-ai-skill-campaign-targeting-windows"
 description: "Threat actors flooded the top of Vercel's skills.sh rankings with thousands of malicious AI agent skills designed to deliver Windows malware. These fake skills were designed to steal browser data,..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [SupplyChainSecurity, AIagents, Malware, Vercel, JFrog]
 categories: ["AI", "Cybersecurity", "AI Agents", "Cloud Infrastructure", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/22/crates.jpg"

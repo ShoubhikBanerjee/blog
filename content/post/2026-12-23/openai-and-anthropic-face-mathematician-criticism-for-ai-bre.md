@@ -2,7 +2,7 @@
 title: "OpenAI and Anthropic face mathematician criticism for AI breakthroughs without engagement"
 slug: "openai-and-anthropic-face-mathematician-criticism-for-ai-breakthroughs-without-engagement"
 description: "OpenAI and Anthropic have claimed to have solved significant mathematics problems, including the Birch and Swinnerton-Dyer (BSD) conjecture and the Riemann hypothesis. However, both companies have..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [OpenAI, Anthropic, Mathematics, AIResearch, MillenniumPrizeProblems, LeventAlpoge]
 categories: ["AI", "Artificial Intelligence", "Mathematics", "Technology", "Computer Science"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

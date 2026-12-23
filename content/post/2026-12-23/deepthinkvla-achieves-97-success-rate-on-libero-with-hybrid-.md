@@ -2,7 +2,7 @@
 title: "DeepThinkVLA Achieves 97% Success Rate on LIBERO with Hybrid Decoding"
 slug: "deepthinkvla-achieves-97-success-rate-on-libero-with-hybrid-decoding"
 description: "DeepThinkVLA is a new Vision-Language-Action (VLA) policy that introduces explicit deliberation by refactoring the public pi0-FAST checkpoint into a 2.9B parameter hybrid decoder. This architecture..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [DeepThinkVLA, VLA, LIBERO, ReinforcementLearning, Robotics]
 categories: ["AI", "Machine Learning", "AI Agents", "Computer Vision", "Reinforcement Learning"]
 image: "https://avatars.githubusercontent.com/u/89920203?v=4"

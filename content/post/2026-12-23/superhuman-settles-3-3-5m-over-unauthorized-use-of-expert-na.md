@@ -2,7 +2,7 @@
 title: "Superhuman Settles $3‑$3.5M Over Unauthorized Use of Expert Names in AI Feature"
 slug: "superhuman-settles-3-3-5m-over-unauthorized-use-of-expert-names-in-ai-feature"
 description: "Superhuman, the parent company of Grammarly, has agreed to pay a settlement to experts whose names were used without consent in its discontinued “Expert Review” AI feature."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [Superhuman, Grammarly, AI, Legal, Privacy]
 categories: ["AI", "Artificial Intelligence", "Privacy Law", "Technology", "Business"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/grammr-crop.jpg?quality=90&strip=all&crop=9.622877930477,0,80.754244139046,100"

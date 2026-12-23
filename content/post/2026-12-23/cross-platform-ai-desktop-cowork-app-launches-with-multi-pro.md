@@ -2,7 +2,7 @@
 title: "Cross-Platform AI Desktop Cowork App Launches with Multi-Provider Support"
 slug: "cross-platform-ai-desktop-cowork-app-launches-with-multi-provider-support"
 description: "A new cross-platform AI desktop application has been released, positioning itself as a 'chat cowork' tool that integrates over 10 LLM providers, a RAG knowledge base, and MCP tools. The software is..."
-date: 2026-12-23T12:07:02+05:30
+date: 2026-12-23T18:08:20+05:30
 tags: [Electron, React, Mastra, AIAgent, LocalLLM, MCP]
 categories: ["AI", "AI Agents", "Developer Tools", "Large Language Models", "Productivity"]
 image: "https://avatars.githubusercontent.com/u/13805682?v=4"
