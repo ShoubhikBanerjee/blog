@@ -2,7 +2,7 @@
 title: "Datasette Uses OpenTelemetry to Diagnose Slow SQL Queries"
 slug: "datasette-uses-opentelemetry-to-diagnose-slow-sql-queries"
 description: "Alex Garcia added OpenTelemetry support to Datasette earlier this year. In the Datasette Advent Day 22 video, this capability is demonstrated to track down and fix a slow SQL query within a dashboard..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [Datasette, OpenTelemetry, Database, Performance, SQL]
 categories: ["AI", "Data Engineering", "Databases", "Web Development", "Observability"]
 image: "https://img.youtube.com/vi/37mhB09h6E4/maxresdefault.jpg"

@@ -2,7 +2,7 @@
 title: "Claude 5.6 Models Added, Security Bug Fixed in December 2026 Update"
 slug: "claude-5-6-models-added-security-bug-fixed-in-december-2026-update"
 description: "On 22 December 2026, an update was released that added Claude‑Opus‑5.6 and Claude‑Sonnet‑5.6 models, fixed a security bug, and was reported in recent articles."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [Anthropic, Claude, Security, AIModels]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Software Updates"]
 author: "Shoubhik Banerjee"

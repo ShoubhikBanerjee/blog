@@ -2,7 +2,7 @@
 title: "AutoGenesis AI Testing Framework Announced for Cross-Platform Development"
 slug: "autogenesis-ai-testing-framework-announced-for-cross-platform-development"
 description: "Microsoft has introduced AutoGenesis, an AI-powered automated testing framework based on the Model Context Protocol (MCP). The tool supports multiple environments, including Windows and macOS desktop..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [AutoGenesis, AItesting, ModelContextProtocol, Microsoft, BDD]
 categories: ["AI", "DevOps", "AI Tools", "Testing", "Productivity"]
 image: "https://avatars.githubusercontent.com/u/6154722?v=4"

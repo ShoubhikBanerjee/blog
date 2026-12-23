@@ -2,7 +2,7 @@
 title: "Surge in AI-Powered Cyber Attacks Targets Non-Production Environments"
 slug: "surge-in-ai-powered-cyber-attacks-targets-non-production-environments"
 description: "In the month since Cloudflare published its blog post on ARTEX, AI-enabled cyber attacks have surged. By early December, multiple threat actors began using agentic offensive frameworks (AOFs) to..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [cybersecurity, AIagents, cloudflare, incidentresponse]
 categories: ["AI", "Cybersecurity", "Threat Intelligence", "Cloud Security"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01MAFBE3Z6B1SDZQH6HYH0PT2D.png"

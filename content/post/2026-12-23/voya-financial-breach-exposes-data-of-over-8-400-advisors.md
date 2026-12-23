@@ -2,7 +2,7 @@
 title: "Voya Financial Breach Exposes Data of Over 8,400 Advisors"
 slug: "voya-financial-breach-exposes-data-of-over-8-400-advisors"
 description: "Voya Financial, an American financial services firm, disclosed that a cybersecurity breach led to the theft of personal information belonging to a significant number of its financial advisors. The..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [DataBreach, VoyaFinancial, Cybersecurity, FinancialServices]
 categories: ["AI", "Cybersecurity", "Data Breaches", "Financial Services"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/23/VOYA-headpic.jpg"

@@ -2,7 +2,7 @@
 title: "Kubernetes v1.38 allows pulling seccomp profiles from OCI registries"
 slug: "kubernetes-v1-38-allows-pulling-seccomp-profiles-from-oci-registries"
 description: "Kubernetes v1.38 introduces the ability for a Pod to pull its seccomp profile from an OCI registry, similar to how it pulls container images. This development allows for versioned, signed, and..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [Kubernetes, seccomp, OCI, CRIO, containerd, Security]
 categories: ["AI", "Cloud Computing", "Kubernetes", "Security", "DevOps"]
 author: "Shoubhik Banerjee"

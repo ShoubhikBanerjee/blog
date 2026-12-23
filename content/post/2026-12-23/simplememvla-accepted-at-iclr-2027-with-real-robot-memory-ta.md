@@ -2,7 +2,7 @@
 title: "SimpleMemVLA Accepted at ICLR 2027 with Real-Robot Memory Tasks"
 slug: "simplememvla-accepted-at-iclr-2027-with-real-robot-memory-tasks"
 description: "A new development for vision-language-action models, SimpleMemVLA, has been accepted at ICLR 2027. This work introduces native-video memory using timestamped visual history and exact streaming..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [ICLR, VLA, Robotics, Memory, arXiv]
 categories: ["AI", "Machine Learning", "Robotics", "Computer Vision", "Research"]
 image: "https://avatars.githubusercontent.com/u/89920203?v=4"

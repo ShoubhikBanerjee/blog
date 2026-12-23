@@ -2,7 +2,7 @@
 title: "New OpenAI Agents SDK Customer Service Demo Released"
 slug: "new-openai-agents-sdk-customer-service-demo-released"
 description: "A new demo repository showcases a Customer Service interface built on the OpenAI Agents SDK, combining a Python backend with a Next.js UI for visualizing agent orchestration and providing a chat..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [OpenAI, AIagents, Python, Nextjs, ChatKit]
 categories: ["AI", "AI Development", "Software Development", "Customer Service AI", "Agent Orchestration"]
 image: "https://avatars.githubusercontent.com/u/14957082?v=4"

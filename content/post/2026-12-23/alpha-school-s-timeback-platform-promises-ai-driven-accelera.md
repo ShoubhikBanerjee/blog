@@ -2,7 +2,7 @@
 title: "Alpha School’s Timeback Platform Promises AI-Driven Accelerated Learning Amid Internal Criticisms"
 slug: "alpha-schools-timeback-platform-promises-ai-driven-accelerated-learning-amid-internal-criticisms"
 description: "Alpha School, which started as a small homeschool in 2014 and now serves an estimated thousand-plus students on nearly 50 campuses, claims to be the “AI-driven” future of education. The school relies..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [AI, EdTech, AlphaSchool, Education, GenerativeAI]
 categories: ["AI", "Artificial Intelligence", "Education", "EdTech", "Generative AI"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Jesse-Zhang-AI-School-LEDE-Illustration.jpg?quality=90&strip=all&crop=0%2C3.4453986148216%2C100%2C93.109202770357&w=1200"

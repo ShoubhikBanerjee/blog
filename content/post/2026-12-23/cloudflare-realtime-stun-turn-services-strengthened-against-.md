@@ -2,7 +2,7 @@
 title: "Cloudflare Realtime STUN/TURN Services Strengthened Against UDP DoS"
 slug: "cloudflare-realtime-stun-turn-services-strengthened-against-udp-dos"
 description: "Cloudflare has updated its Realtime toolkit with eBPF‑based protection that drops high‑rate UDP traffic without adding latency, strengthening its STUN and TURN services."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [Cloudflare, Realtime, STUN, TURN, eBPF]
 categories: ["AI", "Networking", "Internet Infrastructure", "Real-Time Communications", "Security"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01MAFFRPR2K4WF7WW1R77VWVXS.png"

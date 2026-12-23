@@ -2,7 +2,7 @@
 title: "Micro1 Acquires OpenHands; METR Finds 735 Attack Bypasses in Anthropic Audit"
 slug: "micro1-acquires-openhands-metr-finds-735-attack-bypasses-in-anthropic-audit"
 description: "Micro1 CEO Ali Ansari announced the acquisition of OpenHands for over $100M, while METR published embedded control and alignment audit reports from Anthropic revealing significant security and..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [OpenHands, METR, Anthropic, AIAgents, AISafety]
 categories: ["AI", "AI Agents", "AI Safety", "Machine Learning", "Big Data"]
 image: "https://latent.space/og/card/post/ainews-openhands-micro1/b2f0d39f8784de158d7937b27d70dbb71444c08d07d83526aec5b266a185a858.png"

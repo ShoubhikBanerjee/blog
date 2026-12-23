@@ -2,7 +2,7 @@
 title: "Suspect Pleads Guilty in $3M Nomad Bridge Cryptocurrency Laundering"
 slug: "suspect-pleads-guilty-in-3m-nomad-bridge-cryptocurrency-laundering"
 description: "A dual Israeli-Russian citizen pleaded guilty to laundering nearly $3 million stolen in the August 2022 Nomad Bridge heist, one of the largest hacks in decentralized finance history."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [DeFi, CryptoSecurity, NomadBridge, MoneyLaundering, Cybercrime]
 categories: ["AI", "Blockchain", "Cybersecurity", "Financial Crime"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/23/laundering-crypto-hacker.jpg"

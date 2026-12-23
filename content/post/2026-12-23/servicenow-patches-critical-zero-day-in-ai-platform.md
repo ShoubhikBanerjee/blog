@@ -2,7 +2,7 @@
 title: "ServiceNow Patches Critical Zero-Day in AI Platform"
 slug: "servicenow-patches-critical-zero-day-in-ai-platform"
 description: "ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform, noting that threat actors have been exploiting the flaw in the wild. The company deployed updates..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [ServiceNow, ZeroDay, CVE2026138442, CyberSecurity, VulnerabilityManagement]
 categories: ["AI", "Cybersecurity", "Enterprise IT", "Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/23/servicenow.jpg"

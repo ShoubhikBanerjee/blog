@@ -2,7 +2,7 @@
 title: "YourMemory introduces agentic AI memory using Ebbinghaus forgetting curve decay"
 slug: "yourmemory-introduces-agentic-ai-memory-using-ebbinghaus-forgetting-curve-decay"
 description: "YourMemory is a persistent, self-improving memory system for AI agents built on the science of how humans remember. Unlike traditional database approaches, it operates like a brain where memories age..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [AIagents, YourMemory, AgenticAI, MemoryManagement, LLMTools]
 categories: ["AI", "AI Agents", "Machine Learning", "Data Management", "Development Tools"]
 image: "https://avatars.githubusercontent.com/u/51364546?v=4"

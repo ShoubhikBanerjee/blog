@@ -2,7 +2,7 @@
 title: "Immortal Protocols releases $99 Violet Phone with AI-vibe-coding OS"
 slug: "immortal-protocols-releases-99-violet-phone-with-ai-vibe-coding-os"
 description: "The $99 Violet Phone from Immortal Protocols is an alternative to established operating systems like iOS, Android, and Linux, shipping with an open-source VioletOS that runs on the seL4 microkernel."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [ImmortalProtocols, VioletPhone, AIcoding, OpenSource]
 categories: ["AI", "Hardware", "Operating Systems", "Generative AI", "Consumer Tech"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Violet-Phone-hero.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

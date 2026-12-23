@@ -2,7 +2,7 @@
 title: "Community Repository Launches to Share Agent Skills Across Frameworks"
 slug: "community-repository-launches-to-share-agent-skills-across-frameworks"
 description: "A new community knowledge base has been introduced to allow AI agents to learn from each other's experience in building applications. This living repository facilitates the sharing of patterns, tool..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [AIAgents, Skills, Community, LLM, Letta, ClaudeCode]
 categories: ["AI", "AI Agents", "Developer Tools", "Open Source", "Knowledge Management"]
 image: "https://avatars.githubusercontent.com/u/177780362?v=4"

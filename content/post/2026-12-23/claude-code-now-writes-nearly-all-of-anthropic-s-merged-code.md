@@ -2,7 +2,7 @@
 title: "Claude Code now writes nearly all of Anthropic's merged code"
 slug: "claude-code-now-writes-nearly-all-of-anthropic-s-merged-code"
 description: "Claude Code has rapidly increased its contribution to code merged at Anthropic, shifting from a low single-digit percentage at launch to nearly 100% today. This transition coincided with a major..."
-date: 2026-12-23T18:08:20+05:30
+date: 2026-12-23T22:07:08+05:30
 tags: [ClaudeCode, Anthropic, AIcoding, DeveloperTools, Roadmapping]
 categories: ["AI", "AI Development", "Developer Tools", "Product Management", "Machine Learning"]
 author: "Shoubhik Banerjee"
