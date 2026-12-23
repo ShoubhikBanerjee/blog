@@ -2,7 +2,7 @@
 title: "Formal Analysis Exposes DNSSEC Flaws Across RFC Boundaries"
 slug: "formal-analysis-exposes-dnssec-flaws-across-rfc-boundaries"
 description: "Unit 42 conducted research with Purdue University, University of Texas at Dallas, and UC Irvine, resulting in the paper “Mind the Gap: Cross-RFC Formal Analysis Exposes DNSSEC’s Hidden..."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [DNSSEC, Cybersecurity, Networking, FormalAnalysis]
 categories: ["AI", "Cybersecurity", "Network Security", "Research"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/01_Listicle_Category_1505x922-1.jpg"

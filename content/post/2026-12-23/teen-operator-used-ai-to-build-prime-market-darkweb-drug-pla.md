@@ -2,7 +2,7 @@
 title: "Teen Operator Used AI to Build Prime Market Darkweb Drug Platform"
 slug: "teen-operator-used-ai-to-build-prime-market-darkweb-drug-platform"
 description: "German authorities have uncovered that a teenager known as “ace” ran the Prime Market darkweb drug marketplace, using AI agents to develop and harden the platform."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [AIagents, Darkweb, DrugTrafficking, Germany]
 categories: ["AI", "Cybercrime", "Artificial Intelligence", "Law Enforcement", "Darknet Markets"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/22/robot.jpg"

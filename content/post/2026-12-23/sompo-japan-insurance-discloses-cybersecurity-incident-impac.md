@@ -2,7 +2,7 @@
 title: "Sompo Japan Insurance Discloses Cybersecurity Incident Impacting Millions of Records"
 slug: "sompo-japan-insurance-discloses-cybersecurity-incident-impacting-millions-of-records"
 description: "Sompo Japan Insurance announced that a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. The incident occurred due to unauthorized access..."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [Cybersecurity, DataBreach, SompoJapan, SecurityIncident]
 categories: ["AI", "Cybersecurity", "Data Protection", "Information Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/22/sompo.jpg"

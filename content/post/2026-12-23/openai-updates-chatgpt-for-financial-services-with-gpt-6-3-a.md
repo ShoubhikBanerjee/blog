@@ -2,7 +2,7 @@
 title: "OpenAI Updates ChatGPT for Financial Services with GPT-6.3 Astra"
 slug: "openai-updates-chatgpt-for-financial-services-with-gpt-6-3-astra"
 description: "OpenAI has released an update to ChatGPT for Financial Services, building on the recent release of GPT-6.3 Astra to bring stronger reasoning, judgment, and more effective financial search tools to..."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [ChatGPT, FinancialServices, GPT63Astra, ArtificialIntelligence]
 categories: ["AI", "Artificial Intelligence", "Financial Services", "Machine Learning"]
 image: "https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill"

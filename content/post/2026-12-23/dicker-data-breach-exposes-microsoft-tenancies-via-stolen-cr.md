@@ -2,7 +2,7 @@
 title: "Dicker Data Breach Exposes Microsoft Tenancies via Stolen Credentials"
 slug: "dicker-data-breach-exposes-microsoft-tenancies-via-stolen-credentials"
 description: "A cybersecurity breach at Dicker Data exposed several Microsoft Cloud Solution Provider (CSP) management environments, allowing attackers to access customer tenancies."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [Cybersecurity, MicrosoftAzure, IncidentResponse, CloudSecurity]
 categories: ["AI", "Cybersecurity", "Cloud Computing", "Incident Response", "Microsoft Azure"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/22/DickerData.jpg"

@@ -2,7 +2,7 @@
 title: "Harvey Legal AI connector now available in AWS Quick industry catalog"
 slug: "harvey-legal-ai-connector-now-available-in-aws-quick-industry-catalog"
 description: "Harvey is now available as a built-in connector in the AWS Quick industry catalog, which is in preview. This update allows legal teams to combine Harvey’s legal analysis with their business data in..."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [Harvey, AWSQuick, MCP, LegalAI, Connectors]
 categories: ["AI", "AI Agents", "Legal Tech", "Developer Tools", "Cloud Integration"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22386-featured-image-1121x630.png"

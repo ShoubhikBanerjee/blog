@@ -2,7 +2,7 @@
 title: "Cloudflare Releases Autonomous WAF to Detect Stateful Attacks"
 slug: "cloudflare-releases-autonomous-waf-to-detect-stateful-attacks"
 description: "Cloudflare has introduced Autonomous WAF, a new feature of its Web Application Firewall that analyzes a zone's traffic over time to identify anomalies, stateful attacks, and agentic vulnerability..."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [Cloudflare, WAF, Cybersecurity, AI, WebSecurity]
 categories: ["AI", "Cybersecurity", "Web Security", "Machine Learning", "Cloud Computing"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01MAFQB43SQNKB7JKCEXRGAAV7.png"

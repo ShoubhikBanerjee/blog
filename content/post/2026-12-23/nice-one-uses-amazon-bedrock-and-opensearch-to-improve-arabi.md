@@ -2,7 +2,7 @@
 title: "Nice One uses Amazon Bedrock and OpenSearch to improve Arabic e-commerce search"
 slug: "nice-one-uses-amazon-bedrock-and-opensearch-to-improve-arabic-e-commerce-search"
 description: "Saudi Arabian e-commerce platform Nice One has updated its search experience to better handle natural Arabic queries, leveraging Amazon Bedrock and Amazon OpenSearch Service to improve relevance and..."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [NiceOne, AmazonBedrock, AmazonOpenSearch, AI, Ecommerce, AWS]
 categories: ["AI", "Machine Learning", "Search", "E-commerce"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22243-featured-image-1121x630.png"

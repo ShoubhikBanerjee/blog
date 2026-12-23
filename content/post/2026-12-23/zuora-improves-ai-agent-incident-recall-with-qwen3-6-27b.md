@@ -2,7 +2,7 @@
 title: "Zuora improves AI agent incident recall with Qwen3.6-27B"
 slug: "zuora-improves-ai-agent-incident-recall-with-qwen3-6-27b"
 description: "Zuora updated its approach to building an AI agent for triaging telemetry anomalies by replacing the underlying model with an open-weight alternative and optimizing its performance without altering..."
-date: 2026-12-23T06:12:31+05:30
+date: 2026-12-23T12:07:02+05:30
 tags: [AWS, AIAgents, AmazonBedrock, Zuora, Qwen3627B]
 categories: ["AI", "AI Agents", "Machine Learning", "Cloud Computing", "Observability"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-featured-image-1121x630.png"
