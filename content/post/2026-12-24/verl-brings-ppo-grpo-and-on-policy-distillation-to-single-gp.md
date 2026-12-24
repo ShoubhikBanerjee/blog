@@ -2,7 +2,7 @@
 title: "Verl brings PPO, GRPO and on-policy distillation to single GPUs"
 slug: "verl-brings-ppo-grpo-and-on-policy-distillation-to-single-gpus"
 description: "Verl now supports running PPO, GRPO, and on-policy distillation on a single NVIDIA GPU, spanning consumer RTX cards as well as cloud T4/L4 and datacenter A100/H100 instances."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [MachineLearning, NVIDIA, GPU, AI]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Hardware"]
 image: "https://avatars.githubusercontent.com/u/94409450?v=4"

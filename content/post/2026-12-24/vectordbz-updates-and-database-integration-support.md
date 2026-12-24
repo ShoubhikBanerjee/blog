@@ -2,7 +2,7 @@
 title: "VectorDBZ Updates and Database Integration Support"
 slug: "vectordbz-updates-and-database-integration-support"
 description: "VectorDBZ now includes a native desktop app that lets you connect to local or cloud vector database instances, explore collections, run vector and hybrid searches, and visualize embeddings in 2D/3D —..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [VectorDB, DesktopApp, AI, OpenSource, Databases]
 categories: ["AI", "Software Development", "Artificial Intelligence", "Open Source", "Data Science"]
 image: "https://avatars.githubusercontent.com/u/248179641?v=4"

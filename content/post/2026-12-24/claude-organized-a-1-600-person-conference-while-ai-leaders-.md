@@ -2,7 +2,7 @@
 title: "Claude Organized a 1,600-Person Conference While AI Leaders Debate the Pace of Progress"
 slug: "claude-organized-a-1-600-person-conference-while-ai-leaders-debate-the-pace-of-progress"
 description: "Last August, Johns Hopkins history professor Louis Hyman was at the beach in Ocean City, Maryland, playing with his son, while Anthropic's AI software Claude was organizing a conference of more than..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [Anthropic, Claude, AIGovernance, CulturalLag, FutureShock, AIAgents]
 categories: ["AI", "AI Agents", "AI Ethics", "Technology & Society", "AI Governance"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/HR-thumb.jpg?resize=1200,600"

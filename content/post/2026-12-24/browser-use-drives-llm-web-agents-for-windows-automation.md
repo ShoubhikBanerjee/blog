@@ -2,7 +2,7 @@
 title: "Browser Use Drives LLM Web Agents for Windows Automation"
 slug: "browser-use-drives-llm-web-agents-for-windows-automation"
 description: "Browser Use has been identified as an open-source Python library designed for driving web browsers with LLM agents on Windows 10 and 11. The tool supports element extraction and multi-step task..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [BrowserUse, LLMAgents, WebAutomation, Python, QAEngineering]
 categories: ["AI", "AI Agents", "Web Automation", "Browser Automation", "Python Libraries"]
 image: "https://avatars.githubusercontent.com/u/371983794?v=4"

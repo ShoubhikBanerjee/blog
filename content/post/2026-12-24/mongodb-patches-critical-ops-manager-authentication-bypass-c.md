@@ -2,7 +2,7 @@
 title: "MongoDB Patches Critical Ops Manager Authentication Bypass (CVE-2026-155101)"
 slug: "mongodb-patches-critical-ops-manager-authentication-bypass-cve-2026-155101"
 description: "MongoDB has patched a critical authentication bypass vulnerability in its Ops Manager platform that could allow unauthenticated attackers to reset the Global Owner account password and gain full..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [MongoDB, CVE2026155101, DataSecurity, Vulnerability, OpsManager]
 categories: ["AI", "Cybersecurity", "Database Management", "Vulnerability Management", "Information Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/24/mondogb_headpic.jpg"

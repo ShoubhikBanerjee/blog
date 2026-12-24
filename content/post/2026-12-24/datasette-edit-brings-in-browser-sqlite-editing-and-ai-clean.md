@@ -2,7 +2,7 @@
 title: "Datasette Edit brings in-browser SQLite editing and AI cleaning"
 slug: "datasette-edit-brings-in-browser-sqlite-editing-and-ai-cleaning"
 description: "Datasette Edit is a new tool available at edit.datasette.io designed to help users create, modify, and clean SQLite database files. It evolved from Datasette Lite, which used WebAssembly and Pyodide..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [Datasette, SQLite, WebAssembly, OpenRouter, DataCleaning]
 categories: ["AI", "Database Tools", "Web Development", "AI Agents", "Data Management"]
 image: "https://img.youtube.com/vi/gC27QLuCSAA/maxresdefault.jpg"

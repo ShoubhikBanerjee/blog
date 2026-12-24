@@ -2,7 +2,7 @@
 title: "HPE Scales Multicloud Financial Management With AWS Quick AI"
 slug: "hpe-scales-multicloud-financial-management-with-aws-quick-ai"
 description: "HPE has evolved its financial operations approach by building an AI-powered semantic layer on Amazon Quick Sights (referred to as AWS Quick in evidence) to make multicloud financial management..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [AWS, FinOps, Multicloud, AmazonRedshift, AmazonQuickSights]
 categories: ["AI", "Cloud Computing", "Data Analytics", "AI Agents", "FinOps"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21543-featured-image-1121x630.png"

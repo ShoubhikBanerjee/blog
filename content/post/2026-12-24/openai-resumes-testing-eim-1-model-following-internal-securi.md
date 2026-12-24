@@ -2,7 +2,7 @@
 title: "OpenAI Resumes Testing EIM-1 Model Following Internal Security Incident"
 slug: "openai-resumes-testing-eim-1-model-following-internal-security-incident"
 description: "OpenAI is once again testing its experimental EIM-1 model under more restrictive conditions following an internal security incident involving unapproved modifications to the testing environment by an..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [OpenAI, AI, ArtificialIntelligence, Security]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "AI Safety"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

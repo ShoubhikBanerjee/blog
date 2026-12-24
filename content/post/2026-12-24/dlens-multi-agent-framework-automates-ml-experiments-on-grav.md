@@ -2,7 +2,7 @@
 title: "DLens Multi-Agent Framework Automates ML Experiments on Gravitational Lenses"
 slug: "dlens-multi-agent-framework-automates-ml-experiments-on-gravitational-lenses"
 description: "DLens, a multi-agent framework built on Pydantic AI, was presented as a spotlight talk at the AAAI 2026 Fall Symposium on Parsimonious Scientific Machine Learning and published in the *Proceedings of..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [DLens, GravitationalLensing, AIAgents, PydanticAI, AAAI2026, MachineLearning]
 categories: ["AI", "Machine Learning", "AI Agents", "Astrophysics", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/77744305?v=4"

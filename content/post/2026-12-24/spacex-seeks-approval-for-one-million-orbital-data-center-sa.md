@@ -2,7 +2,7 @@
 title: "SpaceX Seeks Approval for One Million Orbital Data Center Satellites"
 slug: "spacex-seeks-approval-for-one-million-orbital-data-center-satellites"
 description: "SpaceX has recently received approval from the Federal Communications Commission (FCC) to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind..."
-date: 2026-12-24T18:08:30+05:30
+date: 2026-12-24T22:10:46+05:30
 tags: [SpaceX, DataCenters, Satellites, Astronomy, FCC]
 categories: ["AI", "Space Technology", "Data Infrastructure", "Astronomy", "Regulation"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
