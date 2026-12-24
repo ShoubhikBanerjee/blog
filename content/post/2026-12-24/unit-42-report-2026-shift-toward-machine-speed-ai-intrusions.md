@@ -2,7 +2,7 @@
 title: "Unit 42 Report: 2026 Shift Toward Machine-Speed AI Intrusions"
 slug: "unit-42-report-2026-shift-toward-machine-speed-ai-intrusions"
 description: "2026 was a defining year for cybersecurity, characterized by accelerated AI-driven operations and intensified identity-based attacks across multiple surfaces. The theme of the year was machine-speed..."
-date: 2026-12-24T06:07:46+05:30
+date: 2026-12-24T12:06:49+05:30
 tags: [Unit42, Cybersecurity, AIPenetration, Ransomware, IdentitySecurity, MicrosoftTeams]
 categories: ["AI", "Cybersecurity", "AI Agents", "Threat Intelligence", "Ransomware"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/07_Opinion_Category_1505x922-1.jpg"

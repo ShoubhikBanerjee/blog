@@ -2,7 +2,7 @@
 title: "FlowFlow Launches Voice Notes App with AI Chat and Local Sync"
 slug: "flowflow-launches-voice-notes-app-with-ai-chat-and-local-sync"
 description: "FlowFlow is a new voice notes application that captures speech, transcribes it, and allows users to chat with their notes. The app provides hybrid search using BM25, vector, and rerank methods,..."
-date: 2026-12-24T06:07:46+05:30
+date: 2026-12-24T12:06:49+05:30
 tags: [VoiceNotes, Transcription, AIAssistant, RAG, LocalSync]
 categories: ["AI", "Artificial Intelligence", "Productivity", "Mobile Apps", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/88030569?v=4"

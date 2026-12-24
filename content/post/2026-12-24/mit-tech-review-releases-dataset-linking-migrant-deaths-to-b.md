@@ -2,7 +2,7 @@
 title: "MIT Tech Review releases dataset linking migrant deaths to border surveillance towers"
 slug: "mit-tech-review-releases-dataset-linking-migrant-deaths-to-border-surveillance-towers"
 description: "MIT Technology Review and Times of San Diego have released a new, publicly available dataset that maps locations of migrant deaths along the US-Mexico border to government-operated surveillance..."
-date: 2026-12-24T06:07:46+05:30
+date: 2026-12-24T12:06:49+05:30
 tags: [BorderSecurity, DataJournalism, MigrantSafety, OpenData, SurveillanceTechnology]
 categories: ["AI", "Civil Society", "Data Privacy", "Public Policy", "Media & Culture"]
 image: "https://wp.technologyreview.com/wp-content/uploads/2026/12/AP22270725694999.jpg?resize=1200,600"

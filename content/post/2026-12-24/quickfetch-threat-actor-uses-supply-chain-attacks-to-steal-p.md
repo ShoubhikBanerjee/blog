@@ -2,7 +2,7 @@
 title: "QuickFetch Threat Actor Uses Supply Chain Attacks to Steal Payment Data"
 slug: "quickfetch-threat-actor-uses-supply-chain-attacks-to-steal-payment-data"
 description: "Hackers have compromised third-party scripts used by major companies, including DigiCert and Barnes & Noble, to plant malicious code that steals payment card data. The campaign is attributed to a..."
-date: 2026-12-24T06:07:46+05:30
+date: 2026-12-24T12:06:49+05:30
 tags: [cybersecurity, QuickFetch, supplychain, dataBreach, paymentSecurity]
 categories: ["AI", "Cybersecurity", "Threat Intelligence", "Supply Chain Security", "E-commerce Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/15/credit-cards.jpg"
