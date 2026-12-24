@@ -2,7 +2,7 @@
 title: "Kubernetes 1.38 Adds Per-Pod PID Limits via New Alpha Feature"
 slug: "kubernetes-1-38-adds-per-pod-pid-limits-via-new-alpha-feature"
 description: "Kubernetes v1.38 introduces an Alpha feature that allows individual Pods to set their own process ID (PID) limits. This capability builds upon the node-level PID limiting available since Kubernetes..."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [Kubernetes, CloudNative, DevOps, Security, Linux]
 categories: ["AI", "Cloud Computing", "DevOps", "Linux Administration", "Security"]
 author: "Shoubhik Banerjee"

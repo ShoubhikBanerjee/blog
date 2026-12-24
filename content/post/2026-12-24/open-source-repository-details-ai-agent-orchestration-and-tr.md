@@ -2,7 +2,7 @@
 title: "Open-source repository details AI agent orchestration and trust measurement"
 slug: "open-source-repository-details-ai-agent-orchestration-and-trust-measurement"
 description: "A public-domain repository has been released that provides a reference architecture for AI agent orchestration, trust measurement, and tool integration. The project demonstrates how to run a council..."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [AIagents, OpenSource, MCP, Security, Docker, CICD]
 categories: ["AI", "AI Agents", "Software Development", "Security", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/17130859?v=4"

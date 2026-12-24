@@ -2,7 +2,7 @@
 title: "Seattle AWS Quick User Group hosts inaugural meetup"
 slug: "seattle-aws-quick-user-group-hosts-inaugural-meetup"
 description: "On October 13, 2026, more than 120 customers, partners, and Amazonians joined the inaugural meetup of the Seattle AWS Quick User Group to learn and build with agentic AI using AWS Quick."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [AWS, AIagents, AWSQuick, Productivity, Community]
 categories: ["AI", "AI Agents", "Cloud Computing", "Productivity", "Community"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22278-featured-image-1121x630.png"

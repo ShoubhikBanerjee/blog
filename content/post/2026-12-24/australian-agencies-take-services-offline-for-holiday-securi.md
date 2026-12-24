@@ -2,7 +2,7 @@
 title: "Australian agencies take services offline for holiday security precaution"
 slug: "australian-agencies-take-services-offline-for-holiday-security-precaution"
 description: "Several Australian federal agencies are taking some online services offline over the Christmas and New Year holidays as a cybersecurity precaution. The decision follows an advisory from the..."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [Cybersecurity, GovernmentServices, ASD, Australia, HolidayShutdowns]
 categories: ["AI", "Cybersecurity", "Government Affairs", "Incident Response", "IT Operations"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/23/AUS.jpg"

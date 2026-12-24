@@ -2,7 +2,7 @@
 title: "agentest-ai: A Deterministic Pytest Plugin for Auditing AI Agent Traces"
 slug: "agentest-ai-a-deterministic-pytest-plugin-for-auditing-ai-agent-traces"
 description: "A new open-source project called agentest-ai provides a deterministic way to verify the actions of AI agents using recorded traces. Developed by Dr. Srinivas Padmanabhuni of AiEnsured, the tool..."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [AIagents, DevTools, Testing, OpenSource]
 categories: ["AI", "AI Agents", "Developer Tools", "Software Testing", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/109285560?v=4"

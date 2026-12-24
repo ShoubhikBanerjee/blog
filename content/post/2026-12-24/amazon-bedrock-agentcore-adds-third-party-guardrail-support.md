@@ -2,7 +2,7 @@
 title: "Amazon Bedrock AgentCore adds third-party guardrail support"
 slug: "amazon-bedrock-agentcore-adds-third-party-guardrail-support"
 description: "At AWS re:Invent 2026, Amazon announced the general availability of third-party guardrails in policy for Amazon Bedrock AgentCore. This development allows organizations to apply security checks from..."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [AmazonBedrock, AgentCore, Security, Guardrails, AWS]
 categories: ["AI", "AI Agents", "Security", "Cloud Computing", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22430-featured-image-1121x630.png"

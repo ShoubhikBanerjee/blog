@@ -2,7 +2,7 @@
 title: "Cloudflare's TEPD Architecture Reduces LLM TTFT by 51.9%"
 slug: "cloudflare-s-tepd-architecture-reduces-llm-ttft-by-51-9"
 description: "Cloudflare introduced the tokenize-encode-prefill-decode (TEPD) disaggregation architecture to address performance challenges in serving frontier open-weight large language models on Workers AI. This..."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [Cloudflare, WorkersAI, LLMs, Multimodal, Infrastructure]
 categories: ["AI", "Machine Learning", "Cloud Computing", "AI Infrastructure", "Computer Vision"]
 image: "https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HV0WYQWZKG79CXS8XZ7X.png"

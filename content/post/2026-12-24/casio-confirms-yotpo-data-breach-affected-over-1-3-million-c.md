@@ -2,7 +2,7 @@
 title: "Casio Confirms Yotpo Data Breach Affected Over 1.3 Million Customer Records"
 slug: "casio-confirms-yotpo-data-breach-affected-over-1-3-million-customer-records"
 description: "Casio has confirmed that a data breach at its third-party service provider, Yotpo, exposed information belonging to its customers. As the most recent company to confirm impact from the incident,..."
-date: 2026-12-24T12:06:49+05:30
+date: 2026-12-24T18:08:30+05:30
 tags: [Casio, Yotpo, DataBreach, Cybersecurity]
 categories: ["AI", "Data Security", "Retail", "Incident Response", "Third-Party Risk"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/23/casio.jpg"
