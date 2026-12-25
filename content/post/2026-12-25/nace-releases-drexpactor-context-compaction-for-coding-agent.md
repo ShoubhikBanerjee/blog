@@ -2,7 +2,7 @@
 title: "Nace Releases Drexpactor: Context Compaction for Coding Agents Without Summarisation"
 slug: "nace-releases-drexpactor-context-compaction-for-coding-agents-without-summarisation"
 description: "Nace has released Drexpactor, a context-compaction tool for coding agents that skips the usual LLM summary step. Instead of having the model rewrite what it has seen, Drexpactor reads the full..."
-date: 2026-12-25T06:07:43+05:30
+date: 2026-12-25T12:08:06+05:30
 tags: [Nace, Drexpactor, CodingAgents, ContextCompaction, AIDecisionModels]
 categories: ["AI", "AI Agents", "Developer Tools", "Machine Learning", "Large Language Models"]
 image: "https://avatars.githubusercontent.com/u/167709996?v=4"
