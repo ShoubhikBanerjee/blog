@@ -2,7 +2,7 @@
 title: "RWKV-7 'Goose' Brings 100% RNN Architecture to LLMs"
 slug: "rwkv-7-goose-brings-100-rnn-architecture-to-llms"
 description: "RWKV-7 'Goose' has been released as a 100% RNN, linear-time, constant-space, attention-free architecture for large language models and multimodal applications, eliminating the need for a KV-cache."
-date: 2026-12-25T12:08:06+05:30
+date: 2026-12-25T18:09:01+05:30
 tags: [RWKV, LLM, RNN, LinearTime, OpenSource]
 categories: ["AI", "Machine Learning", "Language Models", "Neural Network Architecture", "Open-Source AI"]
 image: "https://avatars.githubusercontent.com/u/33809201?v=4"

@@ -2,7 +2,7 @@
 title: "Rabbit Updates R1 with OS3 Agentic Operating System"
 slug: "rabbit-updates-r1-with-os3-agentic-operating-system"
 description: "Rabbit has shipped a major software update for the R1, one of the first dedicated AI gadgets to hit the market, calling it a 'rebirth' for hardware that drew poor reviews at its 2024 launch. The..."
-date: 2026-12-25T12:08:06+05:30
+date: 2026-12-25T18:09:01+05:30
 tags: [Rabbit, OS3, AIgadgets, AIagents, R1, vibecoding]
 categories: ["AI", "AI Agents", "Consumer Hardware", "Operating Systems", "AI Assistants"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

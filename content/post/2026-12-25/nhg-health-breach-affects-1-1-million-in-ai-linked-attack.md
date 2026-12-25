@@ -2,7 +2,7 @@
 title: "NHG Health Breach Affects 1.1 Million in AI-Linked Attack"
 slug: "nhg-health-breach-affects-1-1-million-in-ai-linked-attack"
 description: "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's Health Minister Ong Ye Kung indicating that threat actors may have used AI tools in..."
-date: 2026-12-25T12:08:06+05:30
+date: 2026-12-25T18:09:01+05:30
 tags: [CyberSecurity, AI, DataBreach, Singapore, Healthcare, APT]
 categories: ["AI", "Cybersecurity", "AI in Security", "Data Breach", "Healthcare IT"]
 image: "https://www.bleepstatic.com/content/hl-images/2022/08/22/healthcare-cyber.jpg"

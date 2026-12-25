@@ -2,7 +2,7 @@
 title: "Datasette Advent Video Shows dbshare.town SQLite Publishing via AT Protocol"
 slug: "datasette-advent-video-shows-dbshare-town-sqlite-publishing-via-at-protocol"
 description: "On 24 December 2026, Alex Garcia published a Datasette Advent video (Day 24) demonstrating how dbshare.town works, its integration with Datasette Lite, and how the service leverages the AT Protocol..."
-date: 2026-12-25T12:08:06+05:30
+date: 2026-12-25T18:09:01+05:30
 tags: [SQLite, ATProtocol, Datasette, Bluesky, DecentralizedWeb, DataPublishing]
 categories: ["AI", "Database Technology", "Decentralized Web", "Data Publishing", "Web Development"]
 image: "https://img.youtube.com/vi/Vv4sgzu250g/maxresdefault.jpg"
