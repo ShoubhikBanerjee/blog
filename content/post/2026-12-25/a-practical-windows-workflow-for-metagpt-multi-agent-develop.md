@@ -2,7 +2,7 @@
 title: "A Practical Windows Workflow for MetaGPT Multi-Agent Development"
 slug: "a-practical-windows-workflow-for-metagpt-multi-agent-development"
 description: "A contract backend engineer who has run MetaGPT for about a year and a half on Windows 11 describes a solo client workflow in which a one-line email requirement becomes working code before anyone..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [MetaGPT, AIAgents, MultiAgent, SoftwareDevelopment, OpenSource, Workflow]
 categories: ["AI", "AI Agents", "Software Development", "Open Source", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/372009433?v=4"

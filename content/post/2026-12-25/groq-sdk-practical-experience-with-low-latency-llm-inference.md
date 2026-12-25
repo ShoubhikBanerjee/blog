@@ -2,7 +2,7 @@
 title: "Groq SDK: Practical Experience with Low-Latency LLM Inference on Windows"
 slug: "groq-sdk-practical-experience-with-low-latency-llm-inference-on-windows"
 description: "The Groq SDK, a low-latency inference client library for Python and TypeScript, has been in active use by developers building LLM applications for about a year. This post draws on hands-on experience..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [Groq, LLM, Inference, Python, TypeScript, Streaming]
 categories: ["AI", "Large Language Models", "Inference", "Developer Tools", "API Design"]
 image: "https://avatars.githubusercontent.com/u/372002057?v=4"

@@ -2,7 +2,7 @@
 title: "Unofficial AI-Powered Companion App Released for Homebox Inventory Management"
 slug: "unofficial-ai-powered-companion-app-released-for-homebox-inventory-management"
 description: "An unofficial third-party AI companion app has been developed for Homebox inventory management, enabling users to catalog physical items directly into their Homebox instance using photos."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [Homebox, OpenAI, ComputerVision, SelfHosted, LiteLLM]
 categories: ["AI", "Computer Vision", "Home Automation", "Open Source Software"]
 image: "https://avatars.githubusercontent.com/u/62809117?v=4"

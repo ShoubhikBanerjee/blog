@@ -2,7 +2,7 @@
 title: "spec-superflow v2.1.0 Simplifies AI Coding Workflow to Two Entry Points"
 slug: "spec-superflow-v2-1-0-simplifies-ai-coding-workflow-to-two-entry-points"
 description: "spec-superflow, an AI programming workflow plugin that fuses the OpenSpec structured planning engine with Superpowers execution discipline at the source-code level, has shipped v2.1.0. The update..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [specsuperflow, OpenSpec, Superpowers, AIworkflow, devtools]
 categories: ["AI", "AI Coding Tools", "Developer Productivity", "Software Engineering", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/11827533?v=4"

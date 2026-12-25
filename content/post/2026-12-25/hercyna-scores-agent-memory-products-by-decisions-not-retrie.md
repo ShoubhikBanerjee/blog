@@ -2,7 +2,7 @@
 title: "Hercyna Scores Agent Memory Products by Decisions, Not Retrieval Quality"
 slug: "hercyna-scores-agent-memory-products-by-decisions-not-retrieval-quality"
 description: "Hercyna is a scoring framework that evaluates agent memory products not by what they retrieve, but by the decisions an agent makes from what they return. Each evaluation case is a dated history..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [Hercyna, AgentMemory, AIagents, Benchmarking, SyntheticData]
 categories: ["AI", "AI Agents", "Benchmarking", "Memory Systems", "Reproducibility"]
 image: "https://avatars.githubusercontent.com/u/359401305?v=4"

@@ -2,7 +2,7 @@
 title: "Jensen Huang Returns as Nvidia CEO After Resignation Over Two Affairs"
 slug: "jensen-huang-returns-as-nvidia-ceo-after-resignation-over-two-affairs"
 description: "Jensen Huang, the most public-facing leader at Nvidia, has been reinstated as CEO after resigning following the public revelation of two affairs. The move was championed by prominent Silicon Valley..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [JensenHuang, Nvidia, FounderMode, TechLeadership, SiliconValley]
 categories: ["AI", "Tech Leadership", "Corporate Governance", "Silicon Valley Culture", "AI Industry"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

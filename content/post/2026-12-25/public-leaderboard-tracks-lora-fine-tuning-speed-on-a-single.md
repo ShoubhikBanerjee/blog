@@ -2,7 +2,7 @@
 title: "Public Leaderboard Tracks LoRA Fine-Tuning Speed on a Single L40S"
 slug: "public-leaderboard-tracks-lora-fine-tuning-speed-on-a-single-l40s"
 description: "A new public leaderboard called modded-nanogpt has launched, centered on a simple question: how fast can you LoRA-fine-tune a small language model to a fixed accuracy bar on a single L40S GPU? The..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [LoRA, finetuning, L40S, GSM8K, SQuAD, Qwen]
 categories: ["AI", "Machine Learning", "Natural Language Processing", "Model Optimization", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/48950142?v=4"

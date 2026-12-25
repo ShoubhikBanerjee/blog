@@ -2,7 +2,7 @@
 title: "Cherry Audio Chroma: Split-Architecture Polysynth for Game and Film"
 slug: "cherry-audio-chroma-split-architecture-polysynth-for-game-and-film"
 description: "Cherry Audio Chroma is a split-architecture polysynth plugin available for Windows VST, designed for sound design and session work. It features dual oscillators and analog-style filters, allowing..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [CherryAudio, Chroma, SoundDesign, Polysynth, GameAudio, MusicProduction]
 categories: ["AI", "Audio Technology", "Sound Design", "Music Production", "Creative Tools"]
 image: "https://avatars.githubusercontent.com/u/371969483?v=4"

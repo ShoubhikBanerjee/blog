@@ -2,7 +2,7 @@
 title: "NeoLabHQ Context Engineering Kit v3.1 Adds Code-Reviewer Agent and DDD/SOLID Rules"
 slug: "neolabhq-context-engineering-kit-v3-1-adds-code-reviewer-agent-and-ddd-solid-rules"
 description: "NeoLabHQ has released version 3.1.0 of its Context Engineering Kit, a marketplace of hand-crafted Claude Code Skills and advanced context engineering patterns designed to improve AI agent result..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [ClaudeCode, AIAgents, ContextEngineering, SpecDrivenDevelopment, LLMTooling]
 categories: ["AI", "AI Agents", "Developer Tools", "Code Generation", "Prompt Engineering"]
 image: "https://avatars.githubusercontent.com/u/208055522?v=4"

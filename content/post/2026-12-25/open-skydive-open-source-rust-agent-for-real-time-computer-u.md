@@ -2,7 +2,7 @@
 title: "Open Skydive: Open-Source Rust Agent for Real-Time Computer Use"
 slug: "open-skydive-open-source-rust-agent-for-real-time-computer-use"
 description: "Open Skydive is an open-source, real-time computer-use agent written in Rust that runs on macOS, Linux (experimental), and Windows (early). Positioned as an open-source alternative to OpenAI Skydive,..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [OpenSkydive, AIAgents, Rust, OpenSource, ComputerUse]
 categories: ["AI", "AI Agents", "Open Source", "Computer Vision", "Development Tools"]
 image: "https://avatars.githubusercontent.com/u/87516554?v=4"

@@ -2,7 +2,7 @@
 title: "Native macOS Browser Automation and Hardware Media SDK Built in Blood Released"
 slug: "native-macos-browser-automation-and-hardware-media-sdk-built-in-blood-released"
 description: "A native macOS runtime and SDK built in Blood has been released for zero-distraction background browser automation, embedded WebKit views, and Apple Silicon hardware media processing. Designed to..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [macOS, AppleSilicon, WebKit, BrowserAutomation, AIAgents, SoftwareDevelopment]
 categories: ["AI", "AI Agents", "Software Engineering", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/51721416?v=4"

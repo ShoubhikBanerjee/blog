@@ -2,7 +2,7 @@
 title: "A Retrieval Engineer's Three-Year Pinecone CLI Workflow for RAG Index Maintenance"
 slug: "a-retrieval-engineer-s-three-year-pinecone-cli-workflow-for-rag-index-maintenance"
 description: "A retrieval engineer at a small search startup shares a practical, day-to-day workflow built around the Pinecone CLI after three years of use, covering how they manage vector database indexes and..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [Pinecone, VectorDatabase, RAG, CLI, Retrieval]
 categories: ["AI", "Vector Databases", "Retrieval Augmented Generation", "Developer Tools", "Data Engineering"]
 image: "https://avatars.githubusercontent.com/u/372027128?v=4"

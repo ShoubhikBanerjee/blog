@@ -2,7 +2,7 @@
 title: "Greptile Ships Grep Loop for Autonomous Review-and-Fix Cycles"
 slug: "greptile-ships-grep-loop-for-autonomous-review-and-fix-cycles"
 description: "Greptile released Grep Loop, a shipped feature that automates the cycle where its code reviewer flags a bug, a coding agent pushes a fix, and the reviewer checks the result again. The team built it..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [Greptile, AIcodeReview, AIAgents, GrepLoop, DevTools]
 categories: ["AI", "AI Agents", "Developer Tools", "Code Quality", "Automation"]
 image: "https://latent.space/og/card/post/greptile/405efea0fa2ab10bd3cc5b261c938d112d768bdfaf6b4212d1b9d336eb84653e.png"

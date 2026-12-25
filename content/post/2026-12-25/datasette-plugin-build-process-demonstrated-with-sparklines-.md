@@ -2,7 +2,7 @@
 title: "Datasette Plugin Build Process Demonstrated with Sparklines Example"
 slug: "datasette-plugin-build-process-demonstrated-with-sparklines-example"
 description: "Datasette Advent Day 25 shares the full process for building and shipping a new Datasette plugin, demonstrated live with a plugin called datasette-sparklines. The workflow combines a cookiecutter..."
-date: 2026-12-25T18:09:01+05:30
+date: 2026-12-25T22:06:45+05:30
 tags: [Datasette, PluginDevelopment, ClaudeCode, GitHubActions, Cookiecutter, PyPI]
 categories: ["AI", "Developer Tools", "Plugin Development", "AI Coding Assistants", "Python"]
 image: "https://img.youtube.com/vi/28nDezBQD38/maxresdefault.jpg"
