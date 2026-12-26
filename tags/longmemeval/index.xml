@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LongMemEval on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/longmemeval/</link><description>Recent content in LongMemEval on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 16 Dec 2026 22:11:09 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/longmemeval/index.xml" rel="self" type="application/rss+xml"/><item><title>Claude Code memory system adds multi-path retrieval and cross-agent support</title><link>https://shoubhikbanerjee.github.io/blog/p/claude-code-memory-system-adds-multi-path-retrieval-and-cross-agent-support/</link><pubDate>Wed, 16 Dec 2026 22:11:09 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/claude-code-memory-system-adds-multi-path-retrieval-and-cross-agent-support/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/267124943?v=4" alt="Featured image of post Claude Code memory system adds multi-path retrieval and cross-agent support" /&gt;&lt;h1 id="claude-code-memory-system-adds-multi-path-retrieval-and-cross-agent-support"&gt;Claude Code memory system adds multi-path retrieval and cross-agent support
+&lt;/h1&gt;&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;A new development for Claude Code introduces a unified memory system that allows facts to be stored locally on a laptop and recalled by autonomous agents on servers. The system supports cross-session briefings and maintains immutable history for events, while facts are upserted by key, allowing new information to supersede old entries.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;All memory data is stored in a single Postgres database, utilizing pgvector with HNSW for semantic vector search alongside structured tables for queries, entities, and full-text search. This setup enables both semantic similarity searches and specific key-based lookups from the same system.&lt;/p&gt;
+&lt;p&gt;The retrieval process runs up to three paths in parallel, fusing results using weighted Reciprocal Rank Fusion:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vector search:&lt;/strong&gt; Uses cosine similarity via pgvector (HNSW), with iterative index scans on pgvector 0.8+ to maintain recall on tenant-scoped queries.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Full-text search:&lt;/strong&gt; Utilizes Postgres tsvector with &lt;code&gt;websearch_to_tsquery&lt;/code&gt; and &lt;code&gt;ts_rank_cd&lt;/code&gt;, featuring an opt-in accent-folding configuration for mixed-language corpora.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Entity graph:&lt;/strong&gt; An opt-in feature that expands queries one hop over the co-occurrence graph to pull in associatively-related memories.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;An optional cross-encoder reranker re-scores the fused pool by reading the query and document together. It works with any TEI, Infinity, vLLM, Jina, or Cohere-style &lt;code&gt;/rerank&lt;/code&gt; endpoint and degrades gracefully to fused order on outage. Final ranking blends the fused RRF signal with vector similarity or rerank scores, weighting confidence decay, access frequency, temporal proximity, and importance.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cross-agent briefings:&lt;/strong&gt; Returns updates from all other agents in response to &amp;ldquo;What happened since I was last here?&amp;rdquo;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cross-agent corroboration:&lt;/strong&gt; Records independently stored facts as observations rather than dropping them as duplicates.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Credential scrubbing:&lt;/strong&gt; Automatically redacts API keys, JWTs, passwords, and cloud/service tokens before storage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Entity extraction:&lt;/strong&gt; Uses regex and an alias cache at write time.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LLM consolidation:&lt;/strong&gt; A periodic background process merges duplicates, resolves contradictions, and discovers connections.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-performance"&gt;📊 Performance
+&lt;/h2&gt;&lt;p&gt;The system achieved 98.4% retrieval accuracy on LongMemEval. When evaluated using GPT-4o for answering from retrieved context, the system scored 76.0% QA accuracy, outperforming a full-context GPT-4o baseline of 72.4% that relied on the entire history in the prompt without retrieval.&lt;/p&gt;
+&lt;p&gt;#Claude #AIagents #LongMemEval #Postgres #AItools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/ZenSystemAI/Zengram" target="_blank" rel="noopener"
+&gt;ZenSystemAI/Zengram&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

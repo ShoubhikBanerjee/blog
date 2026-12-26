@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Storage Architecture on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/storage-architecture/</link><description>Recent content in Storage Architecture on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/storage-architecture/index.xml" rel="self" type="application/rss+xml"/><item><title>Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy</title><link>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png" alt="Featured image of post Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy" /&gt;&lt;h1 id="lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy"&gt;Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy
+&lt;/h1&gt;&lt;p&gt;Lakebase Postgres has introduced a live migration system for its safekeepers, allowing the system to replace missing storage nodes while the database continues to serve writes. This feature ensures that storage redundancy is restored without interrupting active workloads or requiring compute restarts.&lt;/p&gt;
+&lt;h2 id="-architecture-overview"&gt;🏗️ Architecture Overview
+&lt;/h2&gt;&lt;p&gt;Lakebase Postgres is a serverless database built on an architecture that separates compute from storage. Key characteristics include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Compute Independence:&lt;/strong&gt; Compute nodes hold no persistent local state; all necessary data resides in long-term cloud object storage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WAL-Centric Design:&lt;/strong&gt; The core principle is that Postgres&amp;rsquo;s write-ahead log (WAL) defines the database.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scaling to Zero:&lt;/strong&gt; Because compute stateless, database instances can scale to zero.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zone Redundancy:&lt;/strong&gt; Storage is zone-redundant by default, regardless of compute high-availability settings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-the-write-path-and-safekeepers"&gt;🔄 The Write Path and Safekeepers
+&lt;/h2&gt;&lt;p&gt;Durability is achieved through a component called &amp;ldquo;safekeepers,&amp;rdquo; which are storage nodes holding the WAL. The process works as follows:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;A component within compute, the &lt;strong&gt;WAL proposer&lt;/strong&gt;, streams each new WAL record to a set of safekeepers.&lt;/li&gt;
+&lt;li&gt;The safekeepers, spread across different availability zones, persist the WAL.&lt;/li&gt;
+&lt;li&gt;A &lt;strong&gt;Paxos protocol&lt;/strong&gt; is used to agree on which records are committed.&lt;/li&gt;
+&lt;li&gt;A transaction is reported as committed only after a majority quorum (typically two out of three) has persisted the record.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This quorum mechanism ensures data durability even if one safekeeper is down, allowing the database to keep committing.&lt;/p&gt;
+&lt;h2 id="-live-migration-process"&gt;🚀 Live Migration Process
+&lt;/h2&gt;&lt;p&gt;When a safekeeper is lost, the system must replace it to restore redundancy. This is handled by the &lt;strong&gt;Storage Controller&lt;/strong&gt;, a separate service that acts as the scheduler for storage.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Coordination:&lt;/strong&gt; The Storage Controller decides which safekeepers host each timeline (a database&amp;rsquo;s WAL history) and coordinates changes to that set.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Continuous Operation:&lt;/strong&gt; A running database follows the migration along without restarting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zero-Scale State:&lt;/strong&gt; If a database has scaled to zero, it remains asleep while its WAL moves to a new set of safeackers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-consistency-mechanisms"&gt;⚙️ Consistency Mechanisms
+&lt;/h2&gt;&lt;p&gt;The system relies on strict leadership protocols to maintain integrity during migrations:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Paxos Leadership:&lt;/strong&gt; One WAL proposer is elected for a specific leadership epoch, known as a &amp;ldquo;term.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monotonic Terms:&lt;/strong&gt; These terms only increase, preventing split-brain scenarios or conflicting writes during node replacement.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Timeline Isolation:&lt;/strong&gt; Each timeline (representing a specific database branch) is assigned its own unique set of safekeepers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-migration-steps.png?v=1797545767"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-write-path.png?v=1797545767"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Lakebase #ServerlessPostgres #DatabaseStorage #PaxosProtocol #WAL #HighAvailability&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit" target="_blank" rel="noopener"
+&gt;How we swap the Paxos quorum behind every Lakebase Postgres commit&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Lakebase Postgres minimizes object‑storage reads using tiered caching</title><link>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-minimizes-objectstorage-reads-using-tiered-caching/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-minimizes-objectstorage-reads-using-tiered-caching/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-11/reads-served-from-cache-cover.png" alt="Featured image of post Lakebase Postgres minimizes object‑storage reads using tiered caching" /&gt;&lt;h1 id="lakebase-postgres-minimizes-objectstorage-reads-using-tiered-caching"&gt;Lakebase Postgres minimizes object‑storage reads using tiered caching
+&lt;/h1&gt;&lt;p&gt;Lakebase Postgres builds on object storage for durability while keeping reads off of it through a multi‑tier cache hierarchy.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Object storage provides the foundation: durable, bottomless storage, instant branches and restores, and a single copy of data for transactions and analytics (LTAP).&lt;/li&gt;
+&lt;li&gt;The system is designed so that object storage never sits in front of a query; reads travel through faster tiers first.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-architecture"&gt;🧩 Architecture
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Tier&lt;/th&gt;
+&lt;th&gt;Role&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Compute node&lt;/td&gt;
+&lt;td&gt;Runs standard Postgres, holds no durable state, serves ~99.46% of page accesses from its local cache (memory or micro‑second latency).&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Pageserver&lt;/td&gt;
+&lt;td&gt;Owns local NVMe, serves ~0.54% of reads, builds an LSM tree, persists materialized history to object storage asynchronously.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Object storage&lt;/td&gt;
+&lt;td&gt;Holds immutable, long‑term history, backs pageservers, is accessed for only ~1 in 28 million page accesses.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-read-path-details"&gt;⚙️ Read Path Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;On a compute‑node cache miss, the request is sent over the network to a pageserver, which serves the page from its own NVMe.&lt;/li&gt;
+&lt;li&gt;Only if the pageserver also misses does the request reach object storage.&lt;/li&gt;
+&lt;li&gt;Production statistics:
+&lt;ul&gt;
+&lt;li&gt;Compute cache: ~1.1 billion page accesses / s (99.46% of total).&lt;/li&gt;
+&lt;li&gt;Pageserver NVMe: ~6 million reads / s (0.54% of total).&lt;/li&gt;
+&lt;li&gt;Object storage: ~39 requests / s (≈1 in 28 million accesses).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Reads that do reach object storage are rare one‑offs—old branches, restores, or databases that have been idle for weeks. Once cached, subsequent reads return to the faster tiers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability--durability"&gt;🚀 Availability &amp;amp; Durability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Transactions are committed after a quorum of safekeepers acknowledges the record.&lt;/li&gt;
+&lt;li&gt;A Paxos‑based protocol handles leader election and failover.&lt;/li&gt;
+&lt;li&gt;Because the compute layer holds no durable state, it can start, stop, scale, or fail without risking data.&lt;/li&gt;
+&lt;li&gt;The storage layer owns correctness, durability, and history.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;By keeping the hot path in memory or NVMe, Lakebase Postgres achieves micro‑second latency comparable to a traditional warm‑cache Postgres instance.&lt;/li&gt;
+&lt;li&gt;Object storage provides virtually unlimited capacity and durability without becoming a performance bottleneck.&lt;/li&gt;
+&lt;li&gt;The tiered design ensures that even as data grows, the vast majority of reads stay on the fastest tier, making the system both scalable and responsive.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/read-paths-lakebase.gif?v=1794924287"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/build-page-at-LSN.gif?v=1794924287"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Lakebase #Postgres #ObjectStorage #DatabaseArchitecture&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/built-object-storage-served-cache" target="_blank" rel="noopener"
+&gt;Built on object storage, served from cache&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

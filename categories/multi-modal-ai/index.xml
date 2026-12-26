@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Multi-Modal AI on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/multi-modal-ai/</link><description>Recent content in Multi-Modal AI on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/multi-modal-ai/index.xml" rel="self" type="application/rss+xml"/><item><title>Windows vulnerability in LLM Council CLI tool fixed in version 0.56.2</title><link>https://shoubhikbanerjee.github.io/blog/p/windows-vulnerability-in-llm-council-cli-tool-fixed-in-version-0-56-2/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/windows-vulnerability-in-llm-council-cli-tool-fixed-in-version-0-56-2/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/680360?v=4" alt="Featured image of post Windows vulnerability in LLM Council CLI tool fixed in version 0.56.2" /&gt;&lt;h1 id="windows-vulnerability-in-llm-council-cli-tool-fixed-in-version-0562"&gt;Windows vulnerability in LLM Council CLI tool fixed in version 0.56.2
+&lt;/h1&gt;&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;A security advisory was issued for the LLM Council project, a multi-LLM deliberation system. Users on Windows running specific CLI commands in untrusted repositories were exposed to a high-severity vulnerability (CVSS 7.8) allowing the execution of a malicious &lt;code&gt;git.exe&lt;/code&gt; present in the target directory. The issue affects versions 0.22.0 through 0.56.1 and is resolved in version 0.56.2 and later.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;LLM Council is a system where multiple large language models collaboratively answer questions through peer review and synthesis. The process involves:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sending questions to multiple LLMs in parallel, including providers like GPT, Claude, Gemini, and Grok.&lt;/li&gt;
+&lt;li&gt;Each LLM reviews and ranks the other responses, which are anonymized to prevent bias.&lt;/li&gt;
+&lt;li&gt;A Chairman LLM synthesizes all responses into a final, high-quality answer.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The project is a derivative work based on the original llm-council by Andrej Karpathy. The underlying concept suggests that code is ephemeral and libraries are over, encouraging users to ask their LLM to modify the implementation as needed.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The vulnerability stems from how the tool locates the Git executable on Windows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;The Flaw:&lt;/strong&gt; The package previously started Git using the bare name &lt;code&gt;git&lt;/code&gt;. On Windows, the system looks for a bare program name in the current directory before checking &lt;code&gt;PATH&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The Impact:&lt;/strong&gt; When &lt;code&gt;verify&lt;/code&gt; or &lt;code&gt;gate&lt;/code&gt; was run inside a repository that did not belong to the user, a &lt;code&gt;git.exe&lt;/code&gt; contained within that repository could be executed with the user&amp;rsquo;s permissions. This occurred before any model was called and without requiring an API key.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The Fix:&lt;/strong&gt; The tool now finds Git once on &lt;code&gt;PATH&lt;/code&gt; and starts it using its absolute path. Empty and relative &lt;code&gt;PATH&lt;/code&gt; entries are ignored on every platform. If Git is not found, the process stops with an error, and there is no fallback to the bare name.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-affected-environments-and-mitigation"&gt;⚠️ Affected Environments and Mitigation
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Affected Platforms:&lt;/strong&gt; Windows versions 0.22.0 to 0.56.1.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unaffected Platforms:&lt;/strong&gt; Linux and macOS are not affected unless the &lt;code&gt;PATH&lt;/code&gt; environment variable contains &lt;code&gt;.&lt;/code&gt; or an empty entry.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unaffected Features:&lt;/strong&gt; The deliberation function (&lt;code&gt;consult_council&lt;/code&gt;) and the HTTP API do not start Git and are not affected by this vulnerability.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Users who ran &lt;code&gt;verify&lt;/code&gt; or &lt;code&gt;gate&lt;/code&gt; on affected Windows versions inside untrusted repositories should check for a &lt;code&gt;git.exe&lt;/code&gt; file in those repositories. If found, credentials available to that session should be treated as exposed. To upgrade, users can run &lt;code&gt;pip install -U llm-council-core&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The LLM Council system is available in three forms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Python library&lt;/li&gt;
+&lt;li&gt;MCP server&lt;/li&gt;
+&lt;li&gt;HTTP API&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For integrations, such as with n8n, Railway is recommended to avoid cold-start issues, whereas the Render Free tier spins down after 15 minutes, which may cause webhook timeouts.&lt;/p&gt;
+&lt;p&gt;#LLMCouncil #Security #Windows #Git #LLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/amiable-dev/llm-council" target="_blank" rel="noopener"
+&gt;amiable-dev/llm-council&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

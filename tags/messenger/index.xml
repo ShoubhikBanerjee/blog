@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Messenger on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/messenger/</link><description>Recent content in Messenger on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 11 Dec 2026 22:18:39 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/messenger/index.xml" rel="self" type="application/rss+xml"/><item><title>Meta Uses Oblivious HTTP to Shield User Identity in WhatsApp and Messenger</title><link>https://shoubhikbanerjee.github.io/blog/p/meta-uses-oblivious-http-to-shield-user-identity-in-whatsapp-and-messenger/</link><pubDate>Fri, 11 Dec 2026 22:18:39 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/meta-uses-oblivious-http-to-shield-user-identity-in-whatsapp-and-messenger/</guid><description>&lt;img src="https://engineering.fb.com/wp-content/uploads/2026/12/OHTTP-at-Meta.png" alt="Featured image of post Meta Uses Oblivious HTTP to Shield User Identity in WhatsApp and Messenger" /&gt;&lt;h1 id="meta-uses-oblivious-http-to-shield-user-identity-in-whatsapp-and-messenger"&gt;Meta Uses Oblivious HTTP to Shield User Identity in WhatsApp and Messenger
+&lt;/h1&gt;&lt;p&gt;Meta is deploying Oblivious HTTP (OHTTP) across select features in WhatsApp and Messenger to separate a user&amp;rsquo;s identity from the requests they make, ensuring that no single party—including Meta or third-party intermediaries—can link a user&amp;rsquo;s identity to their request.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;OHTTP adds a layer of privacy protection on top of existing Privacy Enhancing Technologies (PETs) like the Anonymous Credential Service (ACS). While ACS already provides robust protections for user data, OHTTP specifically reduces the ability of any single party to directly link a user&amp;rsquo;s identity to the contents of their requests. This matters because IP addresses can be used to re-identify users even when other direct identifiers are removed.&lt;/p&gt;
+&lt;p&gt;OHTTP powers a range of privacy-sensitive features across Meta&amp;rsquo;s products and supports non-targetability: an attacker should not be able to target a particular user for compromise without attempting to compromise the entire Private Processing system.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;OHTTP follows the IETF standard (RFC 9458) and the high-level flow is as follows:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Users first fetch the OHTTP and ACS key configurations from a third-party provider, then verify the included signature (generated using a Meta-owned key) to confirm the material came from Meta and has not been altered.&lt;/li&gt;
+&lt;li&gt;Users build an HTTP message with their request and encode it in binary format.&lt;/li&gt;
+&lt;li&gt;They encrypt it to Meta&amp;rsquo;s server using hybrid public key encryption (HPKE).&lt;/li&gt;
+&lt;li&gt;The encrypted request is sent through a third-party OHTTP relay.&lt;/li&gt;
+&lt;li&gt;The relay sees the source IP address and the headers of the outer HTTP message, which do not contain any direct user identifiers.&lt;/li&gt;
+&lt;li&gt;Meta&amp;rsquo;s server receives the request from the relay and cannot see the user&amp;rsquo;s source IP address; the request appears to come from the relay instead.&lt;/li&gt;
+&lt;li&gt;Users authenticate themselves through an authenticated connection and obtain anonymous credentials from ACS, then use those credentials to authenticate subsequent OHTTP requests without revealing their identity. No identifiable information is included in requests during session establishment.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Routing requests through a third-party OHTTP relay hides the user&amp;rsquo;s IP address from Meta&amp;rsquo;s infrastructure, and Meta and WhatsApp do not know which user initiated the request while it is being routed.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Standard&lt;/strong&gt;: OHTTP follows the published IETF standard (RFC 9458) and is built on modern cryptographic standards defined by the IETF.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Non-targetability&lt;/strong&gt;: Users fetch configurations and cryptographic keys directly from a single endpoint hosted by a third-party provider, preventing Meta from distributing user-specific configurations and keys. Meta includes a signature so users can verify the material&amp;rsquo;s origin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Chunked OHTTP&lt;/strong&gt;: An extension of the OHTTP protocol that supports chunked message encoding and streaming of responses. It breaks large HTTP messages into smaller chunks that can be processed and transmitted incrementally, improving latency and resource utilization for content-heavy AI interactions such as Private Processing features.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Streaming responses&lt;/strong&gt;: The protocol supports advanced features like streaming responses, allowing efficient delivery of large, real-time data without sacrificing privacy.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security hardening&lt;/strong&gt;: Meta uses a single public endpoint to limit the relay&amp;rsquo;s ability to infer which products or features users are accessing, and ensures that request headers expose no information beyond what is needed to route the request.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;OHTTP is designed to support content-heavy AI interactions, including Private Processing features. By hiding the user&amp;rsquo;s IP address from Meta&amp;rsquo;s servers and preventing any single party from linking identity to request content, OHTTP reduces the re-identification risk that arises from IP addresses and other metadata. Combined with ACS anonymous credentials, it gives users a stronger guarantee that their privacy-sensitive interactions—particularly those involving AI features in WhatsApp and Messenger—remain untraceable to a single identifiable person.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://engineering.fb.com/wp-content/uploads/2026/12/OHTTP-at-Meta-image1-e1796837384569.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://engineering.fb.com/wp-content/uploads/2022/12/ACS-Hero_Final.jpg?w=580&amp;amp;h=326&amp;amp;crop=1"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#OHTTP #Privacy #Meta #WhatsApp #Messenger #Cryptography&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/" target="_blank" rel="noopener"
+&gt;Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

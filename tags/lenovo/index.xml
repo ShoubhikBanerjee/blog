@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Lenovo on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/lenovo/</link><description>Recent content in Lenovo on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 22:09:02 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/lenovo/index.xml" rel="self" type="application/rss+xml"/><item><title>Dharma‑AI Demonstrates Secure On‑Prem AI Pipeline at Lenovo‑NVIDIA Hackathon</title><link>https://shoubhikbanerjee.github.io/blog/p/dharmaai-demonstrates-secure-onprem-ai-pipeline-at-lenovonvidia-hackathon/</link><pubDate>Thu, 10 Dec 2026 22:09:02 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/dharmaai-demonstrates-secure-onprem-ai-pipeline-at-lenovonvidia-hackathon/</guid><description>&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xwsPBv6EmWbRSZIAiZMyB.png" alt="Featured image of post Dharma‑AI Demonstrates Secure On‑Prem AI Pipeline at Lenovo‑NVIDIA Hackathon" /&gt;&lt;h1 id="dharmaai-demonstrates-secure-onprem-ai-pipeline-at-lenovonvidia-hackathon"&gt;Dharma‑AI Demonstrates Secure On‑Prem AI Pipeline at Lenovo‑NVIDIA Hackathon
+&lt;/h1&gt;&lt;p&gt;Dharma‑AI spent a weekend at Lenovo&amp;rsquo;s factory for a joint Lenovo‑NVIDIA hackathon and built a full‑stack, on‑premise AI pipeline that keeps all data inside a single ThinkStation PGX.&lt;/p&gt;
+&lt;h2 id="-hackathon-overview"&gt;🔧 Hackathon Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Dharma‑AI was one of the startups selected by Lenovo and NVIDIA for their hackathon.&lt;/li&gt;
+&lt;li&gt;On November 28‑29, five Dharma team members attended the event at Lenovo&amp;rsquo;s factory.&lt;/li&gt;
+&lt;li&gt;The brief was to build on the ThinkStation PGX, Lenovo&amp;rsquo;s desktop powered by the NVIDIA GB10 Grace Blackwell chip with 128 GB unified memory, and push the hardware to its limits.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-technical-implementation"&gt;🛠️ Technical Implementation
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;On the PGX we &lt;strong&gt;trained two models&lt;/strong&gt;, &lt;strong&gt;quantized two&lt;/strong&gt;, &lt;strong&gt;served four models concurrently&lt;/strong&gt;, and let &lt;strong&gt;two models keep learning overnight&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Requests arrive from Claude (where the employee already works) with an instruction and an attachment (PDF, photo, Word, CSV or Excel).&lt;/li&gt;
+&lt;li&gt;A FastAPI gateway on the PGX accepts Anthropic Messages format and forwards the request to the processing pipeline.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="decision-pipeline"&gt;Decision Pipeline
+&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;First decision – sensitivity classification&lt;/strong&gt; (page‑by‑page):
+&lt;ul&gt;
+&lt;li&gt;&lt;em&gt;Not sensitive&lt;/em&gt;, &lt;em&gt;anonymizable&lt;/em&gt;, or &lt;em&gt;not anonymizable&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;If any page is not anonymizable, the whole request stays local.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Second decision – complexity rating&lt;/strong&gt;: &lt;em&gt;easy&lt;/em&gt;, &lt;em&gt;medium&lt;/em&gt; or &lt;em&gt;complex&lt;/em&gt;.
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Auto mode routing&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;Easy → &lt;strong&gt;Nemotron&lt;/strong&gt; on the PGX (local).&lt;/li&gt;
+&lt;li&gt;Medium → &lt;strong&gt;Claude Sonnet&lt;/strong&gt; (external).&lt;/li&gt;
+&lt;li&gt;Complex → &lt;strong&gt;Claude Opus&lt;/strong&gt; (external).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anonymizable content&lt;/strong&gt; passes through an anonymizer that replaces sensitive values with placeholders.&lt;/li&gt;
+&lt;li&gt;The model generates an answer; the PGX swaps placeholders back with the real values from a vault that never leaves the machine.&lt;/li&gt;
+&lt;li&gt;Every decision is logged for audit and future training.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="security-guarantees"&gt;Security Guarantees
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Every request is classified into three confidentiality levels, page by page.&lt;/li&gt;
+&lt;li&gt;If the anonymizer or placeholder vault is down, &lt;strong&gt;nothing leaves&lt;/strong&gt; the machine.&lt;/li&gt;
+&lt;li&gt;If the local model is down, the user receives an error—there is &lt;strong&gt;no silent fallback&lt;/strong&gt; to the cloud.&lt;/li&gt;
+&lt;li&gt;External models only ever see placeholders.&lt;/li&gt;
+&lt;li&gt;All components run on a single ThinkStation PGX inside the company.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-compliance-context"&gt;📊 Compliance Context
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Gartner survey of 302 cybersecurity leaders (Mar‑May 2025): &lt;strong&gt;69 %&lt;/strong&gt; of organizations suspected or had evidence that employees use public GenAI tools the company prohibits.&lt;/li&gt;
+&lt;li&gt;Gartner predicts that by 2030 more than &lt;strong&gt;40 %&lt;/strong&gt; of enterprises will face security or compliance incidents caused by that unauthorized use.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-example-data-handling"&gt;📄 Example Data Handling
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;A demo board‑meeting minutes document (acquisition ceiling R$195 M, 12.4 % price adjustment, 140 positions cut) contains &lt;strong&gt;zero personal‑data entities&lt;/strong&gt;; a perfect PII filter would let it through untouched.&lt;/li&gt;
+&lt;li&gt;Sensitive items that need special rules include database passwords, API keys, AWS keys and JWT tokens.&lt;/li&gt;
+&lt;li&gt;Validating a CPF (Brazilian taxpayer number) requires the real CPF; a PIX receipt is sensitive because it carries names, CPFs and account numbers; a tender bid is sensitive because of its numbers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The entire solution runs on a single ThinkStation PGX inside the enterprise, ensuring that &lt;strong&gt;no raw data ever leaves the premises&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/t48ZNgRw5UD_vViDRDs9T.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/xMTvHkbYNhELZ1bxv-TsX.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/LxU6FIBqWSLFmsVIJhBg_.gif"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Lenovo #NVIDIA #AI #Security #Privacy&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx" target="_blank" rel="noopener"
+&gt;What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

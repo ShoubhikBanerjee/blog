@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Drexpactor on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/drexpactor/</link><description>Recent content in Drexpactor on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 25 Dec 2026 22:06:45 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/drexpactor/index.xml" rel="self" type="application/rss+xml"/><item><title>Nace Releases Drexpactor: Context Compaction for Coding Agents Without Summarisation</title><link>https://shoubhikbanerjee.github.io/blog/p/nace-releases-drexpactor-context-compaction-for-coding-agents-without-summarisation/</link><pubDate>Fri, 25 Dec 2026 22:06:45 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nace-releases-drexpactor-context-compaction-for-coding-agents-without-summarisation/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/167709996?v=4" alt="Featured image of post Nace Releases Drexpactor: Context Compaction for Coding Agents Without Summarisation" /&gt;&lt;h1 id="nace-releases-drexpactor-context-compaction-for-coding-agents-without-summarisation"&gt;Nace Releases Drexpactor: Context Compaction for Coding Agents Without Summarisation
+&lt;/h1&gt;&lt;p&gt;Nace has released Drexpactor, a context-compaction tool for coding agents that skips the usual LLM summary step. Instead of having the model rewrite what it has seen, Drexpactor reads the full session with Nace&amp;rsquo;s decision model Drex and marks each tool output as needed, gist, or dead — then cuts the session to a size the user sets, leaving what remains word for word.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;When a coding agent fills its context window, the standard approach is to call the model to write a summary and continue from that. Whatever the summary left out is gone for good. Drexpactor takes a different path: it does not summarise. It uses Drex — Nace&amp;rsquo;s decision model, ranked first of 42 on the Artificial Analysis Decision Index as of 24 Dec 2026 — to judge every piece of the session in a single request.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;Drex, described as a pixel T-rex, reads the entire session in one request and marks every tool output piece by piece:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Needed again&lt;/strong&gt; – the passage stays word for word; Drex hops over it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Gist is enough&lt;/strong&gt; – Drex bites the output down to its head (a shortened version).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dead&lt;/strong&gt; – the tool call is eaten whole and removed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The session is cut to the size the user sets. Nothing is rewritten, so what remains is exact. Each cut leaves a short note with its line numbers in an on-disk archive that retains the whole session.&lt;/p&gt;
+&lt;p&gt;When the agent later needs something that was cut, it asks a plain recall question. Drex reads the whole session again with that question in hand and returns the passages that answer it, dropping them back into the active context.&lt;/p&gt;
+&lt;p&gt;In a scripted example, a session closes up to 67K tokens (under a 35% budget), then the agent asks recall where &lt;code&gt;MAX_RETRY&lt;/code&gt; is set and Drex fetches that passage from the archive.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;A compaction takes 3 to 4 seconds and costs about $0.004.&lt;/li&gt;
+&lt;li&gt;On 80 held-out sessions at a 35% budget, the agent still answers 90% of what it knew; keeping only the newest turns answers 77%.&lt;/li&gt;
+&lt;li&gt;Against Intern&amp;rsquo;s own LLM summary, the cut is level in accuracy at one-fiftieth of the cost.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="supported-agents"&gt;Supported Agents
+&lt;/h3&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Agent&lt;/th&gt;
+&lt;th&gt;How the cut is applied&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;pi&lt;/td&gt;
+&lt;td&gt;The cut is the compaction; the agent writes no summary at all&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenCode&lt;/td&gt;
+&lt;td&gt;The cut is the compaction; the agent writes no summary at all&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Hermes Agent&lt;/td&gt;
+&lt;td&gt;The cut is the compaction; the agent writes no summary at all&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenHands Software Agent SDK&lt;/td&gt;
+&lt;td&gt;The cut is the compaction; the agent writes no summary at all&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;mini-swe-agent&lt;/td&gt;
+&lt;td&gt;The cut is what the model is sent; the trajectory keeps every message&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;For OpenCode 2, add the plugin via &lt;code&gt;opencode.json&lt;/code&gt; (in &lt;code&gt;~/.config/opencode/opencode.json&lt;/code&gt; or a project-level file) as &lt;code&gt;{ &amp;quot;plugins&amp;quot;: [&amp;quot;@nace-ai/drexpactor&amp;quot;] }&lt;/code&gt;. OpenCode 1 uses &lt;code&gt;{ &amp;quot;plugin&amp;quot;: [&amp;quot;@nace-ai/drexpactor&amp;quot;] }&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Sign in at &lt;code&gt;https://console.nace.ai/dashboard&lt;/code&gt; and create an API key under API Keys. New accounts start with a $5 credit, which covers roughly a thousand compactions or recalls of a 120K-token session.&lt;/p&gt;
+&lt;p&gt;#Nace #Drexpactor #CodingAgents #ContextCompaction #AIDecisionModels&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/nace-ai/drexpactor" target="_blank" rel="noopener"
+&gt;nace-ai/drexpactor&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

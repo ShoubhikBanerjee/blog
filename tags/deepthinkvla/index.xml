@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DeepThinkVLA on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/deepthinkvla/</link><description>Recent content in DeepThinkVLA on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 23 Dec 2026 22:07:08 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/deepthinkvla/index.xml" rel="self" type="application/rss+xml"/><item><title>DeepThinkVLA Achieves 97% Success Rate on LIBERO with Hybrid Decoding</title><link>https://shoubhikbanerjee.github.io/blog/p/deepthinkvla-achieves-97-success-rate-on-libero-with-hybrid-decoding/</link><pubDate>Wed, 23 Dec 2026 22:07:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/deepthinkvla-achieves-97-success-rate-on-libero-with-hybrid-decoding/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/89920203?v=4" alt="Featured image of post DeepThinkVLA Achieves 97% Success Rate on LIBERO with Hybrid Decoding" /&gt;&lt;h1 id="deepthinkvla-achieves-97-success-rate-on-libero-with-hybrid-decoding"&gt;DeepThinkVLA Achieves 97% Success Rate on LIBERO with Hybrid Decoding
+&lt;/h1&gt;&lt;p&gt;DeepThinkVLA is a new Vision-Language-Action (VLA) policy that introduces explicit deliberation by refactoring the public pi0-FAST checkpoint into a 2.9B parameter hybrid decoder. This architecture writes a reasoning trace before emitting action chunks, combining embodied Chain-of-Thought (CoT) supervised fine-tuning with outcome-driven reinforcement learning to reach a 97.0% average success rate on the LIBERO benchmark.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The model aims to resolve the modality conflict that limits single-decoder baselines by cleanly separating autoregressive reasoning from parallel action generation. This approach closes the latency gap while maintaining precise control. Key performance metrics across the LIBERO suite include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;LIBERO-Object:&lt;/strong&gt; 99.0% success rate&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LIBERO-Spatial:&lt;/strong&gt; 96.6% success rate&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LIBERO-Goal:&lt;/strong&gt; 96.4% success rate&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LIBERO-Long:&lt;/strong&gt; 96.2% success rate&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;DeepThinkVLA inserts a &lt;code&gt;think&lt;/code&gt; segment between observations and actions. The process follows a two-stage pipeline:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Hybrid Decoding:&lt;/strong&gt; Reasoning tokens are generated autoregressively. After this stage, the decoder switches to bidirectional attention to emit action vectors in parallel. This allows for efficient rollouts suitable for downstream reinforcement learning.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Engine:&lt;/strong&gt; A two-stage CoT data engine distills key frames. Stage 1 isolates key frames via gripper-state heuristics and queries a cloud Large Vision-Language Model (LVLM) for high-quality CoT, including human review. Stage 2 fine-tunes a local VLM on these exemplars to auto-label remaining frames, applying schema and temporal checks for coherence.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Training:&lt;/strong&gt; An SFT cold start uses token-level cross-entropy to teach the hybrid decoder to produce well-formed CoT and aligned actions under causal/bidirectional masks. This is followed by outcome-driven RL using Grouped Reinforcement Policy Optimization (GRPO), which standardizes sparse rewards and uses KL regularization to the SFT policy to prevent drift.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Method&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Impact on Performance&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Hybrid architecture&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Lifts success by 15.5 percentage points over a naive autoregressive CoT variant&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;RL refinement&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Supplies a +2.0 point boost on LIBERO-Long, lifting it from 94.2% to 96.2% without extra demonstrations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Masked-CoT Inference&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Preserves 96.5% average success rate while running at 0.175x the latency of pi0-FAST(Autoregressive)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Random CoT&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Degrades performance to 85.1%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The combination of SFT and outcome-based RL strengthens the causal link between thought and action. By outperforming autoregressive, diffusion, and parallel-decoding baselines under the single-model protocol, DeepThinkVLA demonstrates that explicit deliberation can significantly enhance performance on long-horizon robotic tasks.&lt;/p&gt;
+&lt;p&gt;#DeepThinkVLA #VLA #LIBERO #ReinforcementLearning #Robotics&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/OpenBMB/DeepThinkVLA" target="_blank" rel="noopener"
+&gt;OpenBMB/DeepThinkVLA&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

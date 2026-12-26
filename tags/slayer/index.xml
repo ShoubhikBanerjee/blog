@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>SLAyer on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/slayer/</link><description>Recent content in SLAyer on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/slayer/index.xml" rel="self" type="application/rss+xml"/><item><title>Databricks SLAyer AI Factory Automates Postgres Availability Investigation</title><link>https://shoubhikbanerjee.github.io/blog/p/databricks-slayer-ai-factory-automates-postgres-availability-investigation/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/databricks-slayer-ai-factory-automates-postgres-availability-investigation/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-12/reliability-factory.png" alt="Featured image of post Databricks SLAyer AI Factory Automates Postgres Availability Investigation" /&gt;&lt;h1 id="databricks-slayer-ai-factory-automates-postgres-availability-investigation"&gt;Databricks SLAyer AI Factory Automates Postgres Availability Investigation
+&lt;/h1&gt;&lt;p&gt;Databricks has introduced SLAyer, an AI-driven &amp;ldquo;reliability factory&amp;rdquo; that automates the investigation and fixing of service availability dips for Lakebase Postgres. Working on stages 4 and 5 of a six-stage reliability automation roadmap, the system operates across both Databricks and Neon environments, identifying failures, executing fixes via tested pull requests, and learning from previous incidents to improve future performance.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The factory operates through a structured pipeline that turns transient failures into durable, learnable records:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Scheduled Orchestration:&lt;/strong&gt; An orchestrator runs hourly, reading settled telemetry from Lakehouse (the data warehouse) and filing each availability dip as a &amp;ldquo;case&amp;rdquo; in Lakebase Postgres.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Case Management:&lt;/strong&gt; Each dip becomes a record in Postgres that holds everything the factory and engineers learn about it. This ensures work outlives the agents, as sessions and workers are disposable and can be reclaimed from the database if they crash.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Investigation Agents:&lt;/strong&gt; The orchestrator hands cases to investigation agents. These agents execute bounded reasoning steps and can only write to the factory&amp;rsquo;s state through a CLI that validates every write. The CLI rebuilds its view from the database on every command, ensuring data integrity.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mutual Verification:&lt;/strong&gt; Agents check each other&amp;rsquo;s work before opening tested pull requests when the evidence supports a fix.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-learning-and-efficiency"&gt;📈 Learning and Efficiency
+&lt;/h2&gt;&lt;p&gt;The system is designed to get better over time, where every investigated dip teaches it something for the next one. To prevent agents from rediscovering the same answers to repetitive issues (such as a bad node pool causing multiple dips), the factory uses a role called the &amp;ldquo;Librarian.&amp;rdquo;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Signatures:&lt;/strong&gt; When three or more cases share the same root cause and have no reviewer rejections, the Librarian turns that cause into a signature (a few code-checked conditions plus up to six evidence-backed checks).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fast-Track Review:&lt;/strong&gt; A new dip that passes every check in a signature goes directly to an engineer for review.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Full Investigation:&lt;/strong&gt; A dip that fails any check undergoes a full investigation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Queue Priority:&lt;/strong&gt; Issues marked fixed but returning will jump to the front of the queue. If an engineer rejects a finding, a later run picks the case back up with that feedback.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;SLAyer&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Identifies availability dips on its own and opens tested pull requests.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Postgres State&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stores all durable data (case records, ruled-out hypotheses, test results) so agents can crash and resume without losing history.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Librarian&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Converts recurring root causes into &amp;ldquo;signatures&amp;rdquo; to streamline future reviews.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;CLI&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The only interface agents can use to write to the factory&amp;rsquo;s state; validates every write.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Prior to this factory, per-endpoint connection availability indicators against a 99.99% target were already defined and wired into weekly service health reviews. However, the resulting reports only made it easier to find something worth fixing; an engineer still had to manually figure out what happened. By using code to own the rules and keeping state in a database rather than in agent memory or local files, Databricks addresses predictable failure modes of long-running agents (like sessions dying mid-run or losing state), creating a system where agents are just workers in a larger, more reliable infrastructure.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-factory-loop.png?v=1797605809"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-investigation-agents.png?v=1797605809"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-fix-decisions.png?v=1797605809"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Databricks #SLAyer #AIAgents #Reliability #Automation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable" target="_blank" rel="noopener"
+&gt;Using Lakebase to make Lakebase more reliable&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DiffusionTransformers on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/diffusiontransformers/</link><description>Recent content in DiffusionTransformers on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 17 Dec 2026 22:13:15 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/diffusiontransformers/index.xml" rel="self" type="application/rss+xml"/><item><title>CubeSA and Reprise optimize DiT inference and agent context reuse</title><link>https://shoubhikbanerjee.github.io/blog/p/cubesa-and-reprise-optimize-dit-inference-and-agent-context-reuse/</link><pubDate>Thu, 17 Dec 2026 22:13:15 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/cubesa-and-reprise-optimize-dit-inference-and-agent-context-reuse/</guid><description>&lt;h1 id="cubesa-and-reprise-optimize-dit-inference-and-agent-context-reuse"&gt;CubeSA and Reprise optimize DiT inference and agent context reuse
+&lt;/h1&gt;&lt;p&gt;Two new frameworks address computational bottlenecks in large-scale AI systems: CubeSA accelerates video and audiovisual generation in Diffusion Transformers by improving sparse attention, while Reprise optimizes long-horizon agents by efficiently reusing cached tool responses during context compaction.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The first development targets the high latency caused by quadratic cost in long token sequences within Diffusion Transformers (DiTs). Although these models achieve high-fidelity video and audiovisual generation, the attention weights concentrate on a small fraction of critical tokens. Existing methods primarily select coarse token blocks, which wastes computation on irrelevant neighbors or requires costly online permutation. Conversely, selecting individual tokens independently yields low arithmetic intensity on GPUs. CubeSA is proposed as a token-level sparse attention framework for pretrained DiTs to resolve this tension.&lt;/p&gt;
+&lt;p&gt;The second development addresses the substantial prefill costs incurred by long-horizon agents solving complex tasks through multi-turn tool calling. Under periodic context compaction, identical tool responses frequently reappear after different prefixes and at different positions, yet they must be re-prefilled. Existing Key-Value (KV) cache reuse techniques fail to effectively reuse tool responses produced on the fly because they require identical prefixes or rely on precomputed offline caches.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;CubeSA&lt;/strong&gt; groups local spatiotemporal queries into cubes that share a dynamically selected list of individual keys. This approach amortizes key-value memory traffic and scoring across the cube while evaluating distinct weights per query. Keys are selected online by a low-rank indexer calibrated via layerwise self-distillation, without backbone backpropagation.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Reprise&lt;/strong&gt; steers the cached hidden states of tool responses along the mean representation directions of the original and new prefixes. By rebuilding both the KV caches and the recurrent states with only a few recomputed tokens, Reprise removes the influence of the original prefix and replaces it with that of the new prefix at a lower cost than full recomputation. This is particularly relevant for hybrid models where recurrent states compress the prefix and response jointly.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Framework&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Approach&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Reported Results&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CubeSA&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Token-level sparse attention for DiTs; groups queries into cubes sharing selected keys&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.40–1.63× measured DiT speedups; +2.7–5.7 dB audiovisual PSNR over dynamic BF16 block sparsity; won 119 of 128 held-out audiovisual clips (+2.91 dB, 95% CI [2.50, 3.31])&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Reprise&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Steering cached hidden states along mean representation directions of original and new prefixes&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stays within 1.66% of full recomputation in mean accuracy on SWE-Bench Pro and BrowseComp-Plus; outperforms state-of-the-art baseline by up to 8.00%; reduces agent timeout rate by up to 47.17%; recontextualizes long tool responses 1.46× faster&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;CubeSA enables efficient generation in joint audiovisual tasks, image- and reference-conditioned tasks, and few-step schedules by overcoming the limitations of block selection and independent token selection. Reprise allows agents to maintain high accuracy on complex benchmarks while significantly reducing timeouts and latency, making multi-turn tool calling more practical for long-horizon tasks.&lt;/p&gt;
+&lt;p&gt;#SparseAttention #DiffusionTransformers #AIAgents #KVCache #InferenceOptimization&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://arxiv.org/abs/2612.25814v1" target="_blank" rel="noopener"
+&gt;CubeSA: Token-Level Sparse Attention for Multimodal Diffusion Transformers&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://arxiv.org/abs/2612.25827v1" target="_blank" rel="noopener"
+&gt;Recovering Tool Caches from Mutable Contexts via Projection Steering&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

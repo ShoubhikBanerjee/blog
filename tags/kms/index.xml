@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>KMS on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/kms/</link><description>Recent content in KMS on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 08 Dec 2026 22:07:57 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/kms/index.xml" rel="self" type="application/rss+xml"/><item><title>AWS KMS Adds ML-KEM Support for Quantum-Resistant Key Exchange</title><link>https://shoubhikbanerjee.github.io/blog/p/aws-kms-adds-ml-kem-support-for-quantum-resistant-key-exchange/</link><pubDate>Tue, 08 Dec 2026 22:07:57 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/aws-kms-adds-ml-kem-support-for-quantum-resistant-key-exchange/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/11/27/QuantumComputerShieldAndLatticev2-1260x630.png" alt="Featured image of post AWS KMS Adds ML-KEM Support for Quantum-Resistant Key Exchange" /&gt;&lt;h1 id="aws-kms-adds-ml-kem-support-for-quantum-resistant-key-exchange"&gt;AWS KMS Adds ML-KEM Support for Quantum-Resistant Key Exchange
+&lt;/h1&gt;&lt;p&gt;AWS KMS, a managed service for creating and controlling the cryptographic keys that protect data, now supports Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM). This quantum-resistant mechanism allows two parties to establish a shared secret, addressing vulnerabilities found in traditional key-establishment primitives.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;🛡️ Why it matters
+&lt;/h2&gt;&lt;p&gt;Traditional key-establishment primitives like RSA-based key transport and Diffie-Hellman (DH) or Elliptic Curve Diffie-Hellman (ECDH) key agreement are susceptible to a cryptographically relevant quantum computer (CRQC) running Shor’s algorithm. While no such computer is publicly known to exist yet, an adversary can capture key-establishment traffic today and recover the shared secret later if a CRQC becomes available. This threat is known as harvest now, decrypt later. NIST’s strategic cryptographic roadmap in NIST IR 8547 deprecates these primitives after 2030 and disallows them after 2035.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;ML-KEM, standardized by the National Institute of Standards and Technology (NIST) in NIST FIPS 203, is intended to replace traditional key-establishment primitives. AWS KMS protects ML-KEM private keys in FIPS 140-3 Level 3 validated hardware security modules (HSMs).&lt;/p&gt;
+&lt;p&gt;The process involves two parties, Alice and Bob:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Alice creates an asymmetric KMS key with a KeyUsage value of ENCAPSULATE_DECAPSULATE and an ML-KEM key spec. This key can be reused for any number of encapsulation and decapsulation operations.&lt;/li&gt;
+&lt;li&gt;Bob calls Encapsulate on Alice’s KMS key. AWS KMS generates a new random 32-byte shared secret for each call and returns it with its encapsulated (ciphertext) form.&lt;/li&gt;
+&lt;li&gt;Bob keeps the shared secret and sends only the encapsulated form to Alice.&lt;/li&gt;
+&lt;li&gt;Alice calls Decapsulate with her KMS key and the encapsulated shared secret. AWS KMS uses the private key to recover the same 32-byte shared secret that Bob generated.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Bob can also encapsulate a shared secret outside of AWS KMS using his own cryptographic library, such as AWS-LC, OpenSSL, or Bouncy Castle, provided he has access to Alice&amp;rsquo;s public key.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;ML-KEM support in AWS KMS adds three new key specs and a new key usage:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Key Spec / Usage&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;ML_KEM_512&lt;/td&gt;
+&lt;td style="text-align: left"&gt;New key spec&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;ML_KEM_768&lt;/td&gt;
+&lt;td style="text-align: left"&gt;New key spec&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;ML_KEM_1024&lt;/td&gt;
+&lt;td style="text-align: left"&gt;New key spec&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;ENCAPSULATE_DECAPSULATE&lt;/td&gt;
+&lt;td style="text-align: left"&gt;New key usage&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;This feature also adds two new APIs: Encapsulate and Decapsulate. The examples in this post assume a Linux or macOS shell with AWS Command Line Interface (AWS CLI) version 2.38.6 or later and OpenSSL 3.5 or later.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/11/25/awsblogmlkem-pq-hpke-flow-v2-figure-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AWS #KMS #PostQuantum #ML-KEM #Cryptography&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/" target="_blank" rel="noopener"
+&gt;Using ML-KEM keys in AWS KMS to replace RSA encryption | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

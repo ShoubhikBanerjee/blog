@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AIdebugging on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/aidebugging/</link><description>Recent content in AIdebugging on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 26 Dec 2026 18:06:42 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/aidebugging/index.xml" rel="self" type="application/rss+xml"/><item><title>Langfuse launches Model Context Protocol server for AI agent debugging</title><link>https://shoubhikbanerjee.github.io/blog/p/langfuse-launches-model-context-protocol-server-for-ai-agent-debugging/</link><pubDate>Sat, 26 Dec 2026 18:06:42 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/langfuse-launches-model-context-protocol-server-for-ai-agent-debugging/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/16213?v=4" alt="Featured image of post Langfuse launches Model Context Protocol server for AI agent debugging" /&gt;&lt;h1 id="langfuse-launches-model-context-protocol-server-for-ai-agent-debugging"&gt;Langfuse launches Model Context Protocol server for AI agent debugging
+&lt;/h1&gt;&lt;p&gt;Langfuse released a Model Context Protocol (MCP) server that lets AI agents query Langfuse trace data for enhanced debugging and observability.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;A Model Context Protocol (MCP) server for Langfuse.&lt;/li&gt;
+&lt;li&gt;Provides a local MCP server and a first‑party Langfuse skill for Claude Code and Codex.&lt;/li&gt;
+&lt;li&gt;Enables AI agents to retrieve debug traces, sessions, and exceptions from Claude Code, Codex, Cursor, or any MCP client.&lt;/li&gt;
+&lt;li&gt;Official hosted MCP gives zero‑install access to the broader Langfuse API (score writes, comments, models, media).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Install with &lt;code&gt;uvx langfuse-mcp&lt;/code&gt; and configure Langfuse API keys from Langfuse Cloud → Settings → API Keys.&lt;/li&gt;
+&lt;li&gt;Requires &lt;code&gt;uv&lt;/code&gt; (for &lt;code&gt;uvx&lt;/code&gt;) and Python 3.10 or newer; CI verifies Python 3.10‑3.14.&lt;/li&gt;
+&lt;li&gt;For self‑hosted instances, set &lt;code&gt;LANGFUSE_HOST&lt;/code&gt; to the instance URL.&lt;/li&gt;
+&lt;li&gt;Pin a CI‑verified interpreter with &lt;code&gt;--python 3.14&lt;/code&gt; before &lt;code&gt;langfuse-mcp&lt;/code&gt; if needed.&lt;/li&gt;
+&lt;li&gt;Restart the CLI, then verify the server with &lt;code&gt;/mcp&lt;/code&gt; (Claude Code) or &lt;code&gt;codex mcp list&lt;/code&gt; (Codex).&lt;/li&gt;
+&lt;li&gt;The shipped Langfuse skill gives agents concrete playbooks for trace debugging, exception triage, latency analysis, prompt management, and dataset work.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;First‑class traces, sessions, and exceptions are available locally.&lt;/li&gt;
+&lt;li&gt;Route‑decision tools and compact/file‑dump output are included.&lt;/li&gt;
+&lt;li&gt;Exception tools detect errors only when the observation level equals &lt;code&gt;&amp;quot;ERROR&amp;quot;&lt;/code&gt; (a non‑empty &lt;code&gt;status_message&lt;/code&gt; alone does not count).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;find_exceptions&lt;/code&gt; returns &lt;code&gt;{group, count, observation_id, trace_id}&lt;/code&gt; for the top 50 groups.&lt;/li&gt;
+&lt;li&gt;Each group includes a representative observation/trace ID; &lt;code&gt;find_exceptions_in_file&lt;/code&gt; yields full error records.&lt;/li&gt;
+&lt;li&gt;Error counts describe error‑level observations, not individual exception events; &lt;code&gt;get_error_count.exception_count&lt;/code&gt; matches &lt;code&gt;find_exceptions.metadata.observation_count&lt;/code&gt; (including groups beyond the top 50).&lt;/li&gt;
+&lt;li&gt;Exception details are taken from recorded metadata (&lt;code&gt;exception.type&lt;/code&gt;, &lt;code&gt;exception.message&lt;/code&gt;, &lt;code&gt;exception.stacktrace&lt;/code&gt;) either at the top level or under &lt;code&gt;metadata.attributes&lt;/code&gt;; missing values are &lt;code&gt;null&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Results represent ongoing data, not a point‑in‑time snapshot.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Attribute&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;group&lt;/td&gt;
+&lt;td&gt;Identifier for a set of similar error observations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;count&lt;/td&gt;
+&lt;td&gt;Number of error‑level observations in the group&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;observation_id&lt;/td&gt;
+&lt;td&gt;Representative observation ID for the group&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;trace_id&lt;/td&gt;
+&lt;td&gt;Trace ID associated with the representative observation&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Quick‑Start command: &lt;code&gt;uvx langfuse-mcp&lt;/code&gt; plus Langfuse API keys.&lt;/li&gt;
+&lt;li&gt;Supports Claude Code, Codex, Cursor, and Docker environments.&lt;/li&gt;
+&lt;li&gt;Hosted MCP offers zero‑install access to the full API; local MCP provides a self‑hosted option.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Gives AI agents a reliable source of observability data for debugging complex workflows.&lt;/li&gt;
+&lt;li&gt;Enables systematic exception triage and latency analysis directly from Langfuse traces.&lt;/li&gt;
+&lt;li&gt;Provides reusable playbooks that reduce manual effort when agents need to interact with trace data.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Langfuse #MCP #AIdebugging #Observability #DeveloperTools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/avivsinai/langfuse-mcp" target="_blank" rel="noopener"
+&gt;avivsinai/langfuse-mcp&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

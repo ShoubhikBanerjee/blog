@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Specsuperflow on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/specsuperflow/</link><description>Recent content in Specsuperflow on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 25 Dec 2026 22:06:45 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/specsuperflow/index.xml" rel="self" type="application/rss+xml"/><item><title>spec-superflow v2.1.0 Simplifies AI Coding Workflow to Two Entry Points</title><link>https://shoubhikbanerjee.github.io/blog/p/spec-superflow-v2-1-0-simplifies-ai-coding-workflow-to-two-entry-points/</link><pubDate>Fri, 25 Dec 2026 22:06:45 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/spec-superflow-v2-1-0-simplifies-ai-coding-workflow-to-two-entry-points/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/11827533?v=4" alt="Featured image of post spec-superflow v2.1.0 Simplifies AI Coding Workflow to Two Entry Points" /&gt;&lt;h1 id="spec-superflow-v210-simplifies-ai-coding-workflow-to-two-entry-points"&gt;spec-superflow v2.1.0 Simplifies AI Coding Workflow to Two Entry Points
+&lt;/h1&gt;&lt;p&gt;spec-superflow, an AI programming workflow plugin that fuses the OpenSpec structured planning engine with Superpowers execution discipline at the source-code level, has shipped v2.1.0. The update converges all new-task entry points down to two paths and trims the default execution chain to a single final review and a single final verification pass.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Combines OpenSpec&amp;rsquo;s structured planning with Superpowers&amp;rsquo; verification discipline into a self-contained plugin.&lt;/li&gt;
+&lt;li&gt;Supports 17 platforms and ships 9 skills.&lt;/li&gt;
+&lt;li&gt;Spec-first and contract-driven by design.&lt;/li&gt;
+&lt;li&gt;Current version: &lt;code&gt;v2.1.0&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Requires Node.js 20+.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;v2 collapses new tasks into two entry points:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Entry point&lt;/th&gt;
+&lt;th&gt;When to use&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Direct execution&lt;/td&gt;
+&lt;td&gt;Clear, small changes that don&amp;rsquo;t need scope negotiation.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Short plan first&lt;/td&gt;
+&lt;td&gt;Changes whose scope must be jointly confirmed before execution.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Default behavior is deliberately low-cost:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Work is executed serially within the current session.&lt;/li&gt;
+&lt;li&gt;One final review covers the complete Git range.&lt;/li&gt;
+&lt;li&gt;One final verification runs via &lt;code&gt;workflow complete&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Ordinary debugging stays in the execution phase; failures are fixed and retried there, never written as passes.&lt;/li&gt;
+&lt;li&gt;Sub-agents, wave-by-wave review, and worktree creation are all opt-in; the default chain creates none of them.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;planned&lt;/code&gt; path additionally checks task, final-review, and existing delta-spec sync status.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Skill modules are loaded on demand rather than walked through as a fixed nine-stage pipeline each time.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;v2 removes the new-task mode questionnaire and the hand-written &lt;code&gt;execution-contract.md&lt;/code&gt;; a single execution plan is the only execution basis.&lt;/li&gt;
+&lt;li&gt;The plugin does not generate planning packages, recommended receipts, or execution contracts; it records only the user-requested scope and the final verification result.&lt;/li&gt;
+&lt;li&gt;Existing in-flight changes recover by their original state, approval records, and review results. They are not auto-migrated or reset.&lt;/li&gt;
+&lt;li&gt;Failed reviews must reference a stable issue ID. The same issue three consecutive times triggers manual arbitration; unrelated issues do not accumulate into a dead loop.&lt;/li&gt;
+&lt;li&gt;A result of &lt;code&gt;accepted-risk&lt;/code&gt; is recorded only when the user explicitly agrees to ship with known issues. The original failure record is preserved, and no auto-merge occurs.&lt;/li&gt;
+&lt;li&gt;Missing or corrupted authorization records, review results, or Git range information produce explicit errors; the tool does not substitute defaults to fake a pass.&lt;/li&gt;
+&lt;li&gt;Verification failure, an empty Git review range, or corrupted records all block completion.&lt;/li&gt;
+&lt;li&gt;By default, a feature branch is created in the current checkout to reduce directory switching and path drift. Isolation metadata records the target repo, branch, and path; recovery must match that record. &lt;code&gt;ssf finish&lt;/code&gt; operates only on verified isolation branches; on verification failure the branch and working directory are preserved for fixing.&lt;/li&gt;
+&lt;li&gt;Skill and the same-version CLI runtime are upgraded together by Marketplace and per-platform installers. Skill calls only the runtime inside the current install package, so a stale &lt;code&gt;ssf&lt;/code&gt; on &lt;code&gt;PATH&lt;/code&gt; is not picked up.&lt;/li&gt;
+&lt;li&gt;For Codex, SessionStart auto-injection is not enabled; users call &lt;code&gt;workflow-start&lt;/code&gt; on demand or resume after entering an existing spec-superflow change.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Distributed through the Marketplace and individual platform installers across all 17 supported platforms.&lt;/li&gt;
+&lt;li&gt;Upgrades bundle the Skill with its matching CLI runtime version.&lt;/li&gt;
+&lt;li&gt;Node.js 20+ is the minimum runtime requirement.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#spec-superflow #OpenSpec #Superpowers #AI-workflow #devtools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/MageByte-Zero/spec-superflow" target="_blank" rel="noopener"
+&gt;MageByte-Zero/spec-superflow&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

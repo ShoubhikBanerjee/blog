@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>PanoWorld on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/panoworld/</link><description>Recent content in PanoWorld on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 21 Dec 2026 22:07:33 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/panoworld/index.xml" rel="self" type="application/rss+xml"/><item><title>PanoWorld Open-Sources 360-Degree Panorama Generation from Floorplans</title><link>https://shoubhikbanerjee.github.io/blog/p/panoworld-open-sources-360-degree-panorama-generation-from-floorplans/</link><pubDate>Mon, 21 Dec 2026 22:07:33 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/panoworld-open-sources-360-degree-panorama-generation-from-floorplans/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/37108754?v=4" alt="Featured image of post PanoWorld Open-Sources 360-Degree Panorama Generation from Floorplans" /&gt;&lt;h1 id="panoworld-open-sources-360-degree-panorama-generation-from-floorplans"&gt;PanoWorld Open-Sources 360-Degree Panorama Generation from Floorplans
+&lt;/h1&gt;&lt;p&gt;PanoWorld has been released as an open-source project, providing a pipeline for generating consistent, whole-house 360-degree panoramas using floorplan-guided viewpoints and style references. The system was conditionally accepted as a Conference Paper to SIGGRAPH Asia 2026.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;The PanoWorld pipeline couples high-fidelity 2D panorama generation with an explicit renderable 3D Gaussian Splatting (3DGS) memory state. The process involves two main components:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PanoWorld-LRM&lt;/strong&gt;: Handles multi-view panoramic LRM reconstruction and 3DGS export. Its training uses DDP with image, perceptual, opacity, and position-depth supervision.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;2D Generator&lt;/strong&gt;: Utilizes LoRA training and native Diffusers inference based on Qwen-Image-Edit.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The full inference process is a progressive, multi-node generation that combines LRM renders with the 2D Generator within a single Python pipeline.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;The repository provides a unified environment for both the PanoWorld-LRM and the 2D Generator, requiring no separate setups. The fixed &lt;code&gt;requirements.txt&lt;/code&gt; has been validated with Python 3.10, CUDA 12.1, and NVIDIA H200 or A100-class GPUs.&lt;/p&gt;
+&lt;p&gt;Users can execute inference in three modes, with download sizes varying by task:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Task Mode&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Command&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Download Size&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;LRM inference at 1024x512&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;bash scripts/download_weights.sh lrm-1024&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;5.0 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;LRM inference at 2048x1024&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;bash scripts/download_weights.sh lrm-2048&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;5.0 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;2D Generator LoRA training (Qwen base only)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;bash scripts/download_weights.sh base&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;57.7 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;2D Generator inference (Qwen + both LoRAs)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;bash scripts/download_weights.sh generator&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;58.8 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Default multi-node inference (2048x1024 LRM + generator)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;bash scripts/download_weights.sh full&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;63.7 GB&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;A fresh install of all released checkpoints into &lt;code&gt;model_ckpt/&lt;/code&gt; totals approximately 68.7 GB. Third-party control models are separate from these checkpoints and require a one-time preparation step for 2D and full inference. After inference, scripts automatically report mean PSNR, SSIM, and LPIPS scores for all exported GT/rendered panorama pairs.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The PanoWorld-v1.0 codebase is now available, including training and inference code for both components. The project also released:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A 2D Generator LoRA checkpoint on Hugging Face.&lt;/li&gt;
+&lt;li&gt;PanoWorld-LRM inference code and &lt;code&gt;1024x512&lt;/code&gt; / &lt;code&gt;2048x1024&lt;/code&gt; checkpoints.&lt;/li&gt;
+&lt;li&gt;RealSee3D evaluation data.&lt;/li&gt;
+&lt;li&gt;Processed RealSee3D and 3D-FRONT training data (to be released soon).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The repository includes one-command scripts, demo manifests under &lt;code&gt;data_list/&lt;/code&gt;, sample assets under &lt;code&gt;examples/&lt;/code&gt;, and a lightweight WebGL panorama viewer.&lt;/p&gt;
+&lt;p&gt;#PanoWorld #ComputerVision #3DGeneration #SIGGRAPHAsia #OpenSource&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/jjrCN/PanoWorld" target="_blank" rel="noopener"
+&gt;jjrCN/PanoWorld&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

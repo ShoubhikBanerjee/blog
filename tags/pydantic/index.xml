@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Pydantic on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/pydantic/</link><description>Recent content in Pydantic on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 24 Dec 2026 22:10:46 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/pydantic/index.xml" rel="self" type="application/rss+xml"/><item><title>Python Agent Frameworks: Five Tools for LLM-Powered Pipelines</title><link>https://shoubhikbanerjee.github.io/blog/p/python-agent-frameworks-five-tools-for-llm-powered-pipelines/</link><pubDate>Thu, 24 Dec 2026 22:10:46 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/python-agent-frameworks-five-tools-for-llm-powered-pipelines/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/372027038?v=4" alt="Featured image of post Python Agent Frameworks: Five Tools for LLM-Powered Pipelines" /&gt;&lt;h1 id="python-agent-frameworks-five-tools-for-llm-powered-pipelines"&gt;Python Agent Frameworks: Five Tools for LLM-Powered Pipelines
+&lt;/h1&gt;&lt;p&gt;The Python AI-agent landscape now spans five actively used frameworks, each targeting a different slice of the LLM-pipeline problem: typed structured outputs, multi-agent team orchestration, handoff tracing, code-writing with sandboxed execution, and stateful graph workflows. Engineers in logistics, data analysis, and automation report building invoice parsers, ticket triage bots, and document-extraction flows on top of these tools.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The five frameworks and their core focus, as described in user testimonials and project documentation:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pydantic AI&lt;/strong&gt; – Python agent framework that builds LLM-powered applications with type-safe, validated structured outputs. Developed and maintained by Pydantic Services Inc.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Agno Agents&lt;/strong&gt; – Multi-agent framework for building and running AI agent teams, including agent orchestration, tool and memory management, and a Windows-ready developer CLI.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OpenAI Agents SDK&lt;/strong&gt; – Developer framework that orchestrates LLM agents, tools, and multi-agent handoffs in Python applications. An OpenAI product governed by its own license and documentation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Smolagents&lt;/strong&gt; – Lightweight Python library for building code-writing AI agents. Supports sandboxed code execution, multi-step tool calling, and model-agnostic LLM backends, with Windows support. Open source, maintained by its community of contributors.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LangGraph&lt;/strong&gt; – Stateful multi-agent orchestration framework for Python offering cyclic graph workflows, checkpointed persistence, and human-in-the-loop interrupts. A product of LangChain, Inc.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-they-work"&gt;🧩 How They Work
+&lt;/h2&gt;&lt;p&gt;Users across the five tools describe a common workflow shape: define a contract, run a small loop, inspect structured output, then debug.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Pydantic AI.&lt;/strong&gt; A new agent starts as one file. The user defines a &lt;code&gt;BaseModel&lt;/code&gt; for the output, instantiates &lt;code&gt;Agent&lt;/code&gt; with that result type, and points it at a model. If the model returns something off-schema, the retry loop pushes the validation error back to the model automatically. Delivery means saving the &lt;code&gt;RunResult&lt;/code&gt; output as JSON and running one more &lt;code&gt;model_validate&lt;/code&gt; before it hits the database. Dependencies are chained with &lt;code&gt;RunContext&lt;/code&gt; so credentials and lookups arrive injected, and the final model is kept in version control as the contract.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Agno Agents.&lt;/strong&gt; The user scaffolds from a template with &lt;code&gt;agno init&lt;/code&gt;, which lays out the team config, agent definitions, and a tools folder. The first step is opening the team YAML and writing down which agent owns which tool, because agents only see what they are explicitly given. Teams are run with &lt;code&gt;agno run&lt;/code&gt; on a team definition, with verbose logging on to step through each agent handoff. For debugging, the user freezes the team definition, exports the run history to JSON, and replays the session via the CLI.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;OpenAI Agents SDK.&lt;/strong&gt; The user starts with the &lt;code&gt;Agent&lt;/code&gt; definition and a hand-written list of tools—nothing else. A single triage agent gets three tools: lookup order, check refund policy, escalate. Instructions are defined before any orchestration. Debugging handoffs means running the same scenario repeatedly and reading the runner trace to see which agent took over and why. The trace from a full run goes into the PR description so reviewers see the handoff path.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Smolagents.&lt;/strong&gt; The user opens a single file, defines tools (usually one for file access and one for an API call), then hands the task to the &lt;code&gt;CodeAgent&lt;/code&gt; and lets it decide the steps. The step log is watched in the terminal, and runs are cut short when the agent loops. Once the output is right, the execution backend is switched to a sandbox so the final run is contained, and the generated script is exported alongside the result.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;LangGraph.&lt;/strong&gt; The user sketches the graph on paper, then translates it into a &lt;code&gt;StateGraph&lt;/code&gt; with a typed state dictionary. Two or three nodes are wired and the compiled graph is run on a fixed input before touching any model. Checkpointed persistence lets the user pull the latest thread state, see which node failed, and resume from there instead of rerunning the whole pipeline. On handoff, the graph is frozen, wrapped behind a small CLI and a JSON input contract, and interrupt points are documented explicitly.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Framework&lt;/th&gt;
+&lt;th&gt;Maintainer&lt;/th&gt;
+&lt;th&gt;Notable capability&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Pydantic AI&lt;/td&gt;
+&lt;td&gt;Pydantic Services Inc.&lt;/td&gt;
+&lt;td&gt;Typed result objects; validation failures surface with a field path&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Agno Agents&lt;/td&gt;
+&lt;td&gt;Respective vendor&lt;/td&gt;
+&lt;td&gt;Windows-ready CLI; session replay for team runs&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenAI Agents SDK&lt;/td&gt;
+&lt;td&gt;OpenAI&lt;/td&gt;
+&lt;td&gt;Runner traces for handoff inspection; behavior can change between releases&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Smolagents&lt;/td&gt;
+&lt;td&gt;Community (open source)&lt;/td&gt;
+&lt;td&gt;Sandboxed code execution; model-agnostic LLM backends&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;LangGraph&lt;/td&gt;
+&lt;td&gt;LangChain, Inc.&lt;/td&gt;
+&lt;td&gt;Cyclic graphs; checkpointed persistence; human-in-the-loop interrupts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;Across all five testimonials the same debugging disciplines surface:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Write the contract first.&lt;/strong&gt; Pydantic AI users are advised to set &lt;code&gt;output_type&lt;/code&gt; to a dedicated &lt;code&gt;BaseModel&lt;/code&gt; and refuse to loosen it for a quick fix. LangGraph users are told to define the state schema with &lt;code&gt;TypedDict&lt;/code&gt; and clear reducers on day one. Agno Agents users should write explicit tool permissions for every agent on day one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Read structured output, not raw chat.&lt;/strong&gt; Pydantic AI&amp;rsquo;s typed result objects mean errors show up as validation failures with a field path. OpenAI Agents SDK users read the runner trace rather than the raw response. Smolagents users read every line the agent writes before trusting it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Start small, add one thing at a time.&lt;/strong&gt; OpenAI Agents SDK: keep the first agent small, add tools one at a time, re-read the trace after each addition. LangGraph: getting a minimal cycle passing is more important than a pretty architecture. Agno Agents: start with two agents, not seven.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Make replay and handoff possible.&lt;/strong&gt; Agno Agents: if someone cannot replay a run, the team is not finished. LangGraph: export the graph definition as a diagram and write one page on how to read thread logs. OpenAI Agents SDK: the trace from a full run goes into the PR description so reviewers see the handoff path.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Windows 10/11 is a supported or target platform for Agno Agents (Windows-ready CLI), Smolagents (Windows support), and LangGraph (Windows compatibility noted; version behavior can change over time). All five pages are independent write-ups not affiliated with or endorsed by the respective vendors.&lt;/p&gt;
+&lt;p&gt;#AIAgents #Python #LLM #OpenAI #LangChain #Pydantic&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/repodebughub84/pydantic-ai" target="_blank" rel="noopener"
+&gt;repodebughub84/pydantic-ai&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/masonzhou848/agno-agents" target="_blank" rel="noopener"
+&gt;masonzhou848/agno-agents&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/cachekernel2/openai-agents-sdk" target="_blank" rel="noopener"
+&gt;cachekernel2/openai-agents-sdk&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/malhotrawesley/smolagents" target="_blank" rel="noopener"
+&gt;malhotrawesley/smolagents&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Mervew2003/langgraph" target="_blank" rel="noopener"
+&gt;Mervew2003/langgraph&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Langstruct: DSPy-based tool for structured data extraction from text</title><link>https://shoubhikbanerjee.github.io/blog/p/langstruct-dspy-based-tool-for-structured-data-extraction-from-text/</link><pubDate>Thu, 17 Dec 2026 22:13:15 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/langstruct-dspy-based-tool-for-structured-data-extraction-from-text/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/225074060?v=4" alt="Featured image of post Langstruct: DSPy-based tool for structured data extraction from text" /&gt;&lt;h1 id="langstruct-dspy-based-tool-for-structured-data-extraction-from-text"&gt;Langstruct: DSPy-based tool for structured data extraction from text
+&lt;/h1&gt;&lt;p&gt;Langstruct is a new development that allows users to extract structured data from any text, automatically optimized for specific Large Language Models. The tool is designed to simplify the process of converting messy text into typed JSON by letting users point it at raw input and provide an example of the desired output.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system is built on DSPy, which allows it to auto-optimize prompts for the user. It supports type-safe operations using Pydantic, providing full validation and type hints. A key feature is character-level mapping, which shows exactly where each extracted field came from in the original text, useful for debugging, citation systems, and compliance audits.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Provider Agnostic&lt;/strong&gt;: Works with OpenAI, Claude, Gemini, and local models (including Ollama). Users can switch providers without rewriting code.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Optimization Strategies&lt;/strong&gt;: Offers multiple optimization strategies via DSPy optimizers:
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;MIPROv2&lt;/strong&gt;: Described as fast and general.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GEPA&lt;/strong&gt;: Described as reflective and feedback-driven.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RAG Integration&lt;/strong&gt;: Can parse user queries into filters for Retrieval-Augmented Generation (RAG) systems, allowing for precise retrieval with structured filters in vector databases.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Refinement&lt;/strong&gt;: Adding &lt;code&gt;refine=True&lt;/code&gt; generates multiple candidates and picks the best one, improving accuracy by 15-30%.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Concurrency&lt;/strong&gt;: Handles retries with exponential backoff automatically and supports parallel processing via &lt;code&gt;max_workers&lt;/code&gt; and &lt;code&gt;rate_limit&lt;/code&gt; parameters.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-use-cases-and-limitations"&gt;💡 Use Cases and Limitations
+&lt;/h2&gt;&lt;p&gt;Developers built this tool to avoid repeatedly writing extraction code. It is applied to processing invoices, receipts, purchase orders, medical records, clinical notes, contracts, customer feedback, and financial reports.&lt;/p&gt;
+&lt;p&gt;However, it is not intended for all scenarios. It is not suitable for real-time applications where LLM latency is a concern, cases requiring perfect accuracy on every extraction, complex tables with merged cells, or documents where formatting is critical to meaning. For these cases, traditional parsers or OCR solutions may be more appropriate.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Langstruct is available for installation via pip using the command &lt;code&gt;pip install langstruct&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;#Langstruct #DSPy #DataExtraction #LLM #Pydantic #RAG&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/langstruct-ai/langstruct" target="_blank" rel="noopener"
+&gt;langstruct-ai/langstruct&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Pydantic Deep Agents: Open‑Source, Self‑Hosted AI Assistant and Framework</title><link>https://shoubhikbanerjee.github.io/blog/p/pydantic-deep-agents-opensource-selfhosted-ai-assistant-and-framework/</link><pubDate>Fri, 27 Nov 2026 22:09:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/pydantic-deep-agents-opensource-selfhosted-ai-assistant-and-framework/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/80465946?v=4" alt="Featured image of post Pydantic Deep Agents: Open‑Source, Self‑Hosted AI Assistant and Framework" /&gt;&lt;h1 id="pydantic-deep-agents-opensource-selfhosted-ai-assistant-and-framework"&gt;Pydantic Deep Agents: Open‑Source, Self‑Hosted AI Assistant and Framework
+&lt;/h1&gt;&lt;p&gt;Pydantic Deep Agents releases an open‑source terminal AI assistant and Python framework. It lets you point any model—Claude, GPT, Gemini, or a local model—to the same harness.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Pydantic Deep Agents is an open‑source, self‑hosted terminal AI assistant and Python framework. It lets you point any model—Claude, GPT, Gemini, or a local model—to the same harness.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The assistant runs on Pydantic AI.&lt;/li&gt;
+&lt;li&gt;It can plan, edit files, run shell commands, search the web, remember across sessions, spawn sub‑agents, and connect to MCP servers.&lt;/li&gt;
+&lt;li&gt;The single function call &lt;code&gt;create_deep_agent()&lt;/code&gt; provides a model with a filesystem, shell, planning, memory, sub‑agents, sandboxed execution, MCP, and unlimited context.&lt;/li&gt;
+&lt;li&gt;Live Run Forking splits a single run into parallel branches; an AI judge merges the branches back together.&lt;/li&gt;
+&lt;li&gt;When an agent faces a decision point (e.g. &amp;ldquo;should I refactor this with a decorator or a context manager?&amp;rdquo; ), the fork‑and‑merge mechanism allows exploring both options.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Feature&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Type safety&lt;/td&gt;
+&lt;td&gt;100 % type‑safe&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;License&lt;/td&gt;
+&lt;td&gt;MIT for the assistant and framework; Apache‑2.0 for Agenticos&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Model support&lt;/td&gt;
+&lt;td&gt;Claude, GPT, Gemini, local&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Runtime&lt;/td&gt;
+&lt;td&gt;Self‑hosted terminal AI assistant&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Harness&lt;/td&gt;
+&lt;td&gt;Same code used for the single‑function &lt;code&gt;create_deep_agent()&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Install it locally and point it at any model.&lt;/li&gt;
+&lt;li&gt;Use it today, or ship your own agent in one function call.&lt;/li&gt;
+&lt;li&gt;The repo contains both the terminal assistant and the Python framework.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides a unified, open‑source alternative to commercial assistants like Claude Code.&lt;/li&gt;
+&lt;li&gt;Enables teams to use a sovereign, self‑hosted AI layer with budgets, approvals, guardrails, and activity tracking via Agenticos by Vstorm.&lt;/li&gt;
+&lt;li&gt;The fork‑and‑merge runtime supports parallel reasoning paths, giving developers more flexibility when designing agent behavior.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIagents #OpenSource #Python #Pydantic&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/vstorm-co/pydantic-deepagents" target="_blank" rel="noopener"
+&gt;vstorm-co/pydantic-deepagents&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>React Chat Interface for Pydantic AI Documentation Assistant</title><link>https://shoubhikbanerjee.github.io/blog/p/react-chat-interface-for-pydantic-ai-documentation-assistant/</link><pubDate>Mon, 23 Nov 2026 22:18:20 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/react-chat-interface-for-pydantic-ai-documentation-assistant/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/110818415?v=4" alt="Featured image of post React Chat Interface for Pydantic AI Documentation Assistant" /&gt;&lt;h1 id="react-chat-interface-for-pydantic-ai-documentation-assistant"&gt;React Chat Interface for Pydantic AI Documentation Assistant
+&lt;/h1&gt;&lt;p&gt;A new React‑based chat interface for Pydantic AI has been released, powering the documentation assistant at ai.pydantic.dev/web/.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;React chat UI built with Vercel AI SDK.&lt;/li&gt;
+&lt;li&gt;Connects to Pydantic AI&amp;rsquo;s streaming chat API.&lt;/li&gt;
+&lt;li&gt;Used as documentation assistant.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-features"&gt;🧩 Features
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Streaming message responses with reasoning display.&lt;/li&gt;
+&lt;li&gt;Collapsible visualization of tool call input and output.&lt;/li&gt;
+&lt;li&gt;Conversation persistence via IndexedDB, with migration from legacy localStorage.&lt;/li&gt;
+&lt;li&gt;Dynamic model and tool selection.&lt;/li&gt;
+&lt;li&gt;Dark and light theme support.&lt;/li&gt;
+&lt;li&gt;Mobile‑responsive sidebar.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-configuration"&gt;⚙️ Configuration
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Startup configuration must be set before the UI module script runs when served below a same‑origin path prefix.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;basePath&lt;/code&gt; controls conversation URLs and browser navigation.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;apiPath&lt;/code&gt; points to the directory containing configure and chat endpoints, independent of &lt;code&gt;basePath&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Both accept same‑origin paths and are normalized with a trailing slash.&lt;/li&gt;
+&lt;li&gt;If not set, &lt;code&gt;basePath&lt;/code&gt; defaults to the normalized Vite base (offline and CDN builds use &lt;code&gt;/&lt;/code&gt;) and &lt;code&gt;apiPath&lt;/code&gt; defaults to &lt;code&gt;/api/&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Configuration works when a server injects the script into the single‑file offline artifact at request time; the artifact does not need to be rebuilt.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Parameter&lt;/th&gt;
+&lt;th&gt;Default when unset&lt;/th&gt;
+&lt;th&gt;Role&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;basePath&lt;/td&gt;
+&lt;td&gt;normalized Vite base (&lt;code&gt;/&lt;/code&gt; for offline/CDN)&lt;/td&gt;
+&lt;td&gt;Controls conversation URLs and navigation&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;apiPath&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;/api/&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Directory for configure and chat endpoints&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-development--availability"&gt;🚀 Development &amp;amp; Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Install dependencies with &lt;code&gt;pnpm install&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Start the Python backend: &lt;code&gt;pnpm run dev:server&lt;/code&gt; (requires agent/ setup).&lt;/li&gt;
+&lt;li&gt;Start the Vite dev server: &lt;code&gt;pnpm run dev&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Released under the MIT License.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#React #Pydantic #AI #VercelSDK&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/pydantic/ai-chat-ui" target="_blank" rel="noopener"
+&gt;pydantic/ai-chat-ui&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

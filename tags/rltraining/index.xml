@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>RLTraining on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/rltraining/</link><description>Recent content in RLTraining on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 07 Dec 2026 22:12:04 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/rltraining/index.xml" rel="self" type="application/rss+xml"/><item><title>Harness Adapters Boost Tool Use Efficiency in Language Models</title><link>https://shoubhikbanerjee.github.io/blog/p/harness-adapters-boost-tool-use-efficiency-in-language-models/</link><pubDate>Mon, 07 Dec 2026 22:12:04 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/harness-adapters-boost-tool-use-efficiency-in-language-models/</guid><description>&lt;img src="https://huggingface.co/blog/assets/harness-adapters-for-all/thumbnail.png" alt="Featured image of post Harness Adapters Boost Tool Use Efficiency in Language Models" /&gt;&lt;h1 id="harness-adapters-boost-tool-use-efficiency-in-language-models"&gt;Harness Adapters Boost Tool Use Efficiency in Language Models
+&lt;/h1&gt;&lt;p&gt;A new set of harness adapters adds a lightweight weight module to existing language models, enabling them to work more efficiently with tool‑calling harnesses.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Harness adapters are small sets of weights that you add to a language model to help it use a particular harness.&lt;/li&gt;
+&lt;li&gt;They improve performance in specific domains and help the model use the harness’s tools more efficiently.&lt;/li&gt;
+&lt;li&gt;When an open‑weight model has had little practice with a harness, it can spend more time figuring out how to use its tools by trial and error.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;During training the harness loop is kept in place and a small set of extra weights (a LoRA) is trained while the base weights remain frozen.&lt;/li&gt;
+&lt;li&gt;At inference you can load the adapter alongside the base model, or merge the weights to serve a single model.&lt;/li&gt;
+&lt;li&gt;A proxy records the tokens the model generates; a verifier checks whether the result meets the task requirements (e.g., by running tests on a code change).&lt;/li&gt;
+&lt;li&gt;TRL’s asynchronous GRPO trainer learns from several attempts at the same task while the next attempts are already running.&lt;/li&gt;
+&lt;li&gt;The reward gives successful attempts a higher score when they use fewer tool calls, using a term &lt;code&gt;0.1·clip(1 − n_calls/30, 0, 1)&lt;/code&gt; for better token efficiency.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-results"&gt;📊 Results
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Terminal‑Bench 2.1&lt;/strong&gt;: Inkling 2 Mini Pi adapter solved 70.8 % of 89 tasks (≥1 of 3 attempts) vs 56.2 % for the base model (both using Pi with a one‑hour limit).&lt;/li&gt;
+&lt;li&gt;With a four‑hour limit the base model matched the pass rate, but the adapter used &lt;strong&gt;38 % fewer output tokens&lt;/strong&gt; and &lt;strong&gt;22 % fewer tool calls&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;In a one‑hour comparison the adapter reached the base model’s one‑hour score by the &lt;strong&gt;25‑minute cutoff&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SWE‑bench Pro&lt;/strong&gt; (hard tasks, two‑hour attempts): adapter solved 42 tasks vs 36 for the base model; on the 18 tasks solved by both every time, the adapter used &lt;strong&gt;37 % fewer output tokens&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Terminal‑Bench 2.1&lt;/strong&gt; overall pass rate 60.9 % for both models, but the adapter used &lt;strong&gt;40 % fewer output tokens&lt;/strong&gt; on tasks both solved every time.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-implementation-details"&gt;⚙️ Implementation details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Training recipes are publicly available; six Inkling 2 Mini adapters were trained at high reasoning effort.&lt;/li&gt;
+&lt;li&gt;Ablations used temperature 1.0, learning rate 1e‑5, length‑penalty capped at 65,536 tokens.&lt;/li&gt;
+&lt;li&gt;The reward bonus was replaced with the decreasing‑call term described above, yielding the best token efficiency without hurting downstream scores.&lt;/li&gt;
+&lt;li&gt;GRPO provides relative learning signal only when attempts receive different rewards; identical rewards give no signal.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Community members have contributed adapters such as Hermes Agent adapters and 3D coding models; ~200 published runs are searchable under the &lt;code&gt;harness-adapter&lt;/code&gt; tag on the Hub.&lt;/li&gt;
+&lt;li&gt;The Inkling 2 Mini adapter collection includes Pi, Hermes Agent, and Codex CLI, with GGUF files for local execution.&lt;/li&gt;
+&lt;li&gt;Additional adapters have been trained for Oh My Pi, OpenCode, and DeepSeek Harness.&lt;/li&gt;
+&lt;li&gt;UltraTerminal aggregates coding environments and new tasks into a single format, now cataloging ~5 k tasks in Harbor format.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-adapter-catalog"&gt;📋 Adapter catalog
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Adapter&lt;/th&gt;
+&lt;th&gt;Harness&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Pi&lt;/td&gt;
+&lt;td&gt;Pi&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Hermes Agent&lt;/td&gt;
+&lt;td&gt;Hermes Agent&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Codex CLI&lt;/td&gt;
+&lt;td&gt;Codex CLI&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Oh My Pi&lt;/td&gt;
+&lt;td&gt;Oh My Pi&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenCode&lt;/td&gt;
+&lt;td&gt;OpenCode&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DeepSeek Harness&lt;/td&gt;
+&lt;td&gt;DeepSeek Harness&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/mimo-rl-training.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/harness-adapters-for-all/hub-harness-adapter-models.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#HarnessAdapters #ToolCalling #RLTraining&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener"
+&gt;Harness Adapters for All, Now!&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

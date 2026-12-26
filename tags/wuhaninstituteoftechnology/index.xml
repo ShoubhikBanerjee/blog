@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>WuhanInstituteOfTechnology on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/wuhaninstituteoftechnology/</link><description>Recent content in WuhanInstituteOfTechnology on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 26 Dec 2026 18:06:42 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/wuhaninstituteoftechnology/index.xml" rel="self" type="application/rss+xml"/><item><title>Wuhan Institute of Technology AI Assistant Adds RAG, Agent Tools, and Local Models</title><link>https://shoubhikbanerjee.github.io/blog/p/wuhan-institute-of-technology-ai-assistant-adds-rag-agent-tools-and-local-models/</link><pubDate>Sat, 26 Dec 2026 18:06:42 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/wuhan-institute-of-technology-ai-assistant-adds-rag-agent-tools-and-local-models/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/226073782?v=4" alt="Featured image of post Wuhan Institute of Technology AI Assistant Adds RAG, Agent Tools, and Local Models" /&gt;&lt;h1 id="wuhan-institute-of-technology-ai-assistant-adds-rag-agent-tools-and-local-models"&gt;Wuhan Institute of Technology AI Assistant Adds RAG, Agent Tools, and Local Models
+&lt;/h1&gt;&lt;p&gt;武理小精灵 (Wuhan Institute of Technology AI Assistant) has updated its feature set, integrating a comprehensive Retrieval-Augmented Generation (RAG) pipeline, automated intent routing, and a structured decision-making model into a campus-specific AI interface.&lt;/p&gt;
+&lt;h2 id="-core-capabilities"&gt;🛠️ Core Capabilities
+&lt;/h2&gt;&lt;p&gt;The assistant is designed for the Wuhan Institute of Technology campus. Key functional updates include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Automatic Intent Routing&lt;/strong&gt;: The backend automatically classifies incoming messages into &lt;code&gt;chat&lt;/code&gt;, &lt;code&gt;rag&lt;/code&gt;, or &lt;code&gt;agent&lt;/code&gt; modes. By default, LLM intent classification is disabled to minimize latency; the system prioritizes high-confidence rules and falls back to standard chat if RAG rules are not met.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Structured Decision Model&lt;/strong&gt;: Integration of the JEV &lt;code&gt;NeoHorse-Jev-4B&lt;/code&gt; model allows for automated routing decisions. It operates in &lt;code&gt;shadow&lt;/code&gt;, &lt;code&gt;canary&lt;/code&gt;, and &lt;code&gt;enforce&lt;/code&gt; modes and exposes a &lt;code&gt;POST /api/decision&lt;/code&gt; endpoint for general structured decisions, supporting &lt;code&gt;state&lt;/code&gt; and &lt;code&gt;questions&lt;/code&gt; with probability and single-choice outputs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RAG Knowledge Base&lt;/strong&gt;: Supports document upload, batch entry, two-level classification, re-indexing, and source citation. An incremental re-indexing mechanism uses content hashes to reuse existing vectors for unchanged text, calculating only new or modified chunks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Campus Wiki&lt;/strong&gt;: A public-facing reading view (&lt;code&gt;/wiki&lt;/code&gt;) for knowledge base documents. By default, documents are not published; administrators must manually approve each entry. Fictional demo content is prohibited from being published according to governance rules.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-technical-architecture"&gt;⚙️ Technical Architecture
+&lt;/h2&gt;&lt;p&gt;The system employs a hybrid data and model architecture to balance performance and privacy:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Technology / Detail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Vector Database&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Qdrant (exclusive vector backend)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Relational Database&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;MySQL (default) for users, sessions, tasks, and metadata; SQLite fallback available via &lt;code&gt;DATABASE_BACKEND=sqlite&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Embedding &amp;amp; Reranker&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Local ONNX BGE models (offline loading, optional int8 quantization)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Authentication&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;httpOnly JWT Cookies for registration, login, and password management&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Deployment&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Docker multi-stage builds, Docker Compose, GitHub Actions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Zero-Model RAG Loop&lt;/strong&gt;: Aside from the final generation step, the RAG pipeline makes zero model API calls, relying on local ONNX models for embedding and re-ranking.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Semantic Caching&lt;/strong&gt;: After a precise cache miss, queries with a cosine similarity of ≥0.95 to existing queries reuse the retrieval candidate pool, reducing vector database round trips by default (configurable via &lt;code&gt;RAG_SEMANTIC_CACHE_ENABLED&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-evaluation-and-quality-control"&gt;🔍 Evaluation and Quality Control
+&lt;/h2&gt;&lt;p&gt;Official evaluations on a 32-question full-coverage dataset demonstrate high retrieval accuracy using a weighted fusion and MMR strategy:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Recall&lt;/strong&gt;: 97.4%&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MRR&lt;/strong&gt;: 0.977&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;nDCG@5&lt;/strong&gt;: 0.970&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hit Rate&lt;/strong&gt;: 100%&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Ablation studies on fusion strategies revealed that Reciprocal Rank Fusion (RRF) with k=10 performed statistically similarly to weighted fusion, while RRF with k=60 caused significant degradation (Recall 74.5%) due to over-compression of rank differences. MMR required a fix to prevent relevant parent segments from being excluded by diversity sorting; post-fix, MMR and MMR-disabled modes both achieved 97.4% Recall.&lt;/p&gt;
+&lt;h2 id="-interaction-and-frontend-features"&gt;🎙️ Interaction and Frontend Features
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Streaming Responses&lt;/strong&gt;: Utilizes Fetch and ReadableStream with Server-Sent Events (SSE). Production testing indicates a first packet (retrieval event) latency of approximately 130ms.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multimodal Input&lt;/strong&gt;: Supports images, PDFs, DOCX, PPTX, TXT, and Markdown. Scanned images and photos support visual OCR.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Voice Interaction&lt;/strong&gt;: Real-time transcription via Web Speech API (if supported) and text-to-speech via StepFun TTS, allowing for line-by-line reading and automatic readouts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Session Management&lt;/strong&gt;: Users can create, switch, rename, delete, retry, fork, and favorite conversations, all persisted on the backend.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sharing&lt;/strong&gt;: Logged-in users can generate read-only share snapshots accessible at &lt;code&gt;/share/:code&lt;/code&gt; without authentication.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-privacy-and-data-governance"&gt;🔒 Privacy and Data Governance
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Data Retention&lt;/strong&gt;: Background tasks periodically purge expired data. RunEvent replay logs are retained for 30 days by default, while sharing snapshots and sessions are indefinite unless site compliance requirements dictate otherwise.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scope Limitation&lt;/strong&gt;: The current repository does not include tools for querying academic records, class schedules, or exam arrangements. The account system uses project-specific registration and login.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Content Labeling&lt;/strong&gt;: The &lt;code&gt;ragdata/&lt;/code&gt; folder contains 14 documents explicitly labeled as &lt;code&gt;source: 模拟数据（演示用）&lt;/code&gt; (simulated data for demo purposes), which are fictional and not from official university channels.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#RAG #AIAssistant #WuhanInstituteOfTechnology #LLMOps #VectorSearch&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/L123121/Vue3_WUT_RAG" target="_blank" rel="noopener"
+&gt;L123121/Vue3_WUT_RAG&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

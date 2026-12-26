@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GPTOSS120B on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/gptoss120b/</link><description>Recent content in GPTOSS120B on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 01 Dec 2026 22:12:08 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/gptoss120b/index.xml" rel="self" type="application/rss+xml"/><item><title>CUGA agent harness improves VAKRA benchmark performance with open-source updates</title><link>https://shoubhikbanerjee.github.io/blog/p/cuga-agent-harness-improves-vakra-benchmark-performance-with-open-source-updates/</link><pubDate>Tue, 01 Dec 2026 22:12:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/cuga-agent-harness-improves-vakra-benchmark-performance-with-open-source-updates/</guid><description>&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/OFJ9xeeZWJLjyj_G7Gh2e.png" alt="Featured image of post CUGA agent harness improves VAKRA benchmark performance with open-source updates" /&gt;&lt;h1 id="cuga-agent-harness-improves-vakra-benchmark-performance-with-open-source-updates"&gt;CUGA agent harness improves VAKRA benchmark performance with open-source updates
+&lt;/h1&gt;&lt;p&gt;An update to the open-source CUGA agent improved its performance on the VAKRA benchmark by enhancing the agent harness rather than changing the underlying model. Using GPT-OSS-120B, the updated CUGA now outperforms a LangGraph ReAct agent across all four VAKRA capabilities. This development is significant for enterprises that must use open-weight models in the 100B range for cost, privacy, or on-premises deployment reasons, as these models often struggle to select from large catalogs of similar tools.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The core of the update involves three reusable configuration options for the agent harness, which controls what the model sees, how it calls tools, and how it provides the final answer:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Native function calling:&lt;/strong&gt; A second execution mode added alongside code-first execution. In this mode, the agent makes one real tool call, examines the result, and selects the next call. This prevents the issue seen in code-first mode, where the agent writes a Python script in advance and commits to a chain of tool calls without inspecting intermediate results. For example, in a multihop task, the code-first mode might pass an entire record to a second tool instead of extracting the specific country name returned by the first tool. Function calling broke the ceiling on multihop tasks, contributing an estimated 45% of the overall gain.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Configurable shortlister:&lt;/strong&gt; Reduces the tool catalog to a small set of candidates before model selection. This addresses the difficulty models face when selecting from hundreds of tools with similar names and schemas. Users can choose from built-in strategies or plug in their own:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;llm&lt;/code&gt;: The model picks the tools (default).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;embedding&lt;/code&gt;: A fast similarity search requiring no model call.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;hybrid&lt;/code&gt;: Similarity search shortens the list, then the model picks.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This component accounts for an estimated 30% of the performance gain.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Final-answer pipeline:&lt;/strong&gt; A controlled step that produces a strict output format with deterministic cleanup and retry gates. It ensures the agent provides a scorable answer even if the run fails before finishing. This contributes an estimated 20% of the gain.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Smaller changes account for the remaining 5% of the improvement.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;VAKRA scores enterprise agents on four capabilities: business intelligence (BI) APIs, Tool Selection tasks, multihop tasks, and multihop tasks across many sources under policy. To ensure a fair comparison, the updated CUGA was compared against a reference LangGraph ReAct agent using the same GPT-OSS-120B model.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Task Capability&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Reference Agent Success Rate&lt;/th&gt;
+&lt;th style="text-align: left"&gt;CUGA Success Rate&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Tool Selection tasks&lt;/td&gt;
+&lt;td style="text-align: left"&gt;50.5%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;12%*&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Multihop tasks&lt;/td&gt;
+&lt;td style="text-align: left"&gt;25.1%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;52.8%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;*Note: The evidence states that on a sample of tasks, CUGA solved 12% of Tool Selection tasks and 19% of multihop tasks initially, but later states that on multihop tasks, its success rate increased from 19% to 52.8%. The reference agent solved 50.5% and 25.1% respectively. The table above reflects the specific comparison points mentioned for the reference agent and the final improved multihop rate, and the initial sample rate for tool selection. The evidence notes that CUGA now outperforms the LangGraph ReAct agent across all four VAKRA capabilities.&lt;/p&gt;
+&lt;p&gt;All improvements are open source, with VAKRA-specific integration kept in a separate adapter.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AIagents #OpenSource #LLMAgents #Benchmarking #GPT-OSS-120B&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra" target="_blank" rel="noopener"
+&gt;Harness Engineering Through Configuration: What VAKRA Taught CUGA&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Data Center on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/data-center/</link><description>Recent content in Data Center on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 04 Dec 2026 22:07:22 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/data-center/index.xml" rel="self" type="application/rss+xml"/><item><title>NVIDIA Mokka and DSX Air Simulate AI Factory Stacks Without GPUs</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidia-mokka-and-dsx-air-simulate-ai-factory-stacks-without-gpus/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidia-mokka-and-dsx-air-simulate-ai-factory-stacks-without-gpus/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-mokka-dsx-air-660x370.png" alt="Featured image of post NVIDIA Mokka and DSX Air Simulate AI Factory Stacks Without GPUs" /&gt;&lt;h1 id="nvidia-mokka-and-dsx-air-simulate-ai-factory-stacks-without-gpus"&gt;NVIDIA Mokka and DSX Air Simulate AI Factory Stacks Without GPUs
+&lt;/h1&gt;&lt;p&gt;NVIDIA has released Mokka, an open-source project that simulates GPU infrastructure on CPU nodes, and the DSX Air simulation platform, allowing teams to test and validate AI factory stacks before production deployment.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;Mokka simulates GPUs, SuperNICs, and switch fabrics on ordinary CPU nodes, enabling the Kubernetes software stack to be tested without NVIDIA hardware. It is not a GPU emulator and does not run CUDA kernels or move data. Instead, it simulates the interfaces between GPUs and higher-level software, allowing the stack to run unmodified and unaware of the simulation. Mokka serves these surfaces from a GPU profile, so the same software can run on a CPU node and react to simulated GPU state. The real, unmodified &lt;code&gt;nvidia-smi&lt;/code&gt; can run on a CPU node and report four NVIDIA GB300 NVL72 Blackwell GPUs, representing one compute tray of a GB300 NVL72 rack, with matching NVLink topology and rack position.&lt;/p&gt;
+&lt;p&gt;The NVIDIA DSX Air platform logically simulates a complete AI factory ecosystem. It models NVIDIA Spectrum-X network topology, ecosystem software, and server images, controlled through a Python SDK or REST API. When both Mokka and DSX Air describe the same racks, schedulers see realistic placement distances.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;Platform teams use these simulations to validate that GPUs are ready to run workloads before clusters are put into operation. The system tests various aspects of the infrastructure:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GPU Operator:&lt;/strong&gt; Validates installation against specific driver versions and GPU profiles.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NVLink Domain:&lt;/strong&gt; Ensures each node reports the NVLink domain that topology-aware scheduling depends on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Xid 79 Errors:&lt;/strong&gt; Verifies that the correct GPU has been flagged on the correct node.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ResourceClaims:&lt;/strong&gt; Checks that resources allocate and release as expected.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Key components interact with the same files and libraries they use on real nodes:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Role in Simulation&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;NVIDIA device plugin, DRA driver, DCGM, node feature discovery, topograph&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Interact with simulated GPU interfaces&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Slurm through Slinky&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Schedules workloads using realistic placement distances&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;NVSentinel&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Monitors simulated infrastructure&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;DCGM, dcgm-exporter, Prometheus, Grafana&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Run unmodified to test alerts and dashboards&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Teams can set a GPU to &lt;code&gt;lost&lt;/code&gt;, &lt;code&gt;fallen_off_bus&lt;/code&gt;, or &lt;code&gt;ecc_uncorrectable&lt;/code&gt;, queue an Xid error, and verify that remediation controllers cordon, drain, or page appropriately. File-based, API-driven simulations can be checkpointed before destructive tests, shared by link, scaled through topology edits, and managed by CI.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;AI factories bring together advanced data center infrastructure, but integrating every layer remains challenging. With Mokka running on the DSX Air platform, teams can:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Simulate before delivery:&lt;/strong&gt; Rehearse bring-up, validate configurations, and test failure handling.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Repeatable tests:&lt;/strong&gt; Define topology and GPU profiles in files, then use checkpoints to return to a known state after a test.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Shared environments:&lt;/strong&gt; Give colleagues, partners, and support engineers access to the same simulation to investigate the same configuration.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Larger test fleets:&lt;/strong&gt; Expand the simulated topology on CPU-backed infrastructure and compare GPU profiles (e.g., H100 and GB300) without reserving physical GPUs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Training and fault testing:&lt;/strong&gt; Let engineers practice remediation, onboarding, and qualification workflows in an isolated environment.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pipeline automation:&lt;/strong&gt; Create a simulation, install the stack, inject faults, and tear it down through APIs as part of a CI workflow.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-mokka-dsx-air-1024x576-png.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #Kubernetes #DataCenter #DevOps #Infrastructure #Simulation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/" target="_blank" rel="noopener"
+&gt;How to Validate an AI Factory Software Stack Ahead of Hardware Delivery | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

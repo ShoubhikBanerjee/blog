@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DataRetention on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/dataretention/</link><description>Recent content in DataRetention on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 15 Dec 2026 22:12:05 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/dataretention/index.xml" rel="self" type="application/rss+xml"/><item><title>Databricks Launches Auto-TTL for Managed Tables in Unity Catalog</title><link>https://shoubhikbanerjee.github.io/blog/p/databricks-launches-auto-ttl-for-managed-tables-in-unity-catalog/</link><pubDate>Tue, 15 Dec 2026 22:12:05 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/databricks-launches-auto-ttl-for-managed-tables-in-unity-catalog/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/blog_images/how-to-implement-data-retention-policies-with-blog-img-og.png" alt="Featured image of post Databricks Launches Auto-TTL for Managed Tables in Unity Catalog" /&gt;&lt;h1 id="databricks-launches-auto-ttl-for-managed-tables-in-unity-catalog"&gt;Databricks Launches Auto-TTL for Managed Tables in Unity Catalog
+&lt;/h1&gt;&lt;p&gt;Databricks has announced the general availability of Auto-TTL, a capability that automatically deletes rows from Unity Catalog managed tables a set number of days after the value in a date or timestamp column.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Auto-TTL helps organizations automate data retention by handling both halves of the deletion process: removing rows from the table and removing their data from storage. Since its release in June 2026, hundreds of customers have used the capability to clean up petabytes of data.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Auto-TTL policies are managed and executed automatically in the background:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Two-Part Policy&lt;/strong&gt;: A policy consists of an expiration period in days and a time-to-live column, which must be of type &lt;code&gt;DATE&lt;/code&gt;, &lt;code&gt;TIMESTAMP&lt;/code&gt;, or &lt;code&gt;TIMESTAMP_NTZ&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Background Optimization&lt;/strong&gt;: Predictive Optimization deletes expired rows and clears their files from storage in the background, requiring no cleanup pipeline to write or schedule. It runs &lt;code&gt;DELETE&lt;/code&gt; and then &lt;code&gt;VACUUM&lt;/code&gt;. On tables with deletion vectors, it also runs &lt;code&gt;PURGE&lt;/code&gt; in between to rewrite files without the deleted rows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Execution Timeline&lt;/strong&gt;: The &lt;code&gt;DELETE&lt;/code&gt; and &lt;code&gt;VACUUM&lt;/code&gt; operations can each lag by up to three days. Between these steps, the table&amp;rsquo;s deleted-file retention duration (seven days by default) keeps deleted rows reachable through time travel.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Physical Removal&lt;/strong&gt;: Data is physically removed up to six days plus the deleted-file retention duration after a row expires. With the default seven-day retention, this takes up to 13 days after expiration. To ensure rows are removed from storage within 30 days on a table with default seven-day retention, the policy should be set to 17 days.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;To deploy and monitor Auto-TTL, the system uses the following specifications:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Runtimes &amp;amp; Permissions&lt;/strong&gt;: Users need &lt;code&gt;MODIFY&lt;/code&gt; permission on the table and Databricks Runtime 17.3 or above to set a policy. Earlier runtimes cannot set a policy, but they can still read and write to tables that have one.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Supported Tables&lt;/strong&gt;: The feature works on managed Delta Lake tables, managed Apache Iceberg tables, and streaming tables in Apache Spark Declarative Pipelines.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Limitations&lt;/strong&gt;: Auto-TTL is not supported on materialized views or external tables. However, external tables can be converted using the command &lt;code&gt;ALTER TABLE ... SET MANAGED&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Observability&lt;/strong&gt;: Every Auto-TTL operation, including failures and estimated Databricks Unit (DBU) consumption, is recorded in the Predictive Optimization system table.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The feature provides a clear, reliable mechanism for automating data retention and maintaining compliance. According to Gaetan, CTO at Yottaa: &amp;ldquo;Auto-TTL was simple to set up and has already helped us clean up hundreds of terabytes of data. It has also strengthened our data governance by giving us a clear, reliable way to define and enforce record retention policies.&amp;rdquo;&lt;/p&gt;
+&lt;h2 id="-next-steps"&gt;🚀 Next steps
+&lt;/h2&gt;&lt;p&gt;Databricks is currently developing several future updates for this capability, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Tag-based policies to set retention across many tables at once&lt;/li&gt;
+&lt;li&gt;More expressive expiration rules&lt;/li&gt;
+&lt;li&gt;Automated policy recommendations&lt;/li&gt;
+&lt;li&gt;Archival and tiering for rarely read but required data&lt;/li&gt;
+&lt;li&gt;Auto-TTL observability in Governance Hub&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/blog_images/how-to-implement-data-retention-policies-with-blog-img-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Databricks #DataGovernance #DataRetention #DeltaLake&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/how-implement-data-retention-policies-auto-ttl" target="_blank" rel="noopener"
+&gt;How to implement data retention policies with Auto-TTL&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>
