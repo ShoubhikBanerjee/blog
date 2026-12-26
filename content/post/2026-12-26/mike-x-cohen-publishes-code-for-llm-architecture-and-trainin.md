@@ -2,7 +2,7 @@
 title: "Mike X Cohen publishes code for LLM architecture and training course"
 slug: "mike-x-cohen-publishes-code-for-llm-architecture-and-training-course"
 description: "A new repository has been released containing all the Python code for the Udemy course 'Deep Understanding of Large Language Models (LLMs): Architecture, Training, and Mechanisms'. The course is..."
-date: 2026-12-26T18:06:42+05:30
+date: 2026-12-26T22:07:02+05:30
 tags: [LLMs, PyTorch, Udemy, AIEducation, Transformer]
 categories: ["AI", "Machine Learning", "AI Education", "Neural Networks", "Code"]
 image: "https://avatars.githubusercontent.com/u/72656291?v=4"

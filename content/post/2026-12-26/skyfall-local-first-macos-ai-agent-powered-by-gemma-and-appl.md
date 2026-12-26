@@ -2,7 +2,7 @@
 title: "Skyfall: Local-First macOS AI Agent Powered by Gemma and Apple Core AI"
 slug: "skyfall-local-first-macos-ai-agent-powered-by-gemma-and-apple-core-ai"
 description: "Apple’s new local‑first macOS AI agent, Skyfall, uses Gemma and Apple Core AI to understand your screen and propose actions without sending data to the cloud."
-date: 2026-12-26T18:06:42+05:30
+date: 2026-12-26T22:07:02+05:30
 tags: [macOS, AIAgents, LocalAI, Gemma, AppleCoreAI]
 categories: ["AI", "Machine Learning", "AI Agents", "Computer Vision", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/1215063?v=4"

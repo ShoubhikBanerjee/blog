@@ -2,7 +2,7 @@
 title: "Langfuse launches Model Context Protocol server for AI agent debugging"
 slug: "langfuse-launches-model-context-protocol-server-for-ai-agent-debugging"
 description: "Langfuse released a Model Context Protocol (MCP) server that lets AI agents query Langfuse trace data for enhanced debugging and observability."
-date: 2026-12-26T18:06:42+05:30
+date: 2026-12-26T22:07:02+05:30
 tags: [Langfuse, MCP, AIdebugging, Observability, DeveloperTools]
 categories: ["AI", "Machine Learning", "AI Agents", "Observability", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/16213?v=4"
