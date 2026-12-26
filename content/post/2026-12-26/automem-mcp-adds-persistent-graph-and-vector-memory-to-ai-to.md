@@ -2,7 +2,7 @@
 title: "AutoMem MCP Adds Persistent Graph and Vector Memory to AI Tools"
 slug: "automem-mcp-adds-persistent-graph-and-vector-memory-to-ai-tools"
 description: "AutoMem MCP has been introduced as a client that provides durable graph and vector memory for AI tools such as Claude, Cursor, and Codex. The solution addresses the limitation where AI conversations..."
-date: 2026-12-26T12:08:43+05:30
+date: 2026-12-26T18:06:42+05:30
 tags: [MCP, AIMemory, AutoMem, DeveloperTools, Claude]
 categories: ["AI", "AI Agents", "Developer Tools", "Memory Systems", "Generative AI"]
 image: "https://avatars.githubusercontent.com/u/193913467?v=4"

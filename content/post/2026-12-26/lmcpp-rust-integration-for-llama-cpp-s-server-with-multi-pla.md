@@ -2,7 +2,7 @@
 title: "lmcpp: Rust integration for llama.cpp’s server with multi‑platform toolchain"
 slug: "lmcpp-rust-integration-for-llama-cpps-server-with-multiplatform-toolchain"
 description: "The lmcpp project brings llama.cpp’s llama-server to Rust, adding an automated toolchain, cross‑platform support, and a low‑level HTTP‑compatible API."
-date: 2026-12-26T12:08:43+05:30
+date: 2026-12-26T18:06:42+05:30
 tags: [lmcpp, llamacpp, Rust, AI, LLM]
 categories: ["AI", "Machine Learning", "Open Source Software", "Rust Programming", "Artificial Intelligence"]
 image: "https://avatars.githubusercontent.com/u/47464908?v=4"

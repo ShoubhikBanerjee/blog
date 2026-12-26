@@ -2,7 +2,7 @@
 title: "Fine‑Tuning Qwen Family with Hugging Face Transformers"
 slug: "finetuning-qwen-family-with-hugging-face-transformers"
 description: "Hugging Face Transformers now supports fine‑tuning the entire Qwen family, from Qwen2‑VL to Qwen4, with a consistent environment and training pipeline."
-date: 2026-12-26T12:08:43+05:30
+date: 2026-12-26T18:06:42+05:30
 tags: [HuggingFace, Qwen, FineTuning, Transformers, Multimodal]
 categories: ["AI", "Machine Learning", "Deep Learning", "Computer Vision", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/67885786?v=4"

@@ -2,7 +2,7 @@
 title: "Repository tracks advances in controllable and decoding-time LLM generation"
 slug: "repository-tracks-advances-in-controllable-and-decoding-time-llm-generation"
 description: "A new repository aims to record advanced papers on controllable and decoding generation in large language models. The project encourages researchers to submit pull requests to update paper..."
-date: 2026-12-26T12:08:43+05:30
+date: 2026-12-26T18:06:42+05:30
 tags: [LLM, ControllableTextGeneration, DecodingTime, AIResearch, Hallucination]
 categories: ["AI", "Natural Language Processing", "Large Language Models", "AI Research"]
 image: "https://avatars.githubusercontent.com/u/19910910?v=4"
