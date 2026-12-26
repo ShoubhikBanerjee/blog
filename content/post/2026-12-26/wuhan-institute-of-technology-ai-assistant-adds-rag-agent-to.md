@@ -2,7 +2,7 @@
 title: "Wuhan Institute of Technology AI Assistant Adds RAG, Agent Tools, and Local Models"
 slug: "wuhan-institute-of-technology-ai-assistant-adds-rag-agent-tools-and-local-models"
 description: "武理小精灵 (Wuhan Institute of Technology AI Assistant) has updated its feature set, integrating a comprehensive Retrieval-Augmented Generation (RAG) pipeline, automated intent routing, and a structured..."
-date: 2026-12-26T06:07:12+05:30
+date: 2026-12-26T12:08:43+05:30
 tags: [RAG, AIAssistant, WuhanInstituteOfTechnology, LLMOps, VectorSearch]
 categories: ["AI", "AI Agents", "Retrieval-Augmented Generation", "Natural Language Processing", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/226073782?v=4"

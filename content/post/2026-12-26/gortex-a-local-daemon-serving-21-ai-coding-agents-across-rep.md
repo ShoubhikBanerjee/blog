@@ -2,7 +2,7 @@
 title: "Gortex: A Local Daemon Serving 21 AI Coding Agents Across Repositories"
 slug: "gortex-a-local-daemon-serving-21-ai-coding-agents-across-repositories"
 description: "A new local daemon, Gortex, has been introduced to serve multiple AI coding agents simultaneously, indexing repositories into a graph and providing fresh, cross‑service context."
-date: 2026-12-26T06:07:12+05:30
+date: 2026-12-26T12:08:43+05:30
 tags: [Gortex, AIagents, LocalDaemon, CodeIndexing, OpenSource]
 categories: ["AI", "Software Development", "AI Agents", "Open Source", "Programming Tools"]
 image: "https://avatars.githubusercontent.com/u/510788?v=4"
