@@ -2,7 +2,7 @@
 title: "TRAE Menu Hook: Reverse‑Engineered Menu for Tomb Raider LAU Games"
 slug: "trae-menu-hook-reverseengineered-menu-for-tomb-raider-lau-games"
 description: "A new reverse‑engineering project has released a menu hook for Tomb Raider Anniversary, Legend and Underworld."
-date: 2026-12-27T06:07:27+05:30
+date: 2026-12-27T12:07:48+05:30
 tags: [TombRaider, ReverseEngineering, GameMods, OpenSource, TombRaiderLAU]
 categories: ["AI", "Gaming", "Software Development", "Reverse Engineering", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/15322107?v=4"
