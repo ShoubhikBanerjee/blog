@@ -2,7 +2,7 @@
 title: "CCManager: A CLI Application for Managing Multiple AI Coding Assistant Sessions"
 slug: "ccmanager-a-cli-application-for-managing-multiple-ai-coding-assistant-sessions"
 description: "CCManager has received an update as a CLI application designed for managing multiple AI coding assistant sessions across Git worktrees and projects."
-date: 2026-12-27T12:07:48+05:30
+date: 2026-12-27T18:07:43+05:30
 tags: [CCManager, CLI, AICoding, GitWorktrees]
 categories: ["AI", "Developer Tools", "AI Assistants", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/54230093?v=4"

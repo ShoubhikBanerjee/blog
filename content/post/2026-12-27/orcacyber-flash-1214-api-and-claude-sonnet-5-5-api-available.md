@@ -2,7 +2,7 @@
 title: "OrcaCyber Flash 1214 API and Claude Sonnet 5.5 API Available on NanoGPT"
 slug: "orcacyber-flash-1214-api-and-claude-sonnet-5-5-api-available-on-nanogpt"
 description: "The OrcaCyber Flash 1214 API and Claude Sonnet 5.5 API are now available through the OpenAI-compatible endpoint on NanoGPT."
-date: 2026-12-27T12:07:48+05:30
+date: 2026-12-27T18:07:43+05:30
 tags: [NanoGPT, API, ArtificialIntelligence, MachineLearning]
 categories: ["AI", "Artificial Intelligence", "API", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/373038860?v=4"
