@@ -2,7 +2,7 @@
 title: "Agent tooling enables AI to build and validate LEGO models"
 slug: "agent-tooling-enables-ai-to-build-and-validate-lego-models"
 description: "New agent tooling allows users to provide a model idea to an AI agent, which then builds and validates the design to produce an LDraw LEGO© model. The system is built with Astra and Opus 5.5, and..."
-date: 2026-12-27T18:07:43+05:30
+date: 2026-12-27T22:07:40+05:30
 tags: [LEGO, AIagents, MuJoCo, 3DModeling, LDraw]
 categories: ["AI", "AI Agents", "Computer Vision", "Simulation", "3D Modeling"]
 image: "https://avatars.githubusercontent.com/u/6914284?v=4"

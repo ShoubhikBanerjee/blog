@@ -2,7 +2,7 @@
 title: "TStar Framework and LV-Haystack Benchmark Released for Long-Form Video Understanding"
 slug: "tstar-framework-and-lv-haystack-benchmark-released-for-long-form-video-understanding"
 description: "TStar, a lightweight temporal search framework, and the LV-Haystack benchmark have been released to address the challenges of extremely long video understanding. TStar integrates Keyframe Searching..."
-date: 2026-12-27T18:07:43+05:30
+date: 2026-12-27T22:07:40+05:30
 tags: [TStar, LongFormVideo, VisionLanguageModels, CVPR2025, LVHaystack, KeyframeSearch]
 categories: ["AI", "Computer Vision", "Machine Learning", "AI Research", "Multimodal AI"]
 image: "https://avatars.githubusercontent.com/u/204804147?v=4"

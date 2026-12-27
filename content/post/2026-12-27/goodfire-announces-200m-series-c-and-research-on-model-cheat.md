@@ -2,7 +2,7 @@
 title: "Goodfire Announces $200M Series C and Research on Model Cheating Probes"
 slug: "goodfire-announces-200m-series-c-and-research-on-model-cheating-probes"
 description: "Goodfire’s researchers announced a $200M Series C led by NEA at a $2.1B valuation, during which co-founder and CTO Daniel Balsam discussed model activations and cheating behavior."
-date: 2026-12-27T18:07:43+05:30
+date: 2026-12-27T22:07:40+05:30
 tags: [Goodfire, AIResearch, MachineLearning, AIModels]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "AI Research"]
 image: "https://latent.space/og/card/post/goodfire-2/3f5f9b59fd40b7e4faf5e1db9aed807ac20af754722ad115d705bc2cd9b504af.png"

@@ -2,7 +2,7 @@
 title: "Open-source AgentLeak Audits LLM Agent Privacy"
 slug: "open-source-agentleak-audits-llm-agent-privacy"
 description: "Open-source tool AgentLeak now provides comprehensive privacy testing for LLM agents and multi‑agent systems, auditing every channel of an agent’s execution trace."
-date: 2026-12-27T18:07:43+05:30
+date: 2026-12-27T22:07:40+05:30
 tags: [OpenSource, AIPrivacy, LLMAgents, CI, Python]
 categories: ["AI", "Machine Learning", "AI Agents", "Privacy", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/220980?v=4"

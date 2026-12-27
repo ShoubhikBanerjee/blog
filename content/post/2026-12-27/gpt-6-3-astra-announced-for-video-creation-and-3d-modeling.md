@@ -2,7 +2,7 @@
 title: "GPT-6.3 Astra announced for video creation and 3D modeling"
 slug: "gpt-6-3-astra-announced-for-video-creation-and-3d-modeling"
 description: "On 13th December 2026, GPT-6.3 Astra was announced as a model that excels at video creation and 3D modeling."
-date: 2026-12-27T18:07:43+05:30
+date: 2026-12-27T22:07:40+05:30
 tags: [GPT6, VideoAI, 3DModeling, AI, OpenSource]
 categories: ["AI", "Machine Learning", "Generative AI", "Computer Vision", "3D Modeling"]
 author: "Shoubhik Banerjee"

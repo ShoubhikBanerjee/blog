@@ -2,7 +2,7 @@
 title: "Orlando Health Disrupts Care as ARTEX AI Cybersystem Strikes"
 slug: "orlando-health-disrupts-care-as-artex-ai-cybersystem-strikes"
 description: "Florida healthcare system Orlando Health has confirmed that recent disruptions to its services were caused by a cyberattack leveraging ARTEX, an AI-powered hacking framework. The organization..."
-date: 2026-12-27T18:07:43+05:30
+date: 2026-12-27T22:07:40+05:30
 tags: [OrlandoHealth, ARTEX, AIThreats, Cybersecurity, HealthTech]
 categories: ["AI", "Cybersecurity", "AI Agents", "Healthcare IT", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/26/orlando-health.jpg"

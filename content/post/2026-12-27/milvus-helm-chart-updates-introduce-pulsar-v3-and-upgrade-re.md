@@ -2,7 +2,7 @@
 title: "Milvus Helm Chart Updates Introduce Pulsar v3 and Upgrade Requirements"
 slug: "milvus-helm-chart-updates-introduce-pulsar-v3-and-upgrade-requirements"
 description: "The Milvus Helm chart has undergone updates that introduce new dependencies for Pulsar v3 and adjust upgrade paths for users migrating to version 4.2.21 and later. These changes affect backward..."
-date: 2026-12-27T18:07:43+05:30
+date: 2026-12-27T22:07:40+05:30
 tags: [Milvus, Helm, Kubernetes, VectorDatabase, DevOps]
 categories: ["AI", "DevOps", "Vector Databases", "Cloud Infrastructure", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/18416694?v=4"
