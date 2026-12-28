@@ -2,7 +2,7 @@
 title: "Tool Bypasses Codex and ChatGPT Desktop Site-Safety Policies"
 slug: "tool-bypasses-codex-and-chatgpt-desktop-site-safety-policies"
 description: "A new GitHub release provides a patcher to bypass site-safety and URL policies for Codex and ChatGPT Desktop on local machines. The project explicitly states it is not affiliated with OpenAI and does..."
-date: 2026-12-28T12:08:28+05:30
+date: 2026-12-28T18:10:32+05:30
 tags: [Codex, ChatGPT, BrowserAutomation, OpenAI, ComputerUse]
 categories: ["AI", "AI Agents", "Automation", "Developer Tools", "System Configuration"]
 image: "https://avatars.githubusercontent.com/u/9550506?v=4"

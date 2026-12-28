@@ -2,7 +2,7 @@
 title: "Android App Enables Real‑time Streaming and Remote Control via WebRTC"
 slug: "android-app-enables-realtime-streaming-and-remote-control-via-webrtc"
 description: "A new Android application enables real‑time streaming of camera, microphone, notifications, call logs, SMS, GPS, and sensor data to a web browser via WebRTC and Socket.IO, with a comprehensive set of..."
-date: 2026-12-28T12:08:28+05:30
+date: 2026-12-28T18:10:32+05:30
 tags: [Android, WebRTC, RemoteControl, SecurityResearch]
 categories: ["AI", "Mobile Applications", "Networking", "Security"]
 image: "https://avatars.githubusercontent.com/u/112797676?v=4"

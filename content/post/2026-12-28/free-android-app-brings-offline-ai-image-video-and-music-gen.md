@@ -2,7 +2,7 @@
 title: "Free Android App Brings Offline AI Image, Video, and Music Generation"
 slug: "free-android-app-brings-offline-ai-image-video-and-music-generation"
 description: "A new free Android app lets users generate AI images, video, and music directly on their phone, entirely offline after downloading the model once."
-date: 2026-12-28T12:08:28+05:30
+date: 2026-12-28T18:10:32+05:30
 tags: [AndroidAI, MobileAI, OfflineAI, ComfyUI, AIImages]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Mobile Development", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/108326901?v=4"

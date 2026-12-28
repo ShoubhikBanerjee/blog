@@ -2,7 +2,7 @@
 title: "Discord Bot Connects Ollama and Stable Diffusion for Chat and Image Generation"
 slug: "discord-bot-connects-ollama-and-stable-diffusion-for-chat-and-image-generation"
 description: "A new Discord bot lets users chat with Ollama and AUTOMATIC1111 Stable Diffusion."
-date: 2026-12-28T12:08:28+05:30
+date: 2026-12-28T18:10:32+05:30
 tags: [DiscordBot, Ollama, StableDiffusion, AIChat, VisionModels]
 categories: ["AI", "Machine Learning", "AI Agents", "Discord Bots", "Stable Diffusion"]
 image: "https://avatars.githubusercontent.com/u/46965900?v=4"
