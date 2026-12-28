@@ -2,7 +2,7 @@
 title: "Springer Nature Shuts Down Systems After Cyberattack on Christmas Eve"
 slug: "springer-nature-shuts-down-systems-after-cyberattack-on-christmas-eve"
 description: "Springer Nature took several of its systems offline after detecting a cyberattack on December 24th."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [SpringerNature, Cybersecurity, AcademicPublishing, DataProtection]
 categories: ["AI", "Cybersecurity", "Academic Publishing", "Information Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/28/Springer-Nature-laptop.jpg"

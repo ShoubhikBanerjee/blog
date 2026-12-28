@@ -2,7 +2,7 @@
 title: "Industry Leaders Debate AGI Status and Recursive Self-Improvement Risks"
 slug: "industry-leaders-debate-agi-status-and-recursive-self-improvement-risks"
 description: "AI development has produced new model classes from major players, including Anthropic's Mythos, OpenAI's Astra, and Meta's Muse, while Google continues its work. Each release includes complex..."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [AGI, AISafety, OpenAI, Anthropic, RecursiveSelfImprovement, AIRegulation]
 categories: ["AI", "Artificial General Intelligence", "AI Safety and Ethics", "AI Industry Trends", "Geopolitics and Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-RACE.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

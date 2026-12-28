@@ -2,7 +2,7 @@
 title: "Vodafone Confirms Data Breach Affecting Under 25,000 UK Customers"
 slug: "vodafone-confirms-data-breach-affecting-under-25-000-uk-customers"
 description: "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, resulting in the potential exposure of personal information, bank account details, and partial payment card information."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [Vodafone, DataBreach, Cybersecurity, UK, Telecommunications]
 categories: ["AI", "Cybersecurity", "Data Protection", "Telecommunications", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2025/06/05/Vodafone.jpg"

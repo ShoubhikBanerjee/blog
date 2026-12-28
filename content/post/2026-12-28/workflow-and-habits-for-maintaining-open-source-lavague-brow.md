@@ -2,7 +2,7 @@
 title: "Workflow and Habits for Maintaining Open-Source Lavague Browser Agents"
 slug: "workflow-and-habits-for-maintaining-open-source-lavague-browser-agents"
 description: "Lavague is an open source framework that enables developers to build web agents capable of navigating and completing tasks in a browser using natural language. This post outlines the daily workflow..."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [Lavague, WebAgents, QA, BrowserAutomation, OpenSource]
 categories: ["AI", "AI Agents", "Web Automation", "Software Development", "QA Testing"]
 image: "https://avatars.githubusercontent.com/u/371994945?v=4"

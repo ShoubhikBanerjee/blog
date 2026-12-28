@@ -2,7 +2,7 @@
 title: "Open-source RLHF guide released with code and community resources"
 slug: "open-source-rlhf-guide-released-with-code-and-community-resources"
 description: "A comprehensive guide to Reinforcement Learning from Human Feedback (RLHF) has been released as an open-source repository. The project is described as an attempt to share knowledge gained at the..."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [RLHF, OpenSource, LLM, Education, MachineLearning]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Natural Language Processing", "Research"]
 image: "https://avatars.githubusercontent.com/u/10695622?v=4"

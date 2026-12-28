@@ -2,7 +2,7 @@
 title: "tracedistill releases silver-medal Nemotron reasoning recipe as tested library"
 slug: "tracedistill-releases-silver-medal-nemotron-reasoning-recipe-as-tested-library"
 description: "The team VCDAD has extracted the core of their silver-medal solution to the NVIDIA Nemotron Model Reasoning Challenge into a small, tested library called `tracedistill`. The code was placed in the..."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [Kaggle, NVIDIA, LoRA, ChainofThought, MixtureofExperts, Finetuning]
 categories: ["AI", "Large Language Models", "Reinforcement Learning", "Model Optimization", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/94409450?v=4"

@@ -2,7 +2,7 @@
 title: "LanceDB: SQL‑style Vector Search on Windows"
 slug: "lancedb-sqlstyle-vector-search-on-windows"
 description: "LanceDB, a lightweight vector database, lets developers store embedded vectors and query them with SQL‑style filtering on Windows, supporting local semantic search workflows."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [LanceDB, VectorSearch, SemanticSearch, Windows, EmbeddedDatabase]
 categories: ["AI", "Machine Learning", "AI Applications", "Data Management", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/371995439?v=4"

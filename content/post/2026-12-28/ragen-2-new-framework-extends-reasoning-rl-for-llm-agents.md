@@ -2,7 +2,7 @@
 title: "RAGEN-2: New Framework Extends Reasoning RL for LLM Agents"
 slug: "ragen-2-new-framework-extends-reasoning-rl-for-llm-agents"
 description: "The team announced the release of RAGEN-2, an extension of the RAGEN framework for training reasoning LLM agents with multi‑turn reinforcement learning."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [RAGEN, LLM, ReinforcementLearning, AgentTraining]
 categories: ["AI", "Machine Learning", "AI Agents", "Reinforcement Learning", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/204804147?v=4"

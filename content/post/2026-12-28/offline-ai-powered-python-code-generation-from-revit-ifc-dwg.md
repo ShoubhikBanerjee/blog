@@ -2,7 +2,7 @@
 title: "Offline AI‑Powered Python Code Generation from Revit, IFC, DWG Files"
 slug: "offline-aipowered-python-code-generation-from-revit-ifc-dwg-files"
 description: "A new offline workflow can automatically generate project‑specific Python code and analysis from raw Revit, IFC, and DWG data."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [AI, BIM, Python, Offline, Revit]
 categories: ["AI", "Artificial Intelligence", "Building Information Modeling", "Software Development", "Automation"]
 image: "https://avatars.githubusercontent.com/u/94158709?v=4"

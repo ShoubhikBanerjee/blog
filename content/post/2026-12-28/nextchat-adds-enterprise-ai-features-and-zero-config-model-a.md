@@ -2,7 +2,7 @@
 title: "NextChat adds enterprise AI features and zero-config model access"
 slug: "nextchat-adds-enterprise-ai-features-and-zero-config-model-access"
 description: "NextChat has expanded its capabilities with zero-config AI chat access and enterprise-grade administration features. The platform now allows users to sign up and instantly chat with multiple top-tier..."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [NextChat, EnterpriseAI, LLM, AIApps]
 categories: ["AI", "AI Applications", "Enterprise Software", "Large Language Models", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/153288546?v=4"

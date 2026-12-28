@@ -2,7 +2,7 @@
 title: "WorldAAKit Launches Open-Source Unified Evaluation Framework for World Modeling"
 slug: "worldaakit-launches-open-source-unified-evaluation-framework-for-world-modeling"
 description: "WorldAAKit is an open‑source evaluation toolkit that implements the WorldAA (World Artificial Analysis) framework, offering a unified interface for assessing world‑modeling capabilities across four..."
-date: 2026-12-28T18:10:32+05:30
+date: 2026-12-28T22:12:55+05:30
 tags: [WorldAAKit, AIEvaluation, OpenSource]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Robotics", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/251617199?v=4"
