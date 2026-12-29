@@ -2,7 +2,7 @@
 title: "Meta Astryx Design System Reaches 36K Stars and Gains Mobile and AI Agent Support"
 slug: "meta-astryx-design-system-reaches-36k-stars-and-gains-mobile-and-ai-agent-support"
 description: "In June 2026, Meta open-sourced Astryx, a design system built from eight years of lessons learned from internal usage at Meta, and it has since seen significant growth in community adoption and..."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [Meta, OpenSource, DesignSystems, Astryx, FrontEnd]
 categories: ["AI", "Open Source", "Front End Development", "Design Systems", "AI Agents"]
 image: "https://engineering.fb.com/wp-content/uploads/2026/12/Astryx-Building-a-Design-System-With-the-Community-hero.png"

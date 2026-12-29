@@ -2,7 +2,7 @@
 title: "Citrix CEM breach stole credentials and API keys via Apache Axis flaw"
 slug: "citrix-cem-breach-stole-credentials-and-api-keys-via-apache-axis-flaw"
 description: "Citrix warned customers that attackers breached its Endpoint Management cloud service on Christmas Eve, stealing sensitive data including credentials and API keys. The incident involved an..."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [Citrix, EndpointManagement, DataBreach, SecurityVulnerability, CVE202690436]
 categories: ["AI", "Cybersecurity", "Enterprise IT", "Data Breach", "Cloud Security"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/09/Citrix.jpg"

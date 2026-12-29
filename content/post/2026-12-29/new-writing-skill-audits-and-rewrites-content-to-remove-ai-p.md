@@ -2,7 +2,7 @@
 title: "New writing skill audits and rewrites content to remove AI patterns"
 slug: "new-writing-skill-audits-and-rewrites-content-to-remove-ai-patterns"
 description: "A new writing skill for AI agents is designed to audit and rewrite content specifically to remove patterns that make writing read as AI-generated. The tool supports detect-only and edit-in-place..."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [AIAgents, WritingTools, ContentQuality, LLMSkills, Editing]
 categories: ["AI", "AI Agents", "Natural Language Processing", "Developer Tools", "Content Creation"]
 image: "https://avatars.githubusercontent.com/u/120674402?v=4"

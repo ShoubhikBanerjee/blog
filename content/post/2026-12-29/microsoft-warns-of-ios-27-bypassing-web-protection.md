@@ -2,7 +2,7 @@
 title: "Microsoft warns of iOS 27 bypassing web protection"
 slug: "microsoft-warns-of-ios-27-bypassing-web-protection"
 description: "Microsoft has warned that iPhone users running iOS 27 can bypass web protection measures, potentially exposing them to malicious websites. This issue arises due to Apple's Connectivity Assist..."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [iOS27, WebProtection, MicrosoftDefender, ConnectivityAssist, Cybersecurity]
 categories: ["AI", "Cybersecurity", "Mobile Technology", "Software Updates"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/29/Microsoft-Defender.jpg"

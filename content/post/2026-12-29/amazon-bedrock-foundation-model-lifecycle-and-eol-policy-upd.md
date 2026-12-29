@@ -2,7 +2,7 @@
 title: "Amazon Bedrock Foundation Model Lifecycle and EOL Policy Update"
 slug: "amazon-bedrock-foundation-model-lifecycle-and-eol-policy-update"
 description: "AWS has clarified the three-state lifecycle for foundation models on Amazon Bedrock, detailing how models transition from Active to Legacy and End-of-Life (EOL), including specific notice periods and..."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [AmazonBedrock, FoundationModels, AICloud, ModelLifecycle]
 categories: ["AI", "Machine Learning", "Cloud Infrastructure", "API Management"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/09/ML-22267-featured-image-1121x630.png"

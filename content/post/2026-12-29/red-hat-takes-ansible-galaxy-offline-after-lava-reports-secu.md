@@ -2,7 +2,7 @@
 title: "Red Hat takes Ansible Galaxy offline after Lava reports security breach"
 slug: "red-hat-takes-ansible-galaxy-offline-after-lava-reports-security-breach"
 description: "Red Hat has taken its Ansible Galaxy public registry offline while it investigates a security breach reported by cybersecurity firm Lava over the weekend."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [Ansible, SecurityBreach, DevOps, CloudSecurity]
 categories: ["AI", "Cybersecurity", "DevOps", "Open Source", "Cloud Computing"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/29/0_Red_Hat_Ansible.jpg"

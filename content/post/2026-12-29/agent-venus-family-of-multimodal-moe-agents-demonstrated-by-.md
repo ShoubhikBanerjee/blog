@@ -2,7 +2,7 @@
 title: "Agent-Venus family of multimodal MoE agents demonstrated by Ant Group"
 slug: "agent-venus-family-of-multimodal-moe-agents-demonstrated-by-ant-group"
 description: "The Venus Team at Ant Group showcased a family of efficient, intrinsically safe multimodal mixture-of-experts (MoE) agents called Agent-Venus."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [AgentVenus, MultimodalAI, AISafety, ToolUse]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "AI Agents", "Multimodal Systems"]
 image: "https://avatars.githubusercontent.com/u/199075982?v=4"

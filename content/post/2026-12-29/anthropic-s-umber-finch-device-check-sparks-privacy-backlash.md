@@ -2,7 +2,7 @@
 title: "Anthropic’s “Umber Finch” Device Check Sparks Privacy Backlash"
 slug: "anthropics-umber-finch-device-check-sparks-privacy-backlash"
 description: "Anthropic ran a short‑term, encrypted module called **Umber Finch** on a subset of Claude Desktop users, gathering device information to combat account farms."
-date: 2026-12-29T18:06:51+05:30
+date: 2026-12-29T22:07:55+05:30
 tags: [Anthropic, Claude, Privacy, AIEthics]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Privacy & Security", "Industry News"]
 image: "https://latent.space/og/card/post/ainews-declaude/1fadfe56399a39b72e34489839ea93141474b283d9d61a98d33bd184ebfb0b93.png"
