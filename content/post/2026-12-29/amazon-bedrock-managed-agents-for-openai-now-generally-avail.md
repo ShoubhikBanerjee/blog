@@ -2,7 +2,7 @@
 title: "Amazon Bedrock Managed Agents for OpenAI now generally available"
 slug: "amazon-bedrock-managed-agents-for-openai-now-generally-available"
 description: "Amazon Bedrock Managed Agents for OpenAI (BMA) is a managed offering that allows developers to build and run stateful, long-running agents using OpenAI models on Amazon Bedrock. This update provides..."
-date: 2026-12-29T06:11:37+05:30
+date: 2026-12-29T12:07:14+05:30
 tags: [AmazonBedrock, OpenAI, AIagents, ManagedAgents, Codex]
 categories: ["AI", "Machine Learning", "AI Agents", "Cloud Computing", "Security"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-22647-featured-image-1-1121x630.png"

@@ -2,7 +2,7 @@
 title: "WEX and AWS Build Secure AI Agent Gateway"
 slug: "wex-and-aws-build-secure-ai-agent-gateway"
 description: "WEX, a global leader in intelligent payment solutions, and AWS Professional Services have built a secure gateway for AI agents using Amazon Bedrock AgentCore. This gateway ensures that every call..."
-date: 2026-12-29T06:11:37+05:30
+date: 2026-12-29T12:07:14+05:30
 tags: [AIAgents, AmazonBedrock, AgentCore, WEX, AWSProfessionalServices]
 categories: ["AI", "AI Agents", "Cloud Computing", "Enterprise Solutions", "Security"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-20428-featured-image-1121x630.png"

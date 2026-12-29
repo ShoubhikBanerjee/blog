@@ -2,7 +2,7 @@
 title: "Free Course Teaches LLM Production Skills in Python Notebooks"
 slug: "free-course-teaches-llm-production-skills-in-python-notebooks"
 description: "A new free, hands-on course teaches developers how to take large language model applications to production. The curriculum focuses on operations, evaluation, retrieval-augmented generation (RAG), and..."
-date: 2026-12-29T06:11:37+05:30
+date: 2026-12-29T12:07:14+05:30
 tags: [LLMProduction, AIEngineer, Python, Groq, GoogleColab]
 categories: ["AI", "Machine Learning", "AI Agents", "Natural Language Processing", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/154579257?v=4"

@@ -2,7 +2,7 @@
 title: "Japan Digital Agency Discloses My Number Portal Breach Affecting 300,000"
 slug: "japan-digital-agency-discloses-my-number-portal-breach-affecting-300-000"
 description: "Japan’s Digital Agency disclosed unauthorized access to application systems linked to its My Number Portal, potentially exposing personal information of about 300,000 people, including the national..."
-date: 2026-12-29T06:11:37+05:30
+date: 2026-12-29T12:07:14+05:30
 tags: [Cybersecurity, DataBreach, Japan, GovernmentIT, MyNumber]
 categories: ["AI", "Cybersecurity", "Data Privacy", "Government Technology", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/28/japan.jpg"

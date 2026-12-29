@@ -2,7 +2,7 @@
 title: "RedTeamKit guide covers adversarial testing and AI security evaluation"
 slug: "redteamkit-guide-covers-adversarial-testing-and-ai-security-evaluation"
 description: "A comprehensive guide to adversarial testing and security evaluation of AI systems has been updated, designed to help organizations identify vulnerabilities before attackers exploit them."
-date: 2026-12-29T06:11:37+05:30
+date: 2026-12-29T12:07:14+05:30
 tags: [AISecurity, RedTeaming, AdversarialTesting, AIAgents]
 categories: ["AI", "AI Security", "Model Evaluation", "Cybersecurity", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/8768293?v=4"
