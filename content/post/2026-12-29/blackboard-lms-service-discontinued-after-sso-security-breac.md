@@ -2,7 +2,7 @@
 title: "Blackboard LMS Service Discontinued After SSO Security Breach"
 slug: "blackboard-lms-service-discontinued-after-sso-security-breach"
 description: "Blackboard has confirmed that its Learning Management System (LMS) service was taken offline following a security breach affecting some customer environments. The service was taken down on December..."
-date: 2026-12-29T12:07:14+05:30
+date: 2026-12-29T18:06:51+05:30
 tags: [Blackboard, LMS, Cybersecurity, DataBreach, SSO]
 categories: ["AI", "Cybersecurity", "Educational Technology", "Incident Response"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/28/blackboard.jpg"

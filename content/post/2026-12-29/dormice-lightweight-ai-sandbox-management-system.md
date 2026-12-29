@@ -2,7 +2,7 @@
 title: "Dormice: Lightweight AI Sandbox Management System"
 slug: "dormice-lightweight-ai-sandbox-management-system"
 description: "Dormice is a lightweight, self-contained system for managing AI sandboxes, offering a full lifecycle from creation to archiving. It operates on a single daemon, SQLite ledger, and port, without..."
-date: 2026-12-29T12:07:14+05:30
+date: 2026-12-29T18:06:51+05:30
 tags: [Dormice, AI, Sandbox, Management, E2B, Lightweight]
 categories: ["AI", "AI Tools", "Software Development", "Cloud Computing", "DevOps"]
 image: "https://avatars.githubusercontent.com/u/287932844?v=4"
