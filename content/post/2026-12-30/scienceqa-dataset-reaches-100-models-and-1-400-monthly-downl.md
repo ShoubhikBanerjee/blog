@@ -2,7 +2,7 @@
 title: "ScienceQA Dataset Reaches 100 Models and 1,400 Monthly Downloads"
 slug: "scienceqa-dataset-reaches-100-models-and-1-400-monthly-downloads"
 description: "The ScienceQA dataset, introduced in a NeurIPS 2022 paper on multimodal reasoning, has expanded its benchmark leaderboard to include over 100 recent models while continuing to see steady usage in the..."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [ScienceQA, MultimodalAI, Benchmarking, NeurIPS, HuggingFace]
 categories: ["AI", "Machine Learning", "Computer Vision", "AI Research", "Benchmarks"]
 image: "https://avatars.githubusercontent.com/u/17663606?v=4"

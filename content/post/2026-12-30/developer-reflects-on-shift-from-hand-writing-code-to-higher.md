@@ -2,7 +2,7 @@
 title: "Developer Reflects on Shift from Hand-Writing Code to Higher-Level Agency"
 slug: "developer-reflects-on-shift-from-hand-writing-code-to-higher-level-agency"
 description: "On December 30th, 2026, a developer shared personal reflections on their relationship with coding, noting a transition from manually writing code to feeling a 'new level of agency.' While..."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [Coding, DeveloperExperience, Innovation, CareerReflections]
 categories: ["AI", "Software Development", "Career Development", "Human-Computer Interaction", "Technology Culture"]
 author: "Shoubhik Banerjee"

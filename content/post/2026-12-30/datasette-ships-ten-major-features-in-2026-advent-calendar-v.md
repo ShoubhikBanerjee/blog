@@ -2,7 +2,7 @@
 title: "Datasette Ships Ten Major Features in 2026 Advent Calendar Videos"
 slug: "datasette-ships-ten-major-features-in-2026-advent-calendar-videos"
 description: "From December 1st to 25th, a series of 25 short daily videos were published to illustrate features added to the Datasette ecosystem in 2026. While the initial goal was to describe work that had taken..."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [Datasette, SQLite, Python, LLM, ATProtocol]
 categories: ["AI", "Database Tools", "Open Source Software", "AI Integration", "Web Components"]
 image: "https://static.simonwillison.net/static/2026/datasette-advent-grid.webp"

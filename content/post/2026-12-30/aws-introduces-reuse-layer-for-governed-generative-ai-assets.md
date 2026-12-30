@@ -2,7 +2,7 @@
 title: "AWS Introduces Reuse Layer for Governed Generative AI Assets"
 slug: "aws-introduces-reuse-layer-for-governed-generative-ai-assets"
 description: "AWS has introduced a Reuse Layer, a governed system designed to manage and discover reusable assets for generative AI development, addressing the inefficiencies of forward-deployed engineering where..."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [AWS, GenerativeAI, Reusability, MLOps, AIagents]
 categories: ["AI", "Artificial Intelligence", "Cloud Infrastructure", "Machine Learning", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/16/ML-22059-featured-image-1121x630.png"

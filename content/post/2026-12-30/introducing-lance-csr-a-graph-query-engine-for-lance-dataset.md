@@ -2,7 +2,7 @@
 title: "Introducing lance-csr: A Graph Query Engine for Lance Datasets and Arrow Tables"
 slug: "introducing-lance-csr-a-graph-query-engine-for-lance-datasets-and-arrow-tables"
 description: "lance-csr is a new graph query engine built for Lance datasets and Arrow tables, serving as a fork of lance-graph and a research test bed to explore how far Apache DataFusion's execution engine can..."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [Rust, ApacheDataFusion, GraphDatabase, Python, Nodejs]
 categories: ["AI", "Data Engineering", "Databases", "Software Development"]
 image: "https://avatars.githubusercontent.com/u/201760511?v=4"

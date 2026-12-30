@@ -2,7 +2,7 @@
 title: "Meta AI chief Alexandr Wang says AI will replace human business builders"
 slug: "meta-ai-chief-alexandr-wang-says-ai-will-replace-human-business-builders"
 description: "Alexandr Wang, Meta’s 29-year-old AI chief, made comments at a private event for startup founders suggesting that the AI being developed by his company and others will eventually outrun human..."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [Meta, AlexandrWang, AI, ScaleAI, AIEthics, VentureCapital]
 categories: ["AI", "Artificial Intelligence", "Corporate Leadership", "AI Policy", "Technology"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200"

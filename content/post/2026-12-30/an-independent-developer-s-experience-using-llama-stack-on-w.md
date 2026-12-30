@@ -2,7 +2,7 @@
 title: "An Independent Developer's Experience Using Llama Stack on Windows"
 slug: "an-independent-developer-s-experience-using-llama-stack-on-windows"
 description: "An independent machine learning engineer shares an update on running Llama Stack on Windows for about eight months to build internal tooling for small language model apps."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [LlamaStack, MachineLearning, AIagents, Windows]
 categories: ["AI", "Machine Learning", "AI Development", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/369559872?v=4"

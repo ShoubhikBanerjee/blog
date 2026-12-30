@@ -2,7 +2,7 @@
 title: "k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation"
 slug: "k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation"
 description: "k7 runs AI agent sandboxes on your own Kubernetes cluster."
-date: 2026-12-30T12:10:15+05:30
+date: 2026-12-30T18:08:12+05:30
 tags: [Kubernetes, AIAgents, Sandboxing, MicroVM]
 categories: ["AI", "Cloud Computing", "Artificial Intelligence", "Containers", "Infrastructure"]
 image: "https://avatars.githubusercontent.com/u/231723801?v=4"
