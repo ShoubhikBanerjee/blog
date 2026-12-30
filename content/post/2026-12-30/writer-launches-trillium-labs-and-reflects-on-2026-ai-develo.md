@@ -2,7 +2,7 @@
 title: "Writer Launches Trillium Labs and Reflects on 2026 AI Developments"
 slug: "writer-launches-trillium-labs-and-reflects-on-2026-ai-developments"
 description: "The author of the Interconnects newsletter transitioned from Ai2 to found Trillium Labs, marking a significant professional shift after four years of weekly writing on AI."
-date: 2026-12-30T06:07:13+05:30
+date: 2026-12-30T12:10:15+05:30
 tags: [TrilliumLabs, OpenModels, AILabs, RSI, Interconnects, AIPolicy]
 categories: ["AI", "AI Development", "Open Models", "AI Policy", "Industry News"]
 image: "https://substackcdn.com/image/fetch/$s_!DWEd!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F43917ec8-bed5-4c69-9e1c-d2c9f80963fc_1024x768.jpeg"

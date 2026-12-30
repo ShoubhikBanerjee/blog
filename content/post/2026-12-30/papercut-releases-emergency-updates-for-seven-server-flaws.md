@@ -2,7 +2,7 @@
 title: "PaperCut Releases Emergency Updates for Seven Server Flaws"
 slug: "papercut-releases-emergency-updates-for-seven-server-flaws"
 description: "PaperCut has released emergency security updates for its NG and MF print management software to address seven flaws, some of which were exploited in zero-day, AI-assisted attacks against..."
-date: 2026-12-30T06:07:13+05:30
+date: 2026-12-30T12:10:15+05:30
 tags: [PaperCut, Cybersecurity, Vulnerabilities, Patch]
 categories: ["AI", "Cybersecurity", "Software Updates", "Vulnerabilities"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/29/papercut.jpg"

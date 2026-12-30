@@ -2,7 +2,7 @@
 title: "Migration assessment and planning in Genie Migrate is now generally available"
 slug: "migration-assessment-and-planning-in-genie-migrate-is-now-generally-available"
 description: "Migration assessment and planning in Genie Migrate is now generally available, bringing automated discovery, dependency mapping, and phased planning to legacy data warehouse migrations."
-date: 2026-12-30T06:07:13+05:30
+date: 2026-12-30T12:10:15+05:30
 tags: [GenieMigrate, Databricks, Lakehouse, Migration, DataEngineering]
 categories: ["AI", "Data Engineering", "Cloud Migration", "AI Agents"]
 image: "https://www.databricks.com/sites/default/files/2026-12/image3_0.png"
