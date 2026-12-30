@@ -2,7 +2,7 @@
 title: "Governed Model Access for Unattended Coding Agents via OAuth and AgentCore Gateway"
 slug: "governed-model-access-for-unattended-coding-agents-via-oauth-and-agentcore-gateway"
 description: "Coding agents have moved beyond the developer's laptop into unattended remote environments: autonomous agentic software factories, continuous integration (CI) pipelines, and workflows triggered by a..."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [AmazonBedrock, AgentCore, ClaudeCode, OAuth, CodingAgents, LLMGateway]
 categories: ["AI", "AI Agents", "Machine Learning", "Identity and Access Management", "Developer Tools"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21862-featured-image-1121x630.png"

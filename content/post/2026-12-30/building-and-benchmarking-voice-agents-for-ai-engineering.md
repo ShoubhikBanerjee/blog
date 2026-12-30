@@ -2,7 +2,7 @@
 title: "Building and Benchmarking Voice Agents for AI Engineering"
 slug: "building-and-benchmarking-voice-agents-for-ai-engineering"
 description: "Kwindla Hultman Kramer, co‑founder of Daily and Head of Open Source at Deepgram, built a voice benchmark around the AI Engineer World’s Fair concierge."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [VoiceAI, Benchmarks, AI, Deepgram, Daily]
 categories: ["AI", "Artificial Intelligence", "Voice Technology", "Benchmarks", "Software Development"]
 image: "https://latent.space/og/card/post/dailygram/52bbb585e936198bf24f7f063dc7240c6a0f0cef4f3645e6db8fe2808bef7c52.png"

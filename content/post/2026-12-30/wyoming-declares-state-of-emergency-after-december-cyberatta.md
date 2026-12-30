@@ -2,7 +2,7 @@
 title: "Wyoming declares state of emergency after December cyberattacks"
 slug: "wyoming-declares-state-of-emergency-after-december-cyberattacks"
 description: "🏛️ **Overview**"
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [Wyoming, CyberSecurity, StateEmergency, ITOutage, AItools]
 categories: ["AI", "Cybersecurity", "Government", "IncidentResponse", "StateIT"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/29/wyoming.jpg"

@@ -2,7 +2,7 @@
 title: "Linux Kernel Security Flaw BunkerBuster Bypasses IPv6 Firewalls"
 slug: "linux-kernel-security-flaw-bunkerbuster-bypasses-ipv6-firewalls"
 description: "A 12-year-old Linux kernel security flaw dubbed BunkerBuster allows remote attackers to bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH. Tokyo-based..."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [Linux, Cybersecurity, IPv6, Kernel, Vulnerability]
 categories: ["AI", "Cybersecurity", "Operating Systems", "Software Development"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/10/29/Linux.jpg"

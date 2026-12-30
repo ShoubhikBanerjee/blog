@@ -2,7 +2,7 @@
 title: "Coinbase Stops $87.5M Corporate Theft via Solana Deposit Bug"
 slug: "coinbase-stops-87-5m-corporate-theft-via-solana-deposit-bug"
 description: "Coinbase reported that attackers stole $87.5 million in corporate funds on Christmas Day by exploiting a flaw in its Solana deposit processing. No customer funds were affected."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [Coinbase, Solana, CryptoSecurity, Blockchain]
 categories: ["AI", "Cryptocurrency", "Security", "Finance", "Blockchain Technology"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/21/coinbase.jpg"

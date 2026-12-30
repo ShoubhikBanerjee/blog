@@ -2,7 +2,7 @@
 title: "Building LEGO Instructions in the Browser with buildinginstructions.js"
 slug: "building-lego-instructions-in-the-browser-with-buildinginstructions-js"
 description: "A new project called buildinginstructions.js enables rendering LEGO building instructions, parts lists, and 3D models directly in the web browser using three.js and the LDraw parts library, with..."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [LEGO, threejs, LDraw, WebDevelopment, OpenSource]
 categories: ["AI", "Software Development", "Web Development", "Open Source"]
 image: "https://avatars.githubusercontent.com/u/3670434?v=4"

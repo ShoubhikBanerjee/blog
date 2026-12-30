@@ -2,7 +2,7 @@
 title: "Kubernetes v1.38 Cuts Per-Request Allocations by 30% to Boost Scalability"
 slug: "kubernetes-v1-38-cuts-per-request-allocations-by-30-to-boost-scalability"
 description: "Kubernetes v1.38 marks a community-wide push across SIG API Machinery and SIG Scalability to measure and reduce memory allocations on every request path."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [Kubernetes, Scalability, APIPerformance, ContainerOrchestration, OpenSource]
 categories: ["AI", "Container Orchestration", "System Scalability", "API Performance", "Cloud Infrastructure"]
 author: "Shoubhik Banerjee"

@@ -2,7 +2,7 @@
 title: "GenMedia Creative Studio offers Google Cloud AI agent tools"
 slug: "genmedia-creative-studio-offers-google-cloud-ai-agent-tools"
 description: "GenMedia Creative Studio (GMCS) is a new open-source project that unifies an interactive web studio and an agent tools palette for Google Cloud AI generative media models. The project is in a NEW..."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [GoogleCloud, Gemini, MCP, AIAgents, GenerativeAI]
 categories: ["AI", "AI Agents", "Generative AI", "Developer Tools", "Cloud Computing"]
 image: "https://avatars.githubusercontent.com/u/2810941?v=4"

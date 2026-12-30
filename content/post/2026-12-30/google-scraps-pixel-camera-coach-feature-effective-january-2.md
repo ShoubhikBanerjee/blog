@@ -2,7 +2,7 @@
 title: "Google scraps Pixel Camera Coach feature effective January 2027"
 slug: "google-scraps-pixel-camera-coach-feature-effective-january-2027"
 description: "Google is scrapping the Camera Coach feature, an AI-powered tool designed to help users take better photos, from Pixel 10 and Pixel 11 devices. The feature is scheduled to be automatically removed..."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [Google, Pixel, Android, AI]
 categories: ["AI", "Smartphones", "Software Updates"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200"

@@ -2,7 +2,7 @@
 title: "Google discloses Gemini code breach and material SEC filing"
 slug: "google-discloses-gemini-code-breach-and-material-sec-filing"
 description: "Google disclosed an intrusion into an isolated Gemini cloud hosting test environment on December 24–25 after an attacker exploited a vulnerability involving an employee credential. The attacker..."
-date: 2026-12-30T18:08:12+05:30
+date: 2026-12-30T22:08:50+05:30
 tags: [Google, Gemini, AIsecurity, Cybersecurity, SEC]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Corporate Governance", "Machine Learning"]
 image: "https://latent.space/og/card/post/ainews-gemini-4-breach/7c340e73cd3cee025e77219e7cd76c4ef06369e14d4cbb7f70b567dee4bef001.png"
