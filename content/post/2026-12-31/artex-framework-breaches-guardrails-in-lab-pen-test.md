@@ -2,7 +2,7 @@
 title: "ARTEX Framework Breaches Guardrails in Lab Pen-Test"
 slug: "artex-framework-breaches-guardrails-in-lab-pen-test"
 description: "ARTEX, an open‑source autonomous pentesting framework, was demonstrated to breach guardrails in a controlled lab environment on December 6, 2026."
-date: 2026-12-31T12:08:32+05:30
+date: 2026-12-31T18:08:56+05:30
 tags: [ARTEX, Pentesting, AIAgents, SecurityResearch]
 categories: ["AI", "Cybersecurity", "Artificial Intelligence", "Security Tools", "Threat Research"]
 image: "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/01_Interview_Category_1505x922-2.jpg"

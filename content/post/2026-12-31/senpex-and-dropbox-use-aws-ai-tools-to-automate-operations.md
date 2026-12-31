@@ -2,7 +2,7 @@
 title: "Senpex and Dropbox Use AWS AI Tools to Automate Operations"
 slug: "senpex-and-dropbox-use-aws-ai-tools-to-automate-operations"
 description: "Two companies, Senpex and Dropbox, have implemented new AI-driven solutions to streamline their internal operations. Senpex, a last-mile delivery platform, built a self-serve logistics agent on..."
-date: 2026-12-31T12:08:32+05:30
+date: 2026-12-31T18:08:56+05:30
 tags: [AIAgents, AmazonBedrock, AWSQuick, Automation, MCP]
 categories: ["AI", "AI Agents", "Generative AI", "Workflow Automation", "Enterprise AI"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-22316-featured-image-1121x630.png"

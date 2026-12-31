@@ -2,7 +2,7 @@
 title: "Open Source Tutorial for Entity Resolved Knowledge Graphs and Enhanced GraphRAG"
 slug: "open-source-tutorial-for-entity-resolved-knowledge-graphs-and-enhanced-graphrag"
 description: "A new open source tutorial demonstrates how to construct entity resolved knowledge graphs from structured and unstructured data, integrating an ontology pipeline and context engineering to optimize..."
-date: 2026-12-31T12:08:32+05:30
+date: 2026-12-31T18:08:56+05:30
 tags: [KnowledgeGraph, GraphRAG, NeurosymbolicAI, ContextEngineering, OpenSource]
 categories: ["AI", "Knowledge Graphs", "MLOps", "Open Source", "Retrieval Augmented Generation"]
 image: "https://avatars.githubusercontent.com/u/38992803?v=4"

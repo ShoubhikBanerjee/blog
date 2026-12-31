@@ -2,7 +2,7 @@
 title: "Updates on Shannon: A Production-Oriented Multi-Agent Orchestration Framework"
 slug: "updates-on-shannon-a-production-oriented-multi-agent-orchestration-framework"
 description: "Shannon is a production-oriented multi-agent orchestration framework designed to ship reliable AI agents to production."
-date: 2026-12-31T12:08:32+05:30
+date: 2026-12-31T18:08:56+05:30
 tags: [AIagents, MachineLearning, Orchestration, DeveloperTools]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/229295734?v=4"
