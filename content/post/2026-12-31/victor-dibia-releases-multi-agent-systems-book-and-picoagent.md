@@ -2,7 +2,7 @@
 title: "Victor Dibia Releases Multi-Agent Systems Book and PicoAgents Framework"
 slug: "victor-dibia-releases-multi-agent-systems-book-and-picoagents-framework"
 description: "Victor Dibia has released *Designing Multi-Agent Systems: Principles, Patterns, and Implementation for AI Agents*, a book accompanied by an official code repository that includes PicoAgents, a..."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [AIAgents, MultiAgentSystems, PicoAgents, VictorDibia]
 categories: ["AI", "AI Agents", "Machine Learning", "Software Development", "Education"]
 image: "https://avatars.githubusercontent.com/u/1547007?v=4"

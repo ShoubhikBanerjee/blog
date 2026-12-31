@@ -2,7 +2,7 @@
 title: "Reviewing 98 Major Open-Weight LLM Releases in 2026"
 slug: "reviewing-98-major-open-weight-llm-releases-in-2026"
 description: "An evaluation of this year's open-weight language model releases reveals a total of 98 major releases tracked through the LLM Architecture Gallery, which was started in March 2026."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [OpenWeightLLMs, LLMArchitecture, ArtificialIntelligence, CodingAgents]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Software Development"]
 image: "https://substackcdn.com/image/fetch/$s_!LuOy!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3ed36145-38c6-40cd-8a1f-2c0eb2715bd5_2912x1632.png"

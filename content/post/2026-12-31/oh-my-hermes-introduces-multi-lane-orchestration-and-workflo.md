@@ -2,7 +2,7 @@
 title: "Oh-My-Hermes Introduces Multi-Lane Orchestration and Workflow Planning for Hermes Agent"
 slug: "oh-my-hermes-introduces-multi-lane-orchestration-and-workflow-planning-for-hermes-agent"
 description: "oh-my-hermes (OMH) provides an operating layer for Hermes Agent, deploying parallel coworker lanes equipped with dedicated skills and model chains. The layer works alongside Hermes Agent without..."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [HermesAgent, AIagents, DevTools, LocalAI]
 categories: ["AI", "AI Agents", "Software Development", "Machine Learning Tools"]
 image: "https://avatars.githubusercontent.com/u/105429536?v=4"

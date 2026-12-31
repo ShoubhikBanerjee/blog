@@ -2,7 +2,7 @@
 title: "Commure's AI Agents Now Handle 70% of Insurance Appeals"
 slug: "commure-s-ai-agents-now-handle-70-of-insurance-appeals"
 description: "Commure’s AI agents now write and send 70% of insurance appeals, marking a significant development in how medical practices manage administrative tasks."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [AIagents, Healthcare, Insurance, Commure]
 categories: ["AI", "AI Agents", "Healthcare AI", "Artificial Intelligence"]
 image: "https://latent.space/og/card/post/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/d7e4805f773c22889bc84e45c89c68431a5faf77930325ad07f385e47409f1f2.png"

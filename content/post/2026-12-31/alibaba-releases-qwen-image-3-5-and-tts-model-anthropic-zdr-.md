@@ -2,7 +2,7 @@
 title: "Alibaba Releases Qwen-Image-3.5 and TTS Model; Anthropic ZDR and Privacy Backlash"
 slug: "alibaba-releases-qwen-image-3-5-and-tts-model-anthropic-zdr-and-privacy-backlash"
 description: "Alibaba released a new unified image model and a top-ranked text-to-speech system, while simultaneously facing significant community backlash over privacy changes and refusal triggers. Moonshot also..."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [Alibaba, QwenImage35, Moonshot, Kimi, Anthropic, AI]
 categories: ["AI", "Machine Learning", "AI Models", "Computer Vision", "Data Privacy"]
 image: "https://latent.space/og/card/post/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/cea614c29070c45c73d70abf3b05ba65db972ad7a6cfaeba514dae5757f6b6cb.png"

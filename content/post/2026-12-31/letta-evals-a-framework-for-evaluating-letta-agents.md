@@ -2,7 +2,7 @@
 title: "Letta Evals: A Framework for Evaluating Letta Agents"
 slug: "letta-evals-a-framework-for-evaluating-letta-agents"
 description: "Letta Evals is a new framework for evaluating Letta and Letta Code agents. It allows users to define an evaluation suite with a dataset, target, extractors, graders, and a reward contract, and then..."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [LettaEvals, AIagents, EvaluationFramework, LettaCode, Python]
 categories: ["AI", "Machine Learning", "AI Agents", "Software Development", "Evaluation Metrics"]
 image: "https://avatars.githubusercontent.com/u/177780362?v=4"

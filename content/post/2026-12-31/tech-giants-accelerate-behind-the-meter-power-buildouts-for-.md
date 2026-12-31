@@ -2,7 +2,7 @@
 title: "Tech Giants Accelerate Behind-the-Meter Power Buildouts for AI Data Centers"
 slug: "tech-giants-accelerate-behind-the-meter-power-buildouts-for-ai-data-centers"
 description: "Tech companies are increasingly bypassing the traditional power grid to meet the soaring energy demands of AI data centers. This shift involves acquiring or building dedicated energy infrastructure,..."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [AI, DataCenters, Energy, NuclearPower, TechInfrastructure]
 categories: ["AI", "Artificial Intelligence", "Energy Policy", "Technology Infrastructure"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

@@ -2,7 +2,7 @@
 title: "Introducing rc: A Remote Computer and Agent Sandbox on Kubernetes"
 slug: "introducing-rc-a-remote-computer-and-agent-sandbox-on-kubernetes"
 description: "A new development called `rc` has been introduced as a remote computer on Kubernetes, giving developers and coding agents persistent, scalable development environments while also serving as an agent..."
-date: 2026-12-31T18:08:56+05:30
+date: 2026-12-31T22:07:16+05:30
 tags: [Kubernetes, DeveloperTools, AIAgents, CloudNative]
 categories: ["AI", "Software Development", "Cloud Computing", "AI Agents"]
 image: "https://avatars.githubusercontent.com/u/11081491?v=4"
