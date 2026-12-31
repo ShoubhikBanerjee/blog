@@ -2,7 +2,7 @@
 title: "Amazon SageMaker AI adds Inference Recommendations for HyperPod on Amazon EKS"
 slug: "amazon-sagemaker-ai-adds-inference-recommendations-for-hyperpod-on-amazon-eks"
 description: "Amazon SageMaker AI now offers automated inference recommendations directly on HyperPod clusters managed by Amazon EKS, including optional model optimization."
-date: 2026-12-31T06:08:17+05:30
+date: 2026-12-31T12:08:32+05:30
 tags: [SageMaker, HyperPod, InferenceOptimization]
 categories: ["AI", "Machine Learning", "Cloud Computing", "MLOps"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-22347-featured-image-1121x630.png"

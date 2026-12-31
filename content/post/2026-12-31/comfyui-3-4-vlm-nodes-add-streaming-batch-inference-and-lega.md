@@ -2,7 +2,7 @@
 title: "ComfyUI 3.4 VLM Nodes Add Streaming, Batch Inference, and Legacy Model Support"
 slug: "comfyui-3-4-vlm-nodes-add-streaming-batch-inference-and-legacy-model-support"
 description: "Version 3.4 of the ComfyUI VLM ecosystem introduces support for a wide range of hardware backends and model architectures without replacing the underlying PyTorch build. This update consolidates..."
-date: 2026-12-31T06:08:17+05:30
+date: 2026-12-31T12:08:32+05:30
 tags: [ComfyUI, VLM, AI, OpenSource]
 categories: ["AI", "Computer Vision", "Generative AI", "Developer Tools", "Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/88277926?v=4"

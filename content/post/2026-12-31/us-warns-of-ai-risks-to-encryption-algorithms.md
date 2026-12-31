@@ -2,7 +2,7 @@
 title: "US warns of AI risks to encryption algorithms"
 slug: "us-warns-of-ai-risks-to-encryption-algorithms"
 description: "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic,..."
-date: 2026-12-31T06:08:17+05:30
+date: 2026-12-31T12:08:32+05:30
 tags: [AI, Encryption, Cybersecurity, PostQuantumCryptography, TLS]
 categories: ["AI", "Artificial Intelligence", "Cybersecurity", "Encryption", "Government"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/30/WeakCrypto01.jpg"

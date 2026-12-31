@@ -2,7 +2,7 @@
 title: "AWS Quick User Group Meetup Held in Bengaluru"
 slug: "aws-quick-user-group-meetup-held-in-bengaluru"
 description: "On October 13, 2026, Bengaluru hosted the first AWS Quick User Group meetup in India and the Asia-Pacific (APAC) AWS Region. Ninety-nine people joined in person, most of them seeing agentic AI in..."
-date: 2026-12-31T06:08:17+05:30
+date: 2026-12-31T12:08:32+05:30
 tags: [AWS, AWSQuick, AgenticAI, AIagents, Bengaluru]
 categories: ["AI", "AI Agents", "Product Updates", "Developer Tools", "Community Events"]
 image: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/18/ML-22655-featured-image-1121x630.png"
