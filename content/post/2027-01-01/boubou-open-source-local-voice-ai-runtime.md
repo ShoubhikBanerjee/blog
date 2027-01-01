@@ -2,7 +2,7 @@
 title: "BouBou: Open-source local voice AI runtime"
 slug: "boubou-open-source-local-voice-ai-runtime"
 description: "BouBou is an open-source runtime for local voice AI, allowing users to run speech and language models on their computers without requiring a server. It enables sharing models across apps through a..."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [BouBou, VoiceAI, LocalAI, OpenSource, Privacy]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Voice Technology"]
 image: "https://avatars.githubusercontent.com/u/185534409?v=4"

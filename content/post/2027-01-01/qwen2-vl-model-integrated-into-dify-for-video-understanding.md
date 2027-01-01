@@ -2,7 +2,7 @@
 title: "Qwen2 VL model integrated into Dify for video understanding"
 slug: "qwen2-vl-model-integrated-into-dify-for-video-understanding"
 description: "New evidence indicates that the Qwen2 VL model has been integrated into the Dify platform to enable video content understanding. This development allows AI systems to utilize video multimodal..."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [Dify, Qwen2VL, VideoUnderstanding, MultimodalAI, Python]
 categories: ["AI", "Machine Learning", "Computer Vision", "Developer Tools", "Large Language Models"]
 image: "https://avatars.githubusercontent.com/u/1500781?v=4"

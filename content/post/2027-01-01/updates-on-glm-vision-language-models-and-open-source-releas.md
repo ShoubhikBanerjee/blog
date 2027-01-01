@@ -2,7 +2,7 @@
 title: "Updates on GLM Vision-Language Models and Open-Source Releases"
 slug: "updates-on-glm-vision-language-models-and-open-source-releases"
 description: "Vision-language models (VLMs) have become a key cornerstone of intelligent systems. As real-world AI tasks grow increasingly complex, VLMs urgently need to enhance reasoning capabilities beyond basic..."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [VLMs, OpenSource, ArtificialIntelligence, MachineLearning]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/223098841?v=4"

@@ -2,7 +2,7 @@
 title: "Virginia Declares State of Emergency Over AI-Driven Cyberattacks"
 slug: "virginia-declares-state-of-emergency-over-ai-driven-cyberattacks"
 description: "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial..."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [cybersecurity, AI, Virginia, stateofemergency, penetrationtesting, FBI]
 categories: ["AI", "Cybersecurity", "AI Agents", "Government Policy", "Threat Intelligence"]
 image: "https://www.bleepstatic.com/content/hl-images/2026/12/31/virginia-flag.jpg"

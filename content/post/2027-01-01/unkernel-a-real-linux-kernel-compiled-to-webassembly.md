@@ -2,7 +2,7 @@
 title: "unkernel: A Real Linux Kernel Compiled to WebAssembly"
 slug: "unkernel-a-real-linux-kernel-compiled-to-webassembly"
 description: "A new open-source project called unkernel has emerged, allowing a real Linux kernel to run as a WebAssembly (WASM) application. Created by Pooya Parsa, who is known as the maintainer and creator of..."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [WebAssembly, Linux, OpenSource, CloudComputing, Sandboxing]
 categories: ["AI", "Systems Programming", "Web Technologies", "Cloud Infrastructure"]
 author: "Shoubhik Banerjee"

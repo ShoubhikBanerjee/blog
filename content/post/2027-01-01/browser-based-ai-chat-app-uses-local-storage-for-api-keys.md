@@ -2,7 +2,7 @@
 title: "Browser-based AI chat app uses local storage for API keys"
 slug: "browser-based-ai-chat-app-uses-local-storage-for-api-keys"
 description: "A new static web application allows users to chat with AI models directly from their browser using their own API keys."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [WebDev, AIChat, LocalAI, APIKeys]
 categories: ["AI", "Web Development", "Artificial Intelligence", "Frontend Engineering", "Local Machine Learning"]
 image: "https://avatars.githubusercontent.com/u/26358650?v=4"

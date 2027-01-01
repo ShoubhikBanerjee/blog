@@ -2,7 +2,7 @@
 title: "Spec Workflow MCP Server Enforces Plan-First Development"
 slug: "spec-workflow-mcp-server-enforces-plan-first-development"
 description: "Spec Workflow is a Model Context Protocol (MCP) server designed to enforce a structured, spec-driven development workflow for AI-assisted software development. The tool requires AI coding agents to..."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [MCP, AIcoding, SpecWorkflow, DeveloperTools, LLMops]
 categories: ["AI", "AI Agents", "Developer Tools", "Software Engineering", "Model Context Protocol"]
 image: "https://avatars.githubusercontent.com/u/141590831?v=4"

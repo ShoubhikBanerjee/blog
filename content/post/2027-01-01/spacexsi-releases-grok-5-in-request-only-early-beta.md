@@ -2,7 +2,7 @@
 title: "SpaceXSI Releases Grok 5 in Request-Only Early Beta"
 slug: "spacexsi-releases-grok-5-in-request-only-early-beta"
 description: "SpaceXSI has closed out 2026 by releasing Grok 5 in request-only early beta, posting a generational jump over Grok 4.7 across independent agentic, coding, legal, and hardware engineering benchmarks...."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [Grok5, SpaceXSI, ArtificialIntelligence, LLM]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Tech News"]
 image: "https://latent.space/og/card/post/ainews-grok-5/ea57a88135908474f4bcff972c14fd5c4bd18097638fd258511e5879a9f141bb.png"

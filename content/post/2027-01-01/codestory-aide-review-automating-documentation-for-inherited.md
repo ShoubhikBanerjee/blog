@@ -2,7 +2,7 @@
 title: "Codestory Aide Review: Automating Documentation for Inherited .NET Codebases"
 slug: "codestory-aide-review-automating-documentation-for-inherited-net-codebases"
 description: "Codestory Aide, a code documentation generator for Windows projects, has gained traction among .NET developers maintaining internal line-of-business applications, who use the tool to automate initial..."
-date: 2027-01-01T12:06:59+05:30
+date: 2027-01-01T18:07:03+05:30
 tags: [CodestoryAide, Documentation, NET, CodeReview, DeveloperTools]
 categories: ["AI", "Software Development", "Documentation", "Developer Tools", "Code Quality"]
 image: "https://avatars.githubusercontent.com/u/371963889?v=4"
