@@ -2,7 +2,7 @@
 title: "Docker Prompt Generator Released for AI Image Models"
 slug: "docker-prompt-generator-released-for-ai-image-models"
 description: "A new development allows using an AI model to generate prompts for model applications like MidJourney and Stable Diffusion. The Docker Prompt Generator project can be obtained locally using `git..."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [Docker, MidJourney, StableDiffusion, PyTorch, AI]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/1500781?v=4"

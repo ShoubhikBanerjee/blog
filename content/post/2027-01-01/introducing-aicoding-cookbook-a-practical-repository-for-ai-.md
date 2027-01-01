@@ -2,7 +2,7 @@
 title: "Introducing aicoding-cookbook: A Practical Repository for AI Coding Workflows"
 slug: "introducing-aicoding-cookbook-a-practical-repository-for-ai-coding-workflows"
 description: "A new practical repository, `aicoding-cookbook`, has been released to collect reusable Agent Skills, global Rules, MCP setup assets, and helper scripts for AI coding workflows across harnesses like..."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [AICoding, AgentSkills, DeveloperTools, MCP, Workflows]
 categories: ["AI", "AI Agents", "Software Development", "Developer Tools"]
 image: "https://avatars.githubusercontent.com/u/251334142?v=4"

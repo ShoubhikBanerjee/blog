@@ -2,7 +2,7 @@
 title: "CineVec Launches Self-Hosted Media Search with 3D Cinema UI"
 slug: "cinevec-launches-self-hosted-media-search-with-3d-cinema-ui"
 description: "CineVec is a self-hosted home media library search engine featuring a 3D cinema interface and an extensible plugin marketplace. The tool is designed to help users find specific moments in video files..."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [CineVec, SelfHosted, MediaSearch, ComputerVision, WebGL]
 categories: ["AI", "Search & Retrieval", "Multimedia", "Self-Hosted Tools", "Computer Vision"]
 image: "https://avatars.githubusercontent.com/u/142816296?v=4"

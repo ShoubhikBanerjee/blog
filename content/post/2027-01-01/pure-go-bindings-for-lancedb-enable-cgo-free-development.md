@@ -2,7 +2,7 @@
 title: "Pure Go Bindings for LanceDB Enable CGO-Free Development"
 slug: "pure-go-bindings-for-lancedb-enable-cgo-free-development"
 description: "Pure Go bindings for LanceDB are now available, allowing developers to interact with the database without requiring a Rust toolchain, C compiler, or `CGO_ENABLED=1` builds. The SDK loads the..."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [LanceDB, Go, VectorDatabase, CGO, ApacheArrow]
 categories: ["AI", "Databases", "Developer Tools", "Cloud Infrastructure", "Programming Languages"]
 image: "https://avatars.githubusercontent.com/u/108903835?v=4"

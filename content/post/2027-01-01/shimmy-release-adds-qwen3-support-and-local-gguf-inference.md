@@ -2,7 +2,7 @@
 title: "Shimmy Release Adds Qwen3 Support and Local GGUF Inference"
 slug: "shimmy-release-adds-qwen3-support-and-local-gguf-inference"
 description: "Shimmy, a local GGUF inference server and CLI, has released a new version built on Airframe 0.4.7 and shimmyjinja 0.6.0. This update focuses on fixing Qwen3 chat rendering and defining strict..."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [LocalLLM, GGUF, Qwen3, Rust, AIInference]
 categories: ["AI", "Machine Learning", "Open Source", "Developer Tools", "Local AI"]
 image: "https://avatars.githubusercontent.com/u/196678413?v=4"

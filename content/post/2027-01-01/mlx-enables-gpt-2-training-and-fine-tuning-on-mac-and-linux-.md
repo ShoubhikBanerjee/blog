@@ -2,7 +2,7 @@
 title: "MLX Enables GPT-2 Training and Fine-tuning on Mac and Linux GPUs"
 slug: "mlx-enables-gpt-2-training-and-fine-tuning-on-mac-and-linux-gpus"
 description: "MLX now supports training OpenAI's GPT-2 models or custom GPT-style models from scratch, finetuning them, and sampling from OpenAI's pretrained GPT-2 checkpoints on Mac GPUs. The framework also..."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [MLX, GPT2, LLM, MacGPU, CUDA, MachineLearning]
 categories: ["AI", "Machine Learning", "Hardware Acceleration", "Natural Language Processing"]
 image: "https://avatars.githubusercontent.com/u/22207345?v=4"

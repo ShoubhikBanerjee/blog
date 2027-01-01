@@ -2,7 +2,7 @@
 title: "Knovum Launches Local-First Desktop AI Workspace for Spatial Thinking"
 slug: "knovum-launches-local-first-desktop-ai-workspace-for-spatial-thinking"
 description: "Knovum has been introduced as a local-first desktop AI workspace designed for spatial thinking and verifiable research, operating entirely on the user's machine without requiring an account."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [AI, DesktopApp, LocalFirst, Research, Productivity]
 categories: ["AI", "Artificial Intelligence", "Software Development", "Productivity Tools"]
 image: "https://avatars.githubusercontent.com/u/37948383?v=4"

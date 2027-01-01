@@ -2,7 +2,7 @@
 title: "Jinan University Affiliated Guangdong Second Provincial General Hospital Releases Open-Source LLM Course"
 slug: "jinan-university-affiliated-guangdong-second-provincial-general-hospital-releases-open-source-llm-course"
 description: "The medical large model group at the Artificial Intelligence Research Institute of the Jinan University Affiliated Guangdong Second Provincial General Hospital has released an open-source large..."
-date: 2027-01-01T18:07:03+05:30
+date: 2027-01-01T22:07:17+05:30
 tags: [LargeLanguageModels, PyTorch, OpenSource, MedicalAI, Transformer]
 categories: ["AI", "Artificial Intelligence", "Machine Learning", "Open Source", "Education"]
 image: "https://avatars.githubusercontent.com/u/19802689?v=4"
