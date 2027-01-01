@@ -2,7 +2,7 @@
 title: "Latent Space Podcast Announces 153 Hours of 2025 AI Content and Highlights"
 slug: "latent-space-podcast-announces-153-hours-of-2025-ai-content-and-highlights"
 description: "Latent Space shared a summary of its 2025 content output and notable moments, detailing the growth of its podcast series, guest appearances, and community engagement across YouTube, audio platforms,..."
-date: 2027-01-01T06:07:33+05:30
+date: 2027-01-01T12:06:59+05:30
 tags: [LatentSpace, Podcast, AIContent, 2025Recap, TechCommunity]
 categories: ["AI", "Software Development", "Content Creation", "Community"]
 image: "https://latent.space/og/card/post/2026-recap/66875614bbaaf59086a6e35cc5a4779066a143521ddf3ffecb978303c49331b2.png"
