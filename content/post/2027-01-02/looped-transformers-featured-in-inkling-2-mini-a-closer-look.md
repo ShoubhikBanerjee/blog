@@ -2,7 +2,7 @@
 title: "Looped Transformers Featured in Inkling 2 Mini: A Closer Look"
 slug: "looped-transformers-featured-in-inkling-2-mini-a-closer-look"
 description: "I took a closer look at Inkling 2 Mini and its use of looped transformers."
-date: 2027-01-02T12:06:42+05:30
+date: 2027-01-02T18:07:09+05:30
 tags: [LLM, Transformers, AI]
 categories: ["AI", "Machine Learning", "Artificial Intelligence", "Natural Language Processing"]
 image: "https://substackcdn.com/image/fetch/$s_!j4-T!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5261aed-b4f8-4b1d-afd8-922cb822437e_3000x3000.png"

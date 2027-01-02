@@ -2,7 +2,7 @@
 title: "Anthropic admits to 'unintentionally' sharing Claude data with fraud platform Sift"
 slug: "anthropic-admits-to-unintentionally-sharing-claude-data-with-fraud-platform-sift"
 description: "Anthropic acknowledged that it sent Claude chat titles and user location data to the third-party fraud prevention platform Sift for more than two years. The company stated that this data sharing was..."
-date: 2027-01-02T12:06:42+05:30
+date: 2027-01-02T18:07:09+05:30
 tags: [Anthropic, Claude, DataPrivacy, Sift, TechNews]
 categories: ["AI", "Artificial Intelligence", "Data Privacy", "Software Security", "Corporate News"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STK269_ANTHROPIC_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"

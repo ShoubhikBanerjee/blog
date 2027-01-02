@@ -2,7 +2,7 @@
 title: "Go-based Sandbox Shell Runtime for Deterministic AI Agent Execution"
 slug: "go-based-sandbox-shell-runtime-for-deterministic-ai-agent-execution"
 description: "gbash is a deterministic, sandbox-only, bash-like runtime implemented in Go specifically for AI agents. It provides a shell environment where commands never fall through to host binaries and network..."
-date: 2027-01-02T12:06:42+05:30
+date: 2027-01-02T18:07:09+05:30
 tags: [gbash, AIagents, GoProgramming, Sandboxing]
 categories: ["AI", "AI Agents", "Developer Tools", "Security"]
 image: "https://avatars.githubusercontent.com/u/131389?v=4"

@@ -2,7 +2,7 @@
 title: "Axolotl-PM: A Customizable Minecraft Bedrock Server"
 slug: "axolotl-pm-a-customizable-minecraft-bedrock-server"
 description: "Axolotl-PM is a highly customizable server software for Minecraft: Bedrock Edition, built in PHP. It is a fork of the legacy pmmp/PocketMine-MP project, maintained by the Axolotl-PM Team."
-date: 2027-01-02T12:06:42+05:30
+date: 2027-01-02T18:07:09+05:30
 tags: [Minecraft, BedrockEdition, ServerSoftware, PHP, PocketMineMP]
 categories: ["AI", "Gaming", "Software Development", "Open Source", "Community"]
 image: "https://avatars.githubusercontent.com/u/302258526?v=4"
