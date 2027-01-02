@@ -2,7 +2,7 @@
 title: "Noiz AI Releases HelixWorld Interactive Audio-Visual Model"
 slug: "noiz-ai-releases-helixworld-interactive-audio-visual-model"
 description: "Noiz AI has released HelixWorld, a real-time interactive audio-visual world model that generates synchronized visual and spatial audio content based on user input."
-date: 2027-01-02T18:07:09+05:30
+date: 2027-01-02T22:07:22+05:30
 tags: [NoizAI, HelixWorld, AudioVisual, WorldModels, RealTimeAI]
 categories: ["AI", "Multimodal AI", "Generative Models", "Audio-Visual Synthesis", "Interactive Media"]
 image: "https://avatars.githubusercontent.com/u/136235085?v=4"

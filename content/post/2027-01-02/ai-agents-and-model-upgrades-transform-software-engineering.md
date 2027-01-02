@@ -2,7 +2,7 @@
 title: "AI Agents and Model Upgrades Transform Software Engineering"
 slug: "ai-agents-and-model-upgrades-transform-software-engineering"
 description: "The AI labs found a business model that scored Anthropic a trillion dollar IPO. Agents have become a useful category of software, and saying that 95% of your code was written by AI is no longer..."
-date: 2027-01-02T18:07:09+05:30
+date: 2027-01-02T22:07:22+05:30
 tags: [AI, CodingAgents, OpenAI, Anthropic, SoftwareEngineering]
 categories: ["AI", "AI Agents", "Machine Learning", "Software Development", "Natural Language Processing"]
 image: "https://static.simonwillison.net/static/2027/imagination-class-models.webp"

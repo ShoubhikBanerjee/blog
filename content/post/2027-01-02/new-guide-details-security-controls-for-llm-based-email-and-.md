@@ -2,7 +2,7 @@
 title: "New Guide Details Security Controls for LLM‑Based Email and Document Assistants"
 slug: "new-guide-details-security-controls-for-llmbased-email-and-document-assistants"
 description: "A new technical guide has been released that walks developers through understanding and mitigating security risks in large language model (LLM) agents, using a concrete email‑assistant scenario."
-date: 2027-01-02T18:07:09+05:30
+date: 2027-01-02T22:07:22+05:30
 tags: [LLMSecurity, AIAgents, SafetyEngineering]
 categories: ["AI", "Machine Learning", "AI Safety", "Software Engineering"]
 image: "https://avatars.githubusercontent.com/u/1920564?v=4"

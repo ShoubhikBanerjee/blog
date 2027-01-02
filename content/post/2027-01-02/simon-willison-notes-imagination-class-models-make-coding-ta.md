@@ -2,7 +2,7 @@
 title: "Simon Willison notes imagination-class models make coding tasks trivial"
 slug: "simon-willison-notes-imagination-class-models-make-coding-tasks-trivial"
 description: "Simon Willison reflects on a shift in how programming difficulty is perceived, specifically noting that imagination-class models have changed the meaning of the term 'trivial.'"
-date: 2027-01-02T18:07:09+05:30
+date: 2027-01-02T22:07:22+05:30
 tags: [AI, LLMs, Development, SimonWillison]
 categories: ["AI", "AI Development", "Large Language Models", "Software Engineering", "Developer Tools"]
 author: "Shoubhik Banerjee"

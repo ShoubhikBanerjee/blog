@@ -2,7 +2,7 @@
 title: "Plaid AI Announces Data Breach Affecting Customer Recordings"
 slug: "plaid-ai-announces-data-breach-affecting-customer-recordings"
 description: "Plaud has announced a data breach involving an unauthorized actor accessing certain private recordings, transcriptions, and AI summaries belonging to a subset of customers. The company detects the..."
-date: 2027-01-02T18:07:09+05:30
+date: 2027-01-02T22:07:22+05:30
 tags: [Plaud, DataBreach, Cybersecurity, AIRecorder, Privacy]
 categories: ["AI", "Security", "Hardware", "Artificial Intelligence"]
 image: "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200"
