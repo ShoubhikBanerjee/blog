@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DNSSEC on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/dnssec/</link><description>Recent content in DNSSEC on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 23 Dec 2026 22:07:08 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/dnssec/index.xml" rel="self" type="application/rss+xml"/><item><title>Formal Analysis Exposes DNSSEC Flaws Across RFC Boundaries</title><link>https://shoubhikbanerjee.github.io/blog/p/formal-analysis-exposes-dnssec-flaws-across-rfc-boundaries/</link><pubDate>Wed, 23 Dec 2026 22:07:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/formal-analysis-exposes-dnssec-flaws-across-rfc-boundaries/</guid><description>&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/01_Listicle_Category_1505x922-1.jpg" alt="Featured image of post Formal Analysis Exposes DNSSEC Flaws Across RFC Boundaries" /&gt;&lt;h1 id="formal-analysis-exposes-dnssec-flaws-across-rfc-boundaries"&gt;Formal Analysis Exposes DNSSEC Flaws Across RFC Boundaries
+&lt;/h1&gt;&lt;p&gt;Unit 42 conducted research with Purdue University, University of Texas at Dallas, and UC Irvine, resulting in the paper “Mind the Gap: Cross-RFC Formal Analysis Exposes DNSSEC’s Hidden Vulnerabilities.” The research models 10 DNSSEC RFCs together and shows that DNSSEC protections can hold within individual RFCs while failing where the RFCs meet in the resolver cache.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Unit 42 surveyed 41 DNSSEC-related RFCs, modeled 10 in the SAPIC+ protocol language, and checked 23 security properties using the Tamarin and ProVerif verifiers.&lt;/li&gt;
+&lt;li&gt;Out of 23 properties, 17 hold under the modeled assumptions and 6 fail (3 reproduce known attacks and 3 are new flaws).&lt;/li&gt;
+&lt;li&gt;Of the 3 new flaws, 1 is against integrity and 2 are against availability.&lt;/li&gt;
+&lt;li&gt;The work was presented to the three groups that can act on it in November 2026, with continued presentations throughout 2027.&lt;/li&gt;
+&lt;li&gt;Status: NEW.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/08_General_Category_1505x922-1-718x440.jpg"
+loading="lazy"
+alt="Research Diagram"
+&gt;&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;In the main flaw, the registrant of a signed child zone makes vulnerable resolvers return forged answers for nonexistent names in its parent zone with the AD bit set.&lt;/li&gt;
+&lt;li&gt;A wildcard like &lt;code&gt;*.example.&lt;/code&gt; answers for nonexistent names, and its RRSIG signature carries a Labels field from which a validator rebuilds the wildcard name.&lt;/li&gt;
+&lt;li&gt;RFC 4034 §3.1.3 bounds Labels only from above, and RFC 4035 §5.3.2 rebuilds the name without checking that it stays inside the signer&amp;rsquo;s zone.&lt;/li&gt;
+&lt;li&gt;RFC 8198 then lets resolvers answer from cached wildcards and NSEC records, which mark gaps between existing names.&lt;/li&gt;
+&lt;li&gt;An attacker controlling the signed child zone &lt;code&gt;attacker.test.&lt;/code&gt; uses three queries: Q1 poisons the cache by answering &lt;code&gt;www.attacker.test.&lt;/code&gt; with &lt;code&gt;6.6.6.6&lt;/code&gt; (signed with Labels set to 1), causing the resolver to cache it as the Secure parent wildcard &lt;code&gt;*.test.&lt;/code&gt;; Q2 caches a genuine proof via a query for a nonexistent sibling returning the parent&amp;rsquo;s signed NSEC record from &lt;code&gt;attacker.test.&lt;/code&gt; to &lt;code&gt;zz.test.&lt;/code&gt;; Q3 forges the answer by having the resolver answer &lt;code&gt;nope.test.&lt;/code&gt; from its cache with &lt;code&gt;6.6.6.6&lt;/code&gt; and the AD bit set.&lt;/li&gt;
+&lt;li&gt;The attack needs no on-path position, key compromise, or misconfiguration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Besides the signed child zone, the attack needs only a parent NSEC record covering the target name and a resolver with aggressive synthesis, which all four affected resolvers enable by default.&lt;/li&gt;
+&lt;li&gt;Existing parent records stay intact.&lt;/li&gt;
+&lt;li&gt;Technitium and Hickory DNS do not synthesize from cached wildcards, marking them as N/A (needing no fix).&lt;/li&gt;
+&lt;li&gt;A scan on May 1, 2026, found that 3,742 of 62,618 validating open resolvers (6.0%) synthesized answers from cached NSEC records, though exploitation was not tested.&lt;/li&gt;
+&lt;li&gt;A scan of all 1,438 top-level domains (TLDs) on Sept. 9, 2026, found 51 that returned the correct parent NSEC record.&lt;/li&gt;
+&lt;li&gt;NSEC3 was in use at 1,309 of the 1,438 TLDs (91.0%), limiting exposure at the top level.&lt;/li&gt;
+&lt;li&gt;The other two new flaws make a resolver return NXDOMAIN for existing names by reusing cached denial records outside the conditions that made them trustworthy.&lt;/li&gt;
+&lt;li&gt;One availability flaw involves a negative trust anchor (NTA) turning off validation for a zone with broken DNSSEC, allowing an on-path attacker to inject unvalidated denial records during an NTA. PowerDNS Recursor and Technitium kept using them after the NTA ended, and BIND kept them when the NTA expired unless removed by an operator.&lt;/li&gt;
+&lt;li&gt;The second availability flaw requires an attacker to supply inconsistent NSEC and NSEC3 proofs for one zone, making Knot Resolver and PowerDNS Recursor deny an existing name.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;All four affected vendors confirmed the wildcard flaw and released fixes.&lt;/li&gt;
+&lt;li&gt;Selected image from the research:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2021/07/PANW_Parent.png"
+loading="lazy"
+alt="Parent Diagram"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/08_General_Category_1505x922-1-718x440.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2021/07/PANW_Parent.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#DNSSEC #Cybersecurity #Networking #FormalAnalysis&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/" target="_blank" rel="noopener"
+&gt;A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

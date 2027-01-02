@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>System Optimization on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/system-optimization/</link><description>Recent content in System Optimization on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 22:07:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/system-optimization/index.xml" rel="self" type="application/rss+xml"/><item><title>NVIDIA NIM Agentic Tuning Delivers Up to 2x LLM Inference Throughput</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidia-nim-agentic-tuning-delivers-up-to-2x-llm-inference-throughput/</link><pubDate>Sat, 05 Dec 2026 22:07:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidia-nim-agentic-tuning-delivers-up-to-2x-llm-inference-throughput/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2024/11/nim-microservices-fine-tuning-featured-660x370.jpg" alt="Featured image of post NVIDIA NIM Agentic Tuning Delivers Up to 2x LLM Inference Throughput" /&gt;&lt;h1 id="nvidia-nim-agentic-tuning-delivers-up-to-2x-llm-inference-throughput"&gt;NVIDIA NIM Agentic Tuning Delivers Up to 2x LLM Inference Throughput
+&lt;/h1&gt;&lt;p&gt;NVIDIA has released updated tuning configurations for NVIDIA NIM microservices, achieving up to 2x output-token throughput per GPU on open models compared to default open-source engine configurations. These optimizations were developed using an agentic, measurement-gated workflow and are now available on NVIDIA Blackwell and NVIDIA Hopper GPUs. The performance gains are validated against specific latency and reliability constraints, ensuring that throughput improvements do not compromise service quality at the operating point.&lt;/p&gt;
+&lt;h2 id="-benchmark-methodology"&gt;🔍 Benchmark Methodology
+&lt;/h2&gt;&lt;p&gt;The evaluation focused on maximizing average output-token throughput per GPU under strict latency and reliability limits. The benchmarking process utilized NVIDIA Dynamo AIPerf to test two specific traffic workloads:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Agentic workloads:&lt;/strong&gt; Approximately 64K input tokens and 400 output tokens.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Multiturn chat workloads:&lt;/strong&gt; Approximately 8K input tokens and 1K output tokens.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To ensure a controlled comparison, the model checkpoint, precision, tensor parallelism (TP), and context length were fixed so that only the runtime configuration varied. Operating points were required to meet the following thresholds in every repeated run:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mean inter-token latency (ITL) of 20 ms or lower.&lt;/li&gt;
+&lt;li&gt;Mean time to first token (TTFT) of 10 s or lower.&lt;/li&gt;
+&lt;li&gt;Fewer than 1% request errors.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-tuning-techniques-and-results"&gt;⚙️ Tuning Techniques and Results
+&lt;/h2&gt;&lt;p&gt;The tuning process adjusted variables such as KV cache data type, batched token budgets, CUDA graph capture sizes, kernel backends, and speculative decoding to match the model’s architecture, GPU hardware, and traffic workload. Across 37 models benchmarked on NVIDIA B200, H200, and GB300 NVL72 systems, NIM tuning delivered a geometric mean of 1.39x throughput over the default open-source engine.&lt;/p&gt;
+&lt;p&gt;Specific model performance highlights include:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Model&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Configuration&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Throughput Gain&lt;/th&gt;
+&lt;th style="text-align: left"&gt;ITL&lt;/th&gt;
+&lt;th style="text-align: left"&gt;TTFT&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Base vLLM Recipe&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Gemma 4 26B A4B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1x H200 (TP1, BF16)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;2.0x&lt;/td&gt;
+&lt;td style="text-align: left"&gt;14.5 ms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.2 s&lt;/td&gt;
+&lt;td style="text-align: left"&gt;258 tok/s/GPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Llama-3.1-8B-Instruct&lt;/td&gt;
+&lt;td style="text-align: left"&gt;GB300 NVL72 (TP1, NVFP4)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.96x&lt;/td&gt;
+&lt;td style="text-align: left"&gt;15.4 ms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;334 ms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1027 tok/s/GPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Nemotron 3.5 Lightning 30B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1x B200 (TP1, BF16)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.88x&lt;/td&gt;
+&lt;td style="text-align: left"&gt;11.8 ms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.5 s&lt;/td&gt;
+&lt;td style="text-align: left"&gt;3035 tok/s/GPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;GPT-OSS-120B&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1x B200 (TP1, MXFP4 KV)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.82x&lt;/td&gt;
+&lt;td style="text-align: left"&gt;7.1 ms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;278 ms&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1291 tok/s/GPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Hardware and model architecture significantly influence the bottleneck. For instance, Mistral Small 4 saw a 1.63x gain on B200 but no gain on H200, while Nemotron 3 Super gained more on H200 (1.71x) than B200 (1.47x). B200’s higher memory bandwidth benefits dense models through larger batching headroom, whereas H200 environments benefit MoE models more from speculative decoding.&lt;/p&gt;
+&lt;h2 id="-impact-of-speculative-decoding"&gt;💡 Impact of Speculative Decoding
+&lt;/h2&gt;&lt;p&gt;Speculative decoding techniques, including Multi-token prediction (MTP), EAGLE3, and DSpark draft models, allow the engine to emit multiple accepted tokens per decode step. This enables the system to support higher concurrency within the same ITL budget, increasing tokens per GPU. Even without speculative decoding, gains were observed through other optimizations. For example, Llama 3.1 8B Instruct achieved 1.96x on GB300 and 1.84x on B200 using FP8 KV cache, which halves storage relative to BF16 to allow larger batches, alongside compiler fusions and larger CUDA graph captures to reduce launch overhead.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2024/11/nim-microservices-fine-tuning-featured-1024x576.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nim-tuning-125118-figure-1.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nim-tuning-125118-figure-2.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #NIM #LLMInference #Optimization #GPU&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/" target="_blank" rel="noopener"
+&gt;How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

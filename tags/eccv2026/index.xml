@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ECCV2026 on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/eccv2026/</link><description>Recent content in ECCV2026 on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 23 Dec 2026 22:07:08 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/eccv2026/index.xml" rel="self" type="application/rss+xml"/><item><title>MobileVLA-R1 2.0 Introduced for Robust Quadruped Robot Control</title><link>https://shoubhikbanerjee.github.io/blog/p/mobilevla-r1-2-0-introduced-for-robust-quadruped-robot-control/</link><pubDate>Wed, 23 Dec 2026 22:07:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/mobilevla-r1-2-0-introduced-for-robust-quadruped-robot-control/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/164838097?v=4" alt="Featured image of post MobileVLA-R1 2.0 Introduced for Robust Quadruped Robot Control" /&gt;&lt;h1 id="mobilevla-r1-20-introduced-for-robust-quadruped-robot-control"&gt;MobileVLA-R1 2.0 Introduced for Robust Quadruped Robot Control
+&lt;/h1&gt;&lt;p&gt;The release of MobileVLA-R1 2.0 marks a significant development in the MobileVLA-R1 project, which is a unified vision-language-action framework designed for quadruped robots. The latest update coincides with the original paper being accepted to ECCV 2026, highlighting the project&amp;rsquo;s trajectory from initial research to updated implementation.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;MobileVLA-R1 unifies language reasoning and continuous action to enable robust real-world quadruped control. The system addresses the challenge of grounding natural-language instructions into continuous control by bridging high-level semantic reasoning with low-level actuation. The framework uses a two-stage training paradigm that combines supervised Chain-of-Thought (CoT) alignment with Group Relative Policy Optimization (GRPO) reinforcement learning. This approach is built upon MobileVLA-CoT, a large-scale dataset of multi-granularity CoT for embodied trajectories that provides structured reasoning supervision.&lt;/p&gt;
+&lt;p&gt;The architecture freezes specific encoders while adapting the language model and projections:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;SigLIP&lt;/strong&gt; encodes RGB history.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Depth Anything V2&lt;/strong&gt; encodes depth maps.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Point Transformer V3&lt;/strong&gt; encodes point clouds.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LoRA&lt;/strong&gt; adapts the language model and the three projections.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The training and inference processes use the same sensor inputs. The project has specific technical requirements and configuration options:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Requirement or Detail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Base Model&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;NaVILA LLaMA3-8B checkpoint containing tokenizer, LLM, SigLIP vision tower, and projector&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Dependencies&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;PyTorch 2.3, PEFT 0.9, Transformers 4.37.2 with local patches&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Depth Encoder&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Depth Anything V2 (vits, vitb, or vitl variants)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Point Encoder&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Pointcept PT-v3m1 using spconv and torch-scatter&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;strong&gt;Point Channels&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Default is 3 XYZ channels; 6 or 9 channels zero-fill unavailable attributes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Initial supervised fine-tuning replaces the inherited RGB MLP with a linear projection. Full exports include geometry weights in &lt;code&gt;auxiliary_model.bin&lt;/code&gt;. The training scripts support a &lt;code&gt;--use_pretrained_geometry&lt;/code&gt; flag.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Extensive evaluations on Visual Navigation (VLN) and Vision-Language-Action (VLA) tasks show performance improvements of approximately 5% over strong baselines. Real-world deployment on a quadruped robot has validated the system&amp;rsquo;s robust performance in complex environments, addressing the limitations of existing methods that struggle with unstable grounding and weak generalization.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;MobileVLA-R1 is available via its official repository. Setup involves running &lt;code&gt;bash environment_setup.sh mobilevla&lt;/code&gt; on Linux with CUDA. The project has received promotion from AI Era and Embodied Intelligent Mind, and was shared by AK.&lt;/p&gt;
+&lt;p&gt;#MobileVLA-R1 #QuadrupedRobots #VisionLanguageAction #ReinforcementLearning #ECCV2026&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/AIGeeksGroup/MobileVLA-R1" target="_blank" rel="noopener"
+&gt;AIGeeksGroup/MobileVLA-R1&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>EvoVLA-2 Improves Robotic Manipulation Through Multi-Agent Self-Evolution</title><link>https://shoubhikbanerjee.github.io/blog/p/evovla-2-improves-robotic-manipulation-through-multi-agent-self-evolution/</link><pubDate>Mon, 07 Dec 2026 22:12:04 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/evovla-2-improves-robotic-manipulation-through-multi-agent-self-evolution/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/164838097?v=4" alt="Featured image of post EvoVLA-2 Improves Robotic Manipulation Through Multi-Agent Self-Evolution" /&gt;&lt;h1 id="evovla-2-improves-robotic-manipulation-through-multi-agent-self-evolution"&gt;EvoVLA-2 Improves Robotic Manipulation Through Multi-Agent Self-Evolution
+&lt;/h1&gt;&lt;p&gt;EvoVLA-2 is a new self-evolving framework designed to address &amp;ldquo;Stage Hallucination&amp;rdquo; in robots performing long-horizon manipulation tasks. By extending the original EvoVLA concept, this development explores self-improvement in multi-agent systems, aiming to cure the failure mode where robots incorrectly believe a step is complete because the visual scene appears close enough.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;EvoVLA employs Gemini 2.5 Pro as a strict teacher to generate &amp;ldquo;Hard Negatives,&amp;rdquo; which are near-miss scenarios that look successful but are actually failures (e.g., a gripper is near an object but not touching it). By using these negatives to create a &amp;ldquo;Mistake Book,&amp;rdquo; the model learns precise, stage-aware visual discrimination to distinguish between being almost done and actually done.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pose-Based Object Exploration (POE):&lt;/strong&gt; Curiosity is grounded in geometry rather than pixel changes. The robot explores how to change the relative pose between the gripper and the object, leading to efficient, structure-aware discovery.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Long-Horizon Memory:&lt;/strong&gt; For tasks with 70+ steps, Context Selection recalls only critical history tokens needed for the current decision, preventing catastrophic forgetting.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-performance-on-discoverse-l"&gt;📊 Performance on Discoverse-L
+&lt;/h2&gt;&lt;p&gt;The framework achieves State-of-the-Art (SOTA) performance on the challenging Discoverse-L benchmark, dominating across three tasks of increasing difficulty. Notably, it performs well in the 74-stage Block Bridge task.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Result&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Success Rate&lt;/td&gt;
+&lt;td style="text-align: left"&gt;69.2% (+10.2% vs OpenVLA-OFT)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Hallucination Rate&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Reduced from 38.5% to 14.8%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Sample Efficiency&lt;/td&gt;
+&lt;td style="text-align: left"&gt;1.5x faster convergence&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-real-world-deployment"&gt;🤖 Real-World Deployment
+&lt;/h2&gt;&lt;p&gt;When deployed on the AIRBOT-Play robot, EvoVLA demonstrates robustness in distinguishing actual progress from visual illusions. While models like OpenVLA may open the gripper too early (hallucination), EvoVLA waits for stable contact. The paper has been accepted by ECCV 2026.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Paper:&lt;/strong&gt; Released on arXiv on 2025-11-27.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Code:&lt;/strong&gt; Training code, evaluation scripts, and pre-trained models were released on 2025-12-05.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Robotics #EvoVLA #VisionLanguageAction #AIResearch #ECCV2026&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/AIGeeksGroup/EvoVLA" target="_blank" rel="noopener"
+&gt;AIGeeksGroup/EvoVLA&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

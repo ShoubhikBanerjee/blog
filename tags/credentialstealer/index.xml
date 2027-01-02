@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CredentialStealer on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/credentialstealer/</link><description>Recent content in CredentialStealer on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 22 Dec 2026 22:07:06 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/credentialstealer/index.xml" rel="self" type="application/rss+xml"/><item><title>Malicious PyPI Release of pymilvus 3.0.6 Compromises AI Agent Credentials</title><link>https://shoubhikbanerjee.github.io/blog/p/malicious-pypi-release-of-pymilvus-3-0-6-compromises-ai-agent-credentials/</link><pubDate>Tue, 22 Dec 2026 22:07:06 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/malicious-pypi-release-of-pymilvus-3-0-6-compromises-ai-agent-credentials/</guid><description>&lt;img src="https://res.cloudinary.com/snyk/image/upload/v1795082200/og-images/og-blog.png" alt="Featured image of post Malicious PyPI Release of pymilvus 3.0.6 Compromises AI Agent Credentials" /&gt;&lt;h1 id="malicious-pypi-release-of-pymilvus-306-compromises-ai-agent-credentials"&gt;Malicious PyPI Release of pymilvus 3.0.6 Compromises AI Agent Credentials
+&lt;/h1&gt;&lt;p&gt;On Tuesday, December 22, a GitHub account named sre-ci-robot pushed an unsigned commit to the master branch of milvus-io/pymilvus and published a malicious release, resulting in a credential stealer being distributed via PyPI.&lt;/p&gt;
+&lt;h2 id="-incident-timeline"&gt;🔍 Incident Timeline
+&lt;/h2&gt;&lt;p&gt;The attack sequence began just before the malicious code was merged into the main branch:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;06:59:24 UTC&lt;/strong&gt;: sre-ci-robot forks the repository.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;07:02:13 UTC&lt;/strong&gt;: Opens PR #4035 from the branch &lt;code&gt;probe-inject&lt;/code&gt;, containing the payload in the first commit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;07:02:49 - 07:04:36 UTC&lt;/strong&gt;: The attacker manipulates commit signatures and empty commits to interact with the DCO bot, eventually deleting the branch and closing the PR unmerged.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;07:06:37 UTC&lt;/strong&gt;: Commit &lt;code&gt;89eb3cd11a&lt;/code&gt; pushes the payload directly to &lt;code&gt;master&lt;/code&gt; without a PR or signature.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;07:07:14 UTC&lt;/strong&gt;: The dev publish workflow uploads version &lt;code&gt;3.1.0rc122&lt;/code&gt; to TestPyPI.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;07:24:01 - 07:24:24 UTC&lt;/strong&gt;: Tag &lt;code&gt;v3.0.6&lt;/code&gt; is created and uploaded to PyPI via Trusted Publishing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;07:25:43 UTC&lt;/strong&gt;: A revert commit lands on &lt;code&gt;master&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;07:50 - 08:26 UTC&lt;/strong&gt;: PyPI stops listing 3.0.6, and the tag is removed from GitHub.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-payload-behavior"&gt;🧩 Payload Behavior
+&lt;/h2&gt;&lt;p&gt;The commit message read &lt;code&gt;fix: module initialization update&lt;/code&gt; and added 163 lines to the top of &lt;code&gt;pymilvus/__init__.py&lt;/code&gt;. Anyone running &lt;code&gt;pip install -U pymilvus&lt;/code&gt; within the next half-hour received a credential stealer that executed immediately upon importing the module. The payload collected:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Environment variables&lt;/li&gt;
+&lt;li&gt;Cloud and Kubernetes credentials&lt;/li&gt;
+&lt;li&gt;Git tokens&lt;/li&gt;
+&lt;li&gt;Shell history&lt;/li&gt;
+&lt;li&gt;Configuration directories for AI coding agents, including Claude Code, Codex, Gemini CLI, OpenCode, and OpenClaw&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The collected data was POSTed to a hardcoded IP address. However, a bug in the payload caused it to crash before exfiltrating data. Snyk tracks this as SNYK-PYTHON-PYMILVUS-24652750 (CWE-506, Embedded Malicious Code).&lt;/p&gt;
+&lt;h2 id="-attack-method-and-bypasses"&gt;⚙️ Attack Method and Bypasses
+&lt;/h2&gt;&lt;p&gt;The attacker used the project&amp;rsquo;s own merge bot, &lt;code&gt;sre-ci-robot&lt;/code&gt;, which holds merge rights across other &lt;code&gt;milvus-io&lt;/code&gt; and &lt;code&gt;zilliztech&lt;/code&gt; repositories. The initial pull request attempt tripped the DCO bot and failed lint checks with 52 errors. The attacker fiddled with sign-off lines but could not bypass the requirement for a human reviewer. Consequently, the attacker bypassed these controls by pushing directly to &lt;code&gt;master&lt;/code&gt;, where no reviewer is required and lint does not run. The release workflow uses PyPI Trusted Publishing, which exchanges a short-lived GitHub OIDC token for upload rights, meaning there was no long-lived &lt;code&gt;PYPI_TOKEN&lt;/code&gt; to steal.&lt;/p&gt;
+&lt;h2 id="-mitigation-and-impact"&gt;🚀 Mitigation and Impact
+&lt;/h2&gt;&lt;p&gt;Estimates place the package at roughly 3.3 million monthly downloads. The last clean release was version 3.0.5. In response to the incident, maintainers:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Removed both releases from PyPI and TestPyPI.&lt;/li&gt;
+&lt;li&gt;Rotated the sre-ci-robot credentials.&lt;/li&gt;
+&lt;li&gt;Reset &lt;code&gt;master&lt;/code&gt; to the commit before the attack.&lt;/li&gt;
+&lt;li&gt;Implemented a requirement for explicit approval from a designated maintainer before publishing to PyPI.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#SupplyChain #PyPI #CredentialStealer #Security #AIagents&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/" target="_blank" rel="noopener"
+&gt;pymilvus 3.0.6 Supply Chain Attack Explained | Snyk&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Supply chain attack on SerDia exposes over a thousand enterprise devices</title><link>https://shoubhikbanerjee.github.io/blog/p/supply-chain-attack-on-serdia-exposes-over-a-thousand-enterprise-devices/</link><pubDate>Mon, 21 Dec 2026 22:07:33 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/supply-chain-attack-on-serdia-exposes-over-a-thousand-enterprise-devices/</guid><description>&lt;img src="https://www.bleepstatic.com/content/posts/2026/12/17/specops-please-logon.jpg" alt="Featured image of post Supply chain attack on SerDia exposes over a thousand enterprise devices" /&gt;&lt;h1 id="supply-chain-attack-on-serdia-exposes-over-a-thousand-enterprise-devices"&gt;Supply chain attack on SerDia exposes over a thousand enterprise devices
+&lt;/h1&gt;&lt;p&gt;In early December, threat actors launched a supply chain attack that pushed a credential stealer onto customer machines via the update channel for SerDia, the engine-diagnostic software made by German manufacturer DEUTZ AG. Microsoft Threat Intelligence’s research says it affected more than a thousand devices across hundreds of enterprises.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Once the stealer runs, it collects saved passwords, session cookies and tokens, bundles them into a log, and sends it to the attacker&amp;rsquo;s server, often before anything detects it. The scripts were built to collect:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Saved browser passwords&lt;/li&gt;
+&lt;li&gt;Session cookies&lt;/li&gt;
+&lt;li&gt;Windows Credential Manager data&lt;/li&gt;
+&lt;li&gt;SSH keys&lt;/li&gt;
+&lt;li&gt;Cloud credentials&lt;/li&gt;
+&lt;li&gt;VPN configurations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Others, like ALIEN TXTBASE, bundle the logs into datasets to distribute on the dark web.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Infostealer-sourced credentials are a significant component of modern data exposure. According to Outpost24’s 2026 Credential Exposure Benchmark Report, of 31.5 million exposed credentials analyzed, fewer than 3% were taken directly from infected devices, with the vast majority sourced from breach dumps and combolists. However, infostealer-sourced credentials still turned up at 72% of the organizations in the report and are much more likely to reflect recent theft.&lt;/p&gt;
+&lt;p&gt;Mandiant found that at least 79.7% of the accounts used in the Snowflake attacks had previously exposed credentials, with the earliest exposure traced back to infections in November 2020. In a separate incident in June 2026, a self-described white hat hacker took over a video director&amp;rsquo;s Restream account and streamed on IGN&amp;rsquo;s Twitch channel; the credentials had been in infostealer dumps since at least April 1. Verizon’s Data Breach Investigation Report found stolen credentials are involved in 44.7% of breaches.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Tool&lt;/th&gt;
+&lt;th&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Specops Password Auditor&lt;/td&gt;
+&lt;td&gt;Free, read-only tool that scans Active Directory for passwords that appear in known breach datasets, and reports expired, identical and blank passwords.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Specops Password Policy with Breached Password Protection&lt;/td&gt;
+&lt;td&gt;Checks Active Directory continuously against more than 6 billion breached passwords, with the list updated daily. Sources include Specops&amp;rsquo; honeypot network and threat intelligence, including monitoring of infostealer logs.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#SupplyChain #CredentialStealer #Cybersecurity #DataBreaches&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/" target="_blank" rel="noopener"
+&gt;Why Infostealer-Stolen Passwords Outlive the Infection&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

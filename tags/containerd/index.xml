@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Containerd on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/containerd/</link><description>Recent content in Containerd on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 23 Dec 2026 22:07:08 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/containerd/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes v1.38 allows pulling seccomp profiles from OCI registries</title><link>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-allows-pulling-seccomp-profiles-from-oci-registries/</link><pubDate>Wed, 23 Dec 2026 22:07:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-allows-pulling-seccomp-profiles-from-oci-registries/</guid><description>&lt;h1 id="kubernetes-v138-allows-pulling-seccomp-profiles-from-oci-registries"&gt;Kubernetes v1.38 allows pulling seccomp profiles from OCI registries
+&lt;/h1&gt;&lt;p&gt;Kubernetes v1.38 introduces the ability for a Pod to pull its seccomp profile from an OCI registry, similar to how it pulls container images. This development allows for versioned, signed, and mirrored security profiles that are pulled using the same credentials as application images.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;With the alpha SecurityProfileOCI feature gate enabled, users set the &lt;code&gt;type&lt;/code&gt; of the &lt;code&gt;seccompProfile&lt;/code&gt; to &lt;code&gt;OCI&lt;/code&gt; and point &lt;code&gt;oci.ref&lt;/code&gt; at a profile published to a registry. The &lt;code&gt;oci.ref&lt;/code&gt; field must name the registry and be pinned by a &lt;code&gt;sha256&lt;/code&gt;, &lt;code&gt;sha384&lt;/code&gt;, or &lt;code&gt;sha512&lt;/code&gt; digest; the API server rejects tags and references without a registry. Before creating the Pod sandbox, the kubelet asks the container runtime to pull referenced profiles through a new CRI call, &lt;code&gt;PullSecurityProfile&lt;/code&gt;, using the same credentials as image pulls (image pull secrets, the service account, and credential provider plugins).&lt;/p&gt;
+&lt;p&gt;Profile pulls use their own queue with the image puller&amp;rsquo;s parallel-pull limit, ensuring checks for existing profiles do not wait behind large image downloads. Once a Pod starts, the kubelet pulls a container&amp;rsquo;s profile again right before creating the container, such as on a restart.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The container runtime merges the pulled profile with a base profile on the node. This merge happens by intersection: an operation is allowed only if both profiles allow it. The base profile is the runtime&amp;rsquo;s default seccomp profile or a baseline configured by the node administrator. The &lt;code&gt;oci.baseProfile&lt;/code&gt; field can be set to a &lt;code&gt;Localhost&lt;/code&gt; profile on the node to replace the default, or to &lt;code&gt;RuntimeDefault&lt;/code&gt; to select the default explicitly.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Merging:&lt;/strong&gt; CRI-O uses the &lt;code&gt;security-profiles-merger&lt;/code&gt; library for merging, which other runtimes can use to ensure consistent effective profiles. CRI-O logs a &lt;code&gt;SecurityProfileMergeConstrained&lt;/code&gt; warning naming what the base removed from the pulled profile.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Cleanup:&lt;/strong&gt; The kubelet removes pulled profiles that no Pod on the node has referenced for longer than the &lt;code&gt;imageMaximumGCAge&lt;/code&gt; configuration. A default of zero turns this cleanup off.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Events and Metrics:&lt;/strong&gt; The kubelet records a &lt;code&gt;SecurityProfilePulled&lt;/code&gt; event when it fetches a profile. The &lt;code&gt;kubelet_security_profile_pull_duration_seconds&lt;/code&gt; histogram, labeled by whether the runtime served the profile from its store and the result, tracks feature usage and pull failures.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CRI-O:&lt;/strong&gt; Supports the feature starting with v1.38.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;containerd:&lt;/strong&gt; Support is in progress.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Operator:&lt;/strong&gt; The Security Profiles Operator publishes test profiles on &lt;code&gt;registry.k8s.io&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;A &lt;code&gt;Localhost&lt;/code&gt; seccomp profile previously had to exist as a file on every node that might run the Pod. Registries solve this problem by allowing profiles to sit next to application images. Because the reference is pinned by digest, the Pod spec names exactly one profile, which changes only when the reference is changed. Profiles can be made stricter but never looser through this mechanism.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Condition&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Behavior&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Pull fails&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The Pod stays Pending with a &lt;code&gt;SecurityProfilePullFailed&lt;/code&gt; event; the kubelet retries with backoff.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Runtime rejects artifact (not a seccomp profile, too large, invalid content)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Retrying does not help; the Pod fails with the reason &lt;code&gt;SecurityProfileRejected&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Node lacks runtime support&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The v1.38 kubelet rejects the Pod with the reason &lt;code&gt;SecurityProfileOCIUnsupported&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Feature gate off on kubelet&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The v1.38 kubelet rejects the Pod with the reason &lt;code&gt;PodFeatureUnsupported&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;A node declares the &lt;code&gt;SecurityProfileOCI&lt;/code&gt; feature through Node Declared Features only when the feature gate is enabled on its kubelet and its container runtime reports support. The scheduler places Pods that use &lt;code&gt;type: OCI&lt;/code&gt; only on such nodes.&lt;/p&gt;
+&lt;p&gt;#Kubernetes #seccomp #OCI #CRI-O #containerd #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/" target="_blank" rel="noopener"
+&gt;Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

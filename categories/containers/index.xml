@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Containers on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/containers/</link><description>Recent content in Containers on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 30 Dec 2026 22:08:50 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/containers/index.xml" rel="self" type="application/rss+xml"/><item><title>k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation</title><link>https://shoubhikbanerjee.github.io/blog/p/k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation/</link><pubDate>Wed, 30 Dec 2026 22:08:50 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/231723801?v=4" alt="Featured image of post k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation" /&gt;&lt;h1 id="k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation"&gt;k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation
+&lt;/h1&gt;&lt;p&gt;k7 runs AI agent sandboxes on your own Kubernetes cluster.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Each sandbox is a pod in its own microVM; k7 can pause, snapshot and fork it while it runs.&lt;/li&gt;
+&lt;li&gt;k7 builds on the agent‑sandbox project and adds missing functionality as Kubernetes resources.&lt;/li&gt;
+&lt;li&gt;The microVMs are provided by k7d, which runs on each node.&lt;/li&gt;
+&lt;li&gt;A sandbox can run Docker without Docker‑in‑Docker and without a privileged pod.&lt;/li&gt;
+&lt;li&gt;An egress policy can allow outbound traffic by CIDR or by domain name.&lt;/li&gt;
+&lt;li&gt;k7 reports memory, CPU time and state per sandbox as Prometheus metrics and CloudEvents.&lt;/li&gt;
+&lt;li&gt;k7 can suspend a sandbox on one node and resume it on another node that shares CPU vendor, family, profile and VMM version (tested between two AMD nodes). With an S3 bucket, a sandbox can also resume after its first node is gone.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The daemon runs inside the sandbox’s microVM, next to your container, not inside it.&lt;/li&gt;
+&lt;li&gt;It uses the VM’s own kernel and stores images on an ext4 disk with &lt;code&gt;overlay2&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Your container receives the &lt;code&gt;docker&lt;/code&gt; command and a socket, needing no privileges or added capabilities.&lt;/li&gt;
+&lt;li&gt;When a sandbox is forked, the copy includes the daemon, running containers, images and volumes.&lt;/li&gt;
+&lt;li&gt;Each copy starts from the same memory and disk state; with &lt;code&gt;postFork: {hook: true}&lt;/code&gt; each copy also receives fresh kernel randomness.&lt;/li&gt;
+&lt;li&gt;Start services once, then fork them into many sandboxes; no copy pulls an image or starts a container again, and writes in one copy are not visible to others.&lt;/li&gt;
+&lt;li&gt;A sandbox group consists of several sandboxes that work together (e.g., an agent and the services it calls). k7 forks the whole group from one consistent cut, so the copies still find each other.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Docker support&lt;/strong&gt; – runs Docker without Docker‑in‑Docker and without a privileged pod.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fork semantics&lt;/strong&gt; – includes daemon, containers, images, volumes; shares initial state, diverges after fork.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Policy enforcement&lt;/strong&gt; – a sandbox does not start until the selecting policy is in place; the built‑in k3s network plugin applies the policy shortly after.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network policies&lt;/strong&gt; –
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Policy type&lt;/th&gt;
+&lt;th&gt;Coverage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CiliumNetworkPolicy&lt;/td&gt;
+&lt;td&gt;IP ranges and domain names&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Kubernetes NetworkPolicy&lt;/td&gt;
+&lt;td&gt;IP ranges only (domain rules need Cilium)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Metrics&lt;/strong&gt; – memory, CPU time, state per sandbox as Prometheus metrics and CloudEvents for quotas and billing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Migration&lt;/strong&gt; – suspend on one node, resume on another with matching CPU/VMM; supported across AMD nodes and with S3‑backed storage.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Requires the same CPU vendor, family, CPU profile and VMM version on source and destination nodes.&lt;/li&gt;
+&lt;li&gt;Tested between two AMD nodes; S3 bucket optional for resume after node loss.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides isolated AI agent execution without privileged pods.&lt;/li&gt;
+&lt;li&gt;Enables rapid cloning of identical environments, reducing image pulls and container startups.&lt;/li&gt;
+&lt;li&gt;Supplies per‑sandbox resource metrics for monitoring and billing.&lt;/li&gt;
+&lt;li&gt;Supports flexible outbound network policies, with optional Cilium integration for domain‑level rules.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Kubernetes #AIAgents #Sandboxing #MicroVM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Katakate/k7" target="_blank" rel="noopener"
+&gt;Katakate/k7&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Rackspace to Shut Down Spot Platform After Security Breach</title><link>https://shoubhikbanerjee.github.io/blog/p/rackspace-to-shut-down-spot-platform-after-security-breach/</link><pubDate>Wed, 25 Nov 2026 22:10:10 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/rackspace-to-shut-down-spot-platform-after-security-breach/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2022/12/09/Rackspace.jpg" alt="Featured image of post Rackspace to Shut Down Spot Platform After Security Breach" /&gt;&lt;h1 id="rackspace-to-shut-down-spot-platform-after-security-breach"&gt;Rackspace to Shut Down Spot Platform After Security Breach
+&lt;/h1&gt;&lt;p&gt;Rackspace is shutting down its Rackspace Spot cloud platform, which allows organizations to deploy and manage containerized applications using Kubernetes, following a security breach that allowed hackers to access customer clusters and secrets. Customers are given until December 8 to migrate their services and download their data before the platform is permanently discontinued.&lt;/p&gt;
+&lt;h2 id="-the-breach-and-discovery"&gt;🚨 The Breach and Discovery
+&lt;/h2&gt;&lt;p&gt;The decision to discontinue the service comes after a security incident that occurred on November 17, when hackers breached Rackspace Spot using compromised credentials. The intrusion allowed unauthorized actors to create pods in customer Kubernetes clusters, read Kubernetes Secrets, and list nodes and volumes. Rackspace discovered the intrusion on November 18 following a customer report and subsequently disabled access to the platform&amp;rsquo;s administration console to secure its infrastructure.&lt;/p&gt;
+&lt;p&gt;The service was restored on November 21 following an extended outage. Rackspace stated that the affected Spot environment is segmented from its core infrastructure and that it has not identified evidence of unauthorized access to its core systems or the environments of other Rackspace customers.&lt;/p&gt;
+&lt;h2 id="-customer-instructions-and-indicators-of-compromise"&gt;⚙️ Customer Instructions and Indicators of Compromise
+&lt;/h2&gt;&lt;p&gt;Rackspace has instructed all Spot customers to treat their API tokens, refresh tokens, kubeconfigs, and Kubernetes Secrets as potentially compromised, regardless of whether they previously received a breach notification. Customers are also advised to review access logs dating back to November 16 and search for suspicious Kubernetes objects associated with the attack.&lt;/p&gt;
+&lt;p&gt;The following indicators of compromise have been provided for customers to search within their logs:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Indicator Type&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Details&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;IP Address&lt;/td&gt;
+&lt;td style="text-align: left"&gt;23.224.79.106&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;IP Range&lt;/td&gt;
+&lt;td style="text-align: left"&gt;23.224.0.0/15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Suspicious Kubernetes Pod and Object Prefixes&lt;/td&gt;
+&lt;td style="text-align: left"&gt;i1, glm-, and probe&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-shutdown-details"&gt;📅 Shutdown Details
+&lt;/h2&gt;&lt;p&gt;Rackspace announced the shutdown in a new security notification, stating it had decided to wind down the Rackspace Spot service to provide a clear path forward for customers. The service will be permanently discontinued on December 8, 2026, at 5 PM Central Time, at which point all remaining workloads will be terminated and customer data will no longer be accessible. Customers are instructed to retrieve their data and migrate their workloads to different platforms before this deadline.&lt;/p&gt;
+&lt;h2 id="-customer-response"&gt;💡 Customer Response
+&lt;/h2&gt;&lt;p&gt;The shutdown announcement has prompted disappointment among Rackspace Spot customers, with some urging the company to reconsider and offering to pay more to keep the platform operational. In a Reddit discussion, one customer said they believed users would be willing to pay higher prices to keep the service running. Other customers expressed concerns about affordable alternatives and the impact the shutdown would have on their existing infrastructure, while others praised the service for its affordability. Rackspace has not indicated whether it will reconsider the shutdown decision or offer customers additional time to migrate their workloads.&lt;/p&gt;
+&lt;p&gt;#Rackspace #Security #Kubernetes #Cloud #DataBreach&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/" target="_blank" rel="noopener"
+&gt;Rackspace shuts down Spot cloud platform after security breach&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Pullrun Unifies Container and VM Execution with Single OCI Image Support</title><link>https://shoubhikbanerjee.github.io/blog/p/pullrun-unifies-container-and-vm-execution-with-single-oci-image-support/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/pullrun-unifies-container-and-vm-execution-with-single-oci-image-support/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/292470255?v=4" alt="Featured image of post Pullrun Unifies Container and VM Execution with Single OCI Image Support" /&gt;&lt;h1 id="pullrun-unifies-container-and-vm-execution-with-single-oci-image-support"&gt;Pullrun Unifies Container and VM Execution with Single OCI Image Support
+&lt;/h1&gt;&lt;p&gt;Pullrun is a new AI development that collapses multiple execution engines into a single runtime, enabling the same OCI image to run as a container, Firecracker microVM, Apple Silicon VM, Kubernetes workload, or AI agent task. Modern infrastructure relies on disparate tools—Docker for development, containerd for production, Firecracker for isolation, and MCP agents for AI—each with separate image formats and storage models. Pullrun eliminates this fragmentation with a unified approach.&lt;/p&gt;
+&lt;p&gt;#containers #virtualization #oci #AIagents #firecracker #kubernetes&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/pullrun/pullrun" target="_blank" rel="noopener"
+&gt;pullrun/pullrun&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

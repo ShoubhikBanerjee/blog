@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LettaEvals on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/lettaevals/</link><description>Recent content in LettaEvals on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 31 Dec 2026 22:07:16 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/lettaevals/index.xml" rel="self" type="application/rss+xml"/><item><title>Letta Evals: A Framework for Evaluating Letta Agents</title><link>https://shoubhikbanerjee.github.io/blog/p/letta-evals-a-framework-for-evaluating-letta-agents/</link><pubDate>Thu, 31 Dec 2026 22:07:16 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/letta-evals-a-framework-for-evaluating-letta-agents/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/177780362?v=4" alt="Featured image of post Letta Evals: A Framework for Evaluating Letta Agents" /&gt;&lt;h1 id="letta-evals-a-framework-for-evaluating-letta-agents"&gt;Letta Evals: A Framework for Evaluating Letta Agents
+&lt;/h1&gt;&lt;p&gt;Letta Evals is a new framework for evaluating Letta and Letta Code agents. It allows users to define an evaluation suite with a dataset, target, extractors, graders, and a reward contract, and then run that suite against one or more model configurations.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Letta Evals is a framework for evaluating Letta and Letta Code agents.&lt;/li&gt;
+&lt;li&gt;It lets you define an evaluation suite with a dataset, target, extractors, graders, and a reward contract, then run that suite against one or more model configurations.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The core flow is: Dataset → Target → Extractor → Grader → Reward → Result&lt;/li&gt;
+&lt;li&gt;Datasets can be JSONL or CSV.&lt;/li&gt;
+&lt;li&gt;Each row should provide the user input and, for most graders, a ground_truth value.&lt;/li&gt;
+&lt;li&gt;For multi-turn evals, set input to a list of user messages; ground_truth stays a single string for the whole conversation.&lt;/li&gt;
+&lt;li&gt;Dataset rows may also include fields such as:&lt;/li&gt;
+&lt;li&gt;Instead of a local path, dataset: may point at a dataset hosted on the HuggingFace Hub.&lt;/li&gt;
+&lt;li&gt;The single manifest file is fetched and cached on the host, then loaded exactly like a local file:&lt;/li&gt;
+&lt;li&gt;Private repos work with a standard HF_TOKEN / HUGGING_FACE_HUB_TOKEN in the environment.&lt;/li&gt;
+&lt;li&gt;Fetching happens host-side, so nothing is downloaded inside the Modal sandbox.&lt;/li&gt;
+&lt;li&gt;An unpinned revision (a bare repo URL, or &amp;hellip;/resolve/main/&amp;hellip;) warns and surfaces the resolved commit so the run stays reproducible from its logs; the resolved commit SHA is also recorded in suite.json under config.dataset_provenance.&lt;/li&gt;
+&lt;li&gt;A bare repo URL is accepted only when the repo holds exactly one .jsonl/.csv manifest.&lt;/li&gt;
+&lt;li&gt;Relative rubric_path values still resolve against the suite directory, not the HF cache.&lt;/li&gt;
+&lt;li&gt;The supported target is letta_code, which runs the Letta Code CLI against a Letta server.&lt;/li&gt;
+&lt;li&gt;Important target fields include:&lt;/li&gt;
+&lt;li&gt;Each sample&amp;rsquo;s agent starts in a fresh, empty temporary directory rather than the suite directory,&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Python 3.11+&lt;/li&gt;
+&lt;li&gt;A running Letta server, either:
+&lt;ul&gt;
+&lt;li&gt;Self-hosted: follow the Letta installation guide, or&lt;/li&gt;
+&lt;li&gt;Letta Cloud: create an account at app.letta.com and set:
+&lt;ul&gt;
+&lt;li&gt;Provider API keys for the models you use, such as OPENAI_API_KEY, ANTHROPIC_API_KEY, or GOOGLE_API_KEY.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;For local development or custom eval authoring, clone this repository and install with dev dependencies:&lt;/li&gt;
+&lt;li&gt;To run existing evals without editing the repo:
+&lt;ol&gt;
+&lt;li&gt;Create a dataset (dataset.jsonl):&lt;/li&gt;
+&lt;li&gt;Create a suite (suite.yaml):&lt;/li&gt;
+&lt;li&gt;Validate and run:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
+&lt;li&gt;You can also set run defaults in suite.yaml:&lt;/li&gt;
+&lt;li&gt;Relative paths in suite YAML are resolved from the suite file&amp;rsquo;s directory.&lt;/li&gt;
+&lt;li&gt;CLI flags such as &amp;ndash;max-concurrent, &amp;ndash;output, &amp;ndash;api-key, &amp;ndash;base-url, and &amp;ndash;num-runs override suite or environment defaults when provided.&lt;/li&gt;
+&lt;li&gt;letta-evals run loads a .env file from the directory you run it in, without overriding variables that are already set.&lt;/li&gt;
+&lt;li&gt;When you call run_suite or Runner from Python, export the variables or load your own .env, e.g. with python-dotenv&amp;rsquo;s load_dotenv().&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Letta Evals is available for use with Python 3.11+.&lt;/li&gt;
+&lt;li&gt;It can be used with a self-hosted Letta server or the Letta Cloud service.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Letta Evals provides a framework for evaluating Letta and Letta Code agents, which can help improve the performance and reliability of these agents.&lt;/li&gt;
+&lt;li&gt;It allows for the creation of custom evaluation suites, which can be tailored to specific use cases and requirements.&lt;/li&gt;
+&lt;li&gt;The framework supports the use of datasets hosted on the HuggingFace Hub, which can provide a wide range of evaluation data.&lt;/li&gt;
+&lt;li&gt;The core flow of Dataset → Target → Extractor → Grader → Reward → Result provides a clear and structured approach to evaluating agents.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#LettaEvals #AIagents #EvaluationFramework #LettaCode #Python&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/letta-ai/letta-evals" target="_blank" rel="noopener"
+&gt;letta-ai/letta-evals&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

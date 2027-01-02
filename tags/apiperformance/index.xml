@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>APIPerformance on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/apiperformance/</link><description>Recent content in APIPerformance on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 30 Dec 2026 22:08:50 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/apiperformance/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes v1.38 Cuts Per-Request Allocations by 30% to Boost Scalability</title><link>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-cuts-per-request-allocations-by-30-to-boost-scalability/</link><pubDate>Wed, 30 Dec 2026 22:08:50 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-cuts-per-request-allocations-by-30-to-boost-scalability/</guid><description>&lt;h1 id="kubernetes-v138-cuts-per-request-allocations-by-30-to-boost-scalability"&gt;Kubernetes v1.38 Cuts Per-Request Allocations by 30% to Boost Scalability
+&lt;/h1&gt;&lt;p&gt;Kubernetes v1.38 marks a community-wide push across SIG API Machinery and SIG Scalability to measure and reduce memory allocations on every request path.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Since the last release, contributors reduced overall per-request bytes allocated by 30%.&lt;/li&gt;
+&lt;li&gt;Update and patch allocations decreased by 40%.&lt;/li&gt;
+&lt;li&gt;Watch allocations decreased by 73%.&lt;/li&gt;
+&lt;li&gt;Write throughput scaled in direct proportion without changing etcd.&lt;/li&gt;
+&lt;li&gt;The healthy write ceiling for Pod objects increased by 2.7 times, from 1,800 QPS to 4,800 QPS.&lt;/li&gt;
+&lt;li&gt;API server CPU at 1,000 QPS was cut by 54%.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Updating an object in Kubernetes requires decoding, converting, merging, and encoding the whole object, which can allocate up to 150× more bytes than the original object size. Consequently, even a small update to Pod status can require kube-apiserver to allocate megabytes of data. Real production Pods routinely reach tens of kilobytes due to sidecars, volumes, scheduling rules, Dynamic Resource Allocation (DRA), status tracking, and Server-Side Apply metadata.&lt;/p&gt;
+&lt;p&gt;Previously, large clusters would push Go&amp;rsquo;s garbage collector against a contention ceiling. At a hard ceiling of 6 to 8 GB/s of sustained allocations, atomic Compare-And-Swap (CAS) contention inside the garbage collector&amp;rsquo;s sweep phase consumed the majority of CPU. Hitting this limit slowed in-flight operations and caused kube-apiserver to trip time-based and conflict-driven fallbacks. During traffic bursts, the server would fall back onto recovery paths that allocated far more memory, cutting throughput in half and trapping the server in sticky degradation until external client traffic dropped by 2× to 3×.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource Size Milestones&lt;/strong&gt;: These write-path gains enabled Kubernetes to push 5,000-node scale tests to 4.5 GB of total Pod resources in v1.38, triple the 1.5 GB footprint in v1.37.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Watch Cache Behavior&lt;/strong&gt;: When the watch cache lags more than 3 seconds behind etcd or lacks a historical pagination snapshot, list operations bypass the cache and deserialize every object per client request instead of once per write.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Conflict Handling&lt;/strong&gt;: When watch cache lag causes stale reads, GuaranteedUpdate conflicts repeatedly fetch and decode raw objects, doing two, three, or even ten times more work and allocations than a clean write.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Watch Channel Limits&lt;/strong&gt;: When slow or stalled watch channels exhaust their dispatch budget, kube-apiserver drops the streams, forcing clients and built-in informers into costly watch retries or full re-lists.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Initial Collection&lt;/strong&gt;: Streaming initial collection state via watch lists now exceeds raw list performance, allowing KEP-3157 to graduate.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Most of this work landed across independent SIG API Machinery and SIG Scalability efforts alongside KEP-6404. By reducing allocation overhead, Kubernetes improves stability under load and prevents the control plane from becoming a bottleneck during traffic bursts.&lt;/p&gt;
+&lt;p&gt;#Kubernetes #Scalability #APIPerformance #ContainerOrchestration #OpenSource&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/" target="_blank" rel="noopener"
+&gt;Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

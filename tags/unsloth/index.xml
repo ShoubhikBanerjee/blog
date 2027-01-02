@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Unsloth on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/unsloth/</link><description>Recent content in Unsloth on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 24 Dec 2026 22:10:46 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/unsloth/index.xml" rel="self" type="application/rss+xml"/><item><title>Unsloth and Llama Factory Cover the LLM Fine-Tuning Spectrum</title><link>https://shoubhikbanerjee.github.io/blog/p/unsloth-and-llama-factory-cover-the-llm-fine-tuning-spectrum/</link><pubDate>Thu, 24 Dec 2026 22:10:46 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/unsloth-and-llama-factory-cover-the-llm-fine-tuning-spectrum/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/371993776?v=4" alt="Featured image of post Unsloth and Llama Factory Cover the LLM Fine-Tuning Spectrum" /&gt;&lt;h1 id="unsloth-and-llama-factory-cover-the-llm-fine-tuning-spectrum"&gt;Unsloth and Llama Factory Cover the LLM Fine-Tuning Spectrum
+&lt;/h1&gt;&lt;p&gt;Two fine-tuning tools occupy opposite ends of the LLM training workflow. Unsloth lets a solo practitioner squeeze 7B and 8B model fine-tuning onto a single 12 GB consumer card, while Llama Factory gives a contract ML engineer a multi-GPU pipeline for client-deliverable SFT and DPO runs. Both remain open to the community and ship with their own licensing caveats around model weights and datasets.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Unsloth&lt;/strong&gt; is a fine-tuning library developed by the Unsloth AI project. It trains and runs large language models with about half the memory of standard setups.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Llama Factory&lt;/strong&gt; is an open-source toolkit, maintained by its own contributors, that runs multi-GPU SFT, DPO, and RLHF training from a single config file.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;One is built for the tinkerer working out of a laptop or single consumer GPU; the other targets a workstation with multiple cards and a client contract.&lt;/p&gt;
+&lt;h2 id="-unsloth-in-practice"&gt;⚙️ Unsloth in Practice
+&lt;/h2&gt;&lt;p&gt;A solo ML tinkerer has used Unsloth for about a year and a half, mostly applying domain-specific tweaks to open checkpoints with small self-collected datasets. A typical session looks like this:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Copy a notebook or script, load the base with &lt;code&gt;FastLanguageModel.from_pretrained&lt;/code&gt; in 4-bit, attach LoRA targets with &lt;code&gt;get_peft_model&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Check the chat template first — a mismatched template has burned the user more than once — then run one sanity generation to confirm the base still behaves.&lt;/li&gt;
+&lt;li&gt;Feed in a custom JSONL (Alpaca or ShareGPT formatted), set &lt;code&gt;packing=True&lt;/code&gt; for short samples, and point &lt;code&gt;UnslothTrainer&lt;/code&gt; at the checkpoint. Gradient checkpointing is handled internally so the batch size fits on 12 GB.&lt;/li&gt;
+&lt;li&gt;Train for a few hundred steps; the loss curve is watched in plain Python logging, not a dashboard.&lt;/li&gt;
+&lt;li&gt;Run 50 steps, sample the output, adjust learning rate or rank, and run again. The user starts with rank 16 rather than jumping to 64 to save time.&lt;/li&gt;
+&lt;li&gt;Set &lt;code&gt;save_steps&lt;/code&gt; from the first run and keep every checkpoint, because the best model in a session is rarely the last one.&lt;/li&gt;
+&lt;li&gt;Merge LoRA weights with &lt;code&gt;save_pretrained&lt;/code&gt; then &lt;code&gt;save_pretrained_merged&lt;/code&gt; to a 16-bit folder, or export GGUF for llama.cpp. The adapter is kept separate as a backup.&lt;/li&gt;
+&lt;li&gt;A quick eval pass over 20 held-out prompts and a README next to the model folder close out the session.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Windows support is generally delivered through a combination of PyTorch, Triton, and CUDA components.&lt;/p&gt;
+&lt;h2 id="-llama-factory-in-practice"&gt;⚙️ Llama Factory in Practice
+&lt;/h2&gt;&lt;p&gt;A contract ML engineer has used Llama Factory for about two years on a dual-GPU Windows workstation, delivering adapted checkpoints and configs rather than hosted endpoints. Most work is SFT runs followed by a DPO pass.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mornings start with &lt;code&gt;llamafactory-cli train&lt;/code&gt; pointed at a YAML edited the night before, watching loss and grad norm on the console.&lt;/li&gt;
+&lt;li&gt;The web UI is pulled out for sanity-checking a dataset or comparing two adapter checkpoints side by side before burning another four hours of GPU time. The engineer pins the config as a YAML file from the first run and treats the web UI as a viewer, not the source of truth.&lt;/li&gt;
+&lt;li&gt;A typical run: copy a template YAML from &lt;code&gt;examples/&lt;/code&gt;, strip it down to model path, dataset, and output dir, then run a one-epoch smoke test with &lt;code&gt;max_samples&lt;/code&gt; set low. If the loss curve is sane and the adapter writes to disk, the real run is just changing numbers.&lt;/li&gt;
+&lt;li&gt;The engineer keeps an eye on effective batch size and whether gradient accumulation is doing what is expected.&lt;/li&gt;
+&lt;li&gt;When a run stalls, the engineer drops to the CLI and reruns the last config with &lt;code&gt;cutoff_len&lt;/code&gt; reduced, which is faster than debugging inside the web UI.&lt;/li&gt;
+&lt;li&gt;The &lt;code&gt;export&lt;/code&gt; step merges the LoRA adapter into the base via &lt;code&gt;llamafactory-cli export&lt;/code&gt;, confirms the merged model loads clean, and catches tokenizer mismatches before they become support tickets. The client receives the merge config alongside the adapter and the exact YAML.&lt;/li&gt;
+&lt;li&gt;Set &lt;code&gt;save_steps&lt;/code&gt; and keep every checkpoint, because the run you want to roll back to is always one you did not expect to need.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Windows behaviour can differ across driver and CUDA versions, so the engineer confirms against the project&amp;rsquo;s own documentation.&lt;/p&gt;
+&lt;h2 id="-tool-comparison"&gt;📋 Tool Comparison
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;/th&gt;
+&lt;th&gt;Unsloth&lt;/th&gt;
+&lt;th&gt;Llama Factory&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Type&lt;/td&gt;
+&lt;td&gt;Fine-tuning library&lt;/td&gt;
+&lt;td&gt;Open-source training toolkit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Maintained by&lt;/td&gt;
+&lt;td&gt;Unsloth AI project&lt;/td&gt;
+&lt;td&gt;Its own contributors&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Memory profile&lt;/td&gt;
+&lt;td&gt;About half of standard setups&lt;/td&gt;
+&lt;td&gt;Multi-GPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Typical user&lt;/td&gt;
+&lt;td&gt;Solo tinkerer, single 12 GB consumer card&lt;/td&gt;
+&lt;td&gt;Contract ML engineer, dual-GPU Windows workstation&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Training methods&lt;/td&gt;
+&lt;td&gt;LoRA, 4-bit loading&lt;/td&gt;
+&lt;td&gt;SFT, DPO, RLHF&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Interface&lt;/td&gt;
+&lt;td&gt;Python scripts, plain-logging loss curves&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;llamafactory-cli&lt;/code&gt; + optional web UI&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Deliverable&lt;/td&gt;
+&lt;td&gt;16-bit merged model, GGUF for llama.cpp, or standalone adapter&lt;/td&gt;
+&lt;td&gt;Merged checkpoint, adapter, and exact YAML config&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Smoke-test tactic&lt;/td&gt;
+&lt;td&gt;50 steps, sample, adjust, repeat&lt;/td&gt;
+&lt;td&gt;One-epoch run with &lt;code&gt;max_samples&lt;/code&gt; low&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-licensing-notes"&gt;📝 Licensing Notes
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Model checkpoints, weights, tokenizers, and training datasets each carry their own licenses and terms from their respective publishers. Verify those before distribution.&lt;/li&gt;
+&lt;li&gt;Unsloth and Llama Factory are the training tooling; the models and data remain subject to upstream license conditions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Unsloth #LlamaFactory #LLMFineTuning #LoRA #OpenSource #MLToolkit&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/douglasiyer32/unsloth" target="_blank" rel="noopener"
+&gt;douglasiyer32/unsloth&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/chaochavez6098/llama-factory" target="_blank" rel="noopener"
+&gt;chaochavez6098/llama-factory&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Unsloth-LoRA-FineTune-GUI: Windows App Enables Low‑VRAM Fine‑Tuning</title><link>https://shoubhikbanerjee.github.io/blog/p/unsloth-lora-finetune-gui-windows-app-enables-lowvram-finetuning/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/unsloth-lora-finetune-gui-windows-app-enables-lowvram-finetuning/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/343512159?v=4" alt="Featured image of post Unsloth-LoRA-FineTune-GUI: Windows App Enables Low‑VRAM Fine‑Tuning" /&gt;&lt;h1 id="unsloth-lora-finetune-gui-windows-app-enables-lowvram-finetuning"&gt;Unsloth-LoRA-FineTune-GUI: Windows App Enables Low‑VRAM Fine‑Tuning
+&lt;/h1&gt;&lt;p&gt;Unsloth-LoRA‑FineTune‑GUI, a user‑friendly Windows desktop application, has been released to streamline the fine‑tuning process of modern Large Language Models (LLMs).&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Unsloth-LoRA‑FineTune‑GUI is a user‑friendly Windows desktop application designed to streamline the fine‑tuning process of modern Large Language Models (LLMs).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Leveraging Unsloth and parameter‑efficient LoRA (Low‑Rank Adaptation) techniques.&lt;/li&gt;
+&lt;li&gt;Allows developers, researchers, enthusiasts to train and customize state‑of‑the‑art models locally on consumer‑grade hardware with low VRAM requirements.&lt;/li&gt;
+&lt;li&gt;Low VRAM Optimization built on Unsloth to significantly reduce memory consumption and speed up training times without sacrificing model quality.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Intuitive Windows GUI: No need to struggle with complex command‑line scripts or configuration files—manage your fine‑tuning pipeline through a clean graphical interface.&lt;/li&gt;
+&lt;li&gt;Multi‑Model Support: Out‑of‑the‑box support for popular open‑source model architectures:
+&lt;ul&gt;
+&lt;li&gt;Llama (Meta)&lt;/li&gt;
+&lt;li&gt;Qwen (Alibaba Cloud)&lt;/li&gt;
+&lt;li&gt;DeepSeek&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;LoRA / QLoRA Integration: Efficiently fine‑tune large models using low‑rank adaptation, making local training feasible on standard GPUs.&lt;/li&gt;
+&lt;li&gt;Streamlined Workflow: Easily load datasets, configure hyperparameters, monitor training progress, and export your fine‑tuned weights.&lt;/li&gt;
+&lt;li&gt;FREE 7 DAYS KEY: 7HGA3-B27KL-5A6B5M&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Ready to start fine‑tuning your models? Head over to the releases page to download the latest version of the application for Windows.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#WindowsAI #FineTuning #LLM #LoRA #Unsloth&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Gigaterlightning/Unsloth-LoRA-FineTune-GUI" target="_blank" rel="noopener"
+&gt;Gigaterlightning/Unsloth-LoRA-FineTune-GUI&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Unsloth launches Windows desktop client for local AI development</title><link>https://shoubhikbanerjee.github.io/blog/p/unsloth-launches-windows-desktop-client-for-local-ai-development/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/unsloth-launches-windows-desktop-client-for-local-ai-development/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/223423357?v=4" alt="Featured image of post Unsloth launches Windows desktop client for local AI development" /&gt;&lt;h1 id="unsloth-launches-windows-desktop-client-for-local-ai-development"&gt;Unsloth launches Windows desktop client for local AI development
+&lt;/h1&gt;&lt;p&gt;Unsloth has released a Windows Desktop Client designed to simplify the setup and operation of local AI environments. The new tool provides a portable studio that launches a local WebUI for running models, specifically targeting Windows 10 and 11 (x64) systems.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The application operates as a self-contained folder, opening a browser-based workspace without causing global Python environment conflicts. It combines a visual studio with a programmatic interface, allowing users to access models through two distinct methods:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Portable WebUI workspace&lt;/strong&gt;: Opens a browser-based studio from a self-contained folder.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OpenAI-compatible API server&lt;/strong&gt;: Serves a local API endpoint alongside the browser studio for programmatic model access.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The client is optimized for specific hardware and software conditions to reduce manual dependency setup.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GPU Optimization&lt;/strong&gt;: GGUF and FP8 quantization optimize memory offloading for NVIDIA RTX GPUs with 8 GB, 12 GB, 16 GB, and 24 GB of memory.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Bundled Dependencies&lt;/strong&gt;: Supplies CUDA 12.8 and Triton, removing the need for manual C++ wheel compilation or complex setup.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Portability&lt;/strong&gt;: A dedicated model directory keeps checkpoints, LoRA adapters, and workflow JSON files organized in one folder.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;System Requirements&lt;/strong&gt;: Windows 10/11 (x64) and an internet connection are required to fetch the app.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;By bundling necessary components like CUDA and Triton and isolating the environment within a folder, this release lowers the barrier to entry for running and fine-tuning models on Windows. It allows developers to maintain organized workflows while avoiding the common issues associated with global Python dependencies.&lt;/p&gt;
+&lt;p&gt;#Unsloth #LocalAI #Windows #GGUF #LLM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Harsh0704H/unsloth-windows-local-ai-dalelor" target="_blank" rel="noopener"
+&gt;Harsh0704H/unsloth-windows-local-ai-dalelor&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

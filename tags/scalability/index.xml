@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Scalability on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/scalability/</link><description>Recent content in Scalability on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 30 Dec 2026 22:08:50 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/scalability/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes v1.38 Cuts Per-Request Allocations by 30% to Boost Scalability</title><link>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-cuts-per-request-allocations-by-30-to-boost-scalability/</link><pubDate>Wed, 30 Dec 2026 22:08:50 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-cuts-per-request-allocations-by-30-to-boost-scalability/</guid><description>&lt;h1 id="kubernetes-v138-cuts-per-request-allocations-by-30-to-boost-scalability"&gt;Kubernetes v1.38 Cuts Per-Request Allocations by 30% to Boost Scalability
+&lt;/h1&gt;&lt;p&gt;Kubernetes v1.38 marks a community-wide push across SIG API Machinery and SIG Scalability to measure and reduce memory allocations on every request path.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Since the last release, contributors reduced overall per-request bytes allocated by 30%.&lt;/li&gt;
+&lt;li&gt;Update and patch allocations decreased by 40%.&lt;/li&gt;
+&lt;li&gt;Watch allocations decreased by 73%.&lt;/li&gt;
+&lt;li&gt;Write throughput scaled in direct proportion without changing etcd.&lt;/li&gt;
+&lt;li&gt;The healthy write ceiling for Pod objects increased by 2.7 times, from 1,800 QPS to 4,800 QPS.&lt;/li&gt;
+&lt;li&gt;API server CPU at 1,000 QPS was cut by 54%.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Updating an object in Kubernetes requires decoding, converting, merging, and encoding the whole object, which can allocate up to 150× more bytes than the original object size. Consequently, even a small update to Pod status can require kube-apiserver to allocate megabytes of data. Real production Pods routinely reach tens of kilobytes due to sidecars, volumes, scheduling rules, Dynamic Resource Allocation (DRA), status tracking, and Server-Side Apply metadata.&lt;/p&gt;
+&lt;p&gt;Previously, large clusters would push Go&amp;rsquo;s garbage collector against a contention ceiling. At a hard ceiling of 6 to 8 GB/s of sustained allocations, atomic Compare-And-Swap (CAS) contention inside the garbage collector&amp;rsquo;s sweep phase consumed the majority of CPU. Hitting this limit slowed in-flight operations and caused kube-apiserver to trip time-based and conflict-driven fallbacks. During traffic bursts, the server would fall back onto recovery paths that allocated far more memory, cutting throughput in half and trapping the server in sticky degradation until external client traffic dropped by 2× to 3×.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource Size Milestones&lt;/strong&gt;: These write-path gains enabled Kubernetes to push 5,000-node scale tests to 4.5 GB of total Pod resources in v1.38, triple the 1.5 GB footprint in v1.37.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Watch Cache Behavior&lt;/strong&gt;: When the watch cache lags more than 3 seconds behind etcd or lacks a historical pagination snapshot, list operations bypass the cache and deserialize every object per client request instead of once per write.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Conflict Handling&lt;/strong&gt;: When watch cache lag causes stale reads, GuaranteedUpdate conflicts repeatedly fetch and decode raw objects, doing two, three, or even ten times more work and allocations than a clean write.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Watch Channel Limits&lt;/strong&gt;: When slow or stalled watch channels exhaust their dispatch budget, kube-apiserver drops the streams, forcing clients and built-in informers into costly watch retries or full re-lists.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Initial Collection&lt;/strong&gt;: Streaming initial collection state via watch lists now exceeds raw list performance, allowing KEP-3157 to graduate.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Most of this work landed across independent SIG API Machinery and SIG Scalability efforts alongside KEP-6404. By reducing allocation overhead, Kubernetes improves stability under load and prevents the control plane from becoming a bottleneck during traffic bursts.&lt;/p&gt;
+&lt;p&gt;#Kubernetes #Scalability #APIPerformance #ContainerOrchestration #OpenSource&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/" target="_blank" rel="noopener"
+&gt;Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Lakebase Postgres Introduces Read Replicas with Decoupled Compute and Storage</title><link>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-read-replicas-with-decoupled-compute-and-storage/</link><pubDate>Thu, 26 Nov 2026 22:08:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-read-replicas-with-decoupled-compute-and-storage/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-11/read-replicas-lakebase.png" alt="Featured image of post Lakebase Postgres Introduces Read Replicas with Decoupled Compute and Storage" /&gt;&lt;h1 id="lakebase-postgres-introduces-read-replicas-with-decoupled-compute-and-storage"&gt;Lakebase Postgres Introduces Read Replicas with Decoupled Compute and Storage
+&lt;/h1&gt;&lt;p&gt;Lakebase Postgres has introduced a new approach to read replicas that decouples compute from storage, enabling faster scaling and lower costs compared to traditional managed PostgreSQL services like Amazon RDS.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The traditional read replica model faces significant challenges when scaling reads on demand. In managed Postgres services, a replica is a physical clone of the primary: its own instance, storage volume, and full copy of every page. This makes replicas impractical for elastic scaling because they take minutes to hours to create, each adds a full data copy to billing, and they run continuously even after traffic spikes subside.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;p&gt;Lakebase Postgres separates compute from storage. In traditional systems, Postgres runs on a single machine owning both execution and durable state. Lakebase splits these responsibilities: since compute owns nothing durable, multiple compute instances can attach to the same storage. A read replica is simply an independent, read-only compute that reads from the shared storage. Creating one requires no data copy, no replication work on the primary (which continues streaming WAL to safekeepers), and no dependency on database size—resulting in seconds-long creation times regardless of scale.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;In traditional setups, N replicas mean N+1 copies of the database (one on primary, one per replica volume)&lt;/li&gt;
+&lt;li&gt;In Lakebase Postgres, N replicas still mean one storage copy&lt;/li&gt;
+&lt;li&gt;Replicas maintain only local caches (shared buffers and NVMe), not durable data&lt;/li&gt;
+&lt;li&gt;Storage is billed solely for the data in the storage layer; replicas add compute, not storage&lt;/li&gt;
+&lt;li&gt;Replica costs follow the reads they serve, not database size or hourly instance billing&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;The monolithic implementation of replicas in systems like Amazon RDS creates the opposite of their intended purpose. Instead of elastic scaling, you get static, overprovisioned infrastructure. Lakebase’s decoupled architecture fixes both creation time and cost inefficiencies by treating replicas as lightweight compute instances rather than full database clones.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/Untitled-design-11.gif?v=1795701905"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/Untitled-design-13.gif?v=1795701905"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/Untitled-design-15.gif?v=1795701905"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#PostgreSQL #Database #Scalability #Lakebase #ComputeStorageDecoupling&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/rethinking-read-replicas-lakebase-architecture" target="_blank" rel="noopener"
+&gt;Rethinking read replicas for the lakebase architecture&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

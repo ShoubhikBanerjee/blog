@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>StrandsSDK on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/strandssdk/</link><description>Recent content in StrandsSDK on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/strandssdk/index.xml" rel="self" type="application/rss+xml"/><item><title>Build a single-region AWS data residency chatbot with Bedrock</title><link>https://shoubhikbanerjee.github.io/blog/p/build-a-single-region-aws-data-residency-chatbot-with-bedrock/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/build-a-single-region-aws-data-residency-chatbot-with-bedrock/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/17/aws-security-blog-hero-1600x800-1-1260x630.jpg" alt="Featured image of post Build a single-region AWS data residency chatbot with Bedrock" /&gt;&lt;h1 id="build-a-single-region-aws-data-residency-chatbot-with-bedrock"&gt;Build a single-region AWS data residency chatbot with Bedrock
+&lt;/h1&gt;&lt;h2 id="-overview"&gt;🏠 Overview
+&lt;/h2&gt;&lt;p&gt;AWS published a walkthrough for building a natural language assistant that answers questions from a database while ensuring that prompt processing, model inference, and query execution remain within a single AWS Region. The solution is designed for workloads where data residency requirements mandate that all processing steps occur in one specific location, such as the ap-south-1 (Mumbai) Region. The architecture relies on synthetic sample data and provides open-source code, deployment scripts, and data in a GitHub repository.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system is built around an agent constructed with the open-source Strands Agents SDK, running on AWS Lambda. It integrates with two Amazon Bedrock AgentCore services: AgentCore Gateway, which exposes database query tools, and AgentCore Memory, which stores conversation history. The data flow involves several key components:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The browser sends questions to an Amazon API Gateway REST API with a regional endpoint in ap-south-1.&lt;/li&gt;
+&lt;li&gt;The agent sends the question and tool definitions to Amazon Bedrock in ap-south-1 using a base model ID.&lt;/li&gt;
+&lt;li&gt;The agent calls the tool through AgentCore Gateway over Model Context Protocol (MCP), with requests signed using AWS Signature Version 4.&lt;/li&gt;
+&lt;li&gt;The gateway invokes a Tool Lambda function located in private subnets with no internet route.&lt;/li&gt;
+&lt;li&gt;The Tool Lambda function validates requests against an allowlist, reads read-only database credentials from AWS Secrets Manager via a VPC endpoint, and executes parameterized SELECT queries against Amazon Aurora PostgreSQL-Compatible Edition.&lt;/li&gt;
+&lt;li&gt;Finally, the agent sends the results to Bedrock to generate the answer, saves the turn to AgentCore Memory, and returns the response to the browser.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The solution implements five controls to enforce data residency. A critical aspect involves how Amazon Bedrock is invoked. While cross-Region inference profiles (identified by prefixes like &lt;code&gt;us.&lt;/code&gt;, &lt;code&gt;eu.&lt;/code&gt;, &lt;code&gt;apac.&lt;/code&gt;, or &lt;code&gt;global.&lt;/code&gt;) can route requests to other Regions, this solution uses direct model invocation with a base model ID to keep inference local.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Strands Agents SDK&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Builds the agent logic running in AWS Lambda&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AgentCore Gateway&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Exposes database query tools via MCP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AgentCore Memory&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stores conversation history for follow-up questions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AWS Amplify Hosting&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Serves static page files through Amazon CloudFront&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AWS WAF&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Inspects each request via a web ACL&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The architecture also enforces residency through IAM permissions. The IAM role for the Agent Lambda function is restricted to allow &lt;code&gt;bedrock:InvokeModel&lt;/code&gt; and &lt;code&gt;bedrock:InvokeModelWithResponseStream&lt;/code&gt; only on the configured foundation model in the target Region. It explicitly excludes permissions for any inference profile Amazon Resource Names (ARNs), preventing the agent from invoking geographic cross-Region profiles.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This approach addresses the specific need for workloads that require a single-Region data path for auditing and compliance. By using a base model ID and restricting IAM permissions to exclude inference profile ARNs, the solution ensures that model processing does not leave the designated Region. This is particularly relevant for environments in India, which has two AWS Regions (Mumbai and Hyderabad), where strict data residency may be required for certain data types. The provided repository allows developers to deploy this pattern using fully synthetic data to test the architecture before applying it to production workloads.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/12/17/Figure-1-architecture.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AWS #AmazonBedrock #DataResidency #AIAgents #StrandsSDK&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/security/build-a-data-residency-compliant-ai-assistant-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener"
+&gt;Build a data-residency-compliant AI assistant with Amazon Bedrock AgentCore | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

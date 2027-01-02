@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>DataCenter on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/datacenter/</link><description>Recent content in DataCenter on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 04 Dec 2026 22:07:22 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/datacenter/index.xml" rel="self" type="application/rss+xml"/><item><title>NVIDIA Mokka and DSX Air Simulate AI Factory Stacks Without GPUs</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidia-mokka-and-dsx-air-simulate-ai-factory-stacks-without-gpus/</link><pubDate>Fri, 04 Dec 2026 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidia-mokka-and-dsx-air-simulate-ai-factory-stacks-without-gpus/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-mokka-dsx-air-660x370.png" alt="Featured image of post NVIDIA Mokka and DSX Air Simulate AI Factory Stacks Without GPUs" /&gt;&lt;h1 id="nvidia-mokka-and-dsx-air-simulate-ai-factory-stacks-without-gpus"&gt;NVIDIA Mokka and DSX Air Simulate AI Factory Stacks Without GPUs
+&lt;/h1&gt;&lt;p&gt;NVIDIA has released Mokka, an open-source project that simulates GPU infrastructure on CPU nodes, and the DSX Air simulation platform, allowing teams to test and validate AI factory stacks before production deployment.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;Mokka simulates GPUs, SuperNICs, and switch fabrics on ordinary CPU nodes, enabling the Kubernetes software stack to be tested without NVIDIA hardware. It is not a GPU emulator and does not run CUDA kernels or move data. Instead, it simulates the interfaces between GPUs and higher-level software, allowing the stack to run unmodified and unaware of the simulation. Mokka serves these surfaces from a GPU profile, so the same software can run on a CPU node and react to simulated GPU state. The real, unmodified &lt;code&gt;nvidia-smi&lt;/code&gt; can run on a CPU node and report four NVIDIA GB300 NVL72 Blackwell GPUs, representing one compute tray of a GB300 NVL72 rack, with matching NVLink topology and rack position.&lt;/p&gt;
+&lt;p&gt;The NVIDIA DSX Air platform logically simulates a complete AI factory ecosystem. It models NVIDIA Spectrum-X network topology, ecosystem software, and server images, controlled through a Python SDK or REST API. When both Mokka and DSX Air describe the same racks, schedulers see realistic placement distances.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;Platform teams use these simulations to validate that GPUs are ready to run workloads before clusters are put into operation. The system tests various aspects of the infrastructure:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GPU Operator:&lt;/strong&gt; Validates installation against specific driver versions and GPU profiles.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NVLink Domain:&lt;/strong&gt; Ensures each node reports the NVLink domain that topology-aware scheduling depends on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Xid 79 Errors:&lt;/strong&gt; Verifies that the correct GPU has been flagged on the correct node.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;ResourceClaims:&lt;/strong&gt; Checks that resources allocate and release as expected.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Key components interact with the same files and libraries they use on real nodes:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Role in Simulation&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;NVIDIA device plugin, DRA driver, DCGM, node feature discovery, topograph&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Interact with simulated GPU interfaces&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Slurm through Slinky&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Schedules workloads using realistic placement distances&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;NVSentinel&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Monitors simulated infrastructure&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;DCGM, dcgm-exporter, Prometheus, Grafana&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Run unmodified to test alerts and dashboards&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Teams can set a GPU to &lt;code&gt;lost&lt;/code&gt;, &lt;code&gt;fallen_off_bus&lt;/code&gt;, or &lt;code&gt;ecc_uncorrectable&lt;/code&gt;, queue an Xid error, and verify that remediation controllers cordon, drain, or page appropriately. File-based, API-driven simulations can be checkpointed before destructive tests, shared by link, scaled through topology edits, and managed by CI.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;AI factories bring together advanced data center infrastructure, but integrating every layer remains challenging. With Mokka running on the DSX Air platform, teams can:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Simulate before delivery:&lt;/strong&gt; Rehearse bring-up, validate configurations, and test failure handling.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Repeatable tests:&lt;/strong&gt; Define topology and GPU profiles in files, then use checkpoints to return to a known state after a test.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Shared environments:&lt;/strong&gt; Give colleagues, partners, and support engineers access to the same simulation to investigate the same configuration.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Larger test fleets:&lt;/strong&gt; Expand the simulated topology on CPU-backed infrastructure and compare GPU profiles (e.g., H100 and GB300) without reserving physical GPUs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Training and fault testing:&lt;/strong&gt; Let engineers practice remediation, onboarding, and qualification workflows in an isolated environment.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pipeline automation:&lt;/strong&gt; Create a simulation, install the stack, inject faults, and tear it down through APIs as part of a CI workflow.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/nvidia-mokka-dsx-air-1024x576-png.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #Kubernetes #DataCenter #DevOps #Infrastructure #Simulation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/" target="_blank" rel="noopener"
+&gt;How to Validate an AI Factory Software Stack Ahead of Hardware Delivery | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Nvidia reports record Q3 earnings and confirms no Jensen Huang return</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidia-reports-record-q3-earnings-and-confirms-no-jensen-huang-return/</link><pubDate>Wed, 18 Nov 2026 22:09:17 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidia-reports-record-q3-earnings-and-confirms-no-jensen-huang-return/</guid><description>&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25835739/STKP210_JENSEN_HUANG_B.jpg?quality=90&amp;strip=all&amp;crop=0%2C10.732984293194%2C100%2C78.534031413613&amp;w=1200" alt="Featured image of post Nvidia reports record Q3 earnings and confirms no Jensen Huang return" /&gt;&lt;h1 id="nvidia-reports-record-q3-earnings-and-confirms-no-jensen-huang-return"&gt;Nvidia reports record Q3 earnings and confirms no Jensen Huang return
+&lt;/h1&gt;&lt;p&gt;Nvidia has announced its Q3 earnings, revealing a significant increase in revenue and profit, while confirming that former CEO Jensen Huang will not be reinstated.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Nvidia&amp;rsquo;s Q3 revenue has more than doubled, reaching $115.8 billion, up 103 percent from the same period last year.&lt;/li&gt;
+&lt;li&gt;Data center revenues alone reached $107.6 billion, up 110 percent from last year.&lt;/li&gt;
+&lt;li&gt;The company reported a record profit of $65.3 billion.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Nvidia&amp;rsquo;s board chair Harvey Jones stated that the board does not intend to reinstate Huang as CEO.&lt;/li&gt;
+&lt;li&gt;The board also decided not to address or take questions on Jensen Huang&amp;rsquo;s resignation and the ongoing investigation during the earnings call.&lt;/li&gt;
+&lt;li&gt;Nvidia&amp;rsquo;s interim CEO Colette Kress highlighted the company&amp;rsquo;s momentum and innovation, stating that Nvidia is an exceptional technology leader.&lt;/li&gt;
+&lt;li&gt;The company expects revenues of $130 billion in the fourth quarter.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Nvidia&amp;rsquo;s significant increase in revenue and profit indicates strong performance and market demand for its products.&lt;/li&gt;
+&lt;li&gt;The company&amp;rsquo;s focus on innovation and technology leadership is crucial in the tech industry.&lt;/li&gt;
+&lt;li&gt;The decision not to reinstate Jensen Huang as CEO and the ongoing investigation into his resignation are significant developments for the company.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://platform.theverge.com/wp-content/uploads/sites/2/2025/06/STK083_NVIDIA_2.jpg?quality=90&amp;amp;strip=all&amp;amp;crop=16.666666666667%2C0%2C66.666666666667%2C100&amp;amp;w=2400"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Nvidia #Q3Earnings #JensenHuang #DataCenter #EdgeComputing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.theverge.com/tech/1036032/nvidia-q3-2027-jensen-huang" target="_blank" rel="noopener"
+&gt;Nvidia’s Q3 earnings hit the mark, without mentioning the whole Jensen Huang thing&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>NVIDIA DSX MaxLPS Enables Higher GPU Density via Dynamic Power Sharing</title><link>https://shoubhikbanerjee.github.io/blog/p/nvidia-dsx-maxlps-enables-higher-gpu-density-via-dynamic-power-sharing/</link><pubDate>Mon, 28 Sep 2026 22:02:06 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nvidia-dsx-maxlps-enables-higher-gpu-density-via-dynamic-power-sharing/</guid><description>&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/09/MaxLPS-660x370.jpg" alt="Featured image of post NVIDIA DSX MaxLPS Enables Higher GPU Density via Dynamic Power Sharing" /&gt;&lt;h1 id="nvidia-dsx-maxlps-enables-higher-gpu-density-via-dynamic-power-sharing"&gt;NVIDIA DSX MaxLPS Enables Higher GPU Density via Dynamic Power Sharing
+&lt;/h1&gt;&lt;p&gt;NVIDIA and Nscale have evaluated DSX MaxLPS, a system that uses policy-governed power sharing to dynamically allocate power across resources, allowing customers to deploy up to 40% more GPUs within the same approved power budget.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;AI factories operate within a hierarchy of electrical limits, including utility service, substations, power-distribution equipment, racks, nodes, and GPUs. Traditional static power planning reserves enough power for every node to reach its specified peak simultaneously. However, AI workloads rarely draw constant power:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Training workloads:&lt;/strong&gt; Move through compute, communication, synchronization, and checkpointing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inference workloads:&lt;/strong&gt; Alternate between prefill, decode, memory-bound work, network activity, and idle intervals.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Variable requests:&lt;/strong&gt; Even identical models draw different power based on concurrencies and request shapes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Static reservations prevent unused capacity in one reservation from being applied to another node, leaving valuable infrastructure underused during normal operation.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;DSX MaxLPS combines chip, system, thermal, and software technologies to maximize output within land, power, and shell (LPS) constraints. The Dynamic Power Software provides the control layer for the following process:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Infrastructure Mapping:&lt;/strong&gt; Operators organize nodes into a managed group with an aggregate power budget.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Telemetry Collection:&lt;/strong&gt; The system collects power telemetry from GPUs, nodes, racks, and groups at intervals sufficient to detect emerging power events and available headroom.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Policy Governance:&lt;/strong&gt; Operator-defined rules establish group and node limits, allocation priorities, reserve requirements, and emergency or maintenance responses.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dynamic Allocation:&lt;/strong&gt; When some resources draw less than their allocation, the software adjusts GPU power limits so other resources can use that capacity, while maintaining the aggregate budget.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;A joint evaluation of this approach was conducted at Nscale’s data center at the Verne campus in Keflavík, Iceland, which is powered entirely by renewable energy. The technical walkthrough utilized the following configuration:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Detail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Systems&lt;/td&gt;
+&lt;td style="text-align: left"&gt;NVIDIA GB300 NVL72&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;GPUs&lt;/td&gt;
+&lt;td style="text-align: left"&gt;NVIDIA Blackwell Ultra&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Workload&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Kimi K2.5 in FP4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Software&lt;/td&gt;
+&lt;td style="text-align: left"&gt;NVIDIA Dynamo and NVIDIA TensorRT LLM&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Sequence Length&lt;/td&gt;
+&lt;td style="text-align: left"&gt;8K input / 1K output&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Workload Mix&lt;/td&gt;
+&lt;td style="text-align: left"&gt;High-throughput and low-latency inference instances&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2026/09/MaxLPS-1024x576-jpg.webp"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NVIDIA #DataCenter #GPU #EnergyEfficiency #AIInfrastructure&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://developer.nvidia.com/blog/how-nvidia-dsx-maxlps-maximizes-ai-factory-throughput-and-efficiency/" target="_blank" rel="noopener"
+&gt;How NVIDIA DSX MaxLPS Maximizes AI Factory Throughput and Efficiency | NVIDIA Technical Blog&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

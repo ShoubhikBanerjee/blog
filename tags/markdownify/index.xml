@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Markdownify on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/markdownify/</link><description>Recent content in Markdownify on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 22:07:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/markdownify/index.xml" rel="self" type="application/rss+xml"/><item><title>Markdownify v2.0 MCP Server Converts Files and Repos to Markdown</title><link>https://shoubhikbanerjee.github.io/blog/p/markdownify-v2-0-mcp-server-converts-files-and-repos-to-markdown/</link><pubDate>Sat, 05 Dec 2026 22:07:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/markdownify-v2-0-mcp-server-converts-files-and-repos-to-markdown/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/10032979?v=4" alt="Featured image of post Markdownify v2.0 MCP Server Converts Files and Repos to Markdown" /&gt;&lt;h1 id="markdownify-v20-mcp-server-converts-files-and-repos-to-markdown"&gt;Markdownify v2.0 MCP Server Converts Files and Repos to Markdown
+&lt;/h1&gt;&lt;p&gt;Markdownify is a stateless Model Context Protocol (MCP) server and standalone local CLI that converts local files, web URLs, and public Git repositories to Markdown. Version 2.0 introduces a simplified 4-tool &lt;code&gt;compact&lt;/code&gt; toolset by default, along with strict security validations for local file access in HTTP modes.&lt;/p&gt;
+&lt;h2 id="-supported-inputs-and-conversions"&gt;🧩 Supported Inputs and Conversions
+&lt;/h2&gt;&lt;p&gt;The tool supports a wide range of data sources, converting them into Markdown or extracting metadata and transcripts:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Documents:&lt;/strong&gt; PDF, DOCX, XLSX, PPTX.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Images:&lt;/strong&gt; EXIF and metadata extraction without relying on external vision LLMs.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Audio:&lt;/strong&gt; Speech transcription via &lt;code&gt;markitdown[all]&lt;/code&gt;, which requires network-based speech recognition.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Web Content:&lt;/strong&gt; General webpages and hosted documents.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;YouTube:&lt;/strong&gt; Video transcripts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Search Engines:&lt;/strong&gt; Bing search results.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Git Repositories:&lt;/strong&gt; Public repositories converted via Repomix, supporting &lt;code&gt;http(s)&lt;/code&gt; URLs or GitHub &lt;code&gt;owner/repo&lt;/code&gt; shorthand with SSRF-validated proxy-pinned connections, optional branch/tag/commit specifications, and Tree-sitter &lt;code&gt;--compress&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Existing Markdown:&lt;/strong&gt; Retrieves &lt;code&gt;.md&lt;/code&gt; or &lt;code&gt;.markdown&lt;/code&gt; files (case-insensitive) as verbatim UTF-8 with resolved &lt;code&gt;realpath&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-architectural-details"&gt;⚙️ Key Architectural Details
+&lt;/h2&gt;&lt;p&gt;The v2.0 release focuses on strict schema adherence and security constraints:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Toolsets:&lt;/strong&gt; Defaults to the 4-tool &lt;code&gt;compact&lt;/code&gt; surface (&lt;code&gt;convert-web-url&lt;/code&gt;, &lt;code&gt;convert-local-file&lt;/code&gt;, &lt;code&gt;convert-git-repo&lt;/code&gt;, &lt;code&gt;get-markdown-file&lt;/code&gt;). Users can opt into the 11-tool &lt;code&gt;classic&lt;/code&gt; surface using &lt;code&gt;--toolset=classic&lt;/code&gt; or &lt;code&gt;MCP_TOOLSET=classic&lt;/code&gt; to restore v1 tool names.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Schemas:&lt;/strong&gt; Features complete explicit &lt;code&gt;ToolAnnotations&lt;/code&gt;, top-level &lt;code&gt;Tool.title&lt;/code&gt;, server &lt;code&gt;instructions&lt;/code&gt;, &lt;code&gt;Implementation&lt;/code&gt; metadata, and static &lt;code&gt;cacheHints&lt;/code&gt;. It uses a Gemini-safe flat JSON Schema &lt;code&gt;inputSchema&lt;/code&gt; with strict per-tool runtime argument validation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Outputs:&lt;/strong&gt; Provides typed &lt;code&gt;outputSchema&lt;/code&gt; and &lt;code&gt;structuredContent&lt;/code&gt; alongside backwards-compatible &lt;code&gt;content&lt;/code&gt; text blocks, which remain untruncated and are omitted when &lt;code&gt;isError: true&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security:&lt;/strong&gt; Fails closed on local file tools in HTTP mode unless &lt;code&gt;MD_ALLOWED_PATHS&lt;/code&gt; or &lt;code&gt;--allow-unrestricted-paths&lt;/code&gt; is set. It requires absolute or &lt;code&gt;~/&lt;/code&gt; file paths and strictly rejects unknown or cross-tool argument keys.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CLI Behavior:&lt;/strong&gt; Prints verbatim untruncated Markdown to stdout (exit 0), or a single JSON line when &lt;code&gt;--json&lt;/code&gt; is passed. Errors output a single concise line to stderr with empty stdout and exit 1.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-system-requirements-and-installation"&gt;🚀 System Requirements and Installation
+&lt;/h2&gt;&lt;p&gt;The project targets specific language and tooling environments:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Node.js:&lt;/strong&gt; Requires Node.js 22 or later (also used by Repomix).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Python:&lt;/strong&gt; Requires &lt;code&gt;uv&lt;/code&gt; on PATH with Python 3.11–3.14. &lt;code&gt;uv&lt;/code&gt; can install Python automatically if needed, but Python 3.15 is not supported.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Installation Process:&lt;/strong&gt; Preinstall scripts run &lt;code&gt;uv sync --locked --extra all --no-dev&lt;/code&gt; to provision the &lt;code&gt;.venv&lt;/code&gt; with MarkItDown&amp;rsquo;s full feature set at the exact versions defined in &lt;code&gt;uv.lock&lt;/code&gt;. If lifecycle scripts are disabled, &lt;code&gt;node preinstall.js&lt;/code&gt; must be run manually.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CLI Dependency:&lt;/strong&gt; The local CLI requires Bun in addition to Node.js 22+ and &lt;code&gt;uv&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#MCP #Markdownify #AITools #DeveloperTools #Node.js&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/zcaceres/markdownify-mcp" target="_blank" rel="noopener"
+&gt;zcaceres/markdownify-mcp&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Networking on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/networking/</link><description>Recent content in Networking on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 23 Dec 2026 22:07:08 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/networking/index.xml" rel="self" type="application/rss+xml"/><item><title>Formal Analysis Exposes DNSSEC Flaws Across RFC Boundaries</title><link>https://shoubhikbanerjee.github.io/blog/p/formal-analysis-exposes-dnssec-flaws-across-rfc-boundaries/</link><pubDate>Wed, 23 Dec 2026 22:07:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/formal-analysis-exposes-dnssec-flaws-across-rfc-boundaries/</guid><description>&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/01_Listicle_Category_1505x922-1.jpg" alt="Featured image of post Formal Analysis Exposes DNSSEC Flaws Across RFC Boundaries" /&gt;&lt;h1 id="formal-analysis-exposes-dnssec-flaws-across-rfc-boundaries"&gt;Formal Analysis Exposes DNSSEC Flaws Across RFC Boundaries
+&lt;/h1&gt;&lt;p&gt;Unit 42 conducted research with Purdue University, University of Texas at Dallas, and UC Irvine, resulting in the paper “Mind the Gap: Cross-RFC Formal Analysis Exposes DNSSEC’s Hidden Vulnerabilities.” The research models 10 DNSSEC RFCs together and shows that DNSSEC protections can hold within individual RFCs while failing where the RFCs meet in the resolver cache.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Unit 42 surveyed 41 DNSSEC-related RFCs, modeled 10 in the SAPIC+ protocol language, and checked 23 security properties using the Tamarin and ProVerif verifiers.&lt;/li&gt;
+&lt;li&gt;Out of 23 properties, 17 hold under the modeled assumptions and 6 fail (3 reproduce known attacks and 3 are new flaws).&lt;/li&gt;
+&lt;li&gt;Of the 3 new flaws, 1 is against integrity and 2 are against availability.&lt;/li&gt;
+&lt;li&gt;The work was presented to the three groups that can act on it in November 2026, with continued presentations throughout 2027.&lt;/li&gt;
+&lt;li&gt;Status: NEW.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/08_General_Category_1505x922-1-718x440.jpg"
+loading="lazy"
+alt="Research Diagram"
+&gt;&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;In the main flaw, the registrant of a signed child zone makes vulnerable resolvers return forged answers for nonexistent names in its parent zone with the AD bit set.&lt;/li&gt;
+&lt;li&gt;A wildcard like &lt;code&gt;*.example.&lt;/code&gt; answers for nonexistent names, and its RRSIG signature carries a Labels field from which a validator rebuilds the wildcard name.&lt;/li&gt;
+&lt;li&gt;RFC 4034 §3.1.3 bounds Labels only from above, and RFC 4035 §5.3.2 rebuilds the name without checking that it stays inside the signer&amp;rsquo;s zone.&lt;/li&gt;
+&lt;li&gt;RFC 8198 then lets resolvers answer from cached wildcards and NSEC records, which mark gaps between existing names.&lt;/li&gt;
+&lt;li&gt;An attacker controlling the signed child zone &lt;code&gt;attacker.test.&lt;/code&gt; uses three queries: Q1 poisons the cache by answering &lt;code&gt;www.attacker.test.&lt;/code&gt; with &lt;code&gt;6.6.6.6&lt;/code&gt; (signed with Labels set to 1), causing the resolver to cache it as the Secure parent wildcard &lt;code&gt;*.test.&lt;/code&gt;; Q2 caches a genuine proof via a query for a nonexistent sibling returning the parent&amp;rsquo;s signed NSEC record from &lt;code&gt;attacker.test.&lt;/code&gt; to &lt;code&gt;zz.test.&lt;/code&gt;; Q3 forges the answer by having the resolver answer &lt;code&gt;nope.test.&lt;/code&gt; from its cache with &lt;code&gt;6.6.6.6&lt;/code&gt; and the AD bit set.&lt;/li&gt;
+&lt;li&gt;The attack needs no on-path position, key compromise, or misconfiguration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Besides the signed child zone, the attack needs only a parent NSEC record covering the target name and a resolver with aggressive synthesis, which all four affected resolvers enable by default.&lt;/li&gt;
+&lt;li&gt;Existing parent records stay intact.&lt;/li&gt;
+&lt;li&gt;Technitium and Hickory DNS do not synthesize from cached wildcards, marking them as N/A (needing no fix).&lt;/li&gt;
+&lt;li&gt;A scan on May 1, 2026, found that 3,742 of 62,618 validating open resolvers (6.0%) synthesized answers from cached NSEC records, though exploitation was not tested.&lt;/li&gt;
+&lt;li&gt;A scan of all 1,438 top-level domains (TLDs) on Sept. 9, 2026, found 51 that returned the correct parent NSEC record.&lt;/li&gt;
+&lt;li&gt;NSEC3 was in use at 1,309 of the 1,438 TLDs (91.0%), limiting exposure at the top level.&lt;/li&gt;
+&lt;li&gt;The other two new flaws make a resolver return NXDOMAIN for existing names by reusing cached denial records outside the conditions that made them trustworthy.&lt;/li&gt;
+&lt;li&gt;One availability flaw involves a negative trust anchor (NTA) turning off validation for a zone with broken DNSSEC, allowing an on-path attacker to inject unvalidated denial records during an NTA. PowerDNS Recursor and Technitium kept using them after the NTA ended, and BIND kept them when the NTA expired unless removed by an operator.&lt;/li&gt;
+&lt;li&gt;The second availability flaw requires an attacker to supply inconsistent NSEC and NSEC3 proofs for one zone, making Knot Resolver and PowerDNS Recursor deny an existing name.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;All four affected vendors confirmed the wildcard flaw and released fixes.&lt;/li&gt;
+&lt;li&gt;Selected image from the research:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2021/07/PANW_Parent.png"
+loading="lazy"
+alt="Parent Diagram"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/08_General_Category_1505x922-1-718x440.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2021/07/PANW_Parent.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#DNSSEC #Cybersecurity #Networking #FormalAnalysis&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://unit42.paloaltonetworks.com/dnssec-insights-acm-ccs-2026/" target="_blank" rel="noopener"
+&gt;A Valid Signature in the Wrong Zone: DNSSEC Insights From ACM CCS 2026, DNS-OARC 47 and IETF 127&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>AWS Introduces EFAv5 for High Performance AI and Compute Workloads</title><link>https://shoubhikbanerjee.github.io/blog/p/aws-introduces-efav5-for-high-performance-ai-and-compute-workloads/</link><pubDate>Tue, 22 Dec 2026 22:07:06 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/aws-introduces-efav5-for-high-performance-ai-and-compute-workloads/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/17/ML-20859-featured-image-1-1121x630.png" alt="Featured image of post AWS Introduces EFAv5 for High Performance AI and Compute Workloads" /&gt;&lt;h1 id="aws-introduces-efav5-for-high-performance-ai-and-compute-workloads"&gt;AWS Introduces EFAv5 for High Performance AI and Compute Workloads
+&lt;/h1&gt;&lt;p&gt;AWS has introduced the fifth generation of the AWS Elastic Fabric Adapter (EFAv5), built on the AWS Nitro System. This new generation is designed to meet the demands of today&amp;rsquo;s AI workloads by delivering high-performance networking in the cloud without sacrificing elasticity or security.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The Elastic Fabric Adapter began in 2016, engineered to bring high-performance networking to the cloud. From the start, EFA has run on programmable AWS Nitro hardware, allowing for continuous improvements through software and firmware that are then built into silicon with each new Nitro generation.&lt;/p&gt;
+&lt;p&gt;EFA was previewed at re:Invent 2018 and launched in 2019 on Amazon EC2 C5n and P3dn instances for high-performance computing (HPC) workloads. Since then, the workloads running on EFA have expanded from weather simulations to frontier model training and, increasingly, large-scale distributed inference and storage.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Compared to the previous generation (EFAv4), EFAv5 provides significant performance enhancements:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Up to a 10x message rate improvement&lt;/li&gt;
+&lt;li&gt;A 4x throughput improvement&lt;/li&gt;
+&lt;li&gt;A step change in latency&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-core-design-principles"&gt;🧩 Core design principles
+&lt;/h2&gt;&lt;p&gt;EFAv5 delivers these performance improvements while maintaining the five core design requirements of the EFA platform:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Security and multi-tenancy&lt;/strong&gt; – Traditional cloud security controls protect customer data, and workloads on shared infrastructure stay isolated from one another, even under network contention.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Elasticity&lt;/strong&gt; – Customers can scale up and down when and where they choose. This includes the ability to deploy firmware updates, bug fixes, security patches, and performance optimizations while workloads keep running, without requiring maintenance windows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Flexibility and interoperability&lt;/strong&gt; – Applications and communication libraries can run across different instance types, hardware/software generations, and network technologies without requiring changes to their networking stack.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reliability and resiliency&lt;/strong&gt; – Applications are built to keep running through link failures, switch failures, and unpredictable congestion without manual operator intervention.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Performance at scale, without compromise&lt;/strong&gt; – High message rates, low latency, and bandwidth hold up as jobs grow without sacrificing the first four requirements.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;EFAv5 is available on the following Amazon Elastic Compute Cloud (Amazon EC2) instances:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;P7n UltraServers (p7n-verarubin)&lt;/strong&gt;, accelerated by NVIDIA Vera Rubin NVL72&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Trn3SR&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Trn4&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;C9gn&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AWS #CloudComputing #Networking #AIInfrastructure&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/" target="_blank" rel="noopener"
+&gt;Introducing EFAv5: Nearly a decade of engineering on AWS Nitro | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>RIPE NCC RPKI Trust Anchor Certificate Incident Analysis</title><link>https://shoubhikbanerjee.github.io/blog/p/ripe-ncc-rpki-trust-anchor-certificate-incident-analysis/</link><pubDate>Sat, 19 Dec 2026 22:07:48 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/ripe-ncc-rpki-trust-anchor-certificate-incident-analysis/</guid><description>&lt;img src="https://blog.cloudflare.com/_emdash/api/media/file/01MA504YM7XAEJE7CPTZARF1QZ.png" alt="Featured image of post RIPE NCC RPKI Trust Anchor Certificate Incident Analysis" /&gt;&lt;h1 id="ripe-ncc-rpki-trust-anchor-certificate-incident-analysis"&gt;RIPE NCC RPKI Trust Anchor Certificate Incident Analysis
+&lt;/h1&gt;&lt;p&gt;On November 18, 2026, an issue occurred with the renewal of the RIPE Network Coordination Centre (NCC)’s Resource Public Key Infrastructure (RPKI) trust anchor (TA) certificate, causing RPKI validation to break for many networks using certain relying party software.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The RIPE NCC is the Regional Internet Registry (RIR) for Europe, the Middle East, and parts of Central Asia.&lt;/li&gt;
+&lt;li&gt;On November 18, 2026, the trust anchor certificate was signed with a validity period starting at 14:25:43 UTC, but entered the publication process at 14:10:02 UTC that same day.&lt;/li&gt;
+&lt;li&gt;This resulted in the certificate being visible to relying parties for up to 15 minutes before it was valid.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;A Relying Party starts its validation process by downloading the TA certificate for each trust anchor from a well-known URL specified in the Trust Anchor Locator (TAL) file.&lt;/li&gt;
+&lt;li&gt;For RIPE NCC, this is an HTTPS URL, with rsync as a backup.&lt;/li&gt;
+&lt;li&gt;Elsewhere in the RPKI, when a manifest is invalid or incomplete, the RP should continue to use the most recent validated manifest and objects (the “failed-fetch” behavior defined in RFC 9286).&lt;/li&gt;
+&lt;li&gt;The TA certificate was the only object in RPKI with no such behavior defined, and because it sits at the root of the tree, any failure causes everything under that trust anchor to disappear from validation results.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Initial RPKI standards used only rsync for these URLs, leaving an opening for attackers to switch certificates, and while HTTPS was added in 2019 (RFC 8630), attackers can still force a downgrade to rsync.&lt;/li&gt;
+&lt;li&gt;In February 2022, the risk of an invalid trust anchor certificate was disclosed to RP developers along with mitigations, leading to RFC 10097 published on November 18, 2026.&lt;/li&gt;
+&lt;li&gt;RFC 10097 defines tiebreaking rules to mitigate replay attacks involving old certificates or not-yet-valid certificates breaking validation.&lt;/li&gt;
+&lt;li&gt;Routinator had the biggest market share and had not yet implemented RFC 10097 at the time of the incident.&lt;/li&gt;
+&lt;li&gt;The second most widely implemented software, rpki-client, had been patched since version 9.1 released in June 2024.&lt;/li&gt;
+&lt;li&gt;BGP data analysis was performed using data from all Routing Information Service (RIS) collectors by parsing all BGP messages, including notification and state-change messages.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#RPKI #RIPENCC #BGP #Networking #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://blog.cloudflare.com/bgp-during-rpki-outage/" target="_blank" rel="noopener"
+&gt;Observing BGP during an RPKI outage&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Amazon Bedrock AgentCore Gateway Networking Requirements for Private MCP and REST APIs</title><link>https://shoubhikbanerjee.github.io/blog/p/amazon-bedrock-agentcore-gateway-networking-requirements-for-private-mcp-and-rest-apis/</link><pubDate>Thu, 19 Nov 2026 22:12:49 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/amazon-bedrock-agentcore-gateway-networking-requirements-for-private-mcp-and-rest-apis/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22132-featured-image.png" alt="Featured image of post Amazon Bedrock AgentCore Gateway Networking Requirements for Private MCP and REST APIs" /&gt;&lt;h1 id="amazon-bedrock-agentcore-gateway-networking-requirements-for-private-mcp-and-rest-apis"&gt;Amazon Bedrock AgentCore Gateway Networking Requirements for Private MCP and REST APIs
+&lt;/h1&gt;&lt;p&gt;Amazon Bedrock AgentCore Gateway now supports agents that call internal REST APIs and Model Context Protocol (MCP) servers, provided they meet specific network ownership and traffic inspection requirements.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Amazon Bedrock AgentCore is a platform to build, connect, and optimize agents at scale, with any framework or model. The Gateway connects to private targets through an Amazon VPC Lattice resource gateway. This update clarifies where to place the resource gateway, who owns each network component, and the configuration decisions required for traffic to cross a central firewall in both directions.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The AgentCore Gateway reaches private targets through two private endpoint modes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Managed mode&lt;/strong&gt;: AgentCore creates the resource gateway for you. This fits environments where the Gateway account can own the subnets it runs in.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Self-managed mode&lt;/strong&gt;: You create the resource gateway and give the target a resource configuration. As documented, this places it in subnets with direct access to the backend, fitting environments that do not require inspection between the Gateway and the tool.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In the pattern built and tested in the US East (N. Virginia) AWS Region (us-east-1), the network account owns the resource gateway and places it in subnets routed through AWS Transit Gateway. This ensures every request and reply between VPCs crosses the central firewall in an inspection VPC. The network team keeps ownership of every subnet, and traffic between the Gateway and private APIs and MCP servers crosses the central firewall in both directions.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The architecture relies on specific VPC Lattice objects and sharing mechanisms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource gateway&lt;/strong&gt;: The Amazon VPC Lattice entry point into a VPC, utilizing elastic network interfaces (ENIs) in subnets you choose.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Resource configuration&lt;/strong&gt;: A VPC Lattice object that names one backend (an internal load balancer or VPC endpoint DNS name and port) behind a resource gateway. This can be shared with other accounts through AWS Resource Access Manager (AWS RAM).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Key ownership and traffic rules include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A network account owns every VPC, subnet, and AWS Transit Gateway attachment, sharing application subnets through AWS RAM.&lt;/li&gt;
+&lt;li&gt;The Gateway account can own subnets that reach your tools.&lt;/li&gt;
+&lt;li&gt;The Gateway and application accounts build only in subnets shared to them through AWS RAM.&lt;/li&gt;
+&lt;li&gt;Tools are reachable on public endpoints if central inspection is not required for that specific flow, but in the documented pattern, every flow between VPCs crosses the central firewall.&lt;/li&gt;
+&lt;li&gt;The central firewall in the inspection VPC inspects the traffic between the Gateway and your private APIs and MCP servers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The pattern was validated in a lab with three member accounts and a management account in AWS Organizations. The AWS CloudFormation templates, test scripts, test evidence, and reference material (address plan, full validation checks, troubleshooting, quotas) are available in the companion repository.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/22132-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22132-2.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/17/ML-22132-3.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AmazonBedrock #AgentCore #AI #Networking #MCP&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/connect-amazon-bedrock-agentcore-gateway-to-private-apis-in-a-hub-and-spoke-network-with-centralized-inspection/" target="_blank" rel="noopener"
+&gt;Connect Amazon Bedrock AgentCore Gateway to private APIs in a hub-and-spoke network with centralized inspection | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Verlihub Advanced NMDC Protocol Server Supports More Than 25k Users</title><link>https://shoubhikbanerjee.github.io/blog/p/verlihub-advanced-nmdc-protocol-server-supports-more-than-25k-users/</link><pubDate>Tue, 17 Nov 2026 22:09:21 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/verlihub-advanced-nmdc-protocol-server-supports-more-than-25k-users/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/1856420?v=4" alt="Featured image of post Verlihub Advanced NMDC Protocol Server Supports More Than 25k Users" /&gt;&lt;h1 id="verlihub-advanced-nmdc-protocol-server-supports-more-than-25k-users"&gt;Verlihub Advanced NMDC Protocol Server Supports More Than 25k Users
+&lt;/h1&gt;&lt;p&gt;Verlihub is an advanced NMDC+S protocol server for Linux and Windows operating systems. It offers a high-performance solution with low RAM and CPU usage, capable of holding more than 25,000 users.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Verlihub provides high-level functionality for managing connections, hub administration, and security features. It uses epoll on Linux and Windows, and supports worker threads for slow work to maintain performance efficiency.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Resource Efficiency&lt;/strong&gt;: Low RAM and CPU usage using epoll on both Linux and Windows operating systems.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Capacity&lt;/strong&gt;: Able to hold more than 25,000 users.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security&lt;/strong&gt;: Built-in TLS-encrypted connections using OpenSSL, supporting plain and encrypted users on the same port. An external TLS proxy is also supported, sending the real address of the user with the &lt;code&gt;$MyIP&lt;/code&gt; command.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Database Support&lt;/strong&gt;: Offers backup and restore functionality for MySQL or MariaDB databases.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Customization and Localization&lt;/strong&gt;: Allows extending functionality via Lua scripts (including HTTP requests) and supports hub messages in many languages.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;User and Connection Management&lt;/strong&gt;: Handles user management with privileges, clients and connections management, and logging of user IPs and complete MyINFOs (requires Ledokol).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GeoIP Integration&lt;/strong&gt;: Tracks the GeoIP country, city, and ASN of users using MaxMindDB.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Statistics&lt;/strong&gt;: Generates statistics for your hub (requires Ledokol).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;Verlihub builds on Windows with MinGW-w64, with dependencies and build steps detailed in &lt;code&gt;Install.md&lt;/code&gt;. TLS support is built-in using OpenSSL and enabled by default; to build without it, the &lt;code&gt;-DUSE_TLS=OFF&lt;/code&gt; flag can be used.&lt;/p&gt;
+&lt;p&gt;Several resources are available for support and integration:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Website: &lt;a class="link" href="https://github.com/verlihub" target="_blank" rel="noopener"
+&gt;https://github.com/verlihub&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Wiki: &lt;a class="link" href="https://github.com/verlihub/verlihub/wiki" target="_blank" rel="noopener"
+&gt;https://github.com/verlihub/verlihub/wiki&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Crash: &lt;a class="link" href="https://crash.verlihub.net" target="_blank" rel="noopener"
+&gt;https://crash.verlihub.net&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Translate: &lt;a class="link" href="https://explore.transifex.com/feardc/verlihub" target="_blank" rel="noopener"
+&gt;https://explore.transifex.com/feardc/verlihub&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Ledokol: &lt;a class="link" href="https://ledo.feardc.net" target="_blank" rel="noopener"
+&gt;https://ledo.feardc.net&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;MMDB: &lt;a class="link" href="https://ledo.feardc.net/mmdb" target="_blank" rel="noopener"
+&gt;https://ledo.feardc.net/mmdb&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Support: nmdcs://hub.verlihub.net:7777&lt;/li&gt;
+&lt;li&gt;Hublist: &lt;a class="link" href="https://te-home.net/?do=hublist" target="_blank" rel="noopener"
+&gt;https://te-home.net/?do=hublist&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Verlihub #NMDC #ServerSoftware #OpenSource #Networking&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Verlihub/verlihub" target="_blank" rel="noopener"
+&gt;Verlihub/verlihub&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Marvell to Showcase AI Data Center Connectivity and Memory Solutions</title><link>https://shoubhikbanerjee.github.io/blog/p/marvell-to-showcase-ai-data-center-connectivity-and-memory-solutions/</link><pubDate>Wed, 09 Sep 2026 22:05:26 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/marvell-to-showcase-ai-data-center-connectivity-and-memory-solutions/</guid><description>&lt;img src="https://d1io3yog0oux5.cloudfront.net/_16006d042605f2121b703d74554936d5/marvell/db/3727/33626/social_image_resized.jpg" alt="Featured image of post Marvell to Showcase AI Data Center Connectivity and Memory Solutions" /&gt;&lt;h1 id="marvell-to-showcase-ai-data-center-connectivity-and-memory-solutions"&gt;Marvell to Showcase AI Data Center Connectivity and Memory Solutions
+&lt;/h1&gt;&lt;p&gt;Marvell Technology, Inc. has announced it will present its portfolio of AI data center connectivity and memory solutions at the AI Infra Summit 2026, taking place September 15 to 17 in Santa Clara, California.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Marvell will highlight advances in its end-to-end data center connectivity portfolio for scale-up, scale-out, and scale-across applications at Booth #704. The showcase includes:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Solution&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function/Capability&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Marvell® Photonic Fabric™ Technology&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Enables memory sharing across multiple racks, extending scale beyond traditional distance constraints&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Marvell RELIANT™ Interconnect Telemetry Platform&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Provides real-time visibility into the health and performance of AI data center infrastructure connectivity across optical and electrical links&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Marvell Teralynx® T100&lt;/td&gt;
+&lt;td style="text-align: left"&gt;102 Tbps Ethernet switch device delivering increased bandwidth and efficiency for large-scale AI networks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;PCIe 6.0 Switch&lt;/td&gt;
+&lt;td style="text-align: left"&gt;256-lane design to connect more accelerators and devices within scale-up AI systems&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CXL-based memory solutions&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Supports expansion, compression, pooling, and near-memory acceleration to reduce dataset movement between XPUs and accelerate large-scale vector databases&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;DPUs and Ethernet switching&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Deliver high-performance access to NVMe storage across the network&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;PCIe® 6.0 NVMe SSD controller&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Optimized for next-generation enterprise and AI storage&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;During the summit, Marvell executives will participate in panels and presentations regarding connectivity and networking for next-generation AI data center infrastructure. This includes a keynote presentation titled “AI Inference at Scale” delivered by Dave Lazovsky, Executive Vice President and General Manager of the Data Center Networking Business Group.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d1io3yog0oux5.cloudfront.net/_16006d042605f2121b703d74554936d5/marvell/db/3760/34708/image.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Marvell #AIDataCenter #Semiconductors #Networking #AIInfraSummit&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://investor.marvell.com/news-events/press-releases/detail/1032/marvell-to-showcase-end-to-end-ai-data-center-connectivity-portfolio-at-ai-infra-summit-2026" target="_blank" rel="noopener"
+&gt;Marvell to Showcase End-to-End AI Data Center Connectivity Portfolio at AI Infra Summit 2026&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

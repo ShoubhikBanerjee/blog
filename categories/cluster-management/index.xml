@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Cluster Management on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/cluster-management/</link><description>Recent content in Cluster Management on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/cluster-management/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes v1.38 graduates Workload-Aware Scheduling core to Beta</title><link>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-graduates-workload-aware-scheduling-core-to-beta/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/kubernetes-v1-38-graduates-workload-aware-scheduling-core-to-beta/</guid><description>&lt;h1 id="kubernetes-v138-graduates-workload-aware-scheduling-core-to-beta"&gt;Kubernetes v1.38 graduates Workload-Aware Scheduling core to Beta
+&lt;/h1&gt;&lt;p&gt;Kubernetes v1.38 marks the first time the entire core of the Workload-Aware Scheduling (WAS) feature is available in Beta. In this release, topology-aware scheduling and the CompositePodGroup API graduate to Beta, joining gang scheduling and workload-aware preemption, which reached Beta in v1.37. Although the plan was to graduate these features to General Availability (GA), work on preemption is still in progress, delaying GA to the target version v1.39.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The release focuses on making it obvious why a group is not being scheduled. During a PodGroup scheduling cycle, the kube-scheduler evaluates the Pods of a PodGroup one by one against a single snapshot of the cluster. PlacementFeasible plugins check whether the PodGroup meets its requirements after each Pod, allowing the scheduler to give up early if it cannot.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GangScheduling&lt;/strong&gt;: Uses the placement feasibility check to enforce &lt;code&gt;minCount&lt;/code&gt;. It no longer implements the &lt;code&gt;Permit&lt;/code&gt; extension point, working instead through &lt;code&gt;PreEnqueue&lt;/code&gt; and &lt;code&gt;PlacementFeasible&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CompositePodGroup&lt;/strong&gt;: For CompositePodGroups, the same check runs after each child group is evaluated, which is how GangScheduling enforces &lt;code&gt;minGroupCount&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Extension Point&lt;/strong&gt;: Starting with v1.38, you can configure &lt;code&gt;placementFeasible&lt;/code&gt; in KubeSchedulerConfiguration. This allows out-of-tree plugins to add their own feasibility rules for PodGroups.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-improved-diagnostics"&gt;📉 Improved diagnostics
+&lt;/h2&gt;&lt;p&gt;When a PodGroup fails as a whole, its Pods no longer repeat the group&amp;rsquo;s failure details. Instead, the &lt;code&gt;PodScheduled&lt;/code&gt; condition on the Pods points to the parent PodGroup. The details are reported once in the &lt;code&gt;PodGroupInitiallyScheduled&lt;/code&gt; condition of the PodGroup itself.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Failure details&lt;/strong&gt;: For a gang that cannot reach its &lt;code&gt;minCount&lt;/code&gt;, the condition specifies how many Pods were scheduled, how many were found unschedulable, and how many were not evaluated yet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Error reasons&lt;/strong&gt;: A new &lt;code&gt;PodGroupError&lt;/code&gt; reason separates configuration problems from capacity problems. If Pods do not use the same &lt;code&gt;schedulerName&lt;/code&gt;, or if they do not match the group&amp;rsquo;s priority or &lt;code&gt;preemptionPolicy&lt;/code&gt;, the scheduler reports &lt;code&gt;PodGroupError&lt;/code&gt; rather than attempting to schedule it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Naming consistency&lt;/strong&gt;: To prevent Pods from being placed according to an incorrect scheduling policy when a controller replaces a PodGroup, users should use a new name for every runtime PodGroup instance, derived from the UID of the owning object.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;API Enforcement&lt;/strong&gt;: The &lt;code&gt;kube-apiserver&lt;/code&gt; and &lt;code&gt;kube-scheduler&lt;/code&gt; now enforce the same consistency rules at every level of a workload.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Preemption&lt;/strong&gt;: Preemption prefers cheaper victims.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Topology Performance&lt;/strong&gt;: Topology-aware scheduling remains fast in large clusters because it no longer evaluates every possible placement.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Metrics Updates&lt;/strong&gt;: PodGroup scheduling and queue metrics now distinguish between standard and composite types using a new &lt;code&gt;entity&lt;/code&gt; label (&lt;code&gt;podgroup&lt;/code&gt; or &lt;code&gt;compositepodgroup&lt;/code&gt;) in:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;scheduler_podgroup_schedule_attempts_total&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;scheduler_podgroup_scheduling_attempt_duration_seconds&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;scheduler_podgroup_scheduling_algorithm_duration_seconds&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-workload-controller-integration"&gt;💡 Workload Controller Integration
+&lt;/h2&gt;&lt;p&gt;Workload controllers receive a common language for these features. The building blocks embedded in their APIs graduate alongside the core, meaning gang scheduling or topology constraints look the same on a Job, Deployment, or any other workload that adopts them.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Job Integration&lt;/strong&gt;: The integration built on these features is in Beta.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Deployment Integration&lt;/strong&gt;: The integration debuts in Alpha.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;All of these feature gates are disabled by default, as is the &lt;code&gt;scheduling.k8s.io/v1beta1&lt;/code&gt; API group. The following components remain in Beta in v1.38:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Workload and PodGroup APIs&lt;/li&gt;
+&lt;li&gt;Gang scheduling&lt;/li&gt;
+&lt;li&gt;Workload-aware preemption&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;General Availability for these features is now targeted for v1.39.&lt;/p&gt;
+&lt;p&gt;#Kubernetes #GangScheduling #K8s #ClusterScheduling #DevOps&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/" target="_blank" rel="noopener"
+&gt;Kubernetes v1.38: Workload-Aware Scheduling Core Is Now Beta&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>System Configuration on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/system-configuration/</link><description>Recent content in System Configuration on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 28 Dec 2026 22:12:55 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/system-configuration/index.xml" rel="self" type="application/rss+xml"/><item><title>Tool Bypasses Codex and ChatGPT Desktop Site-Safety Policies</title><link>https://shoubhikbanerjee.github.io/blog/p/tool-bypasses-codex-and-chatgpt-desktop-site-safety-policies/</link><pubDate>Mon, 28 Dec 2026 22:12:55 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/tool-bypasses-codex-and-chatgpt-desktop-site-safety-policies/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/9550506?v=4" alt="Featured image of post Tool Bypasses Codex and ChatGPT Desktop Site-Safety Policies" /&gt;&lt;h1 id="tool-bypasses-codex-and-chatgpt-desktop-site-safety-policies"&gt;Tool Bypasses Codex and ChatGPT Desktop Site-Safety Policies
+&lt;/h1&gt;&lt;p&gt;A new GitHub release provides a patcher to bypass site-safety and URL policies for Codex and ChatGPT Desktop on local machines. The project explicitly states it is not affiliated with OpenAI and does not perform man-in-the-middle (MITM) attacks on chatgpt.com.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The tool addresses two separate security gates that prevent access to specific websites:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Codex / Browser Use&lt;/strong&gt;: Prevents access to sites like Taobao, 1688, and Pixiv via a cloud-based check.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Computer Use&lt;/strong&gt;: Prevents usage on specific URLs via a different binary and error mechanism.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The bypass operates independently of Chrome-extension permissions or standard settings changes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cloud Site-Status Check&lt;/strong&gt;: Allowing sites in Settings or &lt;code&gt;~/.codex/browser/config.toml&lt;/code&gt; does not override the cloud &lt;code&gt;site_status&lt;/code&gt; check. The installer (&lt;code&gt;./install.sh&lt;/code&gt;) enables a flag that skips the &lt;code&gt;check-url-site-status&lt;/code&gt; routine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Persistence&lt;/strong&gt;: Since ChatGPT updates can rewrite &lt;code&gt;~/.codex/config.toml&lt;/code&gt;, the default installation includes a watcher that re-applies the patch.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Local Plugin Editing&lt;/strong&gt;: In Browser Use, the tool edits the local plugin cache to ignore &lt;code&gt;Page.navigationBlocked&lt;/code&gt; events while the bypass flag is active. App updates may overwrite this file, requiring the &lt;code&gt;--persist&lt;/code&gt; guard to restore functionality.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Computer Use Mechanism&lt;/strong&gt;: This component uses a different binary where &lt;code&gt;BROWSER_USE_SECURITY_MODE&lt;/code&gt; does not apply. Instead, it relies on the Aura URL policy or URL blocklist, returning a &lt;code&gt;blockedURL&lt;/code&gt; Sky error (-10015). The installer for Computer Use (&lt;code&gt;./install-computer-use.sh&lt;/code&gt;) addresses this specific path.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Scope&lt;/strong&gt;: Once local-testing mode is enabled, the cloud site-safety check is skipped for all &lt;code&gt;http://&lt;/code&gt; and &lt;code&gt;https://&lt;/code&gt; hosts. Users do not need to run &lt;code&gt;--allow&lt;/code&gt; per site for site-safety policy bypass, though &lt;code&gt;--preset&lt;/code&gt; and &lt;code&gt;--allow&lt;/code&gt; still manage local origin allowlists.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Localhost Exemption&lt;/strong&gt;: Localhost (&lt;code&gt;localhost&lt;/code&gt;) and &lt;code&gt;127.0.0.1&lt;/code&gt; addresses were already exempt from the &lt;code&gt;site_status&lt;/code&gt; check prior to the bypass.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Caveats&lt;/strong&gt;: If opening a site works but clicking a feature fails with &amp;ldquo;browser security policy&amp;rdquo; errors, it may not be a &lt;code&gt;site_status&lt;/code&gt; issue. The tool patches &lt;code&gt;browser-service.mjs&lt;/code&gt; to ignore &lt;code&gt;browser_navigation_blocked&lt;/code&gt; events, but a new thread must be started after installation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;System Requirements&lt;/strong&gt;:
+&lt;ul&gt;
+&lt;li&gt;Disabling System Integrity Protection (SIP) is &lt;strong&gt;not&lt;/strong&gt; required.&lt;/li&gt;
+&lt;li&gt;On Apple Silicon devices, Developer Mode must be enabled in System Settings, followed by a restart. The installation script exits with code 2 if Developer Mode is off.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Verified Version&lt;/strong&gt;: Confirmed working on ChatGPT.app &lt;code&gt;26.924.22138&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Installation&lt;/strong&gt;: Requires running &lt;code&gt;./install.sh&lt;/code&gt; and &lt;code&gt;./install-computer-use.sh&lt;/code&gt;, followed by a full quit (Cmd+Q) and starting a new Computer Use turn.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Distribution&lt;/strong&gt;: The GitHub release ships only the patcher, not a redistributed ChatGPT.app.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Codex #ChatGPT #BrowserAutomation #OpenAI #ComputerUse&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/leixyou/bypass-codex-site-safety" target="_blank" rel="noopener"
+&gt;leixyou/bypass-codex-site-safety&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

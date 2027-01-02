@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Talos on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/talos/</link><description>Recent content in Talos on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 06 Dec 2026 22:07:20 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/talos/index.xml" rel="self" type="application/rss+xml"/><item><title>Home Kubernetes Infrastructure with Talos, Flux, and GitOps</title><link>https://shoubhikbanerjee.github.io/blog/p/home-kubernetes-infrastructure-with-talos-flux-and-gitops/</link><pubDate>Sun, 06 Dec 2026 22:07:20 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/home-kubernetes-infrastructure-with-talos-flux-and-gitops/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/213795?v=4" alt="Featured image of post Home Kubernetes Infrastructure with Talos, Flux, and GitOps" /&gt;&lt;h1 id="home-kubernetes-infrastructure-with-talos-flux-and-gitops"&gt;Home Kubernetes Infrastructure with Talos, Flux, and GitOps
+&lt;/h1&gt;&lt;h2 id="-overview"&gt;🏗️ Overview
+&lt;/h2&gt;&lt;p&gt;A mono repository manages home infrastructure and a Kubernetes cluster, following Infrastructure as Code (IaC) and GitOps practices.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The cluster is deployed using Talos, with Flux serving as the primary GitOps tool. Flux watches the &lt;code&gt;kubernetes&lt;/code&gt; folder in the repository to make changes to the cluster based on the state of the Git repository.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;GitOps Flow:&lt;/strong&gt; Renovate watches the repository for dependency updates and creates pull requests automatically. Once a pull request is merged, Flux applies the changes to the cluster.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kustomization Logic:&lt;/strong&gt; Flux searches the &lt;code&gt;kubernetes/apps&lt;/code&gt; folder recursively. It stops at top-level &lt;code&gt;kustomization.yaml&lt;/code&gt; files to apply listed resources. These files typically contain a namespace resource and Flux kustomizations, which apply &lt;code&gt;HelmRelease&lt;/code&gt; or other application resources.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Dependency Management:&lt;/strong&gt; A Kustomization can depend on other Kustomization resources; Flux applies a Kustomization only after its dependencies are healthy.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The infrastructure utilizes specific tools for networking, security, storage, and automation:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Talos&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Deploys the Kubernetes cluster&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Cilium&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Provides eBPF-based networking&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Envoy-Gateway&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Routes HTTP traffic to applications using the Gateway API&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Cloudflared&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Sends public traffic through a Cloudflare tunnel&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;External-DNS&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Automatically keeps DNS records in sync&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Cert-Manager&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Manages SSL/TLS certificates&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;External-Secrets &amp;amp; 1Password Connect&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Injects secrets into Kubernetes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Rook&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Provides distributed storage for persistent volumes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Kopiur&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Handles backups and restores&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Spegel&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Runs a stateless OCI image mirror inside the cluster&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Actions-Runner-Controller&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Runs self-hosted GitHub Actions runners in the cluster&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The cluster operates as a semi-hyper-converged system, where workloads and block storage share node resources. A separate server running ZFS provides NFS/SMB shares, bulk file storage, and backups. Developers can explore these practices using the &lt;code&gt;onedr0p/cluster-template&lt;/code&gt; repository.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The system integrates continuous integration workflows by running self-hosted GitHub Actions runners directly within the Kubernetes cluster, allowing for automated updates and application deployment through a standardized Git repository.&lt;/p&gt;
+&lt;p&gt;#Kubernetes #GitOps #Talos #Flux #Homelab&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/onedr0p/home-ops" target="_blank" rel="noopener"
+&gt;onedr0p/home-ops&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

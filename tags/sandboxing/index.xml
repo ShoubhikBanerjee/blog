@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sandboxing on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/sandboxing/</link><description>Recent content in Sandboxing on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 02 Jan 2027 22:07:22 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/sandboxing/index.xml" rel="self" type="application/rss+xml"/><item><title>Go-based Sandbox Shell Runtime for Deterministic AI Agent Execution</title><link>https://shoubhikbanerjee.github.io/blog/p/go-based-sandbox-shell-runtime-for-deterministic-ai-agent-execution/</link><pubDate>Sat, 02 Jan 2027 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/go-based-sandbox-shell-runtime-for-deterministic-ai-agent-execution/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/131389?v=4" alt="Featured image of post Go-based Sandbox Shell Runtime for Deterministic AI Agent Execution" /&gt;&lt;h1 id="go-based-sandbox-shell-runtime-for-deterministic-ai-agent-execution"&gt;Go-based Sandbox Shell Runtime for Deterministic AI Agent Execution
+&lt;/h1&gt;&lt;p&gt;gbash is a deterministic, sandbox-only, bash-like runtime implemented in Go specifically for AI agents. It provides a shell environment where commands never fall through to host binaries and network access is off by default. The project is currently in alpha, with a note that additional security hardening is likely needed.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The runtime operates within a virtual, in-memory filesystem, ensuring that by default, no host access is made. To prevent unknown commands from executing host binaries, gbash uses registry-backed command execution. The system includes 90+ built-in commands with GNU coreutils compatibility coverage.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Shell parsing and execution are owned in-tree under the internal/shell module, which manages a project-owned virtual filesystem, registry-backed command execution, policy enforcement, and structured tracing. The runtime supports the following execution capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Execution budgets:&lt;/strong&gt; Limits on command count, loop iterations, glob expansion, and stdout/stderr limits.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Persistent sessions:&lt;/strong&gt; Shared filesystem state across multiple executions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Host mounting:&lt;/strong&gt; An optional &amp;ndash;root flag allows a host directory to be mounted read-only as a read-only overlay for real project workspaces.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebAssembly support:&lt;/strong&gt; The runtime can run in the browser.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network access:&lt;/strong&gt; Optional allowlisted network access via curl.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For interactive use, when standard input is a terminal, the CLI starts an interactive shell that reuses one sandbox session and carries forward filesystem and environment state. This interactive shell exposes a session-local history command, but it does not provide readline-style line editing or job control.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The architecture is distributed across specific modules for different hosting and integration needs:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Module / Package&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The core Go runtime and embedding API&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash/host&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The public host adapter boundary for platform and process behavior&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash/server&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Shared JSON-RPC server mode for hosting persistent gbash sessions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash/contrib/&amp;hellip;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Optional Go command and tool modules&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Programmatic control is provided through specific API methods. Use gbash.New to configure a runtime and Runtime.Run for one-shot execution. Use Session.Exec when multiple shell executions need to share one sandbox filesystem. The system also supports opt-in structured trace events and lifecycle logs for debugging and agent orchestration.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;gbash is released with the following distribution options:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Prebuilt gbash and gbash-extras archives are available on the GitHub Releases page.&lt;/li&gt;
+&lt;li&gt;Browser and Node entrypoints are available for the js/wasm package via @ewhauser/gbash-wasm/browser and @ewhauser/gbash-wasm/node.&lt;/li&gt;
+&lt;li&gt;NPM publishing for the wasm package remains disabled in the release workflow.&lt;/li&gt;
+&lt;li&gt;A coordinated release workflow exports the website, deploys it to GitHub Pages, and preserves raw compatibility assets under /compat/latest/ for the published compatibility report.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#gbash #AIagents #GoProgramming #Sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/ewhauser/gbash" target="_blank" rel="noopener"
+&gt;ewhauser/gbash&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>unkernel: A Real Linux Kernel Compiled to WebAssembly</title><link>https://shoubhikbanerjee.github.io/blog/p/unkernel-a-real-linux-kernel-compiled-to-webassembly/</link><pubDate>Fri, 01 Jan 2027 22:07:17 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/unkernel-a-real-linux-kernel-compiled-to-webassembly/</guid><description>&lt;h1 id="unkernel-a-real-linux-kernel-compiled-to-webassembly"&gt;unkernel: A Real Linux Kernel Compiled to WebAssembly
+&lt;/h1&gt;&lt;p&gt;A new open-source project called unkernel has emerged, allowing a real Linux kernel to run as a WebAssembly (WASM) application. Created by Pooya Parsa, who is known as the maintainer and creator of Nitro, H3, and UnJS, the project launched in November and is already seeing significant activity.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;unkernel is distinct from previous browser-based Linux solutions. While v86 is a project that runs Linux in WebAssembly by emulating an entire computer, unkernel offers a smaller and faster mechanism. In unkernel, system calls are handled directly by the kernel running as native WASM.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The technology enables the execution of Linux micro-VMs in constrained environments. One notable application involves the project &amp;ldquo;computerplease&amp;rdquo; by Steve Faulkner, which uses unkernel to run full Linux machines inside Cloudflare&amp;rsquo;s Durable Objects. The system is capable of producing standard Linux output, such as:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Linux unkernel 7.3.4+ #603f80190af8 SMP Mon Nov 30 11:42:45 UTC 2026 aarch64 Linux&lt;/code&gt;&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Developer&lt;/strong&gt;: Pooya Parsa, known for maintaining Nitro, H3, and UnJS.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Architecture&lt;/strong&gt;: The Linux kernel is compiled to WebAssembly.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Comparison&lt;/strong&gt;: Unlike v86, which emulates a full computer, unkernel handles syscalls directly via the native WASM kernel for improved efficiency.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Libraries&lt;/strong&gt;: &lt;code&gt;unkernel-rs&lt;/code&gt; provides Rust and Python packages.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Engine&lt;/strong&gt;: Uses Wasmtime as the WebAssembly engine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;VM Type&lt;/strong&gt;: Runs Linux 7.x micro-VMs.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The project has been active since November. It is currently designed to work effectively in web browsers, but developers are also looking toward its utility in server-side environments.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Beyond browser usage, unkernel presents a potential application as a robust sandbox for server-side code. The ability to run isolated, low-overhead Linux instances makes it a relevant tool for secure code execution.&lt;/p&gt;
+&lt;p&gt;#WebAssembly #Linux #OpenSource #CloudComputing #Sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Dec/31/unkernel/" target="_blank" rel="noopener"
+&gt;unkernel&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation</title><link>https://shoubhikbanerjee.github.io/blog/p/k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation/</link><pubDate>Wed, 30 Dec 2026 22:08:50 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/231723801?v=4" alt="Featured image of post k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation" /&gt;&lt;h1 id="k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation"&gt;k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation
+&lt;/h1&gt;&lt;p&gt;k7 runs AI agent sandboxes on your own Kubernetes cluster.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Each sandbox is a pod in its own microVM; k7 can pause, snapshot and fork it while it runs.&lt;/li&gt;
+&lt;li&gt;k7 builds on the agent‑sandbox project and adds missing functionality as Kubernetes resources.&lt;/li&gt;
+&lt;li&gt;The microVMs are provided by k7d, which runs on each node.&lt;/li&gt;
+&lt;li&gt;A sandbox can run Docker without Docker‑in‑Docker and without a privileged pod.&lt;/li&gt;
+&lt;li&gt;An egress policy can allow outbound traffic by CIDR or by domain name.&lt;/li&gt;
+&lt;li&gt;k7 reports memory, CPU time and state per sandbox as Prometheus metrics and CloudEvents.&lt;/li&gt;
+&lt;li&gt;k7 can suspend a sandbox on one node and resume it on another node that shares CPU vendor, family, profile and VMM version (tested between two AMD nodes). With an S3 bucket, a sandbox can also resume after its first node is gone.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The daemon runs inside the sandbox’s microVM, next to your container, not inside it.&lt;/li&gt;
+&lt;li&gt;It uses the VM’s own kernel and stores images on an ext4 disk with &lt;code&gt;overlay2&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Your container receives the &lt;code&gt;docker&lt;/code&gt; command and a socket, needing no privileges or added capabilities.&lt;/li&gt;
+&lt;li&gt;When a sandbox is forked, the copy includes the daemon, running containers, images and volumes.&lt;/li&gt;
+&lt;li&gt;Each copy starts from the same memory and disk state; with &lt;code&gt;postFork: {hook: true}&lt;/code&gt; each copy also receives fresh kernel randomness.&lt;/li&gt;
+&lt;li&gt;Start services once, then fork them into many sandboxes; no copy pulls an image or starts a container again, and writes in one copy are not visible to others.&lt;/li&gt;
+&lt;li&gt;A sandbox group consists of several sandboxes that work together (e.g., an agent and the services it calls). k7 forks the whole group from one consistent cut, so the copies still find each other.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Docker support&lt;/strong&gt; – runs Docker without Docker‑in‑Docker and without a privileged pod.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fork semantics&lt;/strong&gt; – includes daemon, containers, images, volumes; shares initial state, diverges after fork.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Policy enforcement&lt;/strong&gt; – a sandbox does not start until the selecting policy is in place; the built‑in k3s network plugin applies the policy shortly after.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network policies&lt;/strong&gt; –
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Policy type&lt;/th&gt;
+&lt;th&gt;Coverage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CiliumNetworkPolicy&lt;/td&gt;
+&lt;td&gt;IP ranges and domain names&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Kubernetes NetworkPolicy&lt;/td&gt;
+&lt;td&gt;IP ranges only (domain rules need Cilium)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Metrics&lt;/strong&gt; – memory, CPU time, state per sandbox as Prometheus metrics and CloudEvents for quotas and billing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Migration&lt;/strong&gt; – suspend on one node, resume on another with matching CPU/VMM; supported across AMD nodes and with S3‑backed storage.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Requires the same CPU vendor, family, CPU profile and VMM version on source and destination nodes.&lt;/li&gt;
+&lt;li&gt;Tested between two AMD nodes; S3 bucket optional for resume after node loss.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides isolated AI agent execution without privileged pods.&lt;/li&gt;
+&lt;li&gt;Enables rapid cloning of identical environments, reducing image pulls and container startups.&lt;/li&gt;
+&lt;li&gt;Supplies per‑sandbox resource metrics for monitoring and billing.&lt;/li&gt;
+&lt;li&gt;Supports flexible outbound network policies, with optional Cilium integration for domain‑level rules.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Kubernetes #AIAgents #Sandboxing #MicroVM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Katakate/k7" target="_blank" rel="noopener"
+&gt;Katakate/k7&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>DeepGym enables sandboxed training of AI policies locally</title><link>https://shoubhikbanerjee.github.io/blog/p/deepgym-enables-sandboxed-training-of-ai-policies-locally/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/deepgym-enables-sandboxed-training-of-ai-policies-locally/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/268364248?v=4" alt="Featured image of post DeepGym enables sandboxed training of AI policies locally" /&gt;&lt;h1 id="deepgym-enables-sandboxed-training-of-ai-policies-locally"&gt;DeepGym enables sandboxed training of AI policies locally
+&lt;/h1&gt;&lt;p&gt;DeepGym, a Python library for teams that build gyms and trace datasets and for researchers who train models on them, runs locally without requiring an account or API key.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides a framework to create “gyms” and trace dataset interactions.&lt;/li&gt;
+&lt;li&gt;Executes each model answer in an isolated sandbox, keeping training data clean.&lt;/li&gt;
+&lt;li&gt;Supports built‑in tasks (e.g., the coin‑change quickstart) for quick scoring.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🛠️ How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Answers are run in a sandbox provider such as Docker, Apple container, Daytona, Modal or E2B.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;mode='local'&lt;/code&gt; uses &lt;code&gt;sandbox‑exec&lt;/code&gt; on macOS or &lt;code&gt;bwrap&lt;/code&gt; (bubblewrap) on Linux; without these tools local runs are refused unless &lt;code&gt;DEEPGYM_ALLOW_UNSANDBOXED=1&lt;/code&gt; is set.&lt;/li&gt;
+&lt;li&gt;The verifier contacts the answer only through &lt;code&gt;deepgym_solution&lt;/code&gt; helpers, preventing direct file access.&lt;/li&gt;
+&lt;li&gt;During training, policies are untrusted, so all executions happen inside the chosen sandbox.&lt;/li&gt;
+&lt;li&gt;A mixed‑environment can route completions to different tasks (SWE‑bench Pro, Terminal‑Bench 2.0, built‑ins) behind a single reward function.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Sandbox providers&lt;/strong&gt;&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Provider&lt;/th&gt;
+&lt;th&gt;Role&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Docker&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Apple container&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Daytona&lt;/td&gt;
+&lt;td&gt;Needed for desktop tasks and network‑required benchmarks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Modal&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;E2B&lt;/td&gt;
+&lt;td&gt;Training sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Built‑in tasks award a full score of 1.0 only when &lt;strong&gt;every&lt;/strong&gt; case passes; a partially correct answer scores 0.&lt;/li&gt;
+&lt;li&gt;Partial credit is possible when a verifier returns a numeric reward (e.g., an answer returning -1 passes 3 of 25 cases and receives 0.12).&lt;/li&gt;
+&lt;li&gt;The share of passed cases is stored in &lt;code&gt;r.cases&lt;/code&gt; and contributes to metrics.&lt;/li&gt;
+&lt;li&gt;If a sandbox crashes mid‑run, the resulting zero is added to the group baseline, steering the policy away from that answer.&lt;/li&gt;
+&lt;li&gt;Outages that cause infrastructure failures are recorded as “no verdict” so the run is excluded from training.&lt;/li&gt;
+&lt;li&gt;Before training, DeepGym’s QA attacks each environment with reward‑hacking answers (empty or stubbed) and fails the environment if any earn reward.&lt;/li&gt;
+&lt;li&gt;Rewards are forwarded to downstream tools such as verl, TRL, OpenRLHF, Axolotl, or &lt;code&gt;lm‑evaluation‑harness&lt;/code&gt;; episodes are saved as traces with provenance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Runs locally; no external account or API key needed.&lt;/li&gt;
+&lt;li&gt;Linux requires &lt;code&gt;bubblewrap&lt;/code&gt; to be installed.&lt;/li&gt;
+&lt;li&gt;macOS uses &lt;code&gt;sandbox‑exec&lt;/code&gt;; the answer can still read the shell’s environment variables, and DeepGym warns about variables that look like keys.&lt;/li&gt;
+&lt;li&gt;Users start from a template environment that already passes all checks, or they can define a custom environment in code.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#DeepGym #AITraining #Sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/DeepGym/deepgym" target="_blank" rel="noopener"
+&gt;DeepGym/deepgym&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Nix Sandbox Provides Declarative Security for AI CLI Agents</title><link>https://shoubhikbanerjee.github.io/blog/p/nix-sandbox-provides-declarative-security-for-ai-cli-agents/</link><pubDate>Sat, 28 Nov 2026 22:07:57 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nix-sandbox-provides-declarative-security-for-ai-cli-agents/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/93987987?v=4" alt="Featured image of post Nix Sandbox Provides Declarative Security for AI CLI Agents" /&gt;&lt;h1 id="nix-sandbox-provides-declarative-security-for-ai-cli-agents"&gt;Nix Sandbox Provides Declarative Security for AI CLI Agents
+&lt;/h1&gt;&lt;p&gt;A new lightweight, declarative sandboxing tool has been introduced for AI agents operating on Linux and macOS. Built using Nix, the project aims to prevent &amp;ldquo;YOLO mode&amp;rdquo; agents from performing destructive actions such as deleting home directories, force pushing to main branches, or publishing SSH keys online.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The sandbox supports any CLI-based AI agent and utilizes underlying system tools to create restricted environments:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Linux&lt;/strong&gt;: Uses &lt;a class="link" href="https://github.com/containers/bubblewrap" target="_blank" rel="noopener"
+&gt;bubblewrap&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;macOS&lt;/strong&gt;: Uses &lt;code&gt;sandbox-exec&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Access controls are defined declaratively, allowing developers to specify exactly what the agent can read, write, or execute. By default, network access is open, but it can be filtered to specific domains. Ports are closed by default unless explicitly exposed or connected to.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The sandbox enforces strict boundaries on file system access and environment variables. Only changes to the project directory and declared read/write paths are persisted; all other writes, including to the agent&amp;rsquo;s home directory, are discarded upon exit.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Category&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Behavior&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Project Directory&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Read/write access to the launch directory or a fixed &lt;code&gt;workspaceDir&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Declared State&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Read/write access via &lt;code&gt;rwDirs&lt;/code&gt;/&lt;code&gt;rwFiles&lt;/code&gt;; read-only access via &lt;code&gt;roDirs&lt;/code&gt;/&lt;code&gt;roFiles&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Allowed Packages&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Binaries listed in &lt;code&gt;allowedPackages&lt;/code&gt; are added to the PATH, alongside &lt;code&gt;bash&lt;/code&gt; and &lt;code&gt;cacert&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Environment&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Restricted to declared environment variables only.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Git&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Supports git commands, including those launched within a worktree.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Nix&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Disabled by default, though agents can be explicitly permitted to run nix commands.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The repository provides templates for common agent CLIs. To get started, users can use a flake template which creates a &lt;code&gt;flake.nix&lt;/code&gt; in the project directory. For those not using flakes, a plain &lt;code&gt;shell.nix&lt;/code&gt; setup is available. Users can adapt existing templates or contribute new ones by adjusting parameters such as &lt;code&gt;pkg&lt;/code&gt;, &lt;code&gt;binName&lt;/code&gt;, &lt;code&gt;outName&lt;/code&gt;, &lt;code&gt;allowedDomains&lt;/code&gt;, and required &lt;code&gt;rwDirs&lt;/code&gt; for configuration and cache.&lt;/p&gt;
+&lt;p&gt;#Nix #AIagents #Linux #macOS #Sandboxing #DevOps&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/archie-judd/agent-sandbox.nix" target="_blank" rel="noopener"
+&gt;archie-judd/agent-sandbox.nix&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Sandbox API now scales to 50,000 microVMs in 10-15 seconds</title><link>https://shoubhikbanerjee.github.io/blog/p/sandbox-api-now-scales-to-50-000-microvms-in-10-15-seconds/</link><pubDate>Sun, 22 Nov 2026 22:08:30 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/sandbox-api-now-scales-to-50-000-microvms-in-10-15-seconds/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/272786924?v=4" alt="Featured image of post Sandbox API now scales to 50,000 microVMs in 10-15 seconds" /&gt;&lt;h1 id="sandbox-api-now-scales-to-50000-microvms-in-10-15-seconds"&gt;Sandbox API now scales to 50,000 microVMs in 10-15 seconds
+&lt;/h1&gt;&lt;p&gt;The &lt;code&gt;Sandbox&lt;/code&gt; API now supports a high-performance serving path that scales to 50,000 running microVMs in 10–15 seconds by scatter-gathering per-node inventory instead of storing per-sandbox objects.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The system introduces three distinct serving paths for the &lt;code&gt;Sandbox&lt;/code&gt; API:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pod path:&lt;/strong&gt; An upstream controller translates a &lt;code&gt;Sandbox&lt;/code&gt; into a standard Pod.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;L3 path:&lt;/strong&gt; A custom &lt;code&gt;sandbox-apiserver&lt;/code&gt; serves the &lt;code&gt;sandboxes.agents.x-k8s.io/v1beta1&lt;/code&gt; API directly from &lt;code&gt;NodeInventory&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;e2b path:&lt;/strong&gt; An optional REST surface compatible with the e2b SDK, accessible via Kubernetes or an external mesh.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The L3 path utilizes a scatter-gather methodology for node inventory. Rather than creating a Kubernetes object for every single sandbox, the system claims sandboxes from a node&amp;rsquo;s warm pool during creation. This approach significantly reduces load on the control plane; in a specific test environment, patching a &lt;code&gt;SandboxWarmPool&lt;/code&gt; took 20 bare-metal nodes to 50,000 running microVMs in 10–15 seconds, with etcd seeing approximately 2 writes per second.&lt;/p&gt;
+&lt;h3 id="serving-paths-details"&gt;Serving Paths Details
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pod path:&lt;/strong&gt; Routing Pods to microVM nodes is handled via an explicit pod-template contract written by the template author.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;L3 path:&lt;/strong&gt; The &lt;code&gt;sandbox-apiserver&lt;/code&gt; adds subresources for pause, resume, fork, and snapshot operations.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;e2b path:&lt;/strong&gt; The &lt;code&gt;sandbox-envd-proxy&lt;/code&gt; carries SDK traffic for files, commands, and PTY into the sandbox. Outside of Kubernetes, &lt;code&gt;sandbox-e2b&lt;/code&gt; can serve the same interface on a sandboxd mesh using gossip-based node discovery.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The deployment chart includes a warm-pool driver and an &lt;code&gt;APIService&lt;/code&gt; that shadows the &lt;code&gt;Sandbox&lt;/code&gt; CRD for &lt;code&gt;agents.x-k8s.io/v1beta1&lt;/code&gt;. This design ensures that an L3 cluster does not run the upstream controller or install its &lt;code&gt;Sandbox&lt;/code&gt; CRD. Users selecting the Pod path must instead apply the upstream &lt;code&gt;sandbox-with-extensions.yaml&lt;/code&gt;.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;sandbox-apiserver&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Serves the L3 API and e2b REST surface from NodeInventory&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;sandbox-envd-proxy&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Carries e2b SDK data plane traffic into the sandbox&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;sandbox-e2b&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Serves e2b surface on a sandboxd mesh outside Kubernetes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;sandboxd&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Node-local daemon used by the L3 apiserver and proxy&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;By decoupling the high-frequency sandbox lifecycle operations from etcd storage, this architecture enables rapid scaling of microVMs. It also provides flexibility for developers to use either standard Kubernetes Pod abstractions or a specialized L3 API for lower-latency sandbox management, while maintaining compatibility with the e2b developer experience.&lt;/p&gt;
+&lt;p&gt;#Kubernetes #MicroVMs #Sandboxing #AIInfrastructure #Performance&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/cocoonstack/sandbox-operator" target="_blank" rel="noopener"
+&gt;cocoonstack/sandbox-operator&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Introducing Agentbox, a Sandboxing Tool for Running AI Agents in Docker</title><link>https://shoubhikbanerjee.github.io/blog/p/introducing-agentbox-a-sandboxing-tool-for-running-ai-agents-in-docker/</link><pubDate>Sat, 21 Nov 2026 22:09:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/introducing-agentbox-a-sandboxing-tool-for-running-ai-agents-in-docker/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/168657?v=4" alt="Featured image of post Introducing Agentbox, a Sandboxing Tool for Running AI Agents in Docker" /&gt;&lt;h1 id="introducing-agentbox-a-sandboxing-tool-for-running-ai-agents-in-docker"&gt;Introducing Agentbox, a Sandboxing Tool for Running AI Agents in Docker
+&lt;/h1&gt;&lt;p&gt;A new project called &lt;code&gt;agentbox&lt;/code&gt; has been introduced to help developers run AI agents inside secure sandboxes. This project is currently in early-stage development, meaning users may experience breaking changes between releases.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The tool is designed to work with any Docker-compatible runtime. To run it, you need a VM and Docker installed. While setting this up can be done in a variety of ways, the provided instructions are for Colima. To install it, download the &lt;code&gt;agentbox&lt;/code&gt; binary from &lt;a class="link" href="https://github.com/mattolson/agent-sandbox/releases" target="_blank" rel="noopener"
+&gt;GitHub Releases&lt;/a&gt;; the installer defaults to the &lt;code&gt;~/.local/bin&lt;/code&gt; directory.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;When initializing, the tool simplifies the process of configuring and running agents:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Interactive Setup&lt;/strong&gt;: It prompts interactively for the project name, agent, mode, and IDE when needed. It then generates the docker compose and network policy files for the sandbox.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Secrets Directory&lt;/strong&gt;: It automatically creates the host secret directory at &lt;code&gt;~/.config/agent-sandbox/secrets&lt;/code&gt; (with mode &lt;code&gt;0700&lt;/code&gt;) if it is missing. On version 0.17.0 and earlier, you must create this directory yourself before starting the sandbox.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Read-Only Proxy&lt;/strong&gt;: The proxy mounts the secrets directory as read-only, even if you do not have any secrets yet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration Auditing&lt;/strong&gt;: To inspect your configuration after initialization, you can run &lt;code&gt;agentbox policy config&lt;/code&gt; to output the effective network policy, or &lt;code&gt;agentbox compose config&lt;/code&gt; for the combined docker compose stack.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Yolo Mode&lt;/strong&gt;: Because you are running the agent inside a dedicated sandbox, you can even try yolo mode!&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;Depending on the agent image you are using, you should follow its specific setup instructions. Additionally, developers should be aware of several extension and IDE limitations within the sandbox environment:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Tool or Plugin&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Compatibility Status&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Copilot&amp;rsquo;s IntelliJ plugin&lt;/td&gt;
+&lt;td style="text-align: left"&gt;&lt;a class="link" href="https://github.com/microsoft/copilot-intellij-feedback/issues/1375" target="_blank" rel="noopener"
+&gt;Cannot complete auth in a devcontainer&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Google Gemini&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No official plugin available for JetBrains&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;OpenCode&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No JetBrains extension available&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Pi&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No IDE extensions available&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Hermes&lt;/td&gt;
+&lt;td style="text-align: left"&gt;No IDE extensions available&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#AIAgents #Sandboxing #Docker #DeveloperTools #Security&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/mattolson/agent-sandbox" target="_blank" rel="noopener"
+&gt;mattolson/agent-sandbox&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Introducing the External Sandbox Pattern for Secure AI Agent Code Execution</title><link>https://shoubhikbanerjee.github.io/blog/p/introducing-the-external-sandbox-pattern-for-secure-ai-agent-code-execution/</link><pubDate>Wed, 18 Nov 2026 22:09:17 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/introducing-the-external-sandbox-pattern-for-secure-ai-agent-code-execution/</guid><description>&lt;img src="https://static.simonwillison.net/static/2026/sandbox-proxy.png" alt="Featured image of post Introducing the External Sandbox Pattern for Secure AI Agent Code Execution" /&gt;&lt;h1 id="introducing-the-external-sandbox-pattern-for-secure-ai-agent-code-execution"&gt;Introducing the External Sandbox Pattern for Secure AI Agent Code Execution
+&lt;/h1&gt;&lt;p&gt;On November 17, 2026, a new project developed in collaboration with Prime Radiant introduced the external sandbox pattern. Under this pattern, code executed by an AI agent runs inside a dedicated sandbox, while the agent itself resides outside of that sandbox.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The external sandbox pattern separates the AI agent from the environment where its executed code runs. To demonstrate this pattern, three sandbox server implementations have been released. These sandboxes can be configured to receive API calls from AI agents such as Pi, Claude Code, or Codex whenever they need to execute code.&lt;/p&gt;
+&lt;h2 id="-key-features"&gt;⚙️ Key features
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Unified API&lt;/strong&gt;: Each implementation offers the same localhost API.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Allow-list Proxy&lt;/strong&gt;: An optional HTTP/HTTPS proxy to control exactly which hosts the agent&amp;rsquo;s code is allowed to communicate with.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Credential Replacement&lt;/strong&gt;: A mechanism that allows the agent&amp;rsquo;s code to make authenticated API calls without sharing secret credentials directly with the agent.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-sandbox-implementations"&gt;🧩 Sandbox implementations
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Implementation&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;external-sandbox-v86&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;A Node.js server that uses v86 to run Alpine Linux inside WebAssembly.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;external-sandbox-container&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;A Python web server that runs the sandbox in Alpine Linux inside an Apple Containers instance.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;external-sandbox-quicksand&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;A Python web server that uses Microsoft&amp;rsquo;s Quicksand sandboxing library to bundle QEMU and Alpine Linux in a Python package.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#AIAgents #Sandboxing #PrimeRadiant #SecureCode&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Nov/17/external-sandboxes-for-coding-agents/" target="_blank" rel="noopener"
+&gt;External sandboxes for coding agents&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Webframe: Go Tool for Running Web Pages as Programs</title><link>https://shoubhikbanerjee.github.io/blog/p/webframe-go-tool-for-running-web-pages-as-programs/</link><pubDate>Tue, 27 Oct 2026 22:02:24 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/webframe-go-tool-for-running-web-pages-as-programs/</guid><description>&lt;h1 id="webframe-go-tool-for-running-web-pages-as-programs"&gt;Webframe: Go Tool for Running Web Pages as Programs
+&lt;/h1&gt;&lt;p&gt;Jeff Lindsay released &lt;strong&gt;webframe&lt;/strong&gt;, a Go project that lets you run a web page like a program. It executes the page in a hidden headless web view, streaming &lt;code&gt;console.log()&lt;/code&gt; output to standard output and routing exceptions to standard error.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Runs any URL or local file as a program.&lt;/li&gt;
+&lt;li&gt;Outputs JavaScript &lt;code&gt;console.log()&lt;/code&gt; to stdout.&lt;/li&gt;
+&lt;li&gt;Sends JavaScript exceptions to stderr.&lt;/li&gt;
+&lt;li&gt;Compared to the author’s own &lt;em&gt;shot‑scraper&lt;/em&gt; tool, webframe is a much smaller package and does not rely on Playwright.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Implemented in Go, built on the &lt;strong&gt;glaze&lt;/strong&gt; library.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;glaze&lt;/strong&gt; accesses the system‑installed browser engine, so webframe does not bundle its own engine.&lt;/li&gt;
+&lt;li&gt;Supported system browsers:
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Operating System&lt;/th&gt;
+&lt;th&gt;System Browser&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;macOS&lt;/td&gt;
+&lt;td&gt;WKWebView&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Linux&lt;/td&gt;
+&lt;td&gt;WebKitGTK&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Windows&lt;/td&gt;
+&lt;td&gt;WebView2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Project URL: &lt;a class="link" href="https://github.com/tractordev/webframe" target="_blank" rel="noopener"
+&gt;https://github.com/tractordev/webframe&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Designed to run headlessly; the browser view is hidden.&lt;/li&gt;
+&lt;li&gt;Provides a lightweight alternative for tasks that traditionally use larger frameworks such as Playwright.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-evaluation-as-a-sandboxing-tool"&gt;🚀 Evaluation as a sandboxing tool
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Claude Opus 5.5 was prompted to explore the repository, build exploratory prototypes, and assess webframe’s suitability as a sandboxing environment.&lt;/li&gt;
+&lt;li&gt;The prompt asked the model to “put it through its paces” and evaluate security‑related aspects, though specific outcomes are not detailed in the source.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-evaluation-as-a-scraping-tool"&gt;📡 Evaluation as a scraping tool
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The same Claude Opus 5.5 prompt also asked the model to evaluate webframe for scraping web pages using patterns similar to the &lt;em&gt;shot‑scraper&lt;/em&gt; JavaScript command (see &lt;code&gt;simonw/shot‑scraper&lt;/code&gt; on GitHub).&lt;/li&gt;
+&lt;li&gt;The evaluation aimed to compare webframe’s scraping capabilities against the existing shot‑scraper approach, focusing on its minimal footprint and lack of Playwright dependency.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#webframe #Go #WebScraping #Sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://simonwillison.net/2026/Oct/26/webframe-evaluation/" target="_blank" rel="noopener"
+&gt;Research: webframe: evaluated as a scraper and a sandbox&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Harness engineering emerges as key to AI agent performance</title><link>https://shoubhikbanerjee.github.io/blog/p/harness-engineering-emerges-as-key-to-ai-agent-performance/</link><pubDate>Tue, 01 Sep 2026 22:04:40 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/harness-engineering-emerges-as-key-to-ai-agent-performance/</guid><description>&lt;img src="https://datanorth.ai/wp-content/uploads/2026/08/harness-engineering-the-complete-guide-to-ai-agent-scaffolding.png" alt="Featured image of post Harness engineering emerges as key to AI agent performance" /&gt;&lt;h1 id="harness-engineering-emerges-as-key-to-ai-agent-performance"&gt;Harness engineering emerges as key to AI agent performance
+&lt;/h1&gt;&lt;p&gt;A new discipline called harness engineering is shaping how language models are turned into functional agents. Early 2026 leaderboards show that the harness—software scaffolding around a model—can influence performance as much as the model itself.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Harness engineering is the discipline of designing the software that surrounds a language model and turns it into a working agent. It covers context delivery, tool interfaces, memory, and sandboxes. The model supplies the reasoning, while the harness decides what the model sees, what it can do, what it remembers, and where it runs.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;An agent harness is the software scaffolding around a model.&lt;/li&gt;
+&lt;li&gt;Anthropic describes it as &amp;rsquo;the loop, tools, context management, and guardrails that turn raw intelligence into a working agent'.&lt;/li&gt;
+&lt;li&gt;METR called it scaffolding back in 2023: scaffolding plus a model equals an agent.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="performance-impact"&gt;Performance impact
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;On early 2026 leaderboards, the harness moved the score at least as much as the model did.&lt;/li&gt;
+&lt;li&gt;On the Terminal-Bench 2.0 leaderboard, Claude Opus 4.6 scored between 58.0% and 74.7% across seven harnesses, all submitted between 5 and 23 February 2026.
+&lt;ul&gt;
+&lt;li&gt;The highest of the seven was Terminus-KIRA from KRAFTON AI at 74.7%.&lt;/li&gt;
+&lt;li&gt;Confidence intervals sit near plus or minus 2.5 to 2.9 points, so a 16.7 point spread is not noise.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;On SWE-bench Verified’s bash-only board, nine frontier models ran the identical mini-swe-agent scaffold at matched reasoning effort, all submitted on 17 February 2026. Their scores spanned just 66.6% to 76.8%, a 10.2 point gap.&lt;/li&gt;
+&lt;li&gt;On the newer Terminal-Bench 2.1 board, harness spreads collapse to between 0.2 and 8.1 points once reasoning effort and submission dates are matched, so the gap appears to be narrowing.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="components"&gt;Components
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Tool interfaces&lt;/strong&gt;: Tool dispatch turns a model’s request into a real action. The model returns a tool-use block, the harness runs it and returns the result, and the loop repeats until the model stops asking.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;The Model Context Protocol (MCP) standardizes how an agent reaches those tools, and calls itself &amp;lsquo;an open-source standard for connecting AI applications to external systems&amp;rsquo;.&lt;/li&gt;
+&lt;li&gt;Anthropic created MCP and donated it to the Agentic AI Foundation in December 2025.&lt;/li&gt;
+&lt;li&gt;The MCP specification warns that tools &amp;lsquo;represent arbitrary code execution&amp;rsquo;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Memory&lt;/strong&gt;: State persistence is how an agent survives its own context window.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Context compaction is the usual answer, and the Claude Agent SDK summarizes earlier messages as the limit approaches.&lt;/li&gt;
+&lt;li&gt;Compaction is lossy, and Anthropic says so: &amp;lsquo;While compaction preserves continuity, it doesn’t give the agent a clean slate.&amp;rsquo;&lt;/li&gt;
+&lt;li&gt;Durable state therefore belongs outside the transcript: Claude Code re-injects project memory files after compaction, and LangGraph gives agents short-term memory through checkpointers and long-term memory through stores.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Sandboxes&lt;/strong&gt;: A sandbox is the boundary between a mistake and an incident.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Claude Code’s built-in sandbox uses Seatbelt on macOS and bubblewrap plus socat on Linux and WSL2, and by default a command writes only to the working directory and the session temp directory.&lt;/li&gt;
+&lt;li&gt;OpenAI Codex offers read-only, workspace-write and danger-full-access modes, runs with network off by default, and applies one rule: &amp;lsquo;deny always wins over allow.&amp;rsquo;&lt;/li&gt;
+&lt;li&gt;Heavier isolation goes as far as microVMs such as Firecracker, and E2B says its same-region sandboxes &amp;lsquo;start in less than 200 ms&amp;rsquo;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Guardrails&lt;/strong&gt;: Guardrails decide what an agent may attempt, and isolation decides what the attempt can reach.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Anthropic draws the line cleanly: &amp;lsquo;Permission modes decide whether a tool call runs and whether you are prompted first. Isolation restricts what a command can access once it runs.&amp;rsquo;&lt;/li&gt;
+&lt;li&gt;Claude Code ranks its permission modes from Manual up to bypassPermissions, with acceptEdits, plan, auto and dontAsk in between, and deny rules block in every one of them.&lt;/li&gt;
+&lt;li&gt;The OpenAI Agents SDK adds input, output and tool guardrails, any of which can raise a tripwire and halt the run.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The core difference is scope: prompt engineering shapes one exchange with a model, while harness engineering shapes the system around the model for the length of a task.&lt;/li&gt;
+&lt;li&gt;Neither replaces the other: a harness contains prompts, and a bad system prompt sinks a good agent.&lt;/li&gt;
+&lt;li&gt;Coding agents are where harness engineering stopped being optional.&lt;/li&gt;
+&lt;li&gt;OpenAI’s account of adopting Codex is blunt about why: &amp;lsquo;Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified.&amp;rsquo;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Anthropic defines context engineering as &amp;rsquo;the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference'.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#AIagents #harnessengineering #LLMs #agenticAI #MCP #sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://datanorth.ai/blog/harness-engineering-the-complete-guide-to-ai-agent-scaffolding" target="_blank" rel="noopener"
+&gt;What is Harness Engineering? The AI Agent Scaffolding Guide&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LLMGateway on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/llmgateway/</link><description>Recent content in LLMGateway on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 30 Dec 2026 22:08:50 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/llmgateway/index.xml" rel="self" type="application/rss+xml"/><item><title>Governed Model Access for Unattended Coding Agents via OAuth and AgentCore Gateway</title><link>https://shoubhikbanerjee.github.io/blog/p/governed-model-access-for-unattended-coding-agents-via-oauth-and-agentcore-gateway/</link><pubDate>Wed, 30 Dec 2026 22:08:50 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/governed-model-access-for-unattended-coding-agents-via-oauth-and-agentcore-gateway/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21862-featured-image-1121x630.png" alt="Featured image of post Governed Model Access for Unattended Coding Agents via OAuth and AgentCore Gateway" /&gt;&lt;h1 id="governed-model-access-for-unattended-coding-agents-via-oauth-and-agentcore-gateway"&gt;Governed Model Access for Unattended Coding Agents via OAuth and AgentCore Gateway
+&lt;/h1&gt;&lt;p&gt;Coding agents have moved beyond the developer&amp;rsquo;s laptop into unattended remote environments: autonomous agentic software factories, continuous integration (CI) pipelines, and workflows triggered by a ticket or a failing test. A prior post showed how to host these agents on Amazon Bedrock AgentCore. This post covers the other half: how unattended agents get governed access to the models that power them, using Amazon Bedrock AgentCore gateway inference targets and the OAuth 2.0 client credentials grant.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Large enterprises typically route model traffic through a central LLM gateway that authenticates every caller against the enterprise identity provider (IdP). When an agent runs unattended—say, in a CI pipeline that applies the fix from a newly published security advisory, or in a workflow that processes incoming data records—it needs its own machine identity, separate from the identity of any human who might invoke it.&lt;/p&gt;
+&lt;p&gt;The pattern described here is not tied to AgentCore gateway specifically. If you already run a central LLM gateway, your agents can use the same client credentials flow with it, as long as it validates tokens from your IdP and serves an API that Claude Code supports.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The sample, &lt;strong&gt;Claude Code with Gateway inference targets&lt;/strong&gt;, runs Claude Code headless on AgentCore runtime and sends its model requests through AgentCore gateway.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;On each invocation, the agent asks AgentCore identity for a short-lived JWT.&lt;/li&gt;
+&lt;li&gt;AgentCore identity holds the OAuth client credentials and runs the client credentials grant against your IdP, so you do not need to pass the client secret to the agent code. No user or browser is involved.&lt;/li&gt;
+&lt;li&gt;Claude Code sends each request to the gateway with the JWT in the &lt;code&gt;Authorization: Bearer&lt;/code&gt; header.&lt;/li&gt;
+&lt;li&gt;The gateway validates the token&amp;rsquo;s signature, client, and scope with a custom JWT authorizer pointed at your IdP.&lt;/li&gt;
+&lt;li&gt;An inference target that uses the bedrock-mantle connector then forwards the request to Amazon Bedrock, signed with the gateway&amp;rsquo;s IAM role.&lt;/li&gt;
+&lt;li&gt;The gateway serves the Anthropic Messages API, so Claude Code can use it as an Anthropic-compatible endpoint.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You register each agent (or class of agents) as an OAuth client in your IdP. The agent exchanges its client ID and secret for a short-lived JSON Web Token (JWT).&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;This design gives four properties that matter for unattended agents:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;No human in the loop.&lt;/strong&gt; The token exchange is a single HTTPS call, so an agent can authenticate the moment its session starts.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One identity plane.&lt;/strong&gt; The agent&amp;rsquo;s identity lives in the same IdP as the rest of your workloads (for example Okta, Ping Identity, or Amazon Cognito), so audit, scopes, and revocation stay in one system.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No AWS credential for model access in the agent.&lt;/strong&gt; Amazon Bedrock access is granted only to the gateway&amp;rsquo;s IAM role. The agent authenticates to the gateway with a short-lived token and has no Amazon Bedrock permissions of its own.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Small, revocable scope.&lt;/strong&gt; If an agent environment experiences inadvertent access, the exposure is one OAuth client. You disable it at the IdP without touching IAM, and tokens already issued expire within their short lifetime.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Through the gateway, you can use the model capabilities that agentic coding commonly depends on:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Prompt caching&lt;/li&gt;
+&lt;li&gt;Extended thinking&lt;/li&gt;
+&lt;li&gt;Image input&lt;/li&gt;
+&lt;li&gt;Tool use&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The sample includes a script you can run to check each of these for the models you choose.&lt;/p&gt;
+&lt;h2 id="-provisioning-and-prerequisites"&gt;🛠️ Provisioning and prerequisites
+&lt;/h2&gt;&lt;p&gt;Step 1 of the sample script creates the following resources and records each ID in &lt;code&gt;.provision-state.json&lt;/code&gt; so you can resume or clean up if a run stops midway:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Resource&lt;/th&gt;
+&lt;th&gt;Purpose&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Cognito user pool with a resource server defining the &lt;code&gt;bedrock-gateway/invoke&lt;/code&gt; scope&lt;/td&gt;
+&lt;td&gt;IdP identity plane for the agent&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;App client restricted to the &lt;code&gt;client_credentials&lt;/code&gt; grant&lt;/td&gt;
+&lt;td&gt;The agent&amp;rsquo;s OAuth identity&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;IAM role for the gateway, trusted by &lt;code&gt;bedrock-agentcore.amazonaws.com&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Signatory for Amazon Bedrock calls&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Gateway with a custom JWT authorizer&lt;/td&gt;
+&lt;td&gt;Validates the agent&amp;rsquo;s token&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Inference target named &lt;em&gt;mantle&lt;/em&gt;, using the bedrock-mantle connector&lt;/td&gt;
+&lt;td&gt;Forwards requests to Amazon Bedrock&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;To deploy the sample you need:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;An AWS account with access to Amazon Bedrock AgentCore and the Claude models you plan to use in your Region&lt;/li&gt;
+&lt;li&gt;The AWS Command Line Interface (AWS CLI) configured with credentials&lt;/li&gt;
+&lt;li&gt;Python 3.10 or later, and a recent version of &lt;code&gt;boto3&lt;/code&gt; that supports inference gateway targets (&lt;code&gt;pip install --upgrade boto3&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Docker with buildx and support for building &lt;code&gt;linux/arm64&lt;/code&gt; images (included in Docker Desktop and ARM64 hosts; on x86_64 Linux, install QEMU emulation first)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The sample uses Amazon Cognito as the IdP so it runs in a single account. To use your enterprise IdP instead, point the authorizer at its OpenID Connect discovery URL.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;AgentCore gateway acts as a managed LLM gateway with no software for you to operate. By keeping model access behind the gateway&amp;rsquo;s IAM role and giving each agent a small, revocable OAuth scope, enterprises can run unattended coding agents in CI pipelines or data-processing workflows without distributing AWS credentials to agent code. The same pattern extends to any central LLM gateway that validates IdP tokens and exposes an API Claude Code supports.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21862-2.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/23/ML-21862-3.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AmazonBedrock #AgentCore #ClaudeCode #OAuth #CodingAgents #LLMGateway&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener"
+&gt;No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

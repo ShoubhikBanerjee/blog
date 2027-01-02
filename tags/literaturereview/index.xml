@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LiteratureReview on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/literaturereview/</link><description>Recent content in LiteratureReview on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 21 Dec 2026 22:07:33 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/literaturereview/index.xml" rel="self" type="application/rss+xml"/><item><title>Rust-based scholarly mining system integrates Gemini and Qdrant for verified literature discovery</title><link>https://shoubhikbanerjee.github.io/blog/p/rust-based-scholarly-mining-system-integrates-gemini-and-qdrant-for-verified-literature-discovery/</link><pubDate>Mon, 21 Dec 2026 22:07:33 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/rust-based-scholarly-mining-system-integrates-gemini-and-qdrant-for-verified-literature-discovery/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/34283364?v=4" alt="Featured image of post Rust-based scholarly mining system integrates Gemini and Qdrant for verified literature discovery" /&gt;&lt;h1 id="rust-based-scholarly-mining-system-integrates-gemini-and-qdrant-for-verified-literature-discovery"&gt;Rust-based scholarly mining system integrates Gemini and Qdrant for verified literature discovery
+&lt;/h1&gt;&lt;p&gt;A citation-complete, agent-assisted scholarly literature mining system built in Rust has been updated to include new capabilities for handling paywalled content and verifying persistent identifiers. The system discovers academically valuable papers, verifies persistent identifiers, and downloads authorized PDFs, with an optional workflow to hand off subscription PDFs through lawful user or browser-assisted library methods.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The project treats every search result as untrusted until it is resolved through a scholarly metadata source and passes explicit checks for quality, relevance, retraction, citation-completeness, and full-text authorization. It is designed to index complete PDF pages as native text plus page images, rerank evidence, and store retrievable evidence in Qdrant.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system uses a pure Rust runtime with PDFium-native text and page-image preparation. Budget-model subagents perform bounded, read-only candidate discovery, while a Rust coordinator independently resolves every persistent identifier before a record can enter the corpus. Search workers never receive Gemini or Qdrant credentials and never download papers.&lt;/p&gt;
+&lt;p&gt;Key architectural features include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Digital PDF pages use embedded native text plus a complete rendered page image; pages without usable text automatically use image-only input.&lt;/li&gt;
+&lt;li&gt;Original PDFs, checksums, license assertions, raw metadata, and provenance are preserved.&lt;/li&gt;
+&lt;li&gt;Deliberate paywalled discovery and retention are disabled by default, using a resumable publisher-link handoff optionally assisted by an authorized existing Chrome session.&lt;/li&gt;
+&lt;li&gt;Each paper gets an isolated Compose project, private Qdrant service and volume, host workspace, SQLite database, and corpus-scoped vector IDs.&lt;/li&gt;
+&lt;li&gt;SQLite-backed resumable stages make large corpus runs recoverable.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The system utilizes specific models and data sources for its operations:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;gemini-embedding-2&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Multimodal page and query embeddings&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;&lt;code&gt;gemini-decision-2&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Calibrated relevance screening and page reranking&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Crossref, OpenAlex, arXiv&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Discovery and identifier resolution&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Semantic Scholar&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Optional enrichment&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;ScienceDirect API&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Opt-in abstract retrieval for DOI-matched missing abstracts&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Exports include CSL JSON, BibTeX, RIS, canonical JSONL, and corpus audits. ScienceDirect abstract enrichment is independently disabled by default; if enabled, it requires an API key from Elsevier and specific configuration in the paper&amp;rsquo;s &lt;code&gt;.env&lt;/code&gt; file.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The recommended path pulls the exact published image version declared in &lt;code&gt;.env.example&lt;/code&gt;; it does not use &lt;code&gt;latest&lt;/code&gt;. Users can alternatively use Rust stable 1.97.1 or newer with Cargo, Clippy, and rustfmt for a native CLI build. Rust is not required on the host when using the prebuilt image. A &lt;code&gt;QDRANT_API_KEY&lt;/code&gt; is a locally generated secret for the bundled self-hosted service, not a vendor-issued token. Users must verify that the matching release exists under the canonical repository&amp;rsquo;s GitHub Releases before pulling.&lt;/p&gt;
+&lt;p&gt;#Rust #ScholarlyMining #Gemini #Qdrant #AIagents #LiteratureReview&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Ruisi-Lu/academic-literature-mining-skill" target="_blank" rel="noopener"
+&gt;Ruisi-Lu/academic-literature-mining-skill&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Qwen3627B on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/qwen3627b/</link><description>Recent content in Qwen3627B on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 23 Dec 2026 22:07:08 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/qwen3627b/index.xml" rel="self" type="application/rss+xml"/><item><title>Zuora improves AI agent incident recall with Qwen3.6-27B</title><link>https://shoubhikbanerjee.github.io/blog/p/zuora-improves-ai-agent-incident-recall-with-qwen3-6-27b/</link><pubDate>Wed, 23 Dec 2026 22:07:08 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/zuora-improves-ai-agent-incident-recall-with-qwen3-6-27b/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-featured-image-1121x630.png" alt="Featured image of post Zuora improves AI agent incident recall with Qwen3.6-27B" /&gt;&lt;h1 id="zuora-improves-ai-agent-incident-recall-with-qwen36-27b"&gt;Zuora improves AI agent incident recall with Qwen3.6-27B
+&lt;/h1&gt;&lt;p&gt;Zuora updated its approach to building an AI agent for triaging telemetry anomalies by replacing the underlying model with an open-weight alternative and optimizing its performance without altering the model provider&amp;rsquo;s foundation.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🏗️ Overview
+&lt;/h2&gt;&lt;p&gt;Zuora’s on-call engineers rely on an AI agent to help triage telemetry anomalies across thousands of customer tenants, making the agent’s incident recall a priority. The agent, named Ananta, is part of an internal multi-agent platform built by Zuora&amp;rsquo;s Cloud and Customer Reliability Engineering team. Engineers interact with Ananta in Slack, where it routes requests to specialized sub-agents, including a Customer Reliability Engineering (CRE) agent that investigates service metric anomalies.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;The process involved three primary steps to transition the agent from Claude Sonnet 4.5 to Qwen3.6-27B while maintaining or improving performance:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Mock Environment:&lt;/strong&gt; Built a replayable environment from production traces to test the new model safely.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AgentCore Optimization:&lt;/strong&gt; Used Amazon Bedrock AgentCore optimization recommendations to improve the agent’s system prompt from observability traces without training.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Model Fine-Tuning:&lt;/strong&gt; Fine-tuned the Qwen3.6-27B model with multi-turn reinforcement learning (RL) in Amazon SageMaker AI.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The agent handles 80–100 alerts per day, with sessions typically comprising 6–9 turns and 20–30 tool calls. It has read-only access to telemetry and returns one of four fixed verdicts: P2, P3, P4, or no incident.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Base Qwen3.6-27B&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Optimized &amp;amp; Fine-Tuned&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Offline P2 Recall&lt;/td&gt;
+&lt;td style="text-align: left"&gt;55.6%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;95.7%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Online P2 Recall&lt;/td&gt;
+&lt;td style="text-align: left"&gt;45.3%&lt;/td&gt;
+&lt;td style="text-align: left"&gt;93.3%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;p&gt;Because Zuora&amp;rsquo;s telemetry database changes every minute, the team created a snapshot of the CRE agent’s environment and database for each production session. This allowed them to replay past sessions offline using a real SQL engine on frozen tenant data, ensuring that new but valid SQL queries returned results consistent with production traces. When replaying approximately 6,000 production sessions with Sonnet 4.5, this mock environment preserved about 85% of the production agent’s P2 incident patterns.&lt;/p&gt;
+&lt;p&gt;To test the Qwen3.6-27B model safely, Zuora deployed a shadow agent on the AgentCore runtime. This agent received each production request alongside the production agent, with traces sent to AgentCore observability, but its verdicts did not reach on-call engineers. The P2 recall rate was measured as the fraction of the Sonnet 4.5 production agent’s P2 incidents that the shadow agent flagged as P2, P3, or P4.&lt;/p&gt;
+&lt;h2 id="-data-and-security"&gt;🔒 Data and Security
+&lt;/h2&gt;&lt;p&gt;Zuora’s data remained within its AWS data boundary. The data was not shared with the model provider or used to train foundation models.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-2.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-3.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AWS #AIAgents #AmazonBedrock #Zuora #Qwen3.6-27B&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener"
+&gt;Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI | Amazon Web Services&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/" target="_blank" rel="noopener"
+&gt;Author Dogwood policies in your coding agent for Amazon Bedrock AgentCore | Amazon Web Services&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/" target="_blank" rel="noopener"
+&gt;Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CleanArchitecture on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/cleanarchitecture/</link><description>Recent content in CleanArchitecture on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 30 Nov 2026 22:10:31 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/cleanarchitecture/index.xml" rel="self" type="application/rss+xml"/><item><title>Minimal modular-monolith starter for Go REST APIs released</title><link>https://shoubhikbanerjee.github.io/blog/p/minimal-modular-monolith-starter-for-go-rest-apis-released/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/minimal-modular-monolith-starter-for-go-rest-apis-released/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/71829822?v=4" alt="Featured image of post Minimal modular-monolith starter for Go REST APIs released" /&gt;&lt;h1 id="minimal-modular-monolith-starter-for-go-rest-apis-released"&gt;Minimal modular-monolith starter for Go REST APIs released
+&lt;/h1&gt;&lt;p&gt;A new minimal modular-monolith starting point for REST APIs in Go on &lt;code&gt;net/http&lt;/code&gt; has been released. The project enforces Clean Architecture layers through architecture tests, implements RFC 9457 errors, and integrates PostgreSQL via &lt;code&gt;pgx&lt;/code&gt; and &lt;code&gt;goose&lt;/code&gt;, OpenTelemetry, and an &lt;code&gt;AGENTS.md&lt;/code&gt; file defining rules for human developers and coding agents.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The core is a minimal, REST-first starting point for HTTP APIs in Go. It ships with one reference module, &lt;code&gt;article&lt;/code&gt;, and provides seams commonly needed by services, including units of work, settings per module, authentication, and in-process events.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Feature modules live under &lt;code&gt;internal/modules&lt;/code&gt;, each containing Clean Architecture layers: a domain, use cases that own their ports, a REST transport, and a Postgres gateway. These are served by &lt;code&gt;net/http&lt;/code&gt; over shared platform packages.&lt;/p&gt;
+&lt;p&gt;Key architectural enforcement includes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Entities guard their own state.&lt;/li&gt;
+&lt;li&gt;Use cases return plain output models.&lt;/li&gt;
+&lt;li&gt;Ports belong to the use cases.&lt;/li&gt;
+&lt;li&gt;A test enforces the import rules to keep the architecture honest.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Units of work allow repositories to run on a pool or a transaction, ensuring writes across multiple repositories commit or roll back together; updates hold the entity&amp;rsquo;s row lock.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HTTP &amp;amp; Middleware:&lt;/strong&gt; Uses &lt;code&gt;net/http&lt;/code&gt; routing with &lt;code&gt;ServeMux&lt;/code&gt; patterns, graceful shutdown, and health/readiness probes. Middleware includes request IDs, structured access logs, panic recovery, security headers, CORS, and body limits. Client IPs are derived from &lt;code&gt;X-Forwarded-For&lt;/code&gt; only behind trusted proxies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Errors &amp;amp; Validation:&lt;/strong&gt; Implements RFC 9457 problem responses with stable error codes and request IDs. Validation messages are designed to never repeat the submitted value.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Database:&lt;/strong&gt; PostgreSQL connectivity via &lt;code&gt;pgx&lt;/code&gt; with embedded &lt;code&gt;goose&lt;/code&gt; migrations that tolerate versions merged out of order.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Authentication:&lt;/strong&gt; An authentication seam supports any credential scheme with roles. JWT access tokens plug into this, alongside bcrypt password hashing and random codes/tokens for a sign-in module.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Background Jobs:&lt;/strong&gt; Email is sent over SMTP through a bounded background queue so requests do not wait for the mail server.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Security:&lt;/strong&gt; Secret settings (passwords, tokens, connection strings) are kept out of logs and formatted output.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lifecycle:&lt;/strong&gt; Components run and stop together, with resources closed in reverse order.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Observability:&lt;/strong&gt; Production logging uses &lt;code&gt;log/slog&lt;/code&gt; in text or JSON. OpenTelemetry traces and metrics include W3C trace context, spans per request and SQL query, request/query durations, connection pool statistics, and Go runtime metrics. Data is pushed over OTLP/HTTP to a collector. Request IDs equal the trace ID.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Configuration &amp;amp; Docs:&lt;/strong&gt; Configuration is read from environment variables with an optional &lt;code&gt;.env&lt;/code&gt; file; each module reads its own settings. OpenAPI is generated from handler annotations and served with Swagger UI.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;A compose profile is provided that includes an OpenTelemetry Collector and Jaeger.&lt;/p&gt;
+&lt;p&gt;#Go #CleanArchitecture #ModularMonolith #OpenTelemetry #PostgreSQL #DevTools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/snykk/go-rest-boilerplate" target="_blank" rel="noopener"
+&gt;snykk/go-rest-boilerplate&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

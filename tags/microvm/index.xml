@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MicroVM on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/microvm/</link><description>Recent content in MicroVM on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 30 Dec 2026 22:08:50 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/microvm/index.xml" rel="self" type="application/rss+xml"/><item><title>k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation</title><link>https://shoubhikbanerjee.github.io/blog/p/k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation/</link><pubDate>Wed, 30 Dec 2026 22:08:50 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/231723801?v=4" alt="Featured image of post k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation" /&gt;&lt;h1 id="k7-enables-ai-agent-sandboxes-on-kubernetes-with-microvm-isolation"&gt;k7 Enables AI Agent Sandboxes on Kubernetes with MicroVM Isolation
+&lt;/h1&gt;&lt;p&gt;k7 runs AI agent sandboxes on your own Kubernetes cluster.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Each sandbox is a pod in its own microVM; k7 can pause, snapshot and fork it while it runs.&lt;/li&gt;
+&lt;li&gt;k7 builds on the agent‑sandbox project and adds missing functionality as Kubernetes resources.&lt;/li&gt;
+&lt;li&gt;The microVMs are provided by k7d, which runs on each node.&lt;/li&gt;
+&lt;li&gt;A sandbox can run Docker without Docker‑in‑Docker and without a privileged pod.&lt;/li&gt;
+&lt;li&gt;An egress policy can allow outbound traffic by CIDR or by domain name.&lt;/li&gt;
+&lt;li&gt;k7 reports memory, CPU time and state per sandbox as Prometheus metrics and CloudEvents.&lt;/li&gt;
+&lt;li&gt;k7 can suspend a sandbox on one node and resume it on another node that shares CPU vendor, family, profile and VMM version (tested between two AMD nodes). With an S3 bucket, a sandbox can also resume after its first node is gone.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The daemon runs inside the sandbox’s microVM, next to your container, not inside it.&lt;/li&gt;
+&lt;li&gt;It uses the VM’s own kernel and stores images on an ext4 disk with &lt;code&gt;overlay2&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Your container receives the &lt;code&gt;docker&lt;/code&gt; command and a socket, needing no privileges or added capabilities.&lt;/li&gt;
+&lt;li&gt;When a sandbox is forked, the copy includes the daemon, running containers, images and volumes.&lt;/li&gt;
+&lt;li&gt;Each copy starts from the same memory and disk state; with &lt;code&gt;postFork: {hook: true}&lt;/code&gt; each copy also receives fresh kernel randomness.&lt;/li&gt;
+&lt;li&gt;Start services once, then fork them into many sandboxes; no copy pulls an image or starts a container again, and writes in one copy are not visible to others.&lt;/li&gt;
+&lt;li&gt;A sandbox group consists of several sandboxes that work together (e.g., an agent and the services it calls). k7 forks the whole group from one consistent cut, so the copies still find each other.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Docker support&lt;/strong&gt; – runs Docker without Docker‑in‑Docker and without a privileged pod.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Fork semantics&lt;/strong&gt; – includes daemon, containers, images, volumes; shares initial state, diverges after fork.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Policy enforcement&lt;/strong&gt; – a sandbox does not start until the selecting policy is in place; the built‑in k3s network plugin applies the policy shortly after.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network policies&lt;/strong&gt; –
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Policy type&lt;/th&gt;
+&lt;th&gt;Coverage&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;CiliumNetworkPolicy&lt;/td&gt;
+&lt;td&gt;IP ranges and domain names&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Kubernetes NetworkPolicy&lt;/td&gt;
+&lt;td&gt;IP ranges only (domain rules need Cilium)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Metrics&lt;/strong&gt; – memory, CPU time, state per sandbox as Prometheus metrics and CloudEvents for quotas and billing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Migration&lt;/strong&gt; – suspend on one node, resume on another with matching CPU/VMM; supported across AMD nodes and with S3‑backed storage.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Requires the same CPU vendor, family, CPU profile and VMM version on source and destination nodes.&lt;/li&gt;
+&lt;li&gt;Tested between two AMD nodes; S3 bucket optional for resume after node loss.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Provides isolated AI agent execution without privileged pods.&lt;/li&gt;
+&lt;li&gt;Enables rapid cloning of identical environments, reducing image pulls and container startups.&lt;/li&gt;
+&lt;li&gt;Supplies per‑sandbox resource metrics for monitoring and billing.&lt;/li&gt;
+&lt;li&gt;Supports flexible outbound network policies, with optional Cilium integration for domain‑level rules.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Kubernetes #AIAgents #Sandboxing #MicroVM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Katakate/k7" target="_blank" rel="noopener"
+&gt;Katakate/k7&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Gondolin introduces secure, isolated micro-VMs for AI agents running generated code</title><link>https://shoubhikbanerjee.github.io/blog/p/gondolin-introduces-secure-isolated-micro-vms-for-ai-agents-running-generated-code/</link><pubDate>Fri, 27 Nov 2026 22:09:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/gondolin-introduces-secure-isolated-micro-vms-for-ai-agents-running-generated-code/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/207902832?v=4" alt="Featured image of post Gondolin introduces secure, isolated micro-VMs for AI agents running generated code" /&gt;&lt;h1 id="gondolin-introduces-secure-isolated-micro-vms-for-ai-agents-running-generated-code"&gt;Gondolin introduces secure, isolated micro-VMs for AI agents running generated code
+&lt;/h1&gt;&lt;p&gt;Gondolin is a new agent sandbox that runs AI-generated code inside local Linux micro-VMs, providing programmable network and filesystem control. It addresses security risks from autonomous code execution by isolating agents while maintaining controlled access to network resources and credentials.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system uses a TypeScript Control Plane with Linux microvm setup. Generated code is executed inside a fast local Linux micro-VM (using &lt;code&gt;libkrun&lt;/code&gt; when available, with QEMU fallback) that keeps network and filesystem access under host-side policy control.&lt;/p&gt;
+&lt;h2 id="-architecture"&gt;🔍 Architecture
+&lt;/h2&gt;&lt;p&gt;A key security feature is that the guest VM only sees placeholder tokens, while the real secret is injected by the host only for allowed destinations, including &lt;code&gt;Authorization: Basic ...&lt;/code&gt; flows.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;h3 id="platform-support"&gt;Platform Support
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Node.js 22.19 or newer required&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;npm install @earendil-works/gondolin&lt;/code&gt; installs the Gondolin daemon (&lt;code&gt;gondolind&lt;/code&gt;) and platform packages&lt;/li&gt;
+&lt;li&gt;Works on macOS and Linux on arm64 and x64&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="execution-backend"&gt;Execution Backend
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Uses &lt;code&gt;libkrun&lt;/code&gt; on Apple silicon and Linux x86_64 with read/write &lt;code&gt;/dev/kvm&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Falls back to QEMU on other hosts or when &lt;code&gt;qemu&lt;/code&gt; backend is selected&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="policy-control"&gt;Policy Control
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Programmable HTTP/TLS egress policy with allowlists and request/response hooks&lt;/li&gt;
+&lt;li&gt;Daemon-side policies via self-contained JavaScript (&lt;code&gt;createDjsHooks()&lt;/code&gt;, &lt;code&gt;--hooks-script&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;Configurable DNS behavior, rootfs modes, and runtime sizing&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="session-management"&gt;Session Management
+&lt;/h3&gt;&lt;p&gt;Useful session commands include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;List running sessions&lt;/li&gt;
+&lt;li&gt;Attach to an existing session&lt;/li&gt;
+&lt;li&gt;Snapshot a running session (stops it)&lt;/li&gt;
+&lt;li&gt;Resume from snapshot id/path&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="guest-images-and-storage"&gt;Guest Images and Storage
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Default guest image: &lt;code&gt;alpine-base:latest&lt;/code&gt; (downloaded from built-in registry on first use)&lt;/li&gt;
+&lt;li&gt;Images cached locally (~200MB+)&lt;/li&gt;
+&lt;li&gt;Disk checkpoints (snapshots) with resume support&lt;/li&gt;
+&lt;li&gt;Custom image builds via Alpine-based pipeline with optional OCI rootfs source&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="file-system-and-network-features"&gt;File System and Network Features
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Programmable VFS mounts allowing custom file system behavior in JavaScript&lt;/li&gt;
+&lt;li&gt;Ingress gateway to expose guest HTTP services on host (&lt;code&gt;--listen&lt;/code&gt;, &lt;code&gt;vm.enableIngress()&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;SSH support: host -&amp;gt; guest access (&lt;code&gt;vm.enableSsh()&lt;/code&gt;) and optional guest -&amp;gt; upstream allowlisted SSH egress (proxied, exec-oriented)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="daemon-architecture"&gt;Daemon Architecture
+&lt;/h3&gt;&lt;p&gt;The VM runs under a static Rust daemon (&lt;code&gt;gondolind&lt;/code&gt;) that can operate on another machine without Node.js, while policy, hooks, and credentials remain local.&lt;/p&gt;
+&lt;p&gt;#AIagents #Security #Virtualization #MicroVM #TypeScript #Rust&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/earendil-works/gondolin" target="_blank" rel="noopener"
+&gt;earendil-works/gondolin&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GSM8K on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/gsm8k/</link><description>Recent content in GSM8K on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 25 Dec 2026 22:06:45 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/gsm8k/index.xml" rel="self" type="application/rss+xml"/><item><title>Public Leaderboard Tracks LoRA Fine-Tuning Speed on a Single L40S</title><link>https://shoubhikbanerjee.github.io/blog/p/public-leaderboard-tracks-lora-fine-tuning-speed-on-a-single-l40s/</link><pubDate>Fri, 25 Dec 2026 22:06:45 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/public-leaderboard-tracks-lora-fine-tuning-speed-on-a-single-l40s/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/48950142?v=4" alt="Featured image of post Public Leaderboard Tracks LoRA Fine-Tuning Speed on a Single L40S" /&gt;&lt;h1 id="public-leaderboard-tracks-lora-fine-tuning-speed-on-a-single-l40s"&gt;Public Leaderboard Tracks LoRA Fine-Tuning Speed on a Single L40S
+&lt;/h1&gt;&lt;p&gt;A new public leaderboard called modded-nanogpt has launched, centered on a simple question: how fast can you LoRA-fine-tune a small language model to a fixed accuracy bar on a single L40S GPU? The project freezes the task, the hardware, and the verification protocol, then publishes a wall-clock record list that anyone can attempt and re-verify.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;modded-nanogpt is a frozen-task, frozen-hardware benchmark with a public leaderboard of wall-clock records. The core constraint is training wall-clock: lower wins, and every entry must meet the same hardware and parameter caps. Two tracks use deliberately different model families and task types, so a technique only proves general by winning on both.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Every record is independently re-run 3× with fresh seeds on identical hardware before it counts.&lt;/li&gt;
+&lt;li&gt;Attempting and verifying are free: official timing runs on a Modal L40S sandbox, and Modal&amp;rsquo;s free monthly compute credits cover full runs, so anyone can compete and anyone can re-verify any record with one command.&lt;/li&gt;
+&lt;li&gt;Participants control everything else: LoRA rank and placement, quantization, learning-rate schedules, sequence packing, data subset selection and ordering, custom kernels, and when to stop.&lt;/li&gt;
+&lt;li&gt;You can train on 1,000 well-chosen examples for 90 seconds if you can clear the bar.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Track&lt;/th&gt;
+&lt;th&gt;Model&lt;/th&gt;
+&lt;th&gt;Task&lt;/th&gt;
+&lt;th&gt;Target&lt;/th&gt;
+&lt;th&gt;Data&lt;/th&gt;
+&lt;th&gt;Trainable Params&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;Qwen2.5-1.5B&lt;/td&gt;
+&lt;td&gt;GSM8K math&lt;/td&gt;
+&lt;td&gt;≥ 57.0% exact-match&lt;/td&gt;
+&lt;td&gt;GSM8K &lt;code&gt;train&lt;/code&gt; split only&lt;/td&gt;
+&lt;td&gt;adapter-only, ≤ 30M&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;SmolLM2-1.7B&lt;/td&gt;
+&lt;td&gt;SQuAD v1.1 QA&lt;/td&gt;
+&lt;td&gt;≥ 75.5% EM&lt;/td&gt;
+&lt;td&gt;SQuAD &lt;code&gt;train&lt;/code&gt; split only&lt;/td&gt;
+&lt;td&gt;adapter-only, ≤ 30M&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Hardware for both tracks: 1× L40S (48 GB) on a Modal sandbox.&lt;/p&gt;
+&lt;p&gt;The baseline for Track 1 is plain LoRA r=16 on all linear layers, 3 epochs, cosine LR — no tricks. The Track 2 baseline is plain LoRA r=16 on SQuAD, first 20k examples, 1 epoch, full-sequence loss.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Current records:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Track 1 — 0m 22s&lt;/strong&gt; by @slippylolo: direct-from-safetensors Qwen load with a warmed page cache, then 12 optimizer updates (8 full-network, then 4 through only the top decoder layer over a cached BF16 frozen-prefix boundary).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Track 2 — 0m 50s&lt;/strong&gt; by @abacon: Track 2 port of the Track 1 stack — shortest-4k pruning, best-fit packing, fused base+LoRA-A GEMMs, chunked completion-only CE, 0.75 epoch on SmolLM2-1.7B.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;The project lives at &lt;a class="link" href="https://github.com/KellerJordan/modded-nanogpt" target="_blank" rel="noopener"
+&gt;modded-nanogpt&lt;/a&gt;. Official timing runs execute on a Modal L40S sandbox, and Modal&amp;rsquo;s free monthly compute credits cover full runs, keeping the barrier to entry at a single command.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;The stated motivation: the author fine-tunes small models on a budget and couldn&amp;rsquo;t tell which speedup claims were real. Every technique — DoRA, rsLoRA, Unsloth, packing tricks — reports numbers on different models and data. By fixing hardware, task, and verification in one place, modded-nanogpt lets comparable wall-clock numbers actually line up.&lt;/p&gt;
+&lt;p&gt;#LoRA #fine-tuning #L40S #GSM8K #SQuAD #Qwen&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/Saivineeth147/lora-speedrun" target="_blank" rel="noopener"
+&gt;Saivineeth147/lora-speedrun&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

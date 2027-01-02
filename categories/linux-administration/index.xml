@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux Administration on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/linux-administration/</link><description>Recent content in Linux Administration on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 24 Dec 2026 22:10:46 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/linux-administration/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes 1.38 Adds Per-Pod PID Limits via New Alpha Feature</title><link>https://shoubhikbanerjee.github.io/blog/p/kubernetes-1-38-adds-per-pod-pid-limits-via-new-alpha-feature/</link><pubDate>Thu, 24 Dec 2026 22:10:46 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/kubernetes-1-38-adds-per-pod-pid-limits-via-new-alpha-feature/</guid><description>&lt;h1 id="kubernetes-138-adds-per-pod-pid-limits-via-new-alpha-feature"&gt;Kubernetes 1.38 Adds Per-Pod PID Limits via New Alpha Feature
+&lt;/h1&gt;&lt;p&gt;Kubernetes v1.38 introduces an Alpha feature that allows individual Pods to set their own process ID (PID) limits. This capability builds upon the node-level PID limiting available since Kubernetes 1.14, addressing a gap where cluster operators and application developers previously lacked the granularity to manage diverse workloads effectively.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Since Kubernetes 1.14, cluster administrators could set a per-pod PID budget using the kubelet&amp;rsquo;s &lt;code&gt;podPidsLimit&lt;/code&gt; configuration. This node-level cap protected systems from runaway processes and fork bombs. However, it applied equally to every Pod on the node, creating a tradeoff for administrators:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Raising the limit to accommodate infrastructure Pods (such as monitoring agents or log collectors) relaxed containment for untrusted workloads.&lt;/li&gt;
+&lt;li&gt;Lowering the limit to contain untrusted workloads (such as AI agent sandboxes) could starve legitimate infrastructure Pods of necessary resources.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The new PerPodPIDLimit feature resolves this by allowing PID limits to be set directly on a Pod using &lt;code&gt;spec.resources.limits.pids&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;When the PerPodPIDLimit feature gate is enabled, the kubelet enforces the lower of two limits: the Pod&amp;rsquo;s requested limit and the node&amp;rsquo;s &lt;code&gt;podPidsLimit&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A Pod can restrict its PID budget further but cannot exceed the node administrator&amp;rsquo;s ceiling.&lt;/li&gt;
+&lt;li&gt;If &lt;code&gt;limits.pids&lt;/code&gt; is higher than the node limit, the kubelet caps the effective limit at the node level and emits a &lt;code&gt;PIDLimitCapped&lt;/code&gt; warning event on the Pod.&lt;/li&gt;
+&lt;li&gt;If the node&amp;rsquo;s &lt;code&gt;podPidsLimit&lt;/code&gt; is -1 (no node-level cap), the Pod&amp;rsquo;s limit is applied directly.&lt;/li&gt;
+&lt;li&gt;Pods that do not set &lt;code&gt;limits.pids&lt;/code&gt; retain the existing node-level behavior.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Key technical constraints for this feature include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;pids&lt;/code&gt; is a limit-only resource; &lt;code&gt;spec.resources.requests.pids&lt;/code&gt; is rejected by the API server.&lt;/li&gt;
+&lt;li&gt;The limit is set at the Pod level only; container-level resources are rejected.&lt;/li&gt;
+&lt;li&gt;All containers within a Pod share the same PID pool.&lt;/li&gt;
+&lt;li&gt;The PID limit does not affect the Pod&amp;rsquo;s Quality of Service (QoS) class, which is still derived from CPU and memory.&lt;/li&gt;
+&lt;li&gt;The scheduler does not use &lt;code&gt;limits.pids&lt;/code&gt; in bin-packing decisions; PID limits do not consume schedulable capacity.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;limits.pids&lt;/code&gt; is immutable on resize for running Pods, though other resources like CPU and memory can still be resized.&lt;/li&gt;
+&lt;li&gt;The feature is compatible with &lt;code&gt;hostPID: true&lt;/code&gt;, enforcing the cgroup limit independently of the PID namespace.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The feature integrates with the Node Declared Features framework. When enabled, the kubelet declares &lt;code&gt;PerPodPIDLimit&lt;/code&gt; in &lt;code&gt;node.status.declaredFeatures&lt;/code&gt;. The scheduler then places Pods that set &lt;code&gt;limits.pids&lt;/code&gt; only on nodes that support it, preventing scheduling to nodes where the kubelet would reject the Pod.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;This feature is available in Kubernetes v1.38 behind the Alpha PerPodPIDLimit feature gate. Specific requirements for enabling and using the feature are:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Requirement&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Detail&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Feature Gate&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Must be enabled on both the kube-apiserver and the kubelet.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Operating System&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Node must run Linux with cgroup v2.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;cgroup v1&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Kubelet rejects Pods that set &lt;code&gt;limits.pids&lt;/code&gt; at admission.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Windows Nodes&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Kubelet rejects Pods that set &lt;code&gt;limits.pids&lt;/code&gt; regardless of feature gate state.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;#Kubernetes #CloudNative #DevOps #Security #Linux&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/" target="_blank" rel="noopener"
+&gt;Kubernetes v1.38: Per-Pod PID Limits in Alpha&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

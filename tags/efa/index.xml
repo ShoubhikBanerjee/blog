@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>EFA on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/efa/</link><description>Recent content in EFA on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 17 Dec 2026 22:13:15 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/efa/index.xml" rel="self" type="application/rss+xml"/><item><title>Layout and EFA plugin choice determine multi-node training throughput</title><link>https://shoubhikbanerjee.github.io/blog/p/layout-and-efa-plugin-choice-determine-multi-node-training-throughput/</link><pubDate>Thu, 17 Dec 2026 22:13:15 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/layout-and-efa-plugin-choice-determine-multi-node-training-throughput/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-featured-image.png" alt="Featured image of post Layout and EFA plugin choice determine multi-node training throughput" /&gt;&lt;h1 id="layout-and-efa-plugin-choice-determine-multi-node-training-throughput"&gt;Layout and EFA plugin choice determine multi-node training throughput
+&lt;/h1&gt;&lt;p&gt;Internal tests on two p5en.48xlarge nodes revealed that layout and network configuration decisions have a profound impact on model throughput. One specific layout choice cost the model 47 percent of its throughput, while a silent fallback from the Elastic Fabric Adapter (EFA) to TCP sockets cost 64 percent. On these nodes, layout decided almost everything, while placement decided almost nothing.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The workflow operates within a single Availability Zone because EFA traffic does not cross Availability Zones. The architecture relies on specific interconnects:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Intra-node:&lt;/strong&gt; NVLink and NVSwitch connect every GPU to every other at 900 GB/s per GPU.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Inter-node:&lt;/strong&gt; Traffic goes over EFA, providing 16 network interfaces and 3,200 Gbps per node (400 Gbps per GPU in each direction), which is about a ninth of the internal GPU bandwidth.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The NVIDIA Collective Communications Library (NCCL) runs collective operations, and the &lt;code&gt;aws-ofi-nccl&lt;/code&gt; plugin carries this traffic between nodes over EFA. If NCCL cannot load the EFA plugin, it silently falls back to TCP sockets, allowing the job to complete but with significantly reduced performance.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The &lt;code&gt;NCCL_NET_PLUGIN&lt;/code&gt; environment variable is critical for performance. A short name like &lt;code&gt;aws-ofi&lt;/code&gt; causes NCCL to look for &lt;code&gt;libnccl-net-aws-ofi.so&lt;/code&gt;. If the library is installed as &lt;code&gt;libnccl-net-ofi.so&lt;/code&gt;, this name mismatch causes the fallback. Setting &lt;code&gt;FI_PROVIDER=efa&lt;/code&gt; does not prevent this fallback because libfabric does not start without the plugin.&lt;/p&gt;
+&lt;p&gt;Performance differences between EFA and TCP sockets are substantial:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A 256 MiB all-reduce across 16 GPUs reached 392 GB/s of bus bandwidth on EFA.&lt;/li&gt;
+&lt;li&gt;On the TCP fallback, the same operation reached only 4.4 GB/s in Amazon EKS pods and 19 GB/s on Slurm nodes, with no error reported.&lt;/li&gt;
+&lt;li&gt;In a full job test, configuration A in Amazon EKS pods trained 64 percent slower on sockets (27,795 tokens/s vs. 77,635 tokens/s).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Because the fallback is silent and does not throw an error, teams may lose significant throughput without realizing it. To prevent this, two AWS samples provide standing checks:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;gpu-efa-test&lt;/code&gt;: Confirms that traffic between pods on two nodes crosses the EFA provider and not TCP.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;gpu-cluster-healthcheck&lt;/code&gt;: Runs a per-device EFA loopback test on a schedule.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Additionally, exporting EFA hardware counters such as &lt;code&gt;rdma_read_bytes&lt;/code&gt;, &lt;code&gt;rdma_write_bytes&lt;/code&gt;, &lt;code&gt;retrans_pkts&lt;/code&gt;, and &lt;code&gt;rx_drops&lt;/code&gt; allows for ongoing monitoring of the fleet.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-1.png"
+loading="lazy"
+alt="Diagram illustrating multi-node training architecture"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-4.png"
+loading="lazy"
+alt="Diagram illustrating EFA vs TCP fallback performance"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/07/ML-21378-part1-4.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AmazonEKS #SageMakerHyperPod #EFA #MultiNodeTraining #NVIDIAH200&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/" target="_blank" rel="noopener"
+&gt;Where to split large models across GPU nodes, Part 1: Training | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

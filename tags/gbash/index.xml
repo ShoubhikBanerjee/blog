@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Gbash on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/gbash/</link><description>Recent content in Gbash on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 02 Jan 2027 22:07:22 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/gbash/index.xml" rel="self" type="application/rss+xml"/><item><title>Go-based Sandbox Shell Runtime for Deterministic AI Agent Execution</title><link>https://shoubhikbanerjee.github.io/blog/p/go-based-sandbox-shell-runtime-for-deterministic-ai-agent-execution/</link><pubDate>Sat, 02 Jan 2027 22:07:22 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/go-based-sandbox-shell-runtime-for-deterministic-ai-agent-execution/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/131389?v=4" alt="Featured image of post Go-based Sandbox Shell Runtime for Deterministic AI Agent Execution" /&gt;&lt;h1 id="go-based-sandbox-shell-runtime-for-deterministic-ai-agent-execution"&gt;Go-based Sandbox Shell Runtime for Deterministic AI Agent Execution
+&lt;/h1&gt;&lt;p&gt;gbash is a deterministic, sandbox-only, bash-like runtime implemented in Go specifically for AI agents. It provides a shell environment where commands never fall through to host binaries and network access is off by default. The project is currently in alpha, with a note that additional security hardening is likely needed.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The runtime operates within a virtual, in-memory filesystem, ensuring that by default, no host access is made. To prevent unknown commands from executing host binaries, gbash uses registry-backed command execution. The system includes 90+ built-in commands with GNU coreutils compatibility coverage.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Shell parsing and execution are owned in-tree under the internal/shell module, which manages a project-owned virtual filesystem, registry-backed command execution, policy enforcement, and structured tracing. The runtime supports the following execution capabilities:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Execution budgets:&lt;/strong&gt; Limits on command count, loop iterations, glob expansion, and stdout/stderr limits.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Persistent sessions:&lt;/strong&gt; Shared filesystem state across multiple executions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Host mounting:&lt;/strong&gt; An optional &amp;ndash;root flag allows a host directory to be mounted read-only as a read-only overlay for real project workspaces.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WebAssembly support:&lt;/strong&gt; The runtime can run in the browser.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Network access:&lt;/strong&gt; Optional allowlisted network access via curl.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For interactive use, when standard input is a terminal, the CLI starts an interactive shell that reuses one sandbox session and carries forward filesystem and environment state. This interactive shell exposes a session-local history command, but it does not provide readline-style line editing or job control.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The architecture is distributed across specific modules for different hosting and integration needs:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Module / Package&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The core Go runtime and embedding API&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash/host&lt;/td&gt;
+&lt;td style="text-align: left"&gt;The public host adapter boundary for platform and process behavior&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash/server&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Shared JSON-RPC server mode for hosting persistent gbash sessions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;github.com/ewhauser/gbash/contrib/&amp;hellip;&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Optional Go command and tool modules&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Programmatic control is provided through specific API methods. Use gbash.New to configure a runtime and Runtime.Run for one-shot execution. Use Session.Exec when multiple shell executions need to share one sandbox filesystem. The system also supports opt-in structured trace events and lifecycle logs for debugging and agent orchestration.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;gbash is released with the following distribution options:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Prebuilt gbash and gbash-extras archives are available on the GitHub Releases page.&lt;/li&gt;
+&lt;li&gt;Browser and Node entrypoints are available for the js/wasm package via @ewhauser/gbash-wasm/browser and @ewhauser/gbash-wasm/node.&lt;/li&gt;
+&lt;li&gt;NPM publishing for the wasm package remains disabled in the release workflow.&lt;/li&gt;
+&lt;li&gt;A coordinated release workflow exports the website, deploys it to GitHub Pages, and preserves raw compatibility assets under /compat/latest/ for the published compatibility report.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#gbash #AIagents #GoProgramming #Sandboxing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/ewhauser/gbash" target="_blank" rel="noopener"
+&gt;ewhauser/gbash&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

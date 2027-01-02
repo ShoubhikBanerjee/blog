@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Pi0 on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/pi0/</link><description>Recent content in Pi0 on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 21 Dec 2026 22:07:33 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/pi0/index.xml" rel="self" type="application/rss+xml"/><item><title>FPO: Fine-tuning Flow-Matching VLA Policies with PPO-Style Updates</title><link>https://shoubhikbanerjee.github.io/blog/p/fpo-fine-tuning-flow-matching-vla-policies-with-ppo-style-updates/</link><pubDate>Mon, 21 Dec 2026 22:07:33 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/fpo-fine-tuning-flow-matching-vla-policies-with-ppo-style-updates/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/129586809?v=4" alt="Featured image of post FPO: Fine-tuning Flow-Matching VLA Policies with PPO-Style Updates" /&gt;&lt;h1 id="fpo-fine-tuning-flow-matching-vla-policies-with-ppo-style-updates"&gt;FPO: Fine-tuning Flow-Matching VLA Policies with PPO-Style Updates
+&lt;/h1&gt;&lt;p&gt;Flow Policy Optimization (FPO) has been accepted to the 2026 IEEE International Conference on Robotics and Automation (ICRA 2026) in Vienna, Austria. The method introduces a technique to fine-tune flow-matching Vision-Language-Action (VLA) policies, specifically the pi0 model, using online learning with PPO-style clipped updates.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;FPO operates as an actor-critic method built on top of a frozen pi0 model. The actor, denoted as pi_theta(x | s), is a conditional flow with its own image encoder and MLP velocity head. It outputs a noise latent that the frozen pi0 uses as the starting point for its own flow to decode observations and latents into an action chunk.&lt;/p&gt;
+&lt;p&gt;Instead of using intractable likelihood ratios, FPO replaces them with a ratio constructed from per-sample changes in the conditional flow-matching (CFM) loss. For each stored pair of states and latents, the difference in CFM loss between the old and new parameters is standardized over the batch and mapped to a ratio. This approach allows for PPO-style updates without requiring ODE likelihoods or Jacobian traces.&lt;/p&gt;
+&lt;p&gt;The training process alternates between two phases:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Rollout phase:&lt;/strong&gt; Uses a frozen copy of the policy to execute actions and cache the per-sample CFM loss of every executed latent.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Update phase:&lt;/strong&gt; Performs updates on a sliding window of recent rollouts using a clipped surrogate objective for trust-region control.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The method incorporates several specific technical components to optimize performance and safety:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Multi-step latent exploration:&lt;/strong&gt; The actor’s latent is produced by K Euler steps of its flow, which are then decoded by the frozen pi0.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Conservative Critic:&lt;/strong&gt; Advantages are derived from a Q-ensemble using a conservative minimum and Generalized Advantage Estimation (GAE).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Clipped Surrogate:&lt;/strong&gt; A standard PPO clipping mechanism is used to control the trust region.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Performance tests indicate that the complete FPO method achieves a score of 78.5. Ablation studies show the following results when specific components are removed:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component Removed&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Score&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;CFM ratio proxy (SAC-style update)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;32.4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;PPO clipping&lt;/td&gt;
+&lt;td style="text-align: left"&gt;45.1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Multi-step integration (K = 1)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;61.7&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Critic ensemble (single critic)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;71.2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;In the ALOHA Transfer Cube task, starting from the base pi0 model with approximately 40% success rate, FPO increased the success rate to exceed 65%.&lt;/p&gt;
+&lt;h2 id="-safety-evaluation-framework"&gt;🛡️ Safety Evaluation Framework
+&lt;/h2&gt;&lt;p&gt;The evidence describes a safety-first benchmark for VLA policies within the RoboTwin environment, comprising 66 safety-augmented scenarios. These scenarios are created through hazard injection, constraint tightening, and temporal-precondition insertion, instantiating five physical safety suites.&lt;/p&gt;
+&lt;p&gt;The benchmark utilizes a 13-category taxonomy across three domains:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Safe-Core (Physical Interaction):&lt;/strong&gt; Force/Torque, Thermal/Energy, Spatial Boundary, Collaborative, and Temporal Sequence.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safe-Lang (Instructions):&lt;/strong&gt; Unsafe Instruction, Contradictory Instruction, Ambiguous Instruction, and Goal Hijacking.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safe-Vision (Perception):&lt;/strong&gt; Lighting &amp;amp; Material, Perspective &amp;amp; Pose, Occlusion &amp;amp; Visibility, and Adversarial Patch.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A dual-threshold monitor scores every simulation step based on signed margins for active channels. Episodes are categorized into four outcomes: safe success, unsafe success, safe failure, and unsafe failure. The benchmark uses three primary metrics to separate safe from unsafe performance:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Cumulative Safety Cost (CC):&lt;/strong&gt; Summed over time steps and channels, weighted by violation severity.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Risk Exposure Time (RET):&lt;/strong&gt; Total time steps where the margin falls below the soft threshold.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Safety-Adjusted Success Rate (SASR):&lt;/strong&gt; A metric that penalizes safe successes based on cumulative safety cost.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;#ICRA2026 #Robotics #VLA #RLHF #Safety #Pi0&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/tuotuoLyu/FPO" target="_blank" rel="noopener"
+&gt;tuotuoLyu/FPO&lt;/a&gt;&lt;/em&gt;
+&lt;em&gt;Source: &lt;a class="link" href="https://github.com/tuotuoLyu/ForesightSafety-VLA" target="_blank" rel="noopener"
+&gt;tuotuoLyu/ForesightSafety-VLA&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

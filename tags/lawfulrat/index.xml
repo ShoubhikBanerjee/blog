@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LawfulRAT on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/lawfulrat/</link><description>Recent content in LawfulRAT on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 22:09:01 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/lawfulrat/index.xml" rel="self" type="application/rss+xml"/><item><title>Jamf Threat Labs Discovers LawfulRAT macOS Info-Stealing Malware</title><link>https://shoubhikbanerjee.github.io/blog/p/jamf-threat-labs-discovers-lawfulrat-macos-info-stealing-malware/</link><pubDate>Wed, 09 Dec 2026 22:09:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/jamf-threat-labs-discovers-lawfulrat-macos-info-stealing-malware/</guid><description>&lt;img src="https://www.bleepstatic.com/content/hl-images/2026/05/18/Apple.jpg" alt="Featured image of post Jamf Threat Labs Discovers LawfulRAT macOS Info-Stealing Malware" /&gt;&lt;h1 id="jamf-threat-labs-discovers-lawfulrat-macos-info-stealing-malware"&gt;Jamf Threat Labs Discovers LawfulRAT macOS Info-Stealing Malware
+&lt;/h1&gt;&lt;p&gt;Researchers at Jamf Threat Labs discovered LawfulRAT, a new Rust-based macOS info-stealing malware that mimics system components to let operators control infected computers and remotely manipulate installed browsers.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;LawfulRAT was identified by researchers at Jamf Threat Labs, a team focused on defending the Apple ecosystem against threats. The researchers named the malware after a label in its encrypted strings describing its remote capabilities as a &amp;ldquo;lawful support session&amp;rdquo; feature.&lt;/p&gt;
+&lt;p&gt;Delivery and packaging details include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Disguised as a TradingView tool, using its logo as its icon.&lt;/li&gt;
+&lt;li&gt;Packed as a 3.2 MB DMG file containing the &lt;code&gt;SystemInstall.app&lt;/code&gt; entry.&lt;/li&gt;
+&lt;li&gt;Supports both Intel-based and Apple Silicon Macs.&lt;/li&gt;
+&lt;li&gt;Is neither digitally signed nor notarized.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;Once launched, LawfulRAT copies itself under &lt;code&gt;~/Library/Application Support/com.apple.updateservice/core&lt;/code&gt; and establishes persistence through multiple mechanisms:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Mechanism&lt;/th&gt;
+&lt;th&gt;Function&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;LaunchAgent&lt;/td&gt;
+&lt;td&gt;Starts the malware at login&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Modification to .zshrc&lt;/td&gt;
+&lt;td&gt;Launches the malware with new terminal sessions&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Global Git hooks&lt;/td&gt;
+&lt;td&gt;Executes the malware during checkout, commit, and merge operations&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Second LaunchAgent&lt;/td&gt;
+&lt;td&gt;Runs a repair script every five minutes to check integrity and restore removed components&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The malware communicates with two Cloudflare-proxied relay domains using a WebSocket tunnel, while a separate tunnel handles interactive remote control.&lt;/p&gt;
+&lt;p&gt;Its most distinctive feature is creating an invisible virtual display that lets operators interact with applications while hiding the activity from the user. If creating the virtual display fails, a fallback mechanism positions application windows outside the visible screen area.&lt;/p&gt;
+&lt;p&gt;LawfulRAT also uses the Chrome DevTools Protocol (CDP) to remotely control Chromium-based browsers launched with copies of victims&amp;rsquo; browser profiles. This allows operators to:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Navigate websites&lt;/li&gt;
+&lt;li&gt;Inject cookies&lt;/li&gt;
+&lt;li&gt;Execute JavaScript&lt;/li&gt;
+&lt;li&gt;Take screenshots&lt;/li&gt;
+&lt;li&gt;Interact with authenticated accounts from the victim&amp;rsquo;s machine and IP address&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-capabilities"&gt;⚙️ Key capabilities
+&lt;/h2&gt;&lt;p&gt;LawfulRAT supports extensive information theft and system surveillance, including:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Browser credentials, cookies, payment card details, and authentication tokens.&lt;/li&gt;
+&lt;li&gt;Keychain and password manager data.&lt;/li&gt;
+&lt;li&gt;Cryptocurrency wallets, as well as Ledger and Trezor wallet recovery phrases.&lt;/li&gt;
+&lt;li&gt;Databases from messaging apps and documents.&lt;/li&gt;
+&lt;li&gt;SSH keys, AWS credentials, and Git credentials.&lt;/li&gt;
+&lt;li&gt;Phishing for macOS passwords.&lt;/li&gt;
+&lt;li&gt;Keylogging and clipboard monitoring to replace wallet addresses.&lt;/li&gt;
+&lt;li&gt;Screenshots, along with webcam and microphone feed capture.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-related-threats"&gt;💡 Related threats
+&lt;/h2&gt;&lt;p&gt;Malware abusing CDP is a common technique that has been observed across multiple platforms:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Malware&lt;/th&gt;
+&lt;th&gt;Operating System&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;XCSSET&lt;/td&gt;
+&lt;td&gt;macOS&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AmnesiaStealer&lt;/td&gt;
+&lt;td&gt;macOS&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;msaRAT&lt;/td&gt;
+&lt;td&gt;Windows&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Chaes&lt;/td&gt;
+&lt;td&gt;Windows&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;img src="https://www.bleepstatic.com/images/news/u/1220909/2026/December/recording.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#macOS #LawfulRAT #Malware #Cybersecurity #JamfThreatLabs&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/" target="_blank" rel="noopener"
+&gt;New macOS malware hides remote access behind virtual display&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

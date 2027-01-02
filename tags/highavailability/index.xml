@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>HighAvailability on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/highavailability/</link><description>Recent content in HighAvailability on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/highavailability/index.xml" rel="self" type="application/rss+xml"/><item><title>Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy</title><link>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy/</guid><description>&lt;img src="https://www.databricks.com/sites/default/files/2026-12/paxos-quorum-cover.png" alt="Featured image of post Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy" /&gt;&lt;h1 id="lakebase-postgres-introduces-safekeeper-live-migration-for-zero-downtime-storage-redundancy"&gt;Lakebase Postgres Introduces Safekeeper Live Migration for Zero-Downtime Storage Redundancy
+&lt;/h1&gt;&lt;p&gt;Lakebase Postgres has introduced a live migration system for its safekeepers, allowing the system to replace missing storage nodes while the database continues to serve writes. This feature ensures that storage redundancy is restored without interrupting active workloads or requiring compute restarts.&lt;/p&gt;
+&lt;h2 id="-architecture-overview"&gt;🏗️ Architecture Overview
+&lt;/h2&gt;&lt;p&gt;Lakebase Postgres is a serverless database built on an architecture that separates compute from storage. Key characteristics include:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Compute Independence:&lt;/strong&gt; Compute nodes hold no persistent local state; all necessary data resides in long-term cloud object storage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;WAL-Centric Design:&lt;/strong&gt; The core principle is that Postgres&amp;rsquo;s write-ahead log (WAL) defines the database.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scaling to Zero:&lt;/strong&gt; Because compute stateless, database instances can scale to zero.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zone Redundancy:&lt;/strong&gt; Storage is zone-redundant by default, regardless of compute high-availability settings.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-the-write-path-and-safekeepers"&gt;🔄 The Write Path and Safekeepers
+&lt;/h2&gt;&lt;p&gt;Durability is achieved through a component called &amp;ldquo;safekeepers,&amp;rdquo; which are storage nodes holding the WAL. The process works as follows:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;A component within compute, the &lt;strong&gt;WAL proposer&lt;/strong&gt;, streams each new WAL record to a set of safekeepers.&lt;/li&gt;
+&lt;li&gt;The safekeepers, spread across different availability zones, persist the WAL.&lt;/li&gt;
+&lt;li&gt;A &lt;strong&gt;Paxos protocol&lt;/strong&gt; is used to agree on which records are committed.&lt;/li&gt;
+&lt;li&gt;A transaction is reported as committed only after a majority quorum (typically two out of three) has persisted the record.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This quorum mechanism ensures data durability even if one safekeeper is down, allowing the database to keep committing.&lt;/p&gt;
+&lt;h2 id="-live-migration-process"&gt;🚀 Live Migration Process
+&lt;/h2&gt;&lt;p&gt;When a safekeeper is lost, the system must replace it to restore redundancy. This is handled by the &lt;strong&gt;Storage Controller&lt;/strong&gt;, a separate service that acts as the scheduler for storage.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Coordination:&lt;/strong&gt; The Storage Controller decides which safekeepers host each timeline (a database&amp;rsquo;s WAL history) and coordinates changes to that set.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Continuous Operation:&lt;/strong&gt; A running database follows the migration along without restarting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Zero-Scale State:&lt;/strong&gt; If a database has scaled to zero, it remains asleep while its WAL moves to a new set of safeackers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-consistency-mechanisms"&gt;⚙️ Consistency Mechanisms
+&lt;/h2&gt;&lt;p&gt;The system relies on strict leadership protocols to maintain integrity during migrations:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Paxos Leadership:&lt;/strong&gt; One WAL proposer is elected for a specific leadership epoch, known as a &amp;ldquo;term.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Monotonic Terms:&lt;/strong&gt; These terms only increase, preventing split-brain scenarios or conflicting writes during node replacement.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Timeline Isolation:&lt;/strong&gt; Each timeline (representing a specific database branch) is assigned its own unique set of safekeepers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-migration-steps.png?v=1797545767"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.databricks.com/sites/default/files/inline-images/databricks-diagram-write-path.png?v=1797545767"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#Lakebase #ServerlessPostgres #DatabaseStorage #PaxosProtocol #WAL #HighAvailability&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit" target="_blank" rel="noopener"
+&gt;How we swap the Paxos quorum behind every Lakebase Postgres commit&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Amazon Cognito SLA Enhanced to 99.99 Percent for Plus Plan Starting November 2026</title><link>https://shoubhikbanerjee.github.io/blog/p/amazon-cognito-sla-enhanced-to-99-99-percent-for-plus-plan-starting-november-2026/</link><pubDate>Thu, 26 Nov 2026 22:08:01 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/amazon-cognito-sla-enhanced-to-99-99-percent-for-plus-plan-starting-november-2026/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/11/23/AWS-Security-Blog-99.99_-Hero-Image.jpg" alt="Featured image of post Amazon Cognito SLA Enhanced to 99.99 Percent for Plus Plan Starting November 2026" /&gt;&lt;h1 id="amazon-cognito-sla-enhanced-to-9999-percent-for-plus-plan-starting-november-2026"&gt;Amazon Cognito SLA Enhanced to 99.99 Percent for Plus Plan Starting November 2026
+&lt;/h1&gt;&lt;p&gt;Amazon Cognito&amp;rsquo;s Service Level Agreement (SLA) for user pools on the Plus feature plan is increasing from 99.9 percent to 99.99 percent, effective November 1, 2026. This enhancement ensures tighter uptime guarantees for applications that rely on Cognito&amp;rsquo;s sign-in and access management capabilities.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;📌 Why It Matters
+&lt;/h2&gt;&lt;p&gt;Sign-in is the front door to your application. If your customer identity and access management (CIAM) layer is unavailable, users can&amp;rsquo;t sign in or refresh their sessions, preventing access to the rest of your application. The application&amp;rsquo;s availability directly depends on the availability of your identity layer.&lt;/p&gt;
+&lt;p&gt;Many customers use Amazon Cognito for applications with strict availability requirements, such as patient portals and retail checkout flows. They need the services they build on to support high availability. The 99.99 percent SLA provides 10 times better reliability than the previous 99.9 percent commitment.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;p&gt;The SLA improvement applies specifically to user pools on the Plus feature plan. User pools on Essentials and Lite feature plans will continue with the 99.9 percent Service Commitment.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;99.99 Percent SLA (Plus plan):&lt;/strong&gt; Reduces allowable monthly downtime from ~43 minutes to ~4.3 minutes in a 30-day month.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;99.9 Percent SLA (Essentials and Lite plans):&lt;/strong&gt; Remains unchanged.&lt;/li&gt;
+&lt;li&gt;Existing Plus plan user pools automatically receive the new commitment; no action is required.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The SLA measures availability per AWS Region, calculating the Monthly Uptime Percentage based on 5-minute intervals and excluding HTTP 500 or 503 errors. Intervals with no requests count as 100 percent available.&lt;/p&gt;
+&lt;h2 id="-availability-performance"&gt;🚀 Availability Performance
+&lt;/h2&gt;&lt;p&gt;Historical data shows strong performance relative to these commitments.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Availability was at or above 99.99 percent in 10 of the 12 months.&lt;/li&gt;
+&lt;li&gt;It was below 99.99 percent in January (99.988 percent) and March (99.979 percent), but stayed above the previous 99.9 percent commitment in both months and reached 99.99 percent the following month.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-switching-to-plus"&gt;🛠️ Switching to Plus
+&lt;/h2&gt;&lt;p&gt;Organizations can switch user pools to the Plus feature plan to qualify for the improved SLA.&lt;/p&gt;
+&lt;p&gt;This can be done via:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;AWS Management Console: Navigate to User Pools, select your pool, go to Settings &amp;gt; Feature Plans tab, and choose &amp;ldquo;Switch to Plus.&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;AWS CLI: Using the Update-user-pool command or UpdateUserPool API operation. Note that unspecified parameters reset to default values.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Before switching, users should compare features and costs in the user pool feature plans and Amazon Cognito pricing documentation.&lt;/p&gt;
+&lt;p&gt;#AWS #Cognito #SLA #IAM #HighAvailability #UserPools&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/security/planning-for-99-99-percent-availability-with-the-amazon-cognito-plus-feature-plan/" target="_blank" rel="noopener"
+&gt;Planning for 99.99 percent availability with the Amazon Cognito Plus feature plan | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

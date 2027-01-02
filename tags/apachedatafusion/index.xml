@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ApacheDataFusion on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/apachedatafusion/</link><description>Recent content in ApacheDataFusion on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 30 Dec 2026 22:08:50 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/apachedatafusion/index.xml" rel="self" type="application/rss+xml"/><item><title>Introducing lance-csr: A Graph Query Engine for Lance Datasets and Arrow Tables</title><link>https://shoubhikbanerjee.github.io/blog/p/introducing-lance-csr-a-graph-query-engine-for-lance-datasets-and-arrow-tables/</link><pubDate>Wed, 30 Dec 2026 22:08:50 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/introducing-lance-csr-a-graph-query-engine-for-lance-datasets-and-arrow-tables/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/201760511?v=4" alt="Featured image of post Introducing lance-csr: A Graph Query Engine for Lance Datasets and Arrow Tables" /&gt;&lt;h1 id="introducing-lance-csr-a-graph-query-engine-for-lance-datasets-and-arrow-tables"&gt;Introducing lance-csr: A Graph Query Engine for Lance Datasets and Arrow Tables
+&lt;/h1&gt;&lt;p&gt;lance-csr is a new graph query engine built for Lance datasets and Arrow tables, serving as a fork of lance-graph and a research test bed to explore how far Apache DataFusion&amp;rsquo;s execution engine can go in powering fast multi-hop graph traversal. Built in Rust on Apache DataFusion, it ships with Python and Node.js bindings.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Acts as a graph query engine for Lance datasets and Arrow tables.&lt;/li&gt;
+&lt;li&gt;Supports a read-only subset of openCypher and read-only SQL queries.&lt;/li&gt;
+&lt;li&gt;Runs graph queries inside your process on a single machine with no server to operate.&lt;/li&gt;
+&lt;li&gt;Traverses Lance datasets—which store media, vectors, and structured columns—without copying data into a separate graph database.&lt;/li&gt;
+&lt;li&gt;Distributed execution across multiple machines is out of scope.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Uses Compressed Sparse Row (CSR), a compact adjacency format from the sparse-matrix literature.&lt;/li&gt;
+&lt;li&gt;Each node&amp;rsquo;s neighbours sit in one contiguous slice of an array, with a second array of offsets indicating where each slice starts.&lt;/li&gt;
+&lt;li&gt;Enables the engine to find a node&amp;rsquo;s neighbours via a simple array lookup.&lt;/li&gt;
+&lt;li&gt;Builds the CSR structure directly over existing relationship tables.&lt;/li&gt;
+&lt;li&gt;Set &lt;code&gt;use_csr=True&lt;/code&gt; to let eligible hops use the index, while hops with string or uint64 endpoints or inline property maps fall back to joins.&lt;/li&gt;
+&lt;li&gt;Set &lt;code&gt;persist_csr=True&lt;/code&gt; on Lance datasets to reuse the index across restarts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;CypherEngine &amp;amp; SqlEngine&lt;/strong&gt;: Read each dataset lazily at a pinned version, and can return Arrow batches with &lt;code&gt;execute_batches()&lt;/code&gt; in Python.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Query Capabilities&lt;/strong&gt;: Supports &lt;code&gt;OPTIONAL MATCH&lt;/code&gt;, variable-length paths, &lt;code&gt;shortestPath&lt;/code&gt;, comprehensions, and &lt;code&gt;$parameters&lt;/code&gt;. &lt;code&gt;WRITE&lt;/code&gt; clauses and &lt;code&gt;CALL&lt;/code&gt; are unsupported.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Data Types&lt;/strong&gt;: Uses integer node IDs and relationship endpoints (signed integers up to &lt;code&gt;int64&lt;/code&gt;, or unsigned up to &lt;code&gt;uint32&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Integration&lt;/strong&gt;: Combine graph traversal with vector similarity filtering or reranking over the same data, or export graphs/subgraphs to run local algorithms with icebug and write scores back.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Namespaces&lt;/strong&gt;: Point &lt;code&gt;DirNamespace&lt;/code&gt; at a local or object-store directory to open Lance datasets by name.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Python&lt;/strong&gt;: Install in a &lt;code&gt;uv project&lt;/code&gt; with Python 3.12 or later (&lt;code&gt;uv&lt;/code&gt; installs PyArrow automatically). Prebuilt wheels cover Linux x86-64 and aarch64 (glibc 2.28+), Apple Silicon (macOS 11+), and native Windows x86-64 (x86-64 wheels require AVX2; building the crate requires &lt;code&gt;protoc&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Node.js&lt;/strong&gt;: Install via &lt;code&gt;npm install lance-csr apache-arrow@21&lt;/code&gt; using Node.js 22 or later. Prebuilt binaries cover Linux x86-64 and aarch64 (glibc 2.28+) and Apple Silicon (macOS 11+), with x86-64 requiring AVX2.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Rust #ApacheDataFusion #GraphDatabase #Python #Nodejs&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/hyperdimensionalcomputingai/lance-csr" target="_blank" rel="noopener"
+&gt;hyperdimensionalcomputingai/lance-csr&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

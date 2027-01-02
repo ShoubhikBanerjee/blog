@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LinearTime on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/lineartime/</link><description>Recent content in LinearTime on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 25 Dec 2026 22:06:45 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/lineartime/index.xml" rel="self" type="application/rss+xml"/><item><title>RWKV-7 'Goose' Brings 100% RNN Architecture to LLMs</title><link>https://shoubhikbanerjee.github.io/blog/p/rwkv-7-goose-brings-100-rnn-architecture-to-llms/</link><pubDate>Fri, 25 Dec 2026 22:06:45 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/rwkv-7-goose-brings-100-rnn-architecture-to-llms/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/33809201?v=4" alt="Featured image of post RWKV-7 'Goose' Brings 100% RNN Architecture to LLMs" /&gt;&lt;h1 id="rwkv-7-goose-brings-100-rnn-architecture-to-llms"&gt;RWKV-7 &amp;lsquo;Goose&amp;rsquo; Brings 100% RNN Architecture to LLMs
+&lt;/h1&gt;&lt;p&gt;RWKV-7 &amp;ldquo;Goose&amp;rdquo; has been released as a 100% RNN, linear-time, constant-space, attention-free architecture for large language models and multimodal applications, eliminating the need for a KV-cache.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;RWKV (pronounced RwaKuv) is an RNN with strong LLM performance that can also be directly trained like a GPT transformer (parallelizable).&lt;/li&gt;
+&lt;li&gt;RWKV-7 &amp;ldquo;Goose&amp;rdquo; combines the strengths of RNN and transformer: great performance, linear time, constant space (no KV-cache), fast training, infinite context length, and free sentence embedding.&lt;/li&gt;
+&lt;li&gt;RWKV is a Linux Foundation AI project, making it entirely free.&lt;/li&gt;
+&lt;li&gt;The RWKV runtime is already in Windows and Office.&lt;/li&gt;
+&lt;li&gt;The RWKV website (rwkv.com) hosts 230+ papers training various RWKV models.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How It Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;RWKV-7 is a meta-in-context learner: it test-time-trains its state on the context via in-context gradient descent at every token.&lt;/li&gt;
+&lt;li&gt;The architecture uses different init, weight decay, and learning rate settings for each parameter, making it readily scalable and spike-free.&lt;/li&gt;
+&lt;li&gt;PreLN LayerNorm is used instead of RMSNorm.&lt;/li&gt;
+&lt;li&gt;Weight decay is applied only to large matrix parameters (projections), not to all parameters.&lt;/li&gt;
+&lt;li&gt;The FLA RWKV-7 implementation is not yet aligned with the reference implementation and shows considerably worse performance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Model&lt;/th&gt;
+&lt;th&gt;Config&lt;/th&gt;
+&lt;th&gt;Parameters&lt;/th&gt;
+&lt;th&gt;State Parameters&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;RWKV-7&lt;/td&gt;
+&lt;td&gt;V65536-L24-D1024&lt;/td&gt;
+&lt;td&gt;450.767872 M&lt;/td&gt;
+&lt;td&gt;1.622016 M (constant)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Qwen3.5&lt;/td&gt;
+&lt;td&gt;V248320-L24-D1024&lt;/td&gt;
+&lt;td&gt;752.393024 M&lt;/td&gt;
+&lt;td&gt;5.050368 + 6.144×(T/1000) M (grows with context)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;RWKV-7 7.2B inference on RTX 5090 (fp16, always constant speed and VRAM):&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;145+ token/s — bsz 1 decoding&lt;/li&gt;
+&lt;li&gt;9650+ token/s — bsz 320 decoding&lt;/li&gt;
+&lt;li&gt;10250+ token/s — bsz 960 decoding&lt;/li&gt;
+&lt;li&gt;11289 token/s — bsz 1 prefill&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Training (RWKV-7 7.2B bf16 on 4×8×H100, ctx 57344, DeepSpeed ZeRO-2 + gradcp): 305k tokens/s, 41.6% MFU. The default reference config requires only 1 GPU with 7 GB VRAM.&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;RWKV Chat (local inference for mobile/desktop): rwkv.halowang.cloud&lt;/li&gt;
+&lt;li&gt;RWKV App: github.com/RWKV-APP/RWKV_APP&lt;/li&gt;
+&lt;li&gt;Mobile inference library: github.com/MollySophia/rwkv-mobile&lt;/li&gt;
+&lt;li&gt;Reference implementation: github.com/BlinkDL/RWKV-LM/tree/main/RWKV-v7/train_temp&lt;/li&gt;
+&lt;li&gt;Eval code (MMLU, MATH500, GPQA diamond, etc.): github.com/BlinkDL/Albatross/tree/main/faster3a_2605&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Constant space means no KV-cache grows with sequence length, keeping VRAM usage flat regardless of context size.&lt;/li&gt;
+&lt;li&gt;Linear-time processing and constant decoding speed make it well suited for long-context and on-device workloads.&lt;/li&gt;
+&lt;li&gt;As a Linux Foundation project, the model and runtime are free to use.&lt;/li&gt;
+&lt;li&gt;The ability to train locally with as little as one 7 GB GPU lowers the barrier to experimentation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#RWKV #LLM #RNN #Linear-Time #Open-Source&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/BlinkDL/RWKV-LM" target="_blank" rel="noopener"
+&gt;BlinkDL/RWKV-LM&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

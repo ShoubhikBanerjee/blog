@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>NeuralOverride on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/neuraloverride/</link><description>Recent content in NeuralOverride on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 22:12:35 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/neuraloverride/index.xml" rel="self" type="application/rss+xml"/><item><title>Analysis of Neural Override: An AI-Powered Windows RAT Controlled via Telegram</title><link>https://shoubhikbanerjee.github.io/blog/p/analysis-of-neural-override-an-ai-powered-windows-rat-controlled-via-telegram/</link><pubDate>Wed, 02 Dec 2026 22:12:35 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/analysis-of-neural-override-an-ai-powered-windows-rat-controlled-via-telegram/</guid><description>&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/12/AdobeStock_799983387-1-1-scaled.jpg" alt="Featured image of post Analysis of Neural Override: An AI-Powered Windows RAT Controlled via Telegram" /&gt;&lt;h1 id="analysis-of-neural-override-an-ai-powered-windows-rat-controlled-via-telegram"&gt;Analysis of Neural Override: An AI-Powered Windows RAT Controlled via Telegram
+&lt;/h1&gt;&lt;p&gt;Researchers have identified and analyzed Neural Override, a Python-based remote access Trojan (RAT) for Windows controlled through Telegram, featuring an AI-powered autopilot that executes attacks without attacker input. Tracking five successive builds over one month by pivoting on a shared Telegram bot token, analysts observed the malware evolve from a basic eight-command Telegram bot to a 61-capability framework.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Neural Override operates as a RAT targeting Windows systems.&lt;/li&gt;
+&lt;li&gt;It is controlled through Telegram and uses an LLM backend on OpenRouter.&lt;/li&gt;
+&lt;li&gt;Five successive builds were tracked over a one-month period using a shared Telegram bot token, operator chat ID, and OpenRouter API key.&lt;/li&gt;
+&lt;li&gt;The malware evolved from an eight-command Telegram bot (Build 1) to a framework containing up to 92 command tokens in the v9.2 executable (Build 5).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The background thread &lt;code&gt;autopilot_loop()&lt;/code&gt; fires every 300 seconds to collect the host&amp;rsquo;s system state (hostname, OS, IP address, running processes, disk usage).&lt;/li&gt;
+&lt;li&gt;This data is sent to OpenRouter&amp;rsquo;s free-tier API using a Ukrainian-language prompt asking the model to propose an optimal action plan for maximum damage/control.&lt;/li&gt;
+&lt;li&gt;The model returns a JSON-formatted plan, which &lt;code&gt;execute_plan()&lt;/code&gt; iterates through by calling the &lt;code&gt;handle_command()&lt;/code&gt; dispatcher.&lt;/li&gt;
+&lt;li&gt;Both manual and automated paths use &lt;code&gt;ask_ai()&lt;/code&gt;, which attempts to load DialoGPT-medium locally first before falling back to OpenRouter.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Build / Version&lt;/th&gt;
+&lt;th&gt;Characteristics&lt;/th&gt;
+&lt;th&gt;Capabilities / Commands&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Build 1&lt;/td&gt;
+&lt;td&gt;Straightforward Telegram bot with no AI integration&lt;/td&gt;
+&lt;td&gt;8 commands&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Build 2&lt;/td&gt;
+&lt;td&gt;Added OpenRouter connection and autopilot loop&lt;/td&gt;
+&lt;td&gt;11 new capabilities (19 total)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Build 5 (v9.2/v9.3)&lt;/td&gt;
+&lt;td&gt;Standalone 214 MB Windows binary packaging the v9 codebase&lt;/td&gt;
+&lt;td&gt;61 to 92 command tokens&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Around two-thirds of the codebase consists of functions that either do nothing beyond sending a status message or hand everything off to the LLM at runtime.&lt;/li&gt;
+&lt;li&gt;The fastest jump in capabilities went from 19 to 61 in under 24 hours, showing possible signs of AI-assisted code generation.&lt;/li&gt;
+&lt;li&gt;The system prompt identifies itself as Neural Override v9.3 bot-helper and lists available commands, including &lt;code&gt;scada_attack&lt;/code&gt; and &lt;code&gt;apocalypse&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The code reveals an undetermined capability to execute attacks against SCADA systems through a separate module named &lt;code&gt;scada_commander.py&lt;/code&gt; that has not yet been discovered in the wild.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;When the autopilot is enabled, the attacker does not need to be present; the LLM picks what to do and the RAT executes it.&lt;/li&gt;
+&lt;li&gt;The malware autonomously runs ransomware, distributed denial-of-service (DDoS) attacks, credential theft, persistence routines, and SCADA commands based on AI recommendations.&lt;/li&gt;
+&lt;li&gt;Actual execution functions successfully encrypt files, establish persistence, hit databases for credential theft, and flood traffic during DDoS attacks.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/06_Malware_Category_1920x900-8-786x368.jpg"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#NeuralOverride #MalwareAnalysis #TelegramRAT #AIThreats #Cybersecurity&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/" target="_blank" rel="noopener"
+&gt;Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

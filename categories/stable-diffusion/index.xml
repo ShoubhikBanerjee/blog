@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Stable Diffusion on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/stable-diffusion/</link><description>Recent content in Stable Diffusion on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 28 Dec 2026 22:12:55 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/stable-diffusion/index.xml" rel="self" type="application/rss+xml"/><item><title>Discord Bot Connects Ollama and Stable Diffusion for Chat and Image Generation</title><link>https://shoubhikbanerjee.github.io/blog/p/discord-bot-connects-ollama-and-stable-diffusion-for-chat-and-image-generation/</link><pubDate>Mon, 28 Dec 2026 22:12:55 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/discord-bot-connects-ollama-and-stable-diffusion-for-chat-and-image-generation/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/46965900?v=4" alt="Featured image of post Discord Bot Connects Ollama and Stable Diffusion for Chat and Image Generation" /&gt;&lt;h1 id="discord-bot-connects-ollama-and-stable-diffusion-for-chat-and-image-generation"&gt;Discord Bot Connects Ollama and Stable Diffusion for Chat and Image Generation
+&lt;/h1&gt;&lt;p&gt;A new Discord bot lets users chat with Ollama and AUTOMATIC1111 Stable Diffusion.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Interacts with Ollama models via slash commands.&lt;/li&gt;
+&lt;li&gt;Supports chat, text generation, image generation, and vision.&lt;/li&gt;
+&lt;li&gt;Stores per‑user conversation history in an SQLite database.&lt;/li&gt;
+&lt;li&gt;Provides a stop button that only the command initiator can press.&lt;/li&gt;
+&lt;li&gt;Shows model statistics after each response.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Install at least Node.js v22.13 and pnpm v12 or newer.&lt;/li&gt;
+&lt;li&gt;Pull a model such as &lt;code&gt;orca&lt;/code&gt; or &lt;code&gt;llama2&lt;/code&gt; with &lt;code&gt;ollama pull&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Start the Ollama server using &lt;code&gt;ollama serve&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Deploy the bot, configuring:
+&lt;ul&gt;
+&lt;li&gt;A comma‑separated list of Ollama server URLs.&lt;/li&gt;
+&lt;li&gt;Comma‑separated channel IDs or leave empty for all channels.&lt;/li&gt;
+&lt;li&gt;Optional vision models (&lt;code&gt;llava&lt;/code&gt;, &lt;code&gt;qwen2.5vl&lt;/code&gt;) with the &lt;code&gt;model&lt;/code&gt; option.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Bot uses slash commands only; no privileged gateway intents needed.&lt;/li&gt;
+&lt;li&gt;Enable the following Discord permissions:
+&lt;ul&gt;
+&lt;li&gt;Send Messages&lt;/li&gt;
+&lt;li&gt;Read Messages/View Channels&lt;/li&gt;
+&lt;li&gt;Read Message History&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Retrieve the bot token from &lt;strong&gt;Application → Bot → Token&lt;/strong&gt;; never share it.&lt;/li&gt;
+&lt;li&gt;History is kept in &lt;code&gt;CHAT_HISTORY_DB&lt;/code&gt; (default &lt;code&gt;./data/chat-history.db&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Each user’s last 50 messages per channel are stored; &lt;code&gt;/clearhistory&lt;/code&gt; removes them.&lt;/li&gt;
+&lt;li&gt;A red Stop button appears while a command runs; pressing it cancels the request.&lt;/li&gt;
+&lt;li&gt;If the request is stopped, the partial text is not saved.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;/text2img&lt;/code&gt; can interrupt only after AUTOMATIC1111 reports it as rendering; requires AUTOMATIC1111 1.8+ started without &lt;code&gt;--nowebui&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Server concurrency: one request per server; queued requests wait first‑come‑first‑served.&lt;/li&gt;
+&lt;li&gt;Requests exceeding &lt;code&gt;SERVER_WAIT_TIMEOUT&lt;/code&gt; (default 60 s) are turned down.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SLOWMODE_DELAY&lt;/code&gt; can enable per‑user slow mode for &lt;code&gt;/chat&lt;/code&gt; and &lt;code&gt;/generate&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Image handling:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;/chat&lt;/code&gt; has an optional &lt;code&gt;image&lt;/code&gt; flag; &lt;code&gt;/generate&lt;/code&gt; reads image attachments.&lt;/li&gt;
+&lt;li&gt;Vision models must be installed; otherwise the bot lists available vision models.&lt;/li&gt;
+&lt;li&gt;Images are sent only when the chosen model can read them and are noted in history as &lt;code&gt;[image: file.png]&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Configuration variables:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;IMAGE_INPUT&lt;/code&gt; controls whether image support is enabled (&lt;code&gt;auto&lt;/code&gt;, &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;MAX_IMAGE_SIZE_MB&lt;/code&gt; defaults to 10 MB.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SHOW_STATS=false&lt;/code&gt; hides the response statistics buttons.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Requires Node.js ≥ 22.13 and pnpm ≥ 12.&lt;/li&gt;
+&lt;li&gt;AUTOMATIC1111 Stable Diffusion 1.8+ is needed for image generation.&lt;/li&gt;
+&lt;li&gt;Start the web UI API with &lt;code&gt;./webui.sh --api --listen&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The bot runs from the folder containing the data directory.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Keeps individual chat histories across restarts.&lt;/li&gt;
+&lt;li&gt;Offers a real‑time stop feature to reclaim server resources.&lt;/li&gt;
+&lt;li&gt;Provides detailed statistics for each response, useful for monitoring usage.&lt;/li&gt;
+&lt;li&gt;Supports vision models, expanding the bot’s capabilities to multimodal interactions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#DiscordBot #Ollama #StableDiffusion #AIChat #VisionModels&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/238SAMIxD/discord-ai-bot" target="_blank" rel="noopener"
+&gt;238SAMIxD/discord-ai-bot&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>LyCORIS Expands Stable Diffusion Finetuning Algorithms</title><link>https://shoubhikbanerjee.github.io/blog/p/lycoris-expands-stable-diffusion-finetuning-algorithms/</link><pubDate>Tue, 15 Dec 2026 22:12:05 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/lycoris-expands-stable-diffusion-finetuning-algorithms/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/59680068?v=4" alt="Featured image of post LyCORIS Expands Stable Diffusion Finetuning Algorithms" /&gt;&lt;h1 id="lycoris-expands-stable-diffusion-finetuning-algorithms"&gt;LyCORIS Expands Stable Diffusion Finetuning Algorithms
+&lt;/h1&gt;&lt;p&gt;LyCORIS is a project that implements different parameter-efficient fine-tuning algorithms for Stable Diffusion. The project originated as a development from LoCon.&lt;/p&gt;
+&lt;p&gt;#StableDiffusion #ModelTraining #PyTorch #LoRA #Dreambooth&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/KohakuBlueleaf/LyCORIS" target="_blank" rel="noopener"
+&gt;KohakuBlueleaf/LyCORIS&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>SD Prompt Reader Available as ComfyUI Node and Desktop App</title><link>https://shoubhikbanerjee.github.io/blog/p/sd-prompt-reader-available-as-comfyui-node-and-desktop-app/</link><pubDate>Wed, 18 Nov 2026 22:09:17 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/sd-prompt-reader-available-as-comfyui-node-and-desktop-app/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/28808141?v=4" alt="Featured image of post SD Prompt Reader Available as ComfyUI Node and Desktop App" /&gt;&lt;h1 id="sd-prompt-reader-available-as-comfyui-node-and-desktop-app"&gt;SD Prompt Reader Available as ComfyUI Node and Desktop App
+&lt;/h1&gt;&lt;p&gt;A simple standalone viewer for reading prompt from Stable Diffusion generated image outside the webui. The SD Prompt Reader is now available as a ComfyUI node.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;The SD Prompt Reader provides both GUI and CLI. It allows you to perform the following actions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Simple drag and drop interaction&lt;/li&gt;
+&lt;li&gt;Copy prompt to clipboard&lt;/li&gt;
+&lt;li&gt;Remove prompt from image&lt;/li&gt;
+&lt;li&gt;Export prompt to text file&lt;/li&gt;
+&lt;li&gt;Edit or import prompt to images&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Vertical orientation display and sorting by alphabet are also included.
+Dark and light mode support is provided.
+For desktop builds from current source, see &lt;a class="link" href="docs/building.md" &gt;Building desktop applications&lt;/a&gt;.
+For Windows users, Download executable from &lt;a class="link" href="https://github.com/receyuki/stable-diffusion-prompt-reader/releases/latest" target="_blank" rel="noopener"
+&gt;GitHub Releases&lt;/a&gt;.
+For macOS users, Download executable from &lt;a class="link" href="https://github.com/receyuki/stable-diffusion-prompt-reader/releases/latest" target="_blank" rel="noopener"
+&gt;GitHub Releases&lt;/a&gt;.
+You may also install SD Prompt Reader via &lt;a class="link" href="http://brew.sh/" target="_blank" rel="noopener"
+&gt;Homebrew&lt;/a&gt; cask.
+brew install &amp;ndash;no-quarantine&lt;/p&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;p&gt;RuinedFooocus PNG support is available in the development version only (&lt;a class="link" href="https://github.com/receyuki/stable-diffusion-prompt-reader/issues/77" target="_blank" rel="noopener"
+&gt;#77&lt;/a&gt;).
+If you are using a tool or format that is not on this list, please help me to support your format by uploading the original file generated by your tool to the issues, thx.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The following Safe Diffusion UIs are supported with specified formats.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Tool&lt;/th&gt;
+&lt;th&gt;Supported Formats&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;A1111&amp;rsquo;s webUI&lt;/td&gt;
+&lt;td&gt;PNG, JPEG, WEBP, TXT&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Easy Diffusion&lt;/td&gt;
+&lt;td&gt;PNG, JPEG, WEBP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;StableSwarmUI&lt;/td&gt;
+&lt;td&gt;PNG, JPEG (prior to 0.5.8-alpha)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Fooocus-MRE&lt;/td&gt;
+&lt;td&gt;PNG, JPEG&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ComfyUI&lt;/td&gt;
+&lt;td&gt;PNG&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Draw Things&lt;/td&gt;
+&lt;td&gt;PNG&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NovelAI (stealth pnginfo)&lt;/td&gt;
+&lt;td&gt;PNG, WEBP&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;NovelAI (legacy)&lt;/td&gt;
+&lt;td&gt;PNG&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;InvokeAI&lt;/td&gt;
+&lt;td&gt;PNG (prior to 2.3.5-post.2 and prior to 1.15)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Naifu(4chan)&lt;/td&gt;
+&lt;td&gt;PNG&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Multi-format support includes PNG, JPEG, WEBP, and TXT.
+The ComfyUI Prompt Reader Node is a subproject of this project. It is recommended to embed the &lt;a class="link" href="https://github.com/receyuki/comfyui-prompt-reader-node#prompt-saver-node--parameter-generator-node" target="_blank" rel="noopener"
+&gt;Prompt Saver node&lt;/a&gt; in the &lt;a class="link" href="https://github.com/receyuki/comfyui-prompt-reader-node" target="_blank" rel="noopener"
+&gt;ComfyUI Prompt Reader Node&lt;/a&gt; within your workflow to ensure maximum compatibility.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why It Matters
+&lt;/h2&gt;&lt;p&gt;Check out the &lt;a class="link" href="https://github.com/receyuki/comfyui-prompt-reader-node" target="_blank" rel="noopener"
+&gt;ComfyUI Prompt Reader Node&lt;/a&gt; for more information on the node update.&lt;/p&gt;
+&lt;h2 id="-contribute"&gt;🛠 Contribute
+&lt;/h2&gt;&lt;p&gt;For macOS and Linux users, see &lt;a class="link" href="https://github.com/receyuki/stable-diffusion-prompt-reader/releases/latest" target="_blank" rel="noopener"
+&gt;GitHub Releases&lt;/a&gt; for executables.
+Support from &lt;a class="link" href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener"
+&gt;A1111&amp;rsquo;s webUI&lt;/a&gt; in PNG, JPEG, WEBP, and TXT.
+Support from &lt;a class="link" href="https://github.com/easydiffusion/easydiffusion" target="_blank" rel="noopener"
+&gt;Easy Diffusion&lt;/a&gt; in PNG, JPEG, and WEBP.
+Support from &lt;a class="link" href="https://github.com/Stability-AI/StableSwarmUI" target="_blank" rel="noopener"
+&gt;StableSwarmUI&lt;/a&gt; in PNG and JPEG (prior to 0.5.8-alpha).
+Support from &lt;a class="link" href="https://github.com/MoonRide303/Fooocus-MRE" target="_blank" rel="noopener"
+&gt;Fooocus-MRE&lt;/a&gt; in PNG and JPEG.
+Support from &lt;a class="link" href="https://novelai.net/" target="_blank" rel="noopener"
+&gt;NovelAI&lt;/a&gt; in PNG, WEBP, and PNG only.
+Support from &lt;a class="link" href="https://github.com/invoke-ai/InvokeAI" target="_blank" rel="noopener"
+&gt;InvokeAI&lt;/a&gt; in PNG only (prior to 2.3.5-post.2 and prior to 1.15).
+Support from &lt;a class="link" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener"
+&gt;ComfyUI&lt;/a&gt; in PNG only.
+Support from &lt;a class="link" href="https://drawthings.ai/" target="_blank" rel="noopener"
+&gt;Draw Things&lt;/a&gt; in PNG only.
+Support from Naifu(4chan) in PNG only.&lt;/p&gt;
+&lt;p&gt;#stable-diffusion #ai-tools #prompt-reader #open-source #generation&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/receyuki/stable-diffusion-prompt-reader" target="_blank" rel="noopener"
+&gt;receyuki/stable-diffusion-prompt-reader&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

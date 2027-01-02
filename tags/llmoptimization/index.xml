@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LLMOptimization on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/llmoptimization/</link><description>Recent content in LLMOptimization on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 22:09:11 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/llmoptimization/index.xml" rel="self" type="application/rss+xml"/><item><title>Granite Switch 4.1.2 Introduces Improved Decision Adapters and Agentic Routing</title><link>https://shoubhikbanerjee.github.io/blog/p/granite-switch-4-1-2-introduces-improved-decision-adapters-and-agentic-routing/</link><pubDate>Fri, 18 Dec 2026 22:09:11 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/granite-switch-4-1-2-introduces-improved-decision-adapters-and-agentic-routing/</guid><description>&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/662836b742709fe826510597/NJ8ktkGyLA3eZ5bAJjnkQ.png" alt="Featured image of post Granite Switch 4.1.2 Introduces Improved Decision Adapters and Agentic Routing" /&gt;&lt;h1 id="granite-switch-412-introduces-improved-decision-adapters-and-agentic-routing"&gt;Granite Switch 4.1.2 Introduces Improved Decision Adapters and Agentic Routing
+&lt;/h1&gt;&lt;p&gt;In October, IBM released Granite Switch 4.1.0 and 4.1.1, demonstrating how decision, guardian, and speech capabilities can be combined without retraining the base model. The latest release, Granite Switch 4.1.2, focuses on improved performance for the Decision adapter and explores how small Switch models and closed frontier models can work together. This update retrained Decision adapters for Granite 4.1 8B and 30B with a new objective that rewards ranking the correct option first and aligning probabilities with actual model confidence.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Granite Switch 4.1.2 shows significant gains in the Jev Decision Index across all categories. The 30B LoRA improved its overall score from 53.8 to 67.6, while the 8B LoRA jumped from 48.2 to 64.4, with similar improvements seen in aLoRA versions. The model now leverages vLLM’s newly supported &lt;code&gt;/v1/systemone&lt;/code&gt; endpoint, allowing users to send a state and labelled questions to receive calibrated probabilities for every option without prompt engineering or custom readout code.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The update supports the composition of multiple adapters into a single model running on one GPU. The AskIBM team tested this approach using three specific adapters:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Quick-action adapter&lt;/strong&gt;: Spots requests that can skip routing entirely, such as opening an IT ticket or looking up a manager.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Router adapter&lt;/strong&gt;: Decides whether to answer directly from search results or hand off to specialist agents.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Guardrail adapter&lt;/strong&gt;: Screens each message for prompt-injection attempts.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;These adapters share a prompt cache, meaning the conversation is processed once rather than separately for each. Adding these adapters increased the model footprint by only about 3.5%.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;In lab tests, a full turn with all three adapters took 3.65 seconds at the median, more than twice as fast as the 8.5-second median routing call for Claude Sonnet 5. On 1,000 real turns unseen in training, the router adapter made the same answer-or-route decision as Claude 85% of the time. For quick actions, the Decision adapter achieved 87% accuracy after fine-tuning on AskIBM data, matching the performance of the dedicated classifier currently in production.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Metric&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Value&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Median latency (3 adapters)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;3.65 seconds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Median latency (Claude routing)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;8.5 seconds&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Router agreement with Claude&lt;/td&gt;
+&lt;td style="text-align: left"&gt;85%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Quick-action accuracy (post-finetuning)&lt;/td&gt;
+&lt;td style="text-align: left"&gt;87%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;Granite Switch 4.1.2 now comes pre-loaded with adapters designed for agentic functions. When exposed as an MCP server, any model can use its native tool-calling capabilities to ask Granite Switch to run these functions during an agentic loop. In testing on the MT-RAG-UN benchmark, which features hard cases like ambiguous questions, agents using Granite Switch improved on all three measures. Notably, the agent asked a clarifying question in 67 of 78 ambiguous conversations, compared to 31 when working alone.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jdvN-Fbs6ZoXSVVo8BdXb.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cdn-uploads.huggingface.co/production/uploads/6484ca4d5ff9a3d2ee52a83b/jwTvCjnX4aityeNQf75Vs.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#GraniteSwitch #AIAdapters #IBM #ModelRouting #LLMOptimization&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" target="_blank" rel="noopener"
+&gt;Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>EGGROLL and LOO-ROLL Enable Efficient Evolution Strategies for Large Language Models</title><link>https://shoubhikbanerjee.github.io/blog/p/eggroll-and-loo-roll-enable-efficient-evolution-strategies-for-large-language-models/</link><pubDate>Fri, 11 Sep 2026 22:04:55 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/eggroll-and-loo-roll-enable-efficient-evolution-strategies-for-large-language-models/</guid><description>&lt;h1 id="eggroll-and-loo-roll-enable-efficient-evolution-strategies-for-large-language-models"&gt;EGGROLL and LOO-ROLL Enable Efficient Evolution Strategies for Large Language Models
+&lt;/h1&gt;&lt;p&gt;EGGROLL introduces low‑rank Gaussian perturbations to make evolution strategies (ES) practical for large language models (LLMs), and LOO‑ROLL refines the estimator to cut variance and improve downstream performance.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Replaces dense Gaussian weight perturbations with low‑rank Gaussian products (often rank‑one).&lt;/li&gt;
+&lt;li&gt;Rank‑one perturbations occupy a zero‑volume subset of the full matrix space despite having identity covariance.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;The mean EGGROLL update field is derived at finite rank and non‑zero perturbation radii.&lt;/li&gt;
+&lt;li&gt;Population field obtained by applying an explicit resolvent to the gradient of the objective smoothed by the perturbations.&lt;/li&gt;
+&lt;li&gt;The resolvent may introduce a nonconservative component and can reverse local stability of an optimum.&lt;/li&gt;
+&lt;li&gt;EGGROLL remains exact on every quadratic objective regardless of rank or radius.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;For smooth objectives, the first local finite‑rank correction scales as O(σ²/r); non‑asymptotic bounds control field error under smoothness assumptions.&lt;/li&gt;
+&lt;li&gt;Under a local affine model, rank‑one perturbations increase gradient‑estimator variance by only 2(m+n+1)/(mn+1). For a 4096×4096 matrix this is 0.098 %.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Metric&lt;/th&gt;
+&lt;th&gt;Formula / Value&lt;/th&gt;
+&lt;th&gt;Example (4096×4096)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Variance increase (rank‑one vs dense)&lt;/td&gt;
+&lt;td&gt;2(m+n+1)/(mn+1)&lt;/td&gt;
+&lt;td&gt;0.098 %&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-results"&gt;📊 Results
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;LOO‑ROLL uses a leave‑one‑out estimator, keeping the finite‑rank population field while reducing two antithetic evaluations per direction to one.&lt;/li&gt;
+&lt;li&gt;At equal evaluation cost, LOO‑ROLL halves estimator MSE in transformer blocks.&lt;/li&gt;
+&lt;li&gt;Across ten post‑training settings and models up to 8 B parameters, LOO‑ROLL improves seven outcomes in paired tests, with no significant loss.&lt;/li&gt;
+&lt;li&gt;GSM8K accuracy rises from 38.1 % to 63.0 % at 0.6 B parameters and from 65.9 % to 80.0 % at 8 B parameters.&lt;/li&gt;
+&lt;li&gt;Transformer measurements match the predicted finite‑rank variance; rank‑eight comparisons show no reproducible reward‑based advantage.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Enables practical ES for LLMs with far fewer perturbation evaluations.&lt;/li&gt;
+&lt;li&gt;Reduces variance and computational cost while preserving theoretical guarantees.&lt;/li&gt;
+&lt;li&gt;Demonstrates measurable gains on standard benchmarks (GSM8K) for models of various scales.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#EvolutionStrategies #LLMOptimization #LowRankMethods&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://arxiv.org/abs/2609.10980v1" target="_blank" rel="noopener"
+&gt;EGGROLL, Unrolled: Understanding and Improving Low-Rank Evolution Strategies at Scale&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

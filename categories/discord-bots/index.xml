@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Discord Bots on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/categories/discord-bots/</link><description>Recent content in Discord Bots on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 28 Dec 2026 22:12:55 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/categories/discord-bots/index.xml" rel="self" type="application/rss+xml"/><item><title>Discord Bot Connects Ollama and Stable Diffusion for Chat and Image Generation</title><link>https://shoubhikbanerjee.github.io/blog/p/discord-bot-connects-ollama-and-stable-diffusion-for-chat-and-image-generation/</link><pubDate>Mon, 28 Dec 2026 22:12:55 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/discord-bot-connects-ollama-and-stable-diffusion-for-chat-and-image-generation/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/46965900?v=4" alt="Featured image of post Discord Bot Connects Ollama and Stable Diffusion for Chat and Image Generation" /&gt;&lt;h1 id="discord-bot-connects-ollama-and-stable-diffusion-for-chat-and-image-generation"&gt;Discord Bot Connects Ollama and Stable Diffusion for Chat and Image Generation
+&lt;/h1&gt;&lt;p&gt;A new Discord bot lets users chat with Ollama and AUTOMATIC1111 Stable Diffusion.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Interacts with Ollama models via slash commands.&lt;/li&gt;
+&lt;li&gt;Supports chat, text generation, image generation, and vision.&lt;/li&gt;
+&lt;li&gt;Stores per‑user conversation history in an SQLite database.&lt;/li&gt;
+&lt;li&gt;Provides a stop button that only the command initiator can press.&lt;/li&gt;
+&lt;li&gt;Shows model statistics after each response.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it Works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Install at least Node.js v22.13 and pnpm v12 or newer.&lt;/li&gt;
+&lt;li&gt;Pull a model such as &lt;code&gt;orca&lt;/code&gt; or &lt;code&gt;llama2&lt;/code&gt; with &lt;code&gt;ollama pull&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Start the Ollama server using &lt;code&gt;ollama serve&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Deploy the bot, configuring:
+&lt;ul&gt;
+&lt;li&gt;A comma‑separated list of Ollama server URLs.&lt;/li&gt;
+&lt;li&gt;Comma‑separated channel IDs or leave empty for all channels.&lt;/li&gt;
+&lt;li&gt;Optional vision models (&lt;code&gt;llava&lt;/code&gt;, &lt;code&gt;qwen2.5vl&lt;/code&gt;) with the &lt;code&gt;model&lt;/code&gt; option.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Bot uses slash commands only; no privileged gateway intents needed.&lt;/li&gt;
+&lt;li&gt;Enable the following Discord permissions:
+&lt;ul&gt;
+&lt;li&gt;Send Messages&lt;/li&gt;
+&lt;li&gt;Read Messages/View Channels&lt;/li&gt;
+&lt;li&gt;Read Message History&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Retrieve the bot token from &lt;strong&gt;Application → Bot → Token&lt;/strong&gt;; never share it.&lt;/li&gt;
+&lt;li&gt;History is kept in &lt;code&gt;CHAT_HISTORY_DB&lt;/code&gt; (default &lt;code&gt;./data/chat-history.db&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;Each user’s last 50 messages per channel are stored; &lt;code&gt;/clearhistory&lt;/code&gt; removes them.&lt;/li&gt;
+&lt;li&gt;A red Stop button appears while a command runs; pressing it cancels the request.&lt;/li&gt;
+&lt;li&gt;If the request is stopped, the partial text is not saved.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;/text2img&lt;/code&gt; can interrupt only after AUTOMATIC1111 reports it as rendering; requires AUTOMATIC1111 1.8+ started without &lt;code&gt;--nowebui&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Server concurrency: one request per server; queued requests wait first‑come‑first‑served.&lt;/li&gt;
+&lt;li&gt;Requests exceeding &lt;code&gt;SERVER_WAIT_TIMEOUT&lt;/code&gt; (default 60 s) are turned down.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SLOWMODE_DELAY&lt;/code&gt; can enable per‑user slow mode for &lt;code&gt;/chat&lt;/code&gt; and &lt;code&gt;/generate&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Image handling:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;/chat&lt;/code&gt; has an optional &lt;code&gt;image&lt;/code&gt; flag; &lt;code&gt;/generate&lt;/code&gt; reads image attachments.&lt;/li&gt;
+&lt;li&gt;Vision models must be installed; otherwise the bot lists available vision models.&lt;/li&gt;
+&lt;li&gt;Images are sent only when the chosen model can read them and are noted in history as &lt;code&gt;[image: file.png]&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Configuration variables:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;IMAGE_INPUT&lt;/code&gt; controls whether image support is enabled (&lt;code&gt;auto&lt;/code&gt;, &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;MAX_IMAGE_SIZE_MB&lt;/code&gt; defaults to 10 MB.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SHOW_STATS=false&lt;/code&gt; hides the response statistics buttons.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Requires Node.js ≥ 22.13 and pnpm ≥ 12.&lt;/li&gt;
+&lt;li&gt;AUTOMATIC1111 Stable Diffusion 1.8+ is needed for image generation.&lt;/li&gt;
+&lt;li&gt;Start the web UI API with &lt;code&gt;./webui.sh --api --listen&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The bot runs from the folder containing the data directory.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it Matters
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Keeps individual chat histories across restarts.&lt;/li&gt;
+&lt;li&gt;Offers a real‑time stop feature to reclaim server resources.&lt;/li&gt;
+&lt;li&gt;Provides detailed statistics for each response, useful for monitoring usage.&lt;/li&gt;
+&lt;li&gt;Supports vision models, expanding the bot’s capabilities to multimodal interactions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#DiscordBot #Ollama #StableDiffusion #AIChat #VisionModels&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/238SAMIxD/discord-ai-bot" target="_blank" rel="noopener"
+&gt;238SAMIxD/discord-ai-bot&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Haystackfs: Discord Bot for Attachment Search</title><link>https://shoubhikbanerjee.github.io/blog/p/haystackfs-discord-bot-for-attachment-search/</link><pubDate>Mon, 30 Nov 2026 22:10:31 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/haystackfs-discord-bot-for-attachment-search/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/13244508?v=4" alt="Featured image of post Haystackfs: Discord Bot for Attachment Search" /&gt;&lt;h1 id="haystackfs-discord-bot-for-attachment-search"&gt;Haystackfs: Discord Bot for Attachment Search
+&lt;/h1&gt;&lt;p&gt;Haystackfs is a Discord bot that helps users quickly locate and manage attachment files within their Discord servers.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Just a file manager for Discord.&lt;/li&gt;
+&lt;li&gt;Secure and fast search for files (images, videos, etc).&lt;/li&gt;
+&lt;li&gt;Finds attachments by filename, extension, or the text of the message that contains them.&lt;/li&gt;
+&lt;li&gt;Searches readable Discord history, including files sent before bot was installed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Use slash commands: /search, /export, /delete, /help.&lt;/li&gt;
+&lt;li&gt;/search finds attachments and shows a preview when available. The bot edits its search message when it finds the first 25 matches or finishes scanning.&lt;/li&gt;
+&lt;li&gt;Use &amp;ldquo;Next Page&amp;rdquo; to continue looking for more matches.&lt;/li&gt;
+&lt;li&gt;/export creates a Python download script for one page of matching attachments.&lt;/li&gt;
+&lt;li&gt;/delete deletes messages containing matching attachments from one search page in channels where you have Manage Messages.&lt;/li&gt;
+&lt;li&gt;/help lists commands and their options.&lt;/li&gt;
+&lt;li&gt;Filters: filename, filetype, custom_filetype, author, channel, content, after, before.&lt;/li&gt;
+&lt;li&gt;Use exact:True for whole filenames or literal phrases in message text, ignoring case. For example, filename:report.pdf exact:True finds exactly that filename, and custom_filetype:.STO finds attachments with that extension.&lt;/li&gt;
+&lt;li&gt;Results can be sent to your DMs with dm:True.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key Details
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Public bot can be added to a server via the OAuth link: &lt;a class="link" href="https://discord.com/api/oauth2/authorize?client_id=837345172105723985&amp;amp;permissions=2147593280&amp;amp;scope=bot%20applications.commands" target="_blank" rel="noopener"
+&gt;https://discord.com/api/oauth2/authorize?client_id=837345172105723985&amp;permissions=2147593280&amp;scope=bot%20applications.commands&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Self-hosting guide: docs/SELF_HOSTING_GUIDE.md (run from source or with Docker).&lt;/li&gt;
+&lt;li&gt;Report an issue: &lt;a class="link" href="https://github.com/dhrumilp15/haystackfs/issues" target="_blank" rel="noopener"
+&gt;https://github.com/dhrumilp15/haystackfs/issues&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Join the community: &lt;a class="link" href="https://discord.gg/rp8aZSjevn" target="_blank" rel="noopener"
+&gt;https://discord.gg/rp8aZSjevn&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-availability"&gt;🚀 Availability
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Public bot available for any server.&lt;/li&gt;
+&lt;li&gt;Self-hosting options available via Docker or source.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;#Discord #FileSearch #Bot&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/dhrumilp15/haystackfs" target="_blank" rel="noopener"
+&gt;dhrumilp15/haystackfs&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

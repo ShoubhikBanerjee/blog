@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>IntelligentDocumentProcessing on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/intelligentdocumentprocessing/</link><description>Recent content in IntelligentDocumentProcessing on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Mon, 07 Dec 2026 22:12:04 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/intelligentdocumentprocessing/index.xml" rel="self" type="application/rss+xml"/><item><title>NMDP and AWS build AI agent validation framework for document processing</title><link>https://shoubhikbanerjee.github.io/blog/p/nmdp-and-aws-build-ai-agent-validation-framework-for-document-processing/</link><pubDate>Mon, 07 Dec 2026 22:12:04 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/nmdp-and-aws-build-ai-agent-validation-framework-for-document-processing/</guid><description>&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/11/25/ML-20952-featured-image.png" alt="Featured image of post NMDP and AWS build AI agent validation framework for document processing" /&gt;&lt;h1 id="nmdp-and-aws-build-ai-agent-validation-framework-for-document-processing"&gt;NMDP and AWS build AI agent validation framework for document processing
+&lt;/h1&gt;&lt;p&gt;NMDP, a global nonprofit in cell therapy, and AWS have built a serverless evaluation framework on Amazon Bedrock AgentCore. This framework uses AI agents to validate intelligent document processing (IDP) output against configurable, natural-language business rules, allowing new document types to be onboarded without code changes.&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;Validating IDP output at scale requires checking extracted data before it is consumed by downstream systems. Extraction alone does not confirm that fields satisfy format constraints, business rules, cross-field dependencies, and external reference systems. Traditionally, this validation lives in a rule engine where every new document type or rule change requires a code change and redeployment. Domain experts often express validation logic in natural language, but a rule engine requires engineers to translate that intent into code, causing delays. The new framework is domain-agnostic and applies equally to invoices, insurance claims, and other IDP use cases.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The framework separates two concerns: evaluating the documents and evaluating the agent that evaluates the documents. It is designed to fit in after documents are processed, regardless of whether the data was extracted by Amazon Textract, Amazon Bedrock Data Automation, or another approach.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Natural Language Rules&lt;/strong&gt;: NMDP’s domain experts write rules as a JSON recipe.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;AI Agent Interpretation&lt;/strong&gt;: The AI agents interpret these rules, autonomously discover and call validation tools, and score extraction quality.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Serverless Infrastructure&lt;/strong&gt;: The framework runs on Amazon Bedrock AgentCore, which hosts the agent without servers to manage.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tool Integration&lt;/strong&gt;: AgentCore Gateway turns existing AWS Lambda functions into MCP tools with IAM authorization.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Continuous Evaluation&lt;/strong&gt;: AgentCore Evaluations scores the agent’s traces with built-in and custom evaluators.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In NMDP&amp;rsquo;s specific use case, the framework validates Human Leukocyte Antigen (HLA) typing data for bone marrow transplant matching. HLA typing records which version of each HLA gene (the allele) a person carries at each gene position (the locus), written like A02:01. Each typing must be correct before it reaches donor matching. The workflow trigger AWS Lambda function assembles the work item in four steps: retrieving the recipe from Amazon RDS for PostgreSQL, extracting raw document text with Amazon Textract, and loading IDP output and extraction blueprints from Amazon S3.&lt;/p&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;p&gt;The framework serves as a validation quality layer that checks data format and business rules; it does not replace human or clinical judgment in matching.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Component&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Role&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Amazon Bedrock AgentCore&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Platform to build, connect, and optimize agents at scale; hosts the agent without servers&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AgentCore Gateway&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Turns existing AWS Lambda functions into MCP tools with IAM authorization&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;AgentCore Evaluations&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Scores the agent’s traces with built-in and custom evaluators&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Amazon RDS for PostgreSQL&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stores the recipe for the document type&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Amazon S3&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Stores IDP output and extraction blueprints&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;This architecture eliminates the engineering bottleneck where new rules wait on code translation. By allowing domain experts to express validation logic in natural language that AI agents interpret, teams can onboard new document types without changing code. The system ensures that extracted data satisfies complex constraints before it reaches downstream systems.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/04/ML-20952-figure1.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/04/ML-20952-figure2.png"
+loading="lazy"
+alt="figure"
+&gt;&lt;/p&gt;
+&lt;p&gt;#AWS #AIAgents #DataValidation #IntelligentDocumentProcessing&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://aws.amazon.com/blogs/machine-learning/building-a-scalable-evaluation-framework-for-intelligent-document-processing-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener"
+&gt;Building a scalable evaluation framework for intelligent document processing with Amazon Bedrock AgentCore | Amazon Web Services&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>CodeGraphs on Tech Insights: AI &amp; Cloud</title><link>https://shoubhikbanerjee.github.io/blog/tags/codegraphs/</link><description>Recent content in CodeGraphs on Tech Insights: AI &amp; Cloud</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 08 Dec 2026 22:07:57 +0530</lastBuildDate><atom:link href="https://shoubhikbanerjee.github.io/blog/tags/codegraphs/index.xml" rel="self" type="application/rss+xml"/><item><title>CCM Provides Live Code Graph Context to AI Agents via MCP</title><link>https://shoubhikbanerjee.github.io/blog/p/ccm-provides-live-code-graph-context-to-ai-agents-via-mcp/</link><pubDate>Tue, 08 Dec 2026 22:07:57 +0530</pubDate><guid>https://shoubhikbanerjee.github.io/blog/p/ccm-provides-live-code-graph-context-to-ai-agents-via-mcp/</guid><description>&lt;img src="https://avatars.githubusercontent.com/u/45736551?v=4" alt="Featured image of post CCM Provides Live Code Graph Context to AI Agents via MCP" /&gt;&lt;h1 id="ccm-provides-live-code-graph-context-to-ai-agents-via-mcp"&gt;CCM Provides Live Code Graph Context to AI Agents via MCP
+&lt;/h1&gt;&lt;p&gt;CCM (Context Code Manager) parses software projects to maintain a live call and import graph, serving this context to AI coding agents like Claude Code, Codex, and Cursor through the Model Context Protocol (MCP).&lt;/p&gt;
+&lt;h2 id="-overview"&gt;🔍 Overview
+&lt;/h2&gt;&lt;p&gt;CCM is a Rust-powered, single-binary CLI and MCP server designed to keep code graphs current while developers edit. It parses projects using tree-sitter across 13 languages, maintaining a call and import graph plus an optional semantic index on disk. The system supports two-pass indexing to link function definitions to call sites and uses incremental refreshing to re-index only added, modified, renamed, or deleted files after the initial run.&lt;/p&gt;
+&lt;h2 id="-how-it-works"&gt;🧩 How it works
+&lt;/h2&gt;&lt;p&gt;The system builds a new index generation for each update, activating it atomically so that a failed or interrupted re-index never replaces the last good graph. Query responses begin by stating the index state, such as &lt;code&gt;fresh&lt;/code&gt;, &lt;code&gt;stale · …&lt;/code&gt; while a registered change is pending, or &lt;code&gt;auto-refresh off · indexed Xs ago&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Python:&lt;/strong&gt; Calls and name usages (arguments, attribute access, type hints) are read from the syntax tree and resolved through file imports, &lt;code&gt;self&lt;/code&gt;/&lt;code&gt;cls&lt;/code&gt;/&lt;code&gt;super()&lt;/code&gt;, and class names. Unknown receiver types report a call to at most five same-named definitions as &lt;em&gt;possible&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rust:&lt;/strong&gt; Resolution follows &lt;code&gt;use&lt;/code&gt; paths, including &lt;code&gt;crate&lt;/code&gt;, &lt;code&gt;self&lt;/code&gt;, &lt;code&gt;super&lt;/code&gt;, and workspace crates named in &lt;code&gt;Cargo.toml&lt;/code&gt;. It covers inline and file modules, &lt;code&gt;impl&lt;/code&gt; blocks, traits, and calls inside macro arguments. Unknown method receivers are reported as &lt;em&gt;possible&lt;/em&gt; calls to at most five methods.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Other Languages:&lt;/strong&gt; For the remaining 11 languages, call edges are matched by name and labelled as inferred. A call binds to a definition in the same file first; otherwise, it binds to the only definition elsewhere. Multiple same-file definitions produce ambiguous edges, while names defined in several other files produce no edge.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="-key-details"&gt;⚙️ Key details
+&lt;/h2&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;Feature&lt;/th&gt;
+&lt;th style="text-align: left"&gt;Details&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Freshness&lt;/td&gt;
+&lt;td style="text-align: left"&gt;A file watcher applies changes to the in-memory index. On Django 5.1, a saved change appears in graph results after a median of about 0.6 seconds (release build, embedder off).&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Reliability&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Each index is built as a new generation and activated atomically. A failed run leaves the previous graph serving.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Transparency&lt;/td&gt;
+&lt;td style="text-align: left"&gt;With auto-refresh off, responses explicitly state &lt;code&gt;auto-refresh off · indexed Xs ago&lt;/code&gt;.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Efficiency&lt;/td&gt;
+&lt;td style="text-align: left"&gt;In an LLM-free benchmark of 24 fixed questions on Flask and Django, 0.4.0 tools answered with 74% fewer response bytes and a third fewer calls than 0.3 tools.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;A pre-registered L1 freshness benchmark involving one-function edits in Flask 3.0.3 and Django 5.1 showed that every graph answer from 0.25 seconds after a save matched the edit. In the sub-250 millisecond window before the watcher applies the event, 6 of 126 probes returned the pre-edit answer still labeled &lt;code&gt;fresh&lt;/code&gt;, and 4 more returned a partial or empty answer.&lt;/p&gt;
+&lt;h2 id="-why-it-matters"&gt;💡 Why it matters
+&lt;/h2&gt;&lt;p&gt;The tool aims to reduce the &amp;ldquo;context gap&amp;rdquo; for agents. A 2026-10-02 Claude Code pilot on three small/medium tasks showed that the agent never called CCM, and merely exposing it increased input tokens. In response, active development is moving tool selection into a new one-call &lt;code&gt;context&lt;/code&gt; entry point. This change has not yet been shown to reduce end-to-end agent tokens, and the pilot&amp;rsquo;s negative result remains published. CCM makes no claim of being fresher or more accurate than other MCP servers that build code graphs until comparisons are measured.&lt;/p&gt;
+&lt;p&gt;#AICoding #MCP #Context #CodeGraphs #CCM&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Source: &lt;a class="link" href="https://github.com/senoldogann/LLM-Context-Manager" target="_blank" rel="noopener"
+&gt;senoldogann/LLM-Context-Manager&lt;/a&gt;&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>
